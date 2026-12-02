@@ -1,0 +1,11 @@
+{
+  "id": "bell",
+  "name": "알림 종",
+  "motion": "wiggle",
+  "parts": [
+    { "shape": "sphere", "pos": [0, 0, 1.15], "size": [0.85, 0.85, 0.95], "color": "secondary" },
+    { "shape": "torus", "pos": [0, 0, 0.45], "size": [0.78, 0.14], "color": "secondary", "tone": "deep" },
+    { "shape": "sphere", "pos": [0, 0, 0.12], "size": [0.25, 0.25, 0.25], "color": "neutral" },
+    { "shape": "sphere", "pos": [0, 0, 2.15], "size": [0.16, 0.16, 0.16], "color": "secondary", "tone": "deep" }
+  ]
+}

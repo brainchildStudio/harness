@@ -4,7 +4,7 @@
 export type Severity = "error" | "warn";
 /** auto: --fix 가 안전하게 고침. suggest: 고칠 값을 알려 주지만 사람이나 AI 가 정함. manual: 판단이 필요해요. */
 export type FixMode = "auto" | "suggest" | "manual";
-export type RuleGroup = "color" | "type" | "space" | "touch" | "number" | "copy" | "a11y";
+export type RuleGroup = "color" | "type" | "space" | "touch" | "number" | "copy" | "a11y" | "icon";
 
 export interface Rule {
   id: string;
@@ -32,6 +32,7 @@ export const GROUP_LABEL: Record<RuleGroup, string> = {
   number: "숫자",
   copy: "문구",
   a11y: "접근성",
+  icon: "아이콘",
 };
 
 export const RULES: Rule[] = [

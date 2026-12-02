@@ -1,0 +1,88 @@
+// 클레이 3D 층: 다이얼이 정한 토큰에서 재질, 조명, 카메라, 모서리, 움직임, 팔레트를 파생한다.
+// 아이콘 정의는 색을 역할(primary, secondary, neutral, white)로만 적고, 실제 색은 여기서 나온다.
+import { hexToOklch, oklchToHex } from "./color.ts";
+import { buildTokens, neutralScale, type Dials, type Motion } from "./engine.ts";
+
+export type ClayRole = "primary" | "secondary" | "neutral" | "white";
+export type ClayTone = "soft" | "base" | "deep";
+export const CLAY_ROLES: ClayRole[] = ["primary", "secondary", "neutral", "white"];
+export const CLAY_TONES: ClayTone[] = ["soft", "base", "deep"];
+
+export type ClayPalette = Record<ClayRole, Record<ClayTone, string>>;
+
+export type ClayLight = { azimuth: number; elevation: number; energy: number; size: number; tint: string };
+
+export type ClayTokens = {
+  /** 이 토큰을 만든 다이얼의 프리셋 이름. 직접 조정이면 custom */
+  preset: string;
+  palette: ClayPalette;
+  material: {
+    roughness: number;
+    specular: number; // 0..1, 무광 클레이는 낮게
+    sheen: number; // 가장자리 부드러운 빛
+    subsurface: number; // 반투명 느낌
+    bump: number; // 손자국 요철 세기
+  };
+  light: {
+    key: ClayLight; // 도(deg). azimuth 0 이 카메라 쪽, 양수가 오른쪽
+    fill: ClayLight;
+    rim: ClayLight;
+    ambient: number; // 월드 밝기
+    exposure: number; // 노출 보정(EV). 렌더 색이 팔레트와 맞도록 맞춘다
+    shadow: { softness: number; strength: number }; // 바닥에 깔리는 부드러운 그림자
+  };
+  camera: { azimuth: number; elevation: number; lens: number; fit: number }; // fit: 화면 안 아이콘 높이 비율
+  shape: { bevel: number; subdivision: number }; // bevel: 가장 얇은 변 대비 모서리 반경 비율
+  motion: { squash: number; hop: number; wiggle: number; breathe: number; fps: number; frames: number };
+  render: { still: number; anim: number }; // 정지 PNG 는 2x, 움직임은 1x 픽셀 변
+};
+
+// 클레이는 채도를 낮추고 밝기를 올린 색. 같은 색상각 램프에서 세 단계(연한, 기본, 짙은)를 뽑는다.
+const TONE_L: Record<ClayTone, number> = { soft: 0.86, base: 0.72, deep: 0.58 };
+const TONE_C: Record<ClayTone, number> = { soft: 0.07, base: 0.13, deep: 0.14 };
+
+const MOTION_AMOUNT: Record<Motion, number> = { off: 0.4, calm: 0.7, lively: 1 };
+
+const round = (v: number, d = 2) => Math.round(v * 10 ** d) / 10 ** d;
+
+export function buildClayTokens(dials: Dials, preset = "custom"): ClayTokens {
+  const t = buildTokens(dials);
+  const hue = dials.hue;
+  // 보조색은 브랜드 색상각의 반대편. 프리셋 둘째 색이 같은 색상각이면 반대편으로 민다.
+  const secHue = dials.secondary && Math.abs(((hexToOklch(dials.secondary).h - hue + 540) % 360) - 180) > 30 ? hexToOklch(dials.secondary).h : (hue + 180) % 360;
+  const ramp = (h: number) => Object.fromEntries((Object.keys(TONE_L) as ClayTone[]).map((tone) => [tone, oklchToHex({ l: TONE_L[tone], c: TONE_C[tone], h })])) as Record<ClayTone, string>;
+
+  // 중성과 흰색은 중성 램프(온도가 반영된다)에서 가져온다
+  const n = neutralScale(dials.neutral);
+  const neutral: Record<ClayTone, string> = { soft: n[3], base: n[4], deep: n[5] };
+  const white: Record<ClayTone, string> = { soft: n[0], base: n[1], deep: n[2] };
+
+  const amount = MOTION_AMOUNT[dials.motion];
+  const dark = dials.theme === "dark";
+  // 둥근 정도는 라운드 다이얼을 따라간다(0..20 -> 0.22..0.34)
+  const bevel = round(0.22 + (dials.radius / 20) * 0.12);
+
+  return {
+    preset,
+    palette: { primary: ramp(hue), secondary: ramp(secHue), neutral, white },
+    material: { roughness: 0.82, specular: 0.28, sheen: 0.35, subsurface: 0.12, bump: 0.05 },
+    light: {
+      key: { azimuth: -38, elevation: 48, energy: 520, size: 7, tint: t.neutral[1] },
+      fill: { azimuth: 52, elevation: 18, energy: 150, size: 8, tint: t.neutral[2] },
+      rim: { azimuth: 160, elevation: 40, energy: 220, size: 5, tint: "#ffffff" },
+      ambient: dark ? 0.3 : 0.5,
+      exposure: 0,
+      shadow: { softness: 0.6, strength: dark ? 0.5 : 0.28 },
+    },
+    camera: { azimuth: -16, elevation: 13, lens: 90, fit: 0.7 },
+    shape: { bevel, subdivision: 2 },
+    motion: { squash: round(0.16 * amount), hop: round(0.2 * amount), wiggle: round(7 * amount, 1), breathe: round(0.035 * amount, 3), fps: 24, frames: dials.motion === "lively" ? 30 : 36 },
+    render: { still: 512, anim: 256 },
+  };
+}
+
+/** 아이콘 정의의 (역할, 톤) 를 실제 hex 로 */
+export const clayColor = (p: ClayPalette, role: ClayRole, tone: ClayTone = "base") => p[role][tone];
+
+/** 팔레트에 있는 hex 전부 */
+export const clayHexes = (p: ClayPalette): string[] => CLAY_ROLES.flatMap((r) => CLAY_TONES.map((tn) => p[r][tn]));

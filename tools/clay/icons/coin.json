@@ -1,0 +1,10 @@
+{
+  "id": "coin",
+  "name": "동전",
+  "motion": "bounce",
+  "parts": [
+    { "shape": "cylinder", "pos": [0, 0, 1], "size": [1, 0.4], "rot": [90, 0, 0], "color": "secondary" },
+    { "shape": "cylinder", "pos": [0, -0.2, 1], "size": [0.72, 0.12], "rot": [90, 0, 0], "color": "white" },
+    { "shape": "cylinder", "pos": [0, -0.26, 1], "size": [0.42, 0.12], "rot": [90, 0, 0], "color": "secondary" }
+  ]
+}
