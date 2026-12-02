@@ -3,8 +3,8 @@ import { motion } from "motion/react";
 import { copy } from "@/copy";
 import { useTokens } from "@/tokens/useTokens";
 
-export type Tab = "widgets" | "components" | "tokens" | "harness";
-const TABS: Tab[] = ["widgets", "components", "tokens", "harness"];
+export type Tab = "widgets" | "components" | "tokens" | "harness" | "icons";
+const TABS: Tab[] = ["widgets", "components", "tokens", "icons", "harness"];
 
 export function Logo({ size = 22 }: { size?: number }) {
   return (

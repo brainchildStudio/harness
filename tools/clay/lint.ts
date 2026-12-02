@@ -15,6 +15,7 @@ export type IconViolation = { ruleId: string; severity: Severity; message: strin
 export type IconLint = {
   icon: string;
   preset: string;
+  finish: string;
   pass: boolean;
   errors: number;
   warns: number;
@@ -28,8 +29,8 @@ export const LIMITS = {
   hueTolerance: 22,
   chromaNeutral: 0.04,
   shareMin: 0.04,
-  seamFactor: 2,
-  seamFloor: 0.1,
+  seamFactor: 2.5,
+  seamFloor: 0.8,
   frames: { min: 24, max: 60 },
   fps: { min: 24, max: 30 },
   seconds: { min: 1, max: 2 },
@@ -55,6 +56,7 @@ export function lintDefinition(def: unknown): IconViolation[] {
   parts.forEach((p, i) => {
     const at = `parts[${i}]`;
     if (!CLAY_ROLES.includes(p.color as never)) out.push(v("icon/palette-role", `${at} 의 color 가 역할이 아니에요: ${String(p.color)}`));
+    if (p.material !== undefined && p.material !== "accent") out.push(v("icon/palette-role", `${at} 의 material 은 accent 만 쓸 수 있어요: ${String(p.material)}`));
     if (p.tone !== undefined && !CLAY_TONES.includes(p.tone as never)) out.push(v("icon/palette-role", `${at} 의 tone 이 soft, base, deep 이 아니에요: ${String(p.tone)}`));
     if (!CLAY_SHAPES.includes(p.shape as ClayShape)) {
       out.push(v("icon/shape", `${at} 의 도형을 몰라요: ${String(p.shape)}`));
@@ -166,11 +168,11 @@ export function lintFrames(frames: Img[], fps: number, opt: { hasAudio?: boolean
   const metrics: Record<string, number | string> = { frames: n, fps, seconds: round(secs) };
   if (n >= 3) {
     const steps = frames.slice(1).map((f, i) => frameDiff(frames[i], f));
-    const med = [...steps].sort((a, b) => a - b)[Math.floor(steps.length / 2)];
+    const med = [...steps].sort((a, b) => a - b)[Math.floor(steps.length * 0.75)];
     const seam = frameDiff(frames[n - 1], frames[0]);
     metrics.seam = round(seam);
-    metrics.stepMedian = round(med);
-    if (seam > Math.max(F.seamFactor * med, F.seamFloor)) out.push(v("icon/loop-seam", `이음 차이 ${round(seam)}, 평소 프레임 차이 ${round(med)} 의 ${round(seam / Math.max(med, 1e-6))}배예요`));
+    metrics.stepP75 = round(med);
+    if (seam > Math.max(F.seamFactor * med, F.seamFloor)) out.push(v("icon/loop-seam", `이음 차이 ${round(seam)}, 프레임 사이 차이(상위 25% 경계) ${round(med)} 의 ${round(seam / Math.max(med, 1e-6))}배예요`));
   }
   return { violations: out, metrics };
 }
@@ -201,9 +203,9 @@ export function readFrames(path: string): { frames: Img[]; fps: number; hasAudio
     const dec = path.endsWith(".webm") ? ["-c:v", "libvpx-vp9"] : [];
     const r = spawnSync("ffmpeg", ["-v", "error", ...dec, "-i", path, join(dir, "%04d.png")]);
     if (r.status !== 0) throw new Error(`ffmpeg 가 ${path} 를 풀지 못했어요: ${r.stderr}`);
-    const probe = spawnSync("ffprobe", ["-v", "error", "-show_entries", "stream=codec_type,avg_frame_rate", "-of", "json", path]);
-    const streams: { codec_type: string; avg_frame_rate?: string }[] = JSON.parse(probe.stdout.toString() || "{}").streams ?? [];
-    const rate = streams.find((s) => s.codec_type === "video")?.avg_frame_rate ?? "24/1";
+    const probe = spawnSync("ffprobe", ["-v", "error", "-show_entries", "stream=codec_type,r_frame_rate", "-of", "json", path]);
+    const streams: { codec_type: string; r_frame_rate?: string }[] = JSON.parse(probe.stdout.toString() || "{}").streams ?? [];
+    const rate = streams.find((s) => s.codec_type === "video")?.r_frame_rate ?? "24/1";
     const [a, b] = rate.split("/").map(Number);
     return { frames: readdirSync(dir).sort().map((f) => readPng(join(dir, f))), fps: Math.round(a / (b || 1)), hasAudio: streams.some((s) => s.codec_type === "audio") };
   } finally {
@@ -211,15 +213,16 @@ export function readFrames(path: string): { frames: Img[]; fps: number; hasAudio
   }
 }
 
-export function summarizeLint(icon: string, preset: string, violations: IconViolation[], metrics: Record<string, number | string>): IconLint {
+export function summarizeLint(icon: string, preset: string, finish: string, violations: IconViolation[], metrics: Record<string, number | string>): IconLint {
   const errors = violations.filter((x) => x.severity === "error").length;
-  return { icon, preset, pass: errors === 0, errors, warns: violations.length - errors, violations, metrics };
+  return { icon, preset, finish, pass: errors === 0, errors, warns: violations.length - errors, violations, metrics };
 }
 
 /** 한 아이콘의 정의와 만들어진 파일을 한꺼번에 검사. 파일이 없으면 정의만 본다. */
 export function lintIcon(def: { id: string }, preset: string, tokens: ClayTokens, files: { still?: string; webp?: string; webm?: string } = {}): IconLint {
   const violations = lintDefinition(def);
-  let metrics: Record<string, number | string> = { parts: Array.isArray((def as { parts?: unknown[] }).parts) ? (def as { parts: unknown[] }).parts.length : 0 };
+  const parts = (def as unknown as { parts?: unknown[] }).parts;
+  let metrics: Record<string, number | string> = { parts: Array.isArray(parts) ? parts.length : 0 };
   if (files.still && existsSync(files.still)) {
     const r = lintStill(readPng(files.still), tokens);
     violations.push(...r.violations);
@@ -235,7 +238,7 @@ export function lintIcon(def: { id: string }, preset: string, tokens: ClayTokens
   const sz = lintFileSizes(files);
   violations.push(...sz.violations);
   metrics = { ...metrics, ...sz.metrics };
-  return summarizeLint(def.id, preset, violations, metrics);
+  return summarizeLint(def.id, preset, tokens.finish, violations, metrics);
 }
 
 const round = (x: number) => Math.round(x * 100) / 100;

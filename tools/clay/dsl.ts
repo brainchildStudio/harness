@@ -18,6 +18,8 @@ export type ClayPart = {
   rot?: [number, number, number];
   color: ClayRole;
   tone?: ClayTone;
+  /** accent 면 토큰의 포인트 재질(accentMaterial)을 쓴다. 동전, 자물쇠, 선물 리본처럼 값어치가 있는 물건에만 쓴다. 클레이 결에서는 기본 재질과 같다. */
+  material?: "accent";
   /** 모서리 둥글기 비율. 없으면 토큰 shape.bevel */
   bevel?: number;
   /** x 를 뒤집은 짝을 하나 더 만든다 */

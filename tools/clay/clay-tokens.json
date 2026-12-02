@@ -1,170 +1,372 @@
 {
-  "version": 1,
+  "version": 2,
   "presets": {
     "personal": {
-      "preset": "personal",
-      "palette": {
-        "primary": {
-          "soft": "#acdfbf",
-          "base": "#53bd83",
-          "deep": "#009258"
+      "clay": {
+        "preset": "personal",
+        "finish": "clay",
+        "palette": {
+          "primary": {
+            "soft": "#acdfbf",
+            "base": "#53bd83",
+            "deep": "#009258"
+          },
+          "secondary": {
+            "soft": "#f0c0e2",
+            "base": "#d883c2",
+            "deep": "#ad5698"
+          },
+          "neutral": {
+            "soft": "#dedede",
+            "base": "#c4c4c4",
+            "deep": "#a4a4a4"
+          },
+          "white": {
+            "soft": "#fdfdfd",
+            "base": "#f4f4f4",
+            "deep": "#ebebeb"
+          }
         },
-        "secondary": {
-          "soft": "#f0c0e2",
-          "base": "#d883c2",
-          "deep": "#ad5698"
+        "material": {
+          "roughness": 0.82,
+          "specular": 0.28,
+          "sheen": 0.35,
+          "subsurface": 0.12,
+          "bump": 0.05,
+          "coat": 0
         },
-        "neutral": {
-          "soft": "#dedede",
-          "base": "#c4c4c4",
-          "deep": "#a4a4a4"
+        "accentMaterial": {
+          "metallic": 0,
+          "roughness": 0.82,
+          "coat": 0,
+          "iridescence": 0
         },
-        "white": {
-          "soft": "#fdfdfd",
-          "base": "#f4f4f4",
-          "deep": "#ebebeb"
+        "light": {
+          "key": {
+            "azimuth": -38,
+            "elevation": 48,
+            "energy": 520,
+            "size": 7,
+            "tint": "#f4f4f4"
+          },
+          "fill": {
+            "azimuth": 52,
+            "elevation": 18,
+            "energy": 150,
+            "size": 8,
+            "tint": "#ebebeb"
+          },
+          "rim": {
+            "azimuth": 160,
+            "elevation": 40,
+            "energy": 220,
+            "size": 5,
+            "tint": "#ffffff"
+          },
+          "ambient": 0.5,
+          "exposure": 0,
+          "shadow": {
+            "softness": 0.6,
+            "strength": 0.28
+          }
+        },
+        "camera": {
+          "azimuth": -16,
+          "elevation": 13,
+          "lens": 90,
+          "fit": 0.7
+        },
+        "shape": {
+          "bevel": 0.24,
+          "subdivision": 2
+        },
+        "motion": {
+          "squash": 0.11,
+          "hop": 0.14,
+          "wiggle": 4.9,
+          "breathe": 0.025,
+          "fps": 24,
+          "frames": 36
+        },
+        "render": {
+          "still": 512,
+          "anim": 256
         }
       },
-      "material": {
-        "roughness": 0.82,
-        "specular": 0.28,
-        "sheen": 0.35,
-        "subsurface": 0.12,
-        "bump": 0.05
-      },
-      "light": {
-        "key": {
-          "azimuth": -38,
-          "elevation": 48,
-          "energy": 520,
-          "size": 7,
-          "tint": "#f4f4f4"
+      "gloss": {
+        "preset": "personal",
+        "finish": "gloss",
+        "palette": {
+          "primary": {
+            "soft": "#9fecbd",
+            "base": "#00c377",
+            "deep": "#008b53"
+          },
+          "secondary": {
+            "soft": "#ffc1ed",
+            "base": "#e973cd",
+            "deep": "#b53b9c"
+          },
+          "neutral": {
+            "soft": "#dedede",
+            "base": "#c4c4c4",
+            "deep": "#a4a4a4"
+          },
+          "white": {
+            "soft": "#fdfdfd",
+            "base": "#f4f4f4",
+            "deep": "#ebebeb"
+          }
         },
-        "fill": {
-          "azimuth": 52,
-          "elevation": 18,
-          "energy": 150,
-          "size": 8,
-          "tint": "#ebebeb"
+        "material": {
+          "roughness": 0.28,
+          "specular": 0.55,
+          "sheen": 0.1,
+          "subsurface": 0.1,
+          "bump": 0,
+          "coat": 0.6
         },
-        "rim": {
-          "azimuth": 160,
-          "elevation": 40,
-          "energy": 220,
-          "size": 5,
-          "tint": "#ffffff"
+        "accentMaterial": {
+          "metallic": 0.85,
+          "roughness": 0.18,
+          "coat": 1,
+          "iridescence": 0.35
         },
-        "ambient": 0.5,
-        "exposure": 0,
-        "shadow": {
-          "softness": 0.6,
-          "strength": 0.28
+        "light": {
+          "key": {
+            "azimuth": -35,
+            "elevation": 52,
+            "energy": 480,
+            "size": 10,
+            "tint": "#ffffff"
+          },
+          "fill": {
+            "azimuth": 50,
+            "elevation": 20,
+            "energy": 190,
+            "size": 10,
+            "tint": "#f4f4f4"
+          },
+          "rim": {
+            "azimuth": 150,
+            "elevation": 38,
+            "energy": 130,
+            "size": 6,
+            "tint": "#ffffff"
+          },
+          "ambient": 0.7,
+          "exposure": 0,
+          "shadow": {
+            "softness": 1,
+            "strength": 0.05
+          }
+        },
+        "camera": {
+          "azimuth": -4,
+          "elevation": 8,
+          "lens": 100,
+          "fit": 0.72
+        },
+        "shape": {
+          "bevel": 0.32,
+          "subdivision": 3
+        },
+        "motion": {
+          "squash": 0.11,
+          "hop": 0.14,
+          "wiggle": 4.9,
+          "breathe": 0.025,
+          "fps": 24,
+          "frames": 36
+        },
+        "render": {
+          "still": 512,
+          "anim": 256
         }
-      },
-      "camera": {
-        "azimuth": -16,
-        "elevation": 13,
-        "lens": 90,
-        "fit": 0.7
-      },
-      "shape": {
-        "bevel": 0.24,
-        "subdivision": 2
-      },
-      "motion": {
-        "squash": 0.11,
-        "hop": 0.14,
-        "wiggle": 4.9,
-        "breathe": 0.025,
-        "fps": 24,
-        "frames": 36
-      },
-      "render": {
-        "still": 512,
-        "anim": 256
       }
     },
     "blue": {
-      "preset": "blue",
-      "palette": {
-        "primary": {
-          "soft": "#b9d2ff",
-          "base": "#79a3f6",
-          "deep": "#4d77cc"
+      "clay": {
+        "preset": "blue",
+        "finish": "clay",
+        "palette": {
+          "primary": {
+            "soft": "#b9d2ff",
+            "base": "#79a3f6",
+            "deep": "#4d77cc"
+          },
+          "secondary": {
+            "soft": "#e8ce9d",
+            "base": "#cc9c33",
+            "deep": "#9c7200"
+          },
+          "neutral": {
+            "soft": "#d7dfe9",
+            "base": "#bdc5cf",
+            "deep": "#9ea5af"
+          },
+          "white": {
+            "soft": "#fcfdff",
+            "base": "#eef5ff",
+            "deep": "#e4ecf6"
+          }
         },
-        "secondary": {
-          "soft": "#e8ce9d",
-          "base": "#cc9c33",
-          "deep": "#9c7200"
+        "material": {
+          "roughness": 0.82,
+          "specular": 0.28,
+          "sheen": 0.35,
+          "subsurface": 0.12,
+          "bump": 0.05,
+          "coat": 0
         },
-        "neutral": {
-          "soft": "#d7dfe9",
-          "base": "#bdc5cf",
-          "deep": "#9ea5af"
+        "accentMaterial": {
+          "metallic": 0,
+          "roughness": 0.82,
+          "coat": 0,
+          "iridescence": 0
         },
-        "white": {
-          "soft": "#fcfdff",
-          "base": "#eef5ff",
-          "deep": "#e4ecf6"
+        "light": {
+          "key": {
+            "azimuth": -38,
+            "elevation": 48,
+            "energy": 520,
+            "size": 7,
+            "tint": "#eef5ff"
+          },
+          "fill": {
+            "azimuth": 52,
+            "elevation": 18,
+            "energy": 150,
+            "size": 8,
+            "tint": "#e4ecf6"
+          },
+          "rim": {
+            "azimuth": 160,
+            "elevation": 40,
+            "energy": 220,
+            "size": 5,
+            "tint": "#ffffff"
+          },
+          "ambient": 0.5,
+          "exposure": 0,
+          "shadow": {
+            "softness": 0.6,
+            "strength": 0.28
+          }
+        },
+        "camera": {
+          "azimuth": -16,
+          "elevation": 13,
+          "lens": 90,
+          "fit": 0.7
+        },
+        "shape": {
+          "bevel": 0.29,
+          "subdivision": 2
+        },
+        "motion": {
+          "squash": 0.11,
+          "hop": 0.14,
+          "wiggle": 4.9,
+          "breathe": 0.025,
+          "fps": 24,
+          "frames": 36
+        },
+        "render": {
+          "still": 512,
+          "anim": 256
         }
       },
-      "material": {
-        "roughness": 0.82,
-        "specular": 0.28,
-        "sheen": 0.35,
-        "subsurface": 0.12,
-        "bump": 0.05
-      },
-      "light": {
-        "key": {
-          "azimuth": -38,
-          "elevation": 48,
-          "energy": 520,
-          "size": 7,
-          "tint": "#eef5ff"
+      "gloss": {
+        "preset": "blue",
+        "finish": "gloss",
+        "palette": {
+          "primary": {
+            "soft": "#c3d8ff",
+            "base": "#73a2ff",
+            "deep": "#346be2"
+          },
+          "secondary": {
+            "soft": "#f8d28a",
+            "base": "#d19a00",
+            "deep": "#956d00"
+          },
+          "neutral": {
+            "soft": "#d7dfe9",
+            "base": "#bdc5cf",
+            "deep": "#9ea5af"
+          },
+          "white": {
+            "soft": "#fcfdff",
+            "base": "#eef5ff",
+            "deep": "#e4ecf6"
+          }
         },
-        "fill": {
-          "azimuth": 52,
-          "elevation": 18,
-          "energy": 150,
-          "size": 8,
-          "tint": "#e4ecf6"
+        "material": {
+          "roughness": 0.28,
+          "specular": 0.55,
+          "sheen": 0.1,
+          "subsurface": 0.1,
+          "bump": 0,
+          "coat": 0.6
         },
-        "rim": {
-          "azimuth": 160,
-          "elevation": 40,
-          "energy": 220,
-          "size": 5,
-          "tint": "#ffffff"
+        "accentMaterial": {
+          "metallic": 0.85,
+          "roughness": 0.18,
+          "coat": 1,
+          "iridescence": 0.35
         },
-        "ambient": 0.5,
-        "exposure": 0,
-        "shadow": {
-          "softness": 0.6,
-          "strength": 0.28
+        "light": {
+          "key": {
+            "azimuth": -35,
+            "elevation": 52,
+            "energy": 480,
+            "size": 10,
+            "tint": "#ffffff"
+          },
+          "fill": {
+            "azimuth": 50,
+            "elevation": 20,
+            "energy": 190,
+            "size": 10,
+            "tint": "#eef5ff"
+          },
+          "rim": {
+            "azimuth": 150,
+            "elevation": 38,
+            "energy": 130,
+            "size": 6,
+            "tint": "#ffffff"
+          },
+          "ambient": 0.7,
+          "exposure": 0,
+          "shadow": {
+            "softness": 1,
+            "strength": 0.05
+          }
+        },
+        "camera": {
+          "azimuth": -4,
+          "elevation": 8,
+          "lens": 100,
+          "fit": 0.72
+        },
+        "shape": {
+          "bevel": 0.37,
+          "subdivision": 3
+        },
+        "motion": {
+          "squash": 0.11,
+          "hop": 0.14,
+          "wiggle": 4.9,
+          "breathe": 0.025,
+          "fps": 24,
+          "frames": 36
+        },
+        "render": {
+          "still": 512,
+          "anim": 256
         }
-      },
-      "camera": {
-        "azimuth": -16,
-        "elevation": 13,
-        "lens": 90,
-        "fit": 0.7
-      },
-      "shape": {
-        "bevel": 0.29,
-        "subdivision": 2
-      },
-      "motion": {
-        "squash": 0.11,
-        "hop": 0.14,
-        "wiggle": 4.9,
-        "breathe": 0.025,
-        "fps": 24,
-        "frames": 36
-      },
-      "render": {
-        "still": 512,
-        "anim": 256
       }
     }
   }

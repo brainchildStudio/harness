@@ -44,11 +44,11 @@ export function compareImages(ref: Img, render: Img): CompareResult {
   return { iou: score, colorDist: dist, pass: score >= THRESHOLD.iou && dist <= THRESHOLD.colorDist, board };
 }
 
-export type LogEntry = { icon: string; preset: string; iteration: number; iou: number; colorDist: number; pass: boolean; note: string };
+export type LogEntry = { icon: string; preset: string; finish: string; iteration: number; iou: number; colorDist: number; pass: boolean; note: string };
 
 export function recordIteration(logPath: string, e: Omit<LogEntry, "iteration">): LogEntry {
   const log: LogEntry[] = existsSync(logPath) ? JSON.parse(readFileSync(logPath, "utf8")) : [];
-  const entry: LogEntry = { ...e, iteration: log.filter((l) => l.icon === e.icon && l.preset === e.preset).length + 1, iou: Math.round(e.iou * 1000) / 1000, colorDist: Math.round(e.colorDist * 1000) / 1000 };
+  const entry: LogEntry = { ...e, iteration: log.filter((l) => l.icon === e.icon && l.preset === e.preset && l.finish === e.finish).length + 1, iou: Math.round(e.iou * 1000) / 1000, colorDist: Math.round(e.colorDist * 1000) / 1000 };
   log.push(entry);
   mkdirSync(dirname(logPath), { recursive: true });
   writeFileSync(logPath, JSON.stringify(log, null, 1) + "\n");

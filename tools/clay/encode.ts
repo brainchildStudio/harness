@@ -14,7 +14,7 @@ export function encodeFrames(framesDir: string, base: string, fps: number, opt: 
   if (!names.length) throw new Error(`${framesDir} 에 프레임이 없어요`);
   mkdirSync(join(base, ".."), { recursive: true });
   const ms = Math.round(1000 / fps);
-  run("img2webp", ["-loop", "0", "-lossy", "-q", String(opt.quality ?? 70), "-mt", "-d", String(ms), ...names.map((n) => join(framesDir, n)), "-o", `${base}.webp`]);
+  run("img2webp", ["-loop", "0", "-lossy", "-q", String(opt.quality ?? 70), "-d", String(ms), ...names.map((n) => join(framesDir, n)), "-o", `${base}.webp`]);
   if (opt.webm !== false)
     run("ffmpeg", ["-y", "-v", "error", "-framerate", String(fps), "-i", join(framesDir, "%04d.png"), "-c:v", "libvpx-vp9", "-pix_fmt", "yuva420p", "-b:v", "0", "-crf", "34", "-auto-alt-ref", "0", "-an", `${base}.webm`]);
   return { webp: `${base}.webp`, webm: opt.webm === false ? undefined : `${base}.webm`, frames: names.length };

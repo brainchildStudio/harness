@@ -1,7 +1,8 @@
 # 클레이 아이콘 빌더 (Blender 파이썬). 토큰(clay-tokens.json) + 아이콘 정의(JSON) -> 모델 -> 정지 PNG, 움직임 프레임.
 # 두 가지로 쓴다.
 #  1) Blender MCP: execute_blender_code 에서 exec(open(이 파일).read()) 한 뒤 build_icon(...), render_still(...) 호출
-#  2) 헤드리스: Blender -b --python clay_build.py -- --tokens t.json --preset personal --icons a.json b.json --out dir [--anim bounce]
+#  2) 헤드리스: Blender -b --python clay_build.py -- --tokens t.json --preset personal --finish clay|gloss --icons a.json b.json --out dir [--anim bounce]
+# 결(finish): clay 는 무광 클레이, gloss 는 매끈한 소프트 플라스틱. 재질, 조명, 카메라, 모서리는 토큰(presets[프리셋][결])이 정하고 이 파일은 읽기만 한다.
 # 좌표: x 오른쪽, y 깊이(카메라 쪽이 -y), z 위. 크기 단위는 임의이고 빌더가 높이·너비 중 긴 쪽을 2.0 으로 맞춘다.
 import bpy, math, json, os, sys, time
 from mathutils import Vector
@@ -25,7 +26,8 @@ def clear_scene():
         bpy.data.actions.remove(a)
 
 
-def make_material(name, hexcol, mt):
+def make_material(name, hexcol, mt, accent=None):
+    """accent 가 주어지면 포인트 재질(금속, 코팅, 무지개빛)을 얹는다. 클레이 결의 accent 는 기본 재질과 같다."""
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     nt = m.node_tree
@@ -36,6 +38,15 @@ def make_material(name, hexcol, mt):
                  ("Subsurface Weight", mt["subsurface"]), ("Subsurface Scale", 0.05)):
         if k in b.inputs:
             b.inputs[k].default_value = v
+    # 소프트 글로시: 겉면 코팅. 클레이는 0 이라 건너뛴다
+    for k, v in (("Coat Weight", mt.get("coat", 0)), ("Coat Roughness", 0.1)):
+        if k in b.inputs:
+            b.inputs[k].default_value = v
+    if accent and (accent["metallic"] > 0 or accent["coat"] > 0):
+        for k, v in (("Metallic", accent["metallic"]), ("Roughness", accent["roughness"]), ("Coat Weight", accent["coat"]),
+                     ("Thin Film Thickness", 380 * accent["iridescence"]) if accent["iridescence"] > 0 else ("Coat Roughness", 0.1)):
+            if k in b.inputs:
+                b.inputs[k].default_value = v
     if mt["bump"] > 0:
         co = nt.nodes.new("ShaderNodeTexCoord")
         no = nt.nodes.new("ShaderNodeTexNoise")
@@ -65,6 +76,11 @@ def _finish(ob, mat, bevel_w, seg, sub):
     return ob
 
 
+def _mat(p, mats):
+    key = (p["color"], p.get("tone", "base"))
+    return mats[("accent",) + key] if p.get("material") == "accent" else mats[key]
+
+
 def make_part(p, mats, shape_tk):
     kind, size = p["shape"], p["size"]
     r = p.get("bevel", shape_tk["bevel"])
@@ -74,25 +90,25 @@ def make_part(p, mats, shape_tk):
         ob = bpy.context.object
         ob.scale = size
         bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
-        _finish(ob, mats[(p["color"], p.get("tone", "base"))], 0, 0, 0)
+        _finish(ob, _mat(p, mats), 0, 0, 0)
     elif kind == "roundbox":
         bpy.ops.mesh.primitive_cube_add(size=1)
         ob = bpy.context.object
         ob.scale = size
         bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
         w = min(min(size) * r * 1.5, min(size) / 2 * 0.98)
-        _finish(ob, mats[(p["color"], p.get("tone", "base"))], w, 4, sub)
+        _finish(ob, _mat(p, mats), w, 4, sub)
     elif kind in ("cylinder", "capsule"):
         rad, depth = size[0], size[1]
         bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=rad, depth=depth)
         ob = bpy.context.object
         lim = min(rad, depth / 2) * 0.98
         w = lim if kind == "capsule" else min(min(rad * 2, depth) * r * 1.5, lim)
-        _finish(ob, mats[(p["color"], p.get("tone", "base"))], w, 6 if kind == "capsule" else 4, 1)
+        _finish(ob, _mat(p, mats), w, 6 if kind == "capsule" else 4, 1)
     elif kind == "torus":
         bpy.ops.mesh.primitive_torus_add(major_radius=size[0], minor_radius=size[1], major_segments=72, minor_segments=32)
         ob = bpy.context.object
-        _finish(ob, mats[(p["color"], p.get("tone", "base"))], 0, 0, 0)
+        _finish(ob, _mat(p, mats), 0, 0, 0)
     else:
         raise ValueError("unknown shape " + kind)
     ob.location = p["pos"]
@@ -106,6 +122,8 @@ def build_icon(icon, tokens):
     scene = bpy.context.scene
     pal = tokens["palette"]
     mats = {(role, tone): make_material(f"{role}-{tone}", pal[role][tone], tokens["material"]) for role in pal for tone in pal[role]}
+    acc = tokens.get("accentMaterial")
+    mats.update({("accent", role, tone): make_material(f"accent-{role}-{tone}", pal[role][tone], tokens["material"], acc) for role in pal for tone in pal[role]})
     root = bpy.data.objects.new("icon", None)
     scene.collection.objects.link(root)
     parts = []
@@ -176,6 +194,9 @@ def build_stage(tokens, height):
         plane.is_shadow_catcher = True
     except Exception:
         pass
+    # 그림자가 거의 없는 결(소프트 글로시)은 받는 바닥을 아예 치운다
+    if L["shadow"]["strength"] < 0.1:
+        bpy.data.objects.remove(plane, do_unlink=True)
     # 월드: 흰 앰비언트
     w = bpy.data.worlds.get("clay") or bpy.data.worlds.new("clay")
     w.use_nodes = True
@@ -286,8 +307,8 @@ def render_frames(outdir, px, frames):
         bpy.ops.render.render(write_still=True)
 
 
-def run(tokens_path, preset, icon_paths, out, motions=(), stills=True, only_default_motion=False):
-    tokens = json.load(open(tokens_path))["presets"][preset]
+def run(tokens_path, preset, finish, icon_paths, out, motions=(), stills=True, only_default_motion=False):
+    tokens = json.load(open(tokens_path))["presets"][preset][finish]
     os.makedirs(out, exist_ok=True)
     log = []
     for ip in icon_paths:
@@ -303,7 +324,7 @@ def run(tokens_path, preset, icon_paths, out, motions=(), stills=True, only_defa
             apply_motion(pivot, m, tokens["motion"], tokens["motion"]["frames"])
             render_frames(os.path.join(out, "frames", icon["id"], m), tokens["render"]["anim"], tokens["motion"]["frames"])
         pivot.animation_data_clear()
-        log.append({"icon": icon["id"], "preset": preset, "stillSec": round(t1 - t0, 2), "animSec": round(time.time() - t1, 2), "motions": ms})
+        log.append({"icon": icon["id"], "preset": preset, "finish": finish, "stillSec": round(t1 - t0, 2), "animSec": round(time.time() - t1, 2), "motions": ms})
         print("CLAY", json.dumps(log[-1]))
     json.dump(log, open(os.path.join(out, "timing.json"), "w"), indent=1)
     return log
@@ -318,7 +339,7 @@ def _cli():
             opt[key] = []
         elif key:
             opt[key].append(x)
-    run(opt["tokens"][0], opt["preset"][0], opt["icons"], opt["out"][0], motions=opt.get("anim", []),
+    run(opt["tokens"][0], opt["preset"][0], opt.get("finish", ["clay"])[0], opt["icons"], opt["out"][0], motions=opt.get("anim", []),
         stills="nostill" not in opt, only_default_motion="default-motion" in opt)
 
 
