@@ -13,7 +13,10 @@
     "rules:build": "node scripts/build-rules.ts",
     "harness:snapshot": "node scripts/harness-snapshot.ts",
     "design-check": "node tools/design-check/cli.ts",
-    "infra:snapshot": "node scripts/infra-snapshot.ts"
+    "infra:snapshot": "node scripts/infra-snapshot.ts",
+    "clay": "node tools/clay/cli.ts",
+    "clay-lint": "node tools/clay/cli.ts lint",
+    "clay:snapshot": "node scripts/clay-snapshot.ts"
   },
   "dependencies": {
     "@ant-design/cssinjs": "2.1.2",

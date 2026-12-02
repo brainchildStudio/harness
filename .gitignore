@@ -29,3 +29,8 @@ dist-ssr
 .DS_Store
 .design-check/
 tests/visual/baseline/darwin/
+
+# 클레이 아이콘 중간 파일(프레임, 렌더 원본). 최종 아이콘만 public/clay 에 둔다.
+build/
+*.blend1
+tmp/

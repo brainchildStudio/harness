@@ -1,0 +1,13 @@
+{
+  "id": "gift",
+  "name": "선물",
+  "motion": "bounce",
+  "parts": [
+    {"shape": "roundbox", "pos": [0,0,0.6], "size": [1.7,1.7,1.2], "color": "primary"},
+    {"shape": "roundbox", "pos": [0,0,1.4], "size": [1.86,1.86,0.42], "color": "primary", "tone": "deep"},
+    {"shape": "roundbox", "pos": [0,0,0.78], "size": [0.4,1.74,1.58], "color": "white", "material": "accent"},
+    {"shape": "roundbox", "pos": [0,0,1.42], "size": [1.9,0.4,0.46], "color": "white", "material": "accent"},
+    {"shape": "sphere", "pos": [-0.3,0,1.85], "size": [0.38,0.14,0.22], "rot": [0,-25,0], "color": "white", "material": "accent"},
+    {"shape": "sphere", "pos": [0.3,0,1.85], "size": [0.38,0.14,0.22], "rot": [0,25,0], "color": "white", "material": "accent"}
+  ]
+}

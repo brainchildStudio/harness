@@ -1,0 +1,10 @@
+{
+  "id": "card",
+  "name": "카드",
+  "motion": "wiggle",
+  "parts": [
+    { "shape": "roundbox", "pos": [0, 0, 0], "size": [2.2, 0.34, 1.4], "rot": [0, 8, 6], "color": "primary" },
+    { "shape": "roundbox", "pos": [0.03, -0.2, 0.34], "size": [2.22, 0.1, 0.36], "rot": [0, 8, 6], "color": "primary", "tone": "deep" },
+    { "shape": "roundbox", "pos": [-0.7, -0.2, -0.32], "size": [0.44, 0.08, 0.3], "rot": [0, 8, 6], "color": "white" }
+  ]
+}

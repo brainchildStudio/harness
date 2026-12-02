@@ -1,0 +1,12 @@
+{
+  "id": "home",
+  "name": "집",
+  "motion": "bounce",
+  "parts": [
+    { "shape": "roundbox", "pos": [0, 0, 0.55], "size": [1.7, 1.4, 1.1], "color": "white" },
+    { "shape": "roundbox", "pos": [-0.5, 0, 1.5], "size": [1.15, 1.7, 0.28], "rot": [0, -32, 0], "color": "secondary" },
+    { "shape": "roundbox", "pos": [0.5, 0, 1.5], "size": [1.15, 1.7, 0.28], "rot": [0, 32, 0], "color": "secondary" },
+    { "shape": "roundbox", "pos": [0.2, -0.72, 0.37], "size": [0.4, 0.1, 0.7], "color": "primary" },
+    { "shape": "cylinder", "pos": [-0.45, -0.72, 0.7], "size": [0.2, 0.08], "rot": [90, 0, 0], "color": "neutral" }
+  ]
+}
