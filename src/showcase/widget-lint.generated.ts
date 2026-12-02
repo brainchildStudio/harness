@@ -216,6 +216,86 @@ export const WIDGET_LINT = {
       ],
       "violations": []
     },
+    "cash-flow": {
+      "path": "src/widgets/finance/cash-flow.tsx",
+      "score": 100,
+      "errors": 0,
+      "warnings": 0,
+      "ui": [],
+      "motion": [
+        "AnimatedNumber",
+        "Widget",
+        "WidgetHeader"
+      ],
+      "violations": []
+    },
+    "fraud-alert": {
+      "path": "src/widgets/finance/fraud-alert.tsx",
+      "score": 100,
+      "errors": 0,
+      "warnings": 0,
+      "ui": [],
+      "motion": [
+        "AnimatedNumber",
+        "Widget",
+        "WidgetHeader"
+      ],
+      "violations": []
+    },
+    "frequent-send": {
+      "path": "src/widgets/finance/frequent-send.tsx",
+      "score": 100,
+      "errors": 0,
+      "warnings": 0,
+      "ui": [],
+      "motion": [
+        "AnimatedNumber",
+        "Widget",
+        "WidgetHeader"
+      ],
+      "violations": []
+    },
+    "split-bill": {
+      "path": "src/widgets/finance/split-bill.tsx",
+      "score": 100,
+      "errors": 0,
+      "warnings": 0,
+      "ui": [
+        "Segment"
+      ],
+      "motion": [
+        "AnimatedNumber",
+        "Widget",
+        "WidgetHeader"
+      ],
+      "violations": []
+    },
+    "card-perks": {
+      "path": "src/widgets/finance/card-perks.tsx",
+      "score": 100,
+      "errors": 0,
+      "warnings": 0,
+      "ui": [],
+      "motion": [
+        "AnimatedNumber",
+        "Widget",
+        "WidgetHeader"
+      ],
+      "violations": []
+    },
+    "subscriptions": {
+      "path": "src/widgets/finance/subscriptions.tsx",
+      "score": 100,
+      "errors": 0,
+      "warnings": 0,
+      "ui": [],
+      "motion": [
+        "AnimatedNumber",
+        "Widget",
+        "WidgetHeader"
+      ],
+      "violations": []
+    },
     "live-sales": {
       "path": "src/widgets/ecommerce/live-sales.tsx",
       "score": 100,
