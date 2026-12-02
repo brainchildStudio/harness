@@ -108,7 +108,7 @@ export const SPACE_SCALE = [4, 8, 12, 16, 24, 32, 48, 64, 96, 128] as const;
 // 터치 높이는 어떤 밀도에서도 44 아래로 내려가지 않는다
 export const TOUCH_MIN = 44;
 const CONTROL_H: Record<Density, number> = { compact: 44, regular: 48, airy: 52 };
-const ANT_CONTROL_H: Record<Density, number> = { compact: 36, regular: 40, airy: 44 };
+const ANT_CONTROL_H: Record<Density, number> = { compact: 44, regular: 44, airy: 48 };
 
 export type MotionMeta = { d1: number; d2: number; d3: number; ease: string; emphasis: string; level: Motion; roll: number };
 export const MOTION_META: Record<Motion, MotionMeta> = {
