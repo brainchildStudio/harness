@@ -12,6 +12,7 @@
     "ds-lint": "node tools/ds-lint/cli.ts",
     "rules:build": "node scripts/build-rules.ts",
     "harness:snapshot": "node scripts/harness-snapshot.ts",
+    "widgets:snapshot": "node scripts/widget-lint-snapshot.ts",
     "design-check": "node tools/design-check/cli.ts",
     "infra:snapshot": "node scripts/infra-snapshot.ts",
     "clay": "node tools/clay/cli.ts",

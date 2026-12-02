@@ -9,12 +9,13 @@ import { Tabs } from "@/ui";
 import { CodeLines, CopyButton } from "./CodeBlock";
 import type { DialMode } from "./dialView";
 import { SideSheet } from "./SideSheet";
+import { AiTab, RulesTab } from "./WidgetInspect";
 
 const SIZE_LABEL = { small: "작게 · 1×1", medium: "중간 · 2×1", large: "크게 · 2×2", xlarge: "아주 크게 · 4×2" } as const;
 /** 미리보기 칸의 원래 크기. 격자 한 칸이 196px, 칸 사이가 16px 이에요 */
 const FRAME = { small: [196, 196], medium: [408, 196], large: [408, 408], xlarge: [820, 408] } as const;
 
-type View = "usage" | "source" | "tokens";
+type View = "usage" | "source" | "tokens" | "rules" | "ai";
 const isColor = (v: string) => /^#[0-9a-f]{6}$/i.test(v);
 
 /** 미리보기. 칸 폭보다 크면 줄여서 맞추고, 다시 재생을 누르면 위젯을 새로 붙여 들어오는 움직임을 한 번 더 보여요 */
@@ -97,9 +98,9 @@ export function Dashboard() {
     </div>
   );
 }`;
-  const items: { value: View; label: string }[] = [...(entry.file ? [{ value: "usage" as const, label: "사용법" }, { value: "source" as const, label: "소스" }] : []), { value: "tokens", label: "토큰" }];
+  const items: { value: View; label: string }[] = [...(entry.file ? [{ value: "usage" as const, label: "사용법" }, { value: "source" as const, label: "소스" }] : []), { value: "tokens", label: "토큰" }, ...(entry.file ? [{ value: "rules" as const, label: "규칙" }, { value: "ai" as const, label: "AI" }] : [])];
   const code = view === "source" ? (source ?? "") : usage;
-  const path = view === "source" ? `src/widgets/finance/${entry.file}.tsx` : "src/dashboard.tsx";
+  const path = view === "source" ? `src/widgets/${entry.file?.includes("/") ? entry.file : `finance/${entry.file}`}.tsx` : "src/dashboard.tsx";
 
   return (
     <SideSheet at={at} id="widget-panel" label={`${entry.title} 상세`} title={entry.title} onClose={onClose}>
@@ -119,13 +120,13 @@ export function Dashboard() {
           <div className="border-b border-line px-2">
             <Tabs items={items} value={view} onChange={setView} label="위젯 상세" />
           </div>
-          {view !== "tokens" ? (
+          {view === "usage" || view === "source" ? (
             <div className="flex items-center gap-2 border-b border-line pl-4 pr-1">
               <span className="min-w-0 flex-1 truncate font-mono text-[12px] text-[var(--text-subtle)]">{path}</span>
               <CopyButton text={code} />
             </div>
           ) : null}
-          {view === "tokens" ? <TokenList entry={entry} /> : view === "source" && source === undefined ? <p className="m-0 p-4 text-[14px] text-[var(--text-subtle)]">소스를 불러오고 있어요</p> : <CodeLines code={code} />}
+          {view === "tokens" ? <TokenList entry={entry} /> : view === "rules" ? <RulesTab entry={entry} /> : view === "ai" ? <AiTab entry={entry} name={name} /> : view === "source" && source === undefined ? <p className="m-0 p-4 text-[14px] text-[var(--text-subtle)]">소스를 불러오고 있어요</p> : <CodeLines code={code} />}
         </div>
       </div>
     </SideSheet>
