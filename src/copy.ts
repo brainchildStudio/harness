@@ -1,0 +1,14 @@
+// 화면 문구 한 곳 모음. 라벨은 명사형, 설명은 해요체 (docs/korean-style.md).
+export const copy = {
+  product: "AI 디자인 하네스",
+  tagline: "다이얼 하나로 금융 화면 전체가 바뀌는 디자인 시스템",
+  tabs: { widgets: "위젯", components: "컴포넌트", tokens: "토큰" },
+  toast: {
+    fixed: (n: number) => `대비가 모자란 색 ${n}개를 자동으로 고쳤어요`,
+    reset: "기본값으로 돌렸어요",
+    preset: (name: string) => `${name} 프리셋을 적용했어요`,
+    linkCopied: "링크를 복사했어요",
+    linkFailed: "복사하지 못했어요. 주소창의 링크를 직접 복사해 주세요",
+    exported: (name: string) => `${name} 파일을 복사했어요`,
+  },
+} as const;
