@@ -1,0 +1,30 @@
+훅 측정 2026-12-02 16:49
+
+### 1. 규칙을 어긴 파일 (src)
+입력: {"tool_name":"Write","tool_input":{"file_path":"/Users/jiyu/Works_jiyu/lab/ai-design-harness/src/_hook_probe.tsx"},"cwd":"/Users/jiyu/Works_jiyu/lab/ai-design-harness"}
+종료 코드: 2
+stderr:
+ds-lint: src/_hook_probe.tsx 에 규칙 위반 6건이 있어요 (자동 수정 3건).
+- src/_hook_probe.tsx:2 contrast/aa 글자 #999999 와 바탕 var(--surface-raised) 의 대비가 2.85:1 이에요 (밝은 모드, 기준 4.5:1) -> 글자를 #757575 쯤으로 바꾸거나 토큰(--text-muted 등)을 써요
+- src/_hook_probe.tsx:2 touch/min-44 누르는 요소 <button> 의 높이가 32px 예요 (44px 미만) -> 높이를 `min-h-11` 로 올리거나, 보이는 크기는 두고 `hit-44` 로 누르는 영역만 넓혀요
+- src/_hook_probe.tsx:2 type/scale 글자 크기 13px 는 타입 단계(12, 14, 16, 18, 22, 24, 28, 30, 34, 36)에 없어요 -> 14px(var(--text-sm)) 로 바꿔요 [자동 수정]
+- src/_hook_probe.tsx:2 color/token-only 색 값 #999999 을 코드에 직접 썼어요 -> 가장 가까운 토큰 var(--text-subtle)(#6c6c6c)도 색이 많이 달라요. 토큰에 없는 색이면 토큰부터 만들고, 있으면 쓰임에 맞는 토큰을 골라요.
+- src/_hook_probe.tsx:2 space/scale 간격 13px 는 4의 배수가 아니에요 -> 12px 로 바꿔요 [자동 수정]
+- src/_hook_probe.tsx:3 copy/button-noun 버튼 문구 「확인하기」가 「~하기」 꼴이에요 -> 「확인」으로 바꿔요 [자동 수정]
+자동 수정은 `pnpm ds-lint --fix src/_hook_probe.tsx` 로 해요. 나머지는 안내대로 고치고, 위반이 0건이 될 때까지 다시 확인해요.
+
+### 2. 깨끗한 파일 (src)
+입력: {"tool_name":"Write","tool_input":{"file_path":"/Users/jiyu/Works_jiyu/lab/ai-design-harness/src/_hook_probe.tsx"},"cwd":"/Users/jiyu/Works_jiyu/lab/ai-design-harness"}
+종료 코드: 0
+stderr: (비어 있음)
+
+### 3. 일부러 어긴 시연 파일 (fixtures, 훅이 건너뜀)
+입력: {"tool_name":"Write","tool_input":{"file_path":"/Users/jiyu/Works_jiyu/lab/ai-design-harness/fixtures/transfer-confirm.before.tsx"},"cwd":"/Users/jiyu/Works_jiyu/lab/ai-design-harness"}
+종료 코드: 0
+stderr: (비어 있음)
+
+### 4. 검사 대상이 아닌 파일 (md)
+입력: {"tool_name":"Write","tool_input":{"file_path":"/Users/jiyu/Works_jiyu/lab/ai-design-harness/CLAUDE.md"},"cwd":"/Users/jiyu/Works_jiyu/lab/ai-design-harness"}
+종료 코드: 0
+stderr: (비어 있음)
+
