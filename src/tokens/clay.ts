@@ -3,10 +3,10 @@
 import { hexToOklch, oklchToHex } from "./color.ts";
 import { buildTokens, neutralScale, type Dials, type Motion } from "./engine.ts";
 
-/** 결(finish): clay 는 무광 클레이, gloss 는 매끈한 소프트 플라스틱 */
-export type ClayFinish = "clay" | "gloss";
-export const CLAY_FINISHES: ClayFinish[] = ["clay", "gloss"];
-export const FINISH_NAME: Record<ClayFinish, string> = { clay: "클레이", gloss: "소프트 글로시" };
+/** 결(finish): clay 는 무광 클레이, gloss 는 매끈한 소프트 플라스틱, glass 는 반투명 유리 */
+export type ClayFinish = "clay" | "gloss" | "glass";
+export const CLAY_FINISHES: ClayFinish[] = ["clay", "gloss", "glass"];
+export const FINISH_NAME: Record<ClayFinish, string> = { clay: "클레이", gloss: "소프트 글로시", glass: "글래스" };
 
 export type ClayRole = "primary" | "secondary" | "neutral" | "white";
 export type ClayTone = "soft" | "base" | "deep";
@@ -29,6 +29,9 @@ export type ClayTokens = {
     subsurface: number; // 반투명 느낌
     bump: number; // 손자국 요철 세기
     coat: number; // 겉면 코팅 광택(0..1). 클레이는 0
+    transmission: number; // 빛이 통과하는 정도(0..1). 글래스만 값이 있다
+    ior: number; // 굴절률. 글래스 1.45
+    iridescence: number; // 테두리와 하이라이트에 도는 은은한 무지개빛(박막 간섭). 글래스만 값이 있다
   };
   /** 가치 있는 물건(동전, 자물쇠, 선물 리본)에 쓰는 포인트 재질. 아이콘 정의의 material: "accent" 가 가리킨다. 클레이 결에서는 기본 재질과 같다. */
   accentMaterial: { metallic: number; roughness: number; coat: number; iridescence: number };
@@ -53,17 +56,24 @@ const TONE_C: Record<ClayTone, number> = { soft: 0.07, base: 0.13, deep: 0.14 };
 const GLOSS_L: Record<ClayTone, number> = { soft: 0.88, base: 0.72, deep: 0.56 };
 const GLOSS_C: Record<ClayTone, number> = { soft: 0.1, base: 0.18, deep: 0.19 };
 
+// 글래스는 유리 틴트라 밝고 맑게, 채도는 글로시보다 낮게
+const GLASS_L: Record<ClayTone, number> = { soft: 0.93, base: 0.8, deep: 0.64 };
+const GLASS_C: Record<ClayTone, number> = { soft: 0.05, base: 0.12, deep: 0.15 };
+
 const MOTION_AMOUNT: Record<Motion, number> = { off: 0.4, calm: 0.7, lively: 1 };
 
 const round = (v: number, d = 2) => Math.round(v * 10 ** d) / 10 ** d;
 
 export function buildClayTokens(dials: Dials, preset = "custom", finish: ClayFinish = "clay"): ClayTokens {
-  const gloss = finish === "gloss";
+  const glass = finish === "glass";
+  const gloss = finish === "gloss" || glass;
+  const tl = glass ? GLASS_L : gloss ? GLOSS_L : TONE_L;
+  const tc = glass ? GLASS_C : gloss ? GLOSS_C : TONE_C;
   const t = buildTokens(dials);
   const hue = dials.hue;
   // 보조색은 브랜드 색상각의 반대편. 프리셋 둘째 색이 같은 색상각이면 반대편으로 민다.
   const secHue = dials.secondary && Math.abs(((hexToOklch(dials.secondary).h - hue + 540) % 360) - 180) > 30 ? hexToOklch(dials.secondary).h : (hue + 180) % 360;
-  const ramp = (h: number) => Object.fromEntries((Object.keys(TONE_L) as ClayTone[]).map((tone) => [tone, oklchToHex({ l: (gloss ? GLOSS_L : TONE_L)[tone], c: (gloss ? GLOSS_C : TONE_C)[tone], h })])) as Record<ClayTone, string>;
+  const ramp = (h: number) => Object.fromEntries((Object.keys(TONE_L) as ClayTone[]).map((tone) => [tone, oklchToHex({ l: tl[tone], c: tc[tone], h })])) as Record<ClayTone, string>;
 
   // 중성과 흰색은 중성 램프(온도가 반영된다)에서 가져온다
   const n = neutralScale(dials.neutral);
@@ -73,10 +83,34 @@ export function buildClayTokens(dials: Dials, preset = "custom", finish: ClayFin
   const amount = MOTION_AMOUNT[dials.motion];
   const dark = dials.theme === "dark";
   // 둥근 정도는 라운드 다이얼을 따라간다(0..20 -> 0.22..0.34)
-  const bevel = round((gloss ? 0.3 : 0.22) + (dials.radius / 20) * 0.12);
+  const bevel = round((glass ? 0.32 : gloss ? 0.3 : 0.22) + (dials.radius / 20) * 0.12);
 
   const motion = { squash: round(0.16 * amount), hop: round(0.2 * amount), wiggle: round(7 * amount, 1), breathe: round(0.035 * amount, 3), fps: 24, frames: dials.motion === "lively" ? 30 : 36 };
   const palette = { primary: ramp(hue), secondary: ramp(secHue), neutral, white };
+
+  if (glass)
+    return {
+      preset,
+      finish,
+      palette,
+      // 반투명 유리: 거칠기 낮게, 빛 투과 0.9, 굴절률 1.45. 테두리에 박막 간섭으로 은은한 무지개빛
+      material: { roughness: 0.06, specular: 0.8, sheen: 0, subsurface: 0, bump: 0, coat: 0, transmission: 0.9, ior: 1.45, iridescence: 0.45 },
+      // 금속 포인트(동전 테두리, 자물쇠 고리, 선물 리본)는 글로시와 같이 유지
+      accentMaterial: { metallic: 0.85, roughness: 0.18, coat: 1, iridescence: 0.35 },
+      light: {
+        // 위에서 부드럽게 비추고 뒤쪽 테두리 빛을 세게 해서 가장자리에 무지개빛이 맺히게 한다
+        key: { azimuth: -30, elevation: 55, energy: 420, size: 12, tint: "#ffffff" },
+        fill: { azimuth: 50, elevation: 18, energy: 200, size: 12, tint: t.neutral[1] },
+        rim: { azimuth: 150, elevation: 30, energy: 320, size: 8, tint: "#ffffff" },
+        ambient: dark ? 0.45 : 0.85,
+        exposure: 0,
+        shadow: { softness: 1, strength: 0.04 },
+      },
+      camera: { azimuth: 0, elevation: 3, lens: 100, fit: 0.72 }, // 정면에 가깝다
+      shape: { bevel, subdivision: 3 },
+      motion,
+      render: { still: 512, anim: 256 },
+    };
 
   if (gloss)
     return {
@@ -84,7 +118,7 @@ export function buildClayTokens(dials: Dials, preset = "custom", finish: ClayFin
       finish,
       palette,
       // 매끈한 플라스틱: 낮은 거칠기에 코팅을 얹어 은은한 광택과 부드러운 그라데이션을 낸다
-      material: { roughness: 0.28, specular: 0.55, sheen: 0.1, subsurface: 0.1, bump: 0, coat: 0.6 },
+      material: { roughness: 0.28, specular: 0.55, sheen: 0.1, subsurface: 0.1, bump: 0, coat: 0.6, transmission: 0, ior: 1.45, iridescence: 0 },
       accentMaterial: { metallic: 0.85, roughness: 0.18, coat: 1, iridescence: 0.35 },
       light: {
         // 왼쪽 위 소프트 라이트. 그림자는 거의 없다.
@@ -105,7 +139,7 @@ export function buildClayTokens(dials: Dials, preset = "custom", finish: ClayFin
     preset,
     finish,
     palette,
-    material: { roughness: 0.82, specular: 0.28, sheen: 0.35, subsurface: 0.12, bump: 0.05, coat: 0 },
+    material: { roughness: 0.82, specular: 0.28, sheen: 0.35, subsurface: 0.12, bump: 0.05, coat: 0, transmission: 0, ior: 1.45, iridescence: 0 },
     accentMaterial: { metallic: 0, roughness: 0.82, coat: 0, iridescence: 0 },
     light: {
       key: { azimuth: -38, elevation: 48, energy: 520, size: 7, tint: t.neutral[1] },

@@ -48,3 +48,18 @@
 
 - Blender 는 `-b`(헤드리스)나 MCP 로. 소리 나는 확인은 하지 않는다.
 - 외부 키트나 참고물의 모양을 베끼지 않는다. 기준 그림은 GPT 가 우리 토큰으로 그린 것이다.
+
+## 글래스와 한글 글자 (코드만 있고 실행 안 함)
+
+- 글래스 재질: `clay_build.py` 의 `make_glass`. Principled 의 `Transmission Weight` 0.9, `IOR` 1.45, `Roughness` 0.06. 무지개빛은 `Thin Film Thickness`(380 x 0.45)로 하고, 그 입력이 없으면 Layer Weight Fresnel -> 무지개 램프 -> `Emission Color` 로 흉내 낸다. 포인트 재질(금속)은 `Transmission Weight` 0 으로 덮는다.
+- 글래스는 EEVEE 에서 레이트레이싱을 켜야 굴절이 보인다. 배경이 투명이라 굴절에 비치는 것이 없으면 월드 밝기(`light.ambient`)를 올린다.
+- 글자: `make_glyph`. 글꼴은 `node_modules/pretendard/dist/public/static/Pretendard-<굵기>.otf`(`CLAY_ROOT` 환경변수로 레포 위치를 바꾼다). 획 끝 둥글기는 `bevel_depth` 와 `offset` 으로 맞춘다. 기준 그림(둥근 고딕)과 맞댔을 때 획이 부풀면 `offset` 을 키운다.
+- Pretendard 의 획 끝은 반듯해서 「획 끝 둥글게」는 모깎기가 만든다. 모깎기만으로 모자라면 글자 메쉬에 Subdivision 한 번 또는 Remesh 를 얹는다.
+- 한글 기준 그림은 `tools/clay/refs/glyphs/` 의 글자 모양과 맞댄다(`pnpm clay compare`).
+
+## 남은 기준 그림 (Codex 한도로 못 그린 것)
+
+2026-12-02 에 Codex 사용 한도에 걸려 아래가 비었다. 한도가 풀린 뒤(안내: 같은 날 23:40) `scripts/clay-ref-job.sh` 로 그리고 `node scripts/clay-refs.ts <원본 폴더>` 로 넣는다.
+
+- 글로시 한글 4개(개인), 글래스 한글 4개(개인): 프롬프트 `tools/clay/refs/prompts/<결>/hangul/<id>.txt`, 참고 이미지 `tools/clay/refs/glyphs/<id>.png`.
+- 블루 프리셋 전부: 글래스 샘플 4, 글로시 저금통 1, 한글 12(클레이, 글로시, 글래스). 개인판 그림을 `-i` 로 넣고 `prompts/<결>/_recolor-blue.txt`.

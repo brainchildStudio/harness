@@ -33,7 +33,10 @@
           "sheen": 0.35,
           "subsurface": 0.12,
           "bump": 0.05,
-          "coat": 0
+          "coat": 0,
+          "transmission": 0,
+          "ior": 1.45,
+          "iridescence": 0
         },
         "accentMaterial": {
           "metallic": 0,
@@ -124,7 +127,10 @@
           "sheen": 0.1,
           "subsurface": 0.1,
           "bump": 0,
-          "coat": 0.6
+          "coat": 0.6,
+          "transmission": 0,
+          "ior": 1.45,
+          "iridescence": 0
         },
         "accentMaterial": {
           "metallic": 0.85,
@@ -183,6 +189,100 @@
           "still": 512,
           "anim": 256
         }
+      },
+      "glass": {
+        "preset": "personal",
+        "finish": "glass",
+        "palette": {
+          "primary": {
+            "soft": "#cef3db",
+            "base": "#76d59f",
+            "deep": "#0da666"
+          },
+          "secondary": {
+            "soft": "#ffdcf4",
+            "base": "#ef9fda",
+            "deep": "#c464ad"
+          },
+          "neutral": {
+            "soft": "#dedede",
+            "base": "#c4c4c4",
+            "deep": "#a4a4a4"
+          },
+          "white": {
+            "soft": "#fdfdfd",
+            "base": "#f4f4f4",
+            "deep": "#ebebeb"
+          }
+        },
+        "material": {
+          "roughness": 0.06,
+          "specular": 0.8,
+          "sheen": 0,
+          "subsurface": 0,
+          "bump": 0,
+          "coat": 0,
+          "transmission": 0.9,
+          "ior": 1.45,
+          "iridescence": 0.45
+        },
+        "accentMaterial": {
+          "metallic": 0.85,
+          "roughness": 0.18,
+          "coat": 1,
+          "iridescence": 0.35
+        },
+        "light": {
+          "key": {
+            "azimuth": -30,
+            "elevation": 55,
+            "energy": 420,
+            "size": 12,
+            "tint": "#ffffff"
+          },
+          "fill": {
+            "azimuth": 50,
+            "elevation": 18,
+            "energy": 200,
+            "size": 12,
+            "tint": "#f4f4f4"
+          },
+          "rim": {
+            "azimuth": 150,
+            "elevation": 30,
+            "energy": 320,
+            "size": 8,
+            "tint": "#ffffff"
+          },
+          "ambient": 0.85,
+          "exposure": 0,
+          "shadow": {
+            "softness": 1,
+            "strength": 0.04
+          }
+        },
+        "camera": {
+          "azimuth": 0,
+          "elevation": 3,
+          "lens": 100,
+          "fit": 0.72
+        },
+        "shape": {
+          "bevel": 0.34,
+          "subdivision": 3
+        },
+        "motion": {
+          "squash": 0.11,
+          "hop": 0.14,
+          "wiggle": 4.9,
+          "breathe": 0.025,
+          "fps": 24,
+          "frames": 36
+        },
+        "render": {
+          "still": 512,
+          "anim": 256
+        }
       }
     },
     "blue": {
@@ -217,7 +317,10 @@
           "sheen": 0.35,
           "subsurface": 0.12,
           "bump": 0.05,
-          "coat": 0
+          "coat": 0,
+          "transmission": 0,
+          "ior": 1.45,
+          "iridescence": 0
         },
         "accentMaterial": {
           "metallic": 0,
@@ -308,7 +411,10 @@
           "sheen": 0.1,
           "subsurface": 0.1,
           "bump": 0,
-          "coat": 0.6
+          "coat": 0.6,
+          "transmission": 0,
+          "ior": 1.45,
+          "iridescence": 0
         },
         "accentMaterial": {
           "metallic": 0.85,
@@ -353,6 +459,100 @@
         },
         "shape": {
           "bevel": 0.37,
+          "subdivision": 3
+        },
+        "motion": {
+          "squash": 0.11,
+          "hop": 0.14,
+          "wiggle": 4.9,
+          "breathe": 0.025,
+          "fps": 24,
+          "frames": 36
+        },
+        "render": {
+          "still": 512,
+          "anim": 256
+        }
+      },
+      "glass": {
+        "preset": "blue",
+        "finish": "glass",
+        "palette": {
+          "primary": {
+            "soft": "#dce8ff",
+            "base": "#9cbeff",
+            "deep": "#5a89e6"
+          },
+          "secondary": {
+            "soft": "#f8e6c3",
+            "base": "#e3b65c",
+            "deep": "#b38300"
+          },
+          "neutral": {
+            "soft": "#d7dfe9",
+            "base": "#bdc5cf",
+            "deep": "#9ea5af"
+          },
+          "white": {
+            "soft": "#fcfdff",
+            "base": "#eef5ff",
+            "deep": "#e4ecf6"
+          }
+        },
+        "material": {
+          "roughness": 0.06,
+          "specular": 0.8,
+          "sheen": 0,
+          "subsurface": 0,
+          "bump": 0,
+          "coat": 0,
+          "transmission": 0.9,
+          "ior": 1.45,
+          "iridescence": 0.45
+        },
+        "accentMaterial": {
+          "metallic": 0.85,
+          "roughness": 0.18,
+          "coat": 1,
+          "iridescence": 0.35
+        },
+        "light": {
+          "key": {
+            "azimuth": -30,
+            "elevation": 55,
+            "energy": 420,
+            "size": 12,
+            "tint": "#ffffff"
+          },
+          "fill": {
+            "azimuth": 50,
+            "elevation": 18,
+            "energy": 200,
+            "size": 12,
+            "tint": "#eef5ff"
+          },
+          "rim": {
+            "azimuth": 150,
+            "elevation": 30,
+            "energy": 320,
+            "size": 8,
+            "tint": "#ffffff"
+          },
+          "ambient": 0.85,
+          "exposure": 0,
+          "shadow": {
+            "softness": 1,
+            "strength": 0.04
+          }
+        },
+        "camera": {
+          "azimuth": 0,
+          "elevation": 3,
+          "lens": 100,
+          "fit": 0.72
+        },
+        "shape": {
+          "bevel": 0.39,
           "subdivision": 3
         },
         "motion": {

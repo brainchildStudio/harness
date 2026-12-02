@@ -48,6 +48,31 @@ describe("아이콘 정의", () => {
   });
 });
 
+const HANGUL_DIR = new URL("./icons/hangul/", import.meta.url).pathname;
+const HANGUL = readdirSync(HANGUL_DIR).filter((f) => f.endsWith(".json")).map((f) => JSON.parse(readFileSync(join(HANGUL_DIR, f), "utf8")));
+const glyph = (over: Record<string, unknown> = {}) => ({ parts: [{ shape: "glyph", text: "원", font: "Pretendard", weight: 900, round: 0.35, pos: [0, 0, 1], size: [2, 0.5], color: "primary", ...over }] });
+
+describe("한글 글자 아이콘(glyph)", () => {
+  test("원, 한, ㄱ, 돈 네 개이고 정의 검사를 통과한다", () => {
+    expect(HANGUL.map((i) => i.parts[0].text).sort()).toEqual(["ㄱ", "돈", "원", "한"].sort());
+    for (const icon of HANGUL) expect(lintDefinition(icon), icon.id).toEqual([]);
+  });
+  test("글자 아이콘은 부품 하나도 통과하지만 도형 아이콘은 두 개부터", () => {
+    expect(hasRule(lintDefinition(glyph()), "icon/part-count")).toBe(false);
+    expect(hasRule(lintDefinition({ parts: [{ shape: "sphere", pos: [0, 0, 0], size: [1, 1, 1], color: "primary" }] }), "icon/part-count")).toBe(true);
+  });
+  test("고딕 밖 글꼴, 빈 글자, 굵기와 둥글기 범위를 잡는다", () => {
+    expect(hasRule(lintDefinition(glyph({ font: "Nanum Myeongjo" })), "icon/shape")).toBe(true);
+    expect(hasRule(lintDefinition(glyph({ text: " " })), "icon/shape")).toBe(true);
+    expect(hasRule(lintDefinition(glyph({ weight: 100 })), "icon/shape")).toBe(true);
+    expect(hasRule(lintDefinition(glyph({ round: 2 })), "icon/shape")).toBe(true);
+    expect(hasRule(lintDefinition(glyph({ size: [2] })), "icon/shape")).toBe(true);
+  });
+  test("글자 모양 참고 이미지가 글자마다 있다", () => {
+    for (const icon of HANGUL) expect(readFileSync(new URL(`./refs/glyphs/${icon.id}.png`, import.meta.url)).length, icon.id).toBeGreaterThan(1000);
+  });
+});
+
 describe("포인트 재질 표기", () => {
   test("material 은 accent 만 허용한다", () => {
     const ok = { parts: [{ shape: "sphere", pos: [0, 0, 0], size: [1, 1, 1], color: "primary", material: "accent" }, { shape: "sphere", pos: [1, 0, 0], size: [1, 1, 1], color: "white" }] };

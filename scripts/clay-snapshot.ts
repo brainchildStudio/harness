@@ -41,7 +41,7 @@ const data = {
       }
     }
     const roles = [...new Set(icon.parts.map((p) => p.color))];
-    return { id: icon.id, name: icon.name, motion: icon.motion, parts: icon.parts.length, accent: icon.parts.some((p) => p.material === "accent"), roles, shapes: [...new Set(icon.parts.map((p) => p.shape))], code: JSON.stringify(icon, null, 1).replace(/\n\s{2,}(?=[\w\"\-\[\]])/g, " "), ref, rendered, lint };
+    return { id: icon.id, name: icon.name, group: icon.group ?? "finance", motion: icon.motion, parts: icon.parts.length, accent: icon.parts.some((p) => p.material === "accent"), roles, shapes: [...new Set(icon.parts.map((p) => p.shape))], code: JSON.stringify(icon, null, 1).replace(/\n\s{2,}(?=[\w\"\-\[\]])/g, " "), ref, rendered, lint };
   }),
 };
 

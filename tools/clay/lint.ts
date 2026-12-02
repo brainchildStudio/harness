@@ -8,7 +8,7 @@ import type { Severity } from "../../rules/rules.ts";
 import { ICON_RULE_BY_ID } from "../../rules/icon-rules.ts";
 import { hexToOklch } from "../../src/tokens/color.ts";
 import { CLAY_ROLES, CLAY_TONES, type ClayTokens } from "../../src/tokens/clay.ts";
-import { CLAY_SHAPES, SIZE_ARITY, type ClayShape } from "./dsl.ts";
+import { CLAY_SHAPES, GLYPH_FONTS, GLYPH_WEIGHT, SIZE_ARITY, type ClayShape } from "./dsl.ts";
 import { dominantColors, maskOf, readPng, shrink, type Img, type Mask } from "./image.ts";
 
 export type IconViolation = { ruleId: string; severity: Severity; message: string; how: string };
@@ -67,8 +67,16 @@ export function lintDefinition(def: unknown): IconViolation[] {
     if (!Array.isArray(size) || size.length !== want || size.some((n) => typeof n !== "number" || !(n > 0))) out.push(v("icon/shape", `${at} 의 size 는 양수 ${want}개여야 해요`));
     const pos = p.pos as unknown;
     if (!Array.isArray(pos) || pos.length !== 3 || pos.some((n) => typeof n !== "number")) out.push(v("icon/shape", `${at} 의 pos 는 숫자 3개여야 해요`));
+    if (p.shape === "glyph") {
+      if (typeof p.text !== "string" || !p.text.trim()) out.push(v("icon/shape", `${at} 의 text 는 글자 하나 이상이어야 해요`));
+      if (!GLYPH_FONTS.includes(p.font as never)) out.push(v("icon/shape", `${at} 의 font 는 고딕만 써요 (${GLYPH_FONTS.join(", ")}): ${String(p.font)}`));
+      if (typeof p.weight !== "number" || p.weight < GLYPH_WEIGHT.min || p.weight > GLYPH_WEIGHT.max) out.push(v("icon/shape", `${at} 의 weight 는 ${GLYPH_WEIGHT.min}~${GLYPH_WEIGHT.max} 숫자여야 해요`));
+      if (typeof p.round !== "number" || p.round < 0 || p.round > 1) out.push(v("icon/shape", `${at} 의 round 는 0~1 숫자여야 해요`));
+    }
   });
-  if (parts.length < LIMITS.parts.min || parts.length > LIMITS.parts.max) out.push(v("icon/part-count", `부품이 ${parts.length}개예요 (${LIMITS.parts.min}~${LIMITS.parts.max}개)`));
+  // 글자 아이콘은 글자 하나가 전부라 부품 하나도 괜찮다
+  const minParts = parts.every((p) => p.shape === "glyph") ? 1 : LIMITS.parts.min;
+  if (parts.length < minParts || parts.length > LIMITS.parts.max) out.push(v("icon/part-count", `부품이 ${parts.length}개예요 (${minParts}~${LIMITS.parts.max}개)`));
   return out;
 }
 

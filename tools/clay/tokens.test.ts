@@ -77,9 +77,23 @@ describe("클레이 3D 토큰", () => {
     expect(blue.accentMaterial.roughness).toBe(blue.material.roughness);
   });
 
+  test("글래스 결은 투과, 굴절률 1.45, 테두리 무지개빛이 있고 금속 포인트는 유지한다", () => {
+    const g = buildClayTokens(presetDials(PRESETS[0]), "personal", "glass");
+    expect(g.finish).toBe("glass");
+    expect(g.material.transmission).toBeGreaterThan(0.5);
+    expect(g.material.ior).toBe(1.45);
+    expect(g.material.roughness).toBeLessThan(0.15);
+    expect(g.material.iridescence).toBeGreaterThan(0);
+    expect(g.accentMaterial.metallic).toBeGreaterThan(0.5);
+    expect(g.camera.elevation).toBeLessThan(buildClayTokens(presetDials(PRESETS[0]), "personal", "gloss").camera.elevation); // 정면에 더 가깝다
+    expect(g.light.shadow.strength).toBeLessThan(0.1);
+    clayHexes(g.palette).forEach((h) => expect(h).toMatch(HEX));
+    expect(personal.material.transmission).toBe(0);
+    expect(buildClayTokens(presetDials(PRESETS[0]), "personal", "gloss").material.transmission).toBe(0);
+  });
+
   test("결이 달라도 움직임 규격(프레임, fps)은 같다", () => {
-    const g = buildClayTokens(presetDials(PRESETS[0]), "personal", "gloss");
-    expect(g.motion).toEqual(personal.motion);
+    for (const f of ["gloss", "glass"] as const) expect(buildClayTokens(presetDials(PRESETS[0]), "personal", f).motion).toEqual(personal.motion);
   });
 
   test("clay-tokens.json 이 엔진 결과와 같다 (오래되면 pnpm clay tokens)", () => {

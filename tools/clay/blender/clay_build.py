@@ -2,12 +2,14 @@
 # 두 가지로 쓴다.
 #  1) Blender MCP: execute_blender_code 에서 exec(open(이 파일).read()) 한 뒤 build_icon(...), render_still(...) 호출
 #  2) 헤드리스: Blender -b --python clay_build.py -- --tokens t.json --preset personal --finish clay|gloss --icons a.json b.json --out dir [--anim bounce]
-# 결(finish): clay 는 무광 클레이, gloss 는 매끈한 소프트 플라스틱. 재질, 조명, 카메라, 모서리는 토큰(presets[프리셋][결])이 정하고 이 파일은 읽기만 한다.
+# 결(finish): clay 는 무광 클레이, gloss 는 매끈한 소프트 플라스틱, glass 는 반투명 유리(투과, 굴절 IOR 1.45, 테두리 무지개빛). 재질, 조명, 카메라, 모서리는 토큰(presets[프리셋][결])이 정하고 이 파일은 읽기만 한다.
 # 좌표: x 오른쪽, y 깊이(카메라 쪽이 -y), z 위. 크기 단위는 임의이고 빌더가 높이·너비 중 긴 쪽을 2.0 으로 맞춘다.
 import bpy, math, json, os, sys, time
 from mathutils import Vector
 
 TARGET = 2.0  # 아이콘이 차지하는 긴 변의 월드 크기
+ROOT = os.environ.get("CLAY_ROOT", "/Users/jiyu/Works_jiyu/lab/ai-design-harness")  # glyph 글꼴(node_modules/pretendard)을 찾는 레포 루트
+PRETENDARD = {900: "Black", 800: "ExtraBold", 700: "Bold", 600: "SemiBold", 500: "Medium", 400: "Regular"}
 
 
 def hex_lin(h):
@@ -42,8 +44,10 @@ def make_material(name, hexcol, mt, accent=None):
     for k, v in (("Coat Weight", mt.get("coat", 0)), ("Coat Roughness", 0.1)):
         if k in b.inputs:
             b.inputs[k].default_value = v
+    if mt.get("transmission", 0) > 0:
+        make_glass(m, b, mt)
     if accent and (accent["metallic"] > 0 or accent["coat"] > 0):
-        for k, v in (("Metallic", accent["metallic"]), ("Roughness", accent["roughness"]), ("Coat Weight", accent["coat"]),
+        for k, v in (("Transmission Weight", 0), ("Metallic", accent["metallic"]), ("Roughness", accent["roughness"]), ("Coat Weight", accent["coat"]),
                      ("Thin Film Thickness", 380 * accent["iridescence"]) if accent["iridescence"] > 0 else ("Coat Roughness", 0.1)):
             if k in b.inputs:
                 b.inputs[k].default_value = v
@@ -59,6 +63,75 @@ def make_material(name, hexcol, mt, accent=None):
         nt.links.new(no.outputs["Fac"], bn.inputs["Height"])
         nt.links.new(bn.outputs["Normal"], b.inputs["Normal"])
     return m
+
+
+def make_glass(m, b, mt):
+    """글래스 결: Principled 의 투과 + 굴절률 1.45 + 낮은 거칠기. 은은한 무지개빛은 박막 간섭(Thin Film)으로,
+    그 입력이 없는 Blender 면 테두리(Layer Weight Fresnel)에 무지개 램프를 방출로 얹어 흉내 낸다."""
+    nt = m.node_tree
+    for k, v in (("Transmission Weight", mt["transmission"]), ("IOR", mt["ior"]), ("Roughness", mt["roughness"]), ("Coat Weight", 0.2), ("Coat Roughness", 0.05)):
+        if k in b.inputs:
+            b.inputs[k].default_value = v
+    for k, v in (("blend_method", "BLEND"), ("use_screen_refraction", True), ("surface_render_method", "DITHERED")):
+        try:
+            setattr(m, k, v)
+        except Exception:
+            pass
+    iri = mt.get("iridescence", 0)
+    if iri <= 0:
+        return
+    if "Thin Film Thickness" in b.inputs:
+        b.inputs["Thin Film Thickness"].default_value = 380 * iri
+        if "Thin Film IOR" in b.inputs:
+            b.inputs["Thin Film IOR"].default_value = 1.33
+        return
+    lw = nt.nodes.new("ShaderNodeLayerWeight")
+    lw.inputs["Blend"].default_value = 0.3
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    for pos, col in ((0.0, (0.55, 0.85, 1.0, 1)), (0.35, (1.0, 0.7, 0.9, 1)), (0.65, (1.0, 0.95, 0.6, 1)), (1.0, (0.75, 0.7, 1.0, 1))):
+        el = ramp.color_ramp.elements.new(pos) if pos not in (0.0, 1.0) else ramp.color_ramp.elements[0 if pos == 0.0 else 1]
+        el.position, el.color = pos, col
+    nt.links.new(lw.outputs["Fresnel"], ramp.inputs["Fac"])
+    if "Emission Color" in b.inputs:
+        nt.links.new(ramp.outputs["Color"], b.inputs["Emission Color"])
+        b.inputs["Emission Strength"].default_value = 0.35 * iri
+
+
+def glyph_font(name, weight):
+    """Pretendard 는 굵기별 정적 OTF(레포 node_modules), 그 밖은 macOS 의 Apple SD Gothic Neo. 고딕만 쓴다."""
+    if name == "Pretendard":
+        w = min(PRETENDARD, key=lambda k: abs(k - weight))
+        return bpy.data.fonts.load(f"{ROOT}/node_modules/pretendard/dist/public/static/Pretendard-{PRETENDARD[w]}.otf")
+    return bpy.data.fonts.load("/System/Library/Fonts/AppleSDGothicNeo.ttc")  # ttc 는 굵기를 못 골라 첫 서체
+
+
+def make_glyph(p, mats):
+    """한글 글자: 텍스트 커브 -> 압출(extrude) + 둥근 모깎기(bevel) -> 메쉬. 글자는 xz 평면에 서고 정면이 -y 다.
+    size = [글자 높이, 압출 두께], round 가 클수록 획 가장자리가 둥글다. 획 끝의 둥글기는 폰트 자체(Pretendard 는 끝이 반듯하다)보다
+    bevel 이 만든다. 모깎기가 획을 부풀리니 offset 으로 같은 만큼 깎아 글자 모양을 지킨다(집 맥에서 눈으로 맞춘다)."""
+    h, depth = p["size"]
+    cu = bpy.data.curves.new("glyph", "FONT")
+    cu.body = p["text"]
+    cu.font = glyph_font(p.get("font", "Pretendard"), p.get("weight", 900))
+    cu.size = h
+    cu.align_x, cu.align_y = "CENTER", "CENTER"
+    bev = min(depth / 2, h * 0.06) * p.get("round", 0.35) * 2
+    cu.extrude = max(depth / 2 - bev, 0.001)
+    cu.bevel_depth = bev
+    cu.bevel_resolution = 6
+    cu.offset = -bev * 0.5
+    cu.resolution_u = 16
+    ob = bpy.data.objects.new("glyph", cu)
+    bpy.context.collection.objects.link(ob)
+    ob.rotation_euler = (math.radians(90), 0, 0)
+    bpy.context.view_layer.objects.active = ob
+    ob.select_set(True)
+    bpy.ops.object.convert(target="MESH")
+    ob = bpy.context.object
+    bpy.ops.object.transform_apply(location=False, rotation=True, scale=False)
+    ob.select_set(False)
+    _finish(ob, _mat(p, mats), 0, 0, 0)
+    return ob
 
 
 def _finish(ob, mat, bevel_w, seg, sub):
@@ -105,6 +178,8 @@ def make_part(p, mats, shape_tk):
         lim = min(rad, depth / 2) * 0.98
         w = lim if kind == "capsule" else min(min(rad * 2, depth) * r * 1.5, lim)
         _finish(ob, _mat(p, mats), w, 6 if kind == "capsule" else 4, 1)
+    elif kind == "glyph":
+        ob = make_glyph(p, mats)
     elif kind == "torus":
         bpy.ops.mesh.primitive_torus_add(major_radius=size[0], minor_radius=size[1], major_segments=72, minor_segments=32)
         ob = bpy.context.object

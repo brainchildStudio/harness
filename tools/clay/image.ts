@@ -207,3 +207,29 @@ export function cutout(img: Img): Img {
   for (let i = 0; i < img.w * img.h; i++) if (!m.on[i]) out[i * 4 + 3] = 0;
   return { w: img.w, h: img.h, data: out };
 }
+
+/** 투명 바탕 그림의 흩어진 점(알파가 있는 작은 조각)을 지운다. 가장 큰 덩어리의 minShare 보다 작은 조각은 투명하게. 바탕이 흰색인 그림은 그대로 둔다. */
+export function despeckle(img: Img, minShare = 0.02): Img {
+  const n = img.w * img.h;
+  const out = new Uint8Array(img.data);
+  const comp = new Int32Array(n).fill(-1);
+  const sizes: number[] = [];
+  const on = (i: number) => img.data[i * 4 + 3] > 16;
+  for (let s = 0; s < n; s++) {
+    if (comp[s] >= 0 || !on(s)) continue;
+    const id = sizes.length;
+    let size = 0;
+    const st = [s];
+    comp[s] = id;
+    while (st.length) {
+      const i = st.pop()!;
+      size++;
+      const x = i % img.w;
+      for (const j of [x > 0 ? i - 1 : -1, x < img.w - 1 ? i + 1 : -1, i - img.w, i + img.w]) if (j >= 0 && j < n && comp[j] < 0 && on(j)) (comp[j] = id), st.push(j);
+    }
+    sizes.push(size);
+  }
+  const max = Math.max(0, ...sizes);
+  for (let i = 0; i < n; i++) if (comp[i] >= 0 ? sizes[comp[i]] < max * minShare : img.data[i * 4 + 3] > 0) out.fill(0, i * 4, i * 4 + 4);
+  return { w: img.w, h: img.h, data: out };
+}

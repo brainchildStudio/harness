@@ -16,8 +16,19 @@ export const ICON_SECTIONS = [
 const MOTION_NAME: Record<string, string> = { bounce: "통통", wiggle: "흔들기", breathe: "숨쉬기", pop: "팝" };
 const ROLE_NAME: Record<ClayRole, string> = { primary: "주색", secondary: "보조색", neutral: "중성", white: "흰색" };
 const BASE = import.meta.env.BASE_URL;
-const FINISH_LABELS = [FINISH_NAME.clay, FINISH_NAME.gloss] as const;
-const FINISH_BY_LABEL: Record<string, ClayFinish> = { [FINISH_NAME.clay]: "clay", [FINISH_NAME.gloss]: "gloss" };
+const FINISH_LABELS = [FINISH_NAME.clay, FINISH_NAME.gloss, FINISH_NAME.glass] as const;
+const FINISH_BY_LABEL: Record<string, ClayFinish> = { [FINISH_NAME.clay]: "clay", [FINISH_NAME.gloss]: "gloss", [FINISH_NAME.glass]: "glass" };
+const FINISH_NOTE: Record<ClayFinish, string> = {
+  clay: "무광 클레이 질감, 3/4 시점, 바닥 그림자예요.",
+  gloss: "매끈한 소프트 플라스틱, 은은한 광택, 정면에 가까운 시점이에요.",
+  glass: "반투명 유리, 굴절, 은은한 무지개빛 테두리, 정면에 가까운 시점이에요.",
+};
+const GROUPS = [
+  { id: "finance", label: "금융", note: "금융 아이콘 열두 개예요." },
+  { id: "hangul", label: "한글", note: "한글 글자 아이콘 네 개예요. 두툼하고 둥근 고딕 획이고, 글자 모양은 Pretendard Black 을 참고 이미지로 넣어서 맞췄어요." },
+] as const;
+type GroupId = (typeof GROUPS)[number]["id"];
+const GROUP_LABELS = GROUPS.map((g) => g.label) as unknown as readonly [string, ...string[]];
 
 type Icon = (typeof CLAY.icons)[number];
 type LintCell = { pass: boolean; errors: number; warns: number; violations: readonly { ruleId: string; message: string }[]; metrics: Record<string, unknown>; checked: readonly string[] };
@@ -144,7 +155,7 @@ function Detail({ icon, preset, finish, onClose }: { icon: Icon; preset: string;
               ))}
             </div>
             <p className="m-0 mt-3 text-[12px] leading-relaxed text-secondary">
-              결 {FINISH_NAME[finish]}, 재질 거칠기 {live.material.roughness}, 광택 {live.material.specular}{icon.accent ? `, 포인트 재질 금속성 ${live.accentMaterial.metallic}` : ""}, 모서리 둥글기 {live.shape.bevel}, 조명 각도 {live.light.key.azimuth}도, 세기 {live.light.key.energy}W, 카메라 렌즈 {live.camera.lens}mm, 높이각 {live.camera.elevation}도
+              결 {FINISH_NAME[finish]}, 재질 거칠기 {live.material.roughness}, 광택 {live.material.specular}{live.material.transmission > 0 ? `, 투과 ${live.material.transmission}, 굴절률 ${live.material.ior}` : ""}{icon.accent ? `, 포인트 재질 금속성 ${live.accentMaterial.metallic}` : ""}, 모서리 둥글기 {live.shape.bevel}, 조명 각도 {live.light.key.azimuth}도, 세기 {live.light.key.energy}W, 카메라 렌즈 {live.camera.lens}mm, 높이각 {live.camera.elevation}도
             </p>
           </div>
           <div>
@@ -165,9 +176,10 @@ function Detail({ icon, preset, finish, onClose }: { icon: Icon; preset: string;
   );
 }
 
-function Grid({ preset, finish, exact }: { preset: string; finish: ClayFinish; exact: boolean }) {
+function Grid({ preset, finish, exact, group }: { preset: string; finish: ClayFinish; exact: boolean; group: GroupId }) {
   const [picked, setPicked] = useState<string | null>(null);
-  const pick = CLAY.icons.find((i) => i.id === picked);
+  const icons = CLAY.icons.filter((i) => i.group === group);
+  const pick = icons.find((i) => i.id === picked);
   const name = PRESETS.find((p) => p.slug === preset)?.name ?? preset;
   return (
     <div>
@@ -175,7 +187,7 @@ function Grid({ preset, finish, exact }: { preset: string; finish: ClayFinish; e
         {name} 프리셋의 아이콘이에요. {exact ? "" : "직접 조정한 값이라 색상각이 가까운 프리셋을 보여 줘요. "}프리셋을 바꾸면 세트가 바뀌어요.
       </p>
       <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 min-[964px]:grid-cols-4">
-        {CLAY.icons.map((i) => (
+        {icons.map((i) => (
           <Tile key={i.id} icon={i} preset={preset} finish={finish} on={picked === i.id} onPick={() => setPicked(picked === i.id ? null : i.id)} />
         ))}
       </div>
@@ -195,7 +207,7 @@ const STEPS = [
   {
     who: "Claude 가 Blender 로 옮김",
     title: "도형 조합 재현",
-    lines: ["기준 그림을 보고 구, 캡슐, 둥근 상자, 원기둥, 토러스를 조합한 정의(JSON)로 옮겨요.", "재질, 조명, 카메라는 3D 토큰이 정하고, 색은 역할로만 적어요.", "결은 클레이와 소프트 글로시 둘이에요. 같은 정의에 토큰만 바꿔 두 결이 나와요.", "기준 그림과 렌더를 나란히 놓고 실루엣 IoU 와 색 거리를 재서, 미달이면 정의를 고쳐 다시 렌더해요."],
+    lines: ["기준 그림을 보고 구, 캡슐, 둥근 상자, 원기둥, 토러스를 조합한 정의(JSON)로 옮겨요.", "재질, 조명, 카메라는 3D 토큰이 정하고, 색은 역할로만 적어요.", "결은 클레이, 소프트 글로시, 글래스 셋이에요. 같은 정의에 토큰만 바꿔 세 결이 나와요.", "기준 그림과 렌더를 나란히 놓고 실루엣 IoU 와 색 거리를 재서, 미달이면 정의를 고쳐 다시 렌더해요."],
     by: "스크립트로 옮긴 것",
     from: "붐치, 호치, 솔치 때 Blender 파이썬에 쓰던 재질, 3점 조명, 부피 유지 바운스 키프레임을 같은 방식으로 담았어요.",
   },
@@ -258,7 +270,8 @@ function TokenBoard({ finish }: { finish: ClayFinish }) {
           {(
             [
               ["결", `${FINISH_NAME[finish]}`],
-              ["재질", `거칠기 ${live.material.roughness}, 광택 ${live.material.specular}, 코팅 ${live.material.coat}, 가장자리 빛 ${live.material.sheen}, 투과 ${live.material.subsurface}`],
+              ["재질", `거칠기 ${live.material.roughness}, 광택 ${live.material.specular}, 코팅 ${live.material.coat}, 가장자리 빛 ${live.material.sheen}, 속살 투과 ${live.material.subsurface}`],
+              ...(live.material.transmission > 0 ? ([["유리", `투과 ${live.material.transmission}, 굴절률 ${live.material.ior}, 테두리 무지개빛 ${live.material.iridescence}`]] as const) : []),
               ["포인트 재질", live.accentMaterial.metallic > 0 ? `금속성 ${live.accentMaterial.metallic}, 거칠기 ${live.accentMaterial.roughness}, 무지개빛 ${live.accentMaterial.iridescence}. 동전, 자물쇠, 선물 리본에만 써요` : "기본 재질과 같아요"],
               ["주 조명", `각도 ${live.light.key.azimuth}도, 높이 ${live.light.key.elevation}도, 세기 ${live.light.key.energy}W, 부드러움 ${live.light.key.size}`],
               ["보조 조명", `각도 ${live.light.fill.azimuth}도, 세기 ${live.light.fill.energy}W, 뒷빛 ${live.light.rim.energy}W, 주변광 ${live.light.ambient}`],
@@ -291,7 +304,7 @@ function LintBoard() {
           <span className="num-md tabular">{pass}</span>
           <span className="text-sm font-semibold text-secondary tabular"> / {cells.length}건 통과</span>
         </p>
-        <p className="m-0 mt-2 text-xs text-secondary tabular">아이콘 {CLAY.icons.length}개 x 프리셋 {Object.keys(CLAY.tokens).length}개 x 결 2개예요. 렌더 결과를 보는 규칙은 Blender 렌더 뒤에 돌아요.</p>
+        <p className="m-0 mt-2 text-xs text-secondary tabular">아이콘 {CLAY.icons.length}개 x 프리셋 {Object.keys(CLAY.tokens).length}개 x 결 {FINISH_LABELS.length}개예요. 렌더 결과를 보는 규칙은 Blender 렌더 뒤에 돌아요.</p>
       </div>
       <ul className="m-0 list-none rounded-[var(--card-radius)] bg-raised p-4 ring-1 ring-line">
         {CLAY.rules.map((r) => (
@@ -355,17 +368,23 @@ export function Icons({ section }: { section: string }) {
   const { slug, exact } = usePresetSlug();
   const [finishLabel, setFinishLabel] = useState<string>(FINISH_NAME.clay);
   const finish = FINISH_BY_LABEL[finishLabel];
+  const [groupLabel, setGroupLabel] = useState<string>(GROUPS[0].label);
+  const group = GROUPS.find((g) => g.label === groupLabel) ?? GROUPS[0];
   const show = (s: string) => section === "all" || section === s;
   return (
     <div>
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <span className="text-[14px] font-semibold text-heading">결</span>
         <Segment options={FINISH_LABELS} value={finishLabel as (typeof FINISH_LABELS)[number]} onChange={setFinishLabel} label="아이콘 결" />
-        <span className="text-[12px] text-secondary">{finish === "clay" ? "무광 클레이 질감, 3/4 시점, 바닥 그림자예요." : "매끈한 소프트 플라스틱, 은은한 광택, 정면에 가까운 시점이에요."} 같은 정의가 토큰만 바뀌어요.</span>
+        <span className="text-[12px] text-secondary">{FINISH_NOTE[finish]} 같은 정의가 토큰만 바뀌어요.</span>
+      </div>
+      <div className="mt-3 flex flex-wrap items-center gap-3">
+        <span className="text-[14px] font-semibold text-heading">묶음</span>
+        <Segment options={GROUP_LABELS} value={groupLabel as (typeof GROUP_LABELS)[number]} onChange={setGroupLabel} label="아이콘 묶음" />
       </div>
       {show("grid") ? (
-        <Board title="아이콘 그리드" note="금융 아이콘 열두 개예요. 아이콘을 누르면 정의 코드, 쓰인 3D 토큰, 검사 결과를 봐요.">
-          <Grid preset={slug} finish={finish} exact={exact} />
+        <Board title="아이콘 그리드" note={`${group.note} 아이콘을 누르면 정의 코드, 쓰인 3D 토큰, 검사 결과를 봐요.`}>
+          <Grid preset={slug} finish={finish} exact={exact} group={group.id} />
         </Board>
       ) : null}
       {show("process") ? (

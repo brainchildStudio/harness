@@ -1,0 +1,8 @@
+{
+  "id": "giyeok",
+  "name": "ㄱ",
+  "motion": "wiggle",
+  "parts": [
+    { "shape": "glyph", "text": "ㄱ", "font": "Pretendard", "weight": 900, "round": 0.35, "pos": [0, 0, 1], "size": [2, 0.5], "color": "secondary" }
+  ]
+}

@@ -8,8 +8,8 @@ export const CLAY = {
     },
     {
       "id": "icon/shape",
-      "title": "도형은 다섯 가지, 크기는 양수",
-      "summary": "도형은 sphere, capsule, roundbox, cylinder, torus 만 써요. 크기 값은 도형마다 정해진 개수의 양수예요."
+      "title": "도형은 여섯 가지, 크기는 양수",
+      "summary": "도형은 sphere, capsule, roundbox, cylinder, torus, glyph 만 써요. 크기 값은 도형마다 정해진 개수의 양수예요. glyph 는 글자, 고딕 글꼴, 굵기 400~900, 둥글기 0~1 을 함께 적어요."
     },
     {
       "id": "icon/part-count",
@@ -79,7 +79,10 @@ export const CLAY = {
           "sheen": 0.35,
           "subsurface": 0.12,
           "bump": 0.05,
-          "coat": 0
+          "coat": 0,
+          "transmission": 0,
+          "ior": 1.45,
+          "iridescence": 0
         },
         "accentMaterial": {
           "metallic": 0,
@@ -170,7 +173,10 @@ export const CLAY = {
           "sheen": 0.1,
           "subsurface": 0.1,
           "bump": 0,
-          "coat": 0.6
+          "coat": 0.6,
+          "transmission": 0,
+          "ior": 1.45,
+          "iridescence": 0
         },
         "accentMaterial": {
           "metallic": 0.85,
@@ -229,6 +235,100 @@ export const CLAY = {
           "still": 512,
           "anim": 256
         }
+      },
+      "glass": {
+        "preset": "personal",
+        "finish": "glass",
+        "palette": {
+          "primary": {
+            "soft": "#cef3db",
+            "base": "#76d59f",
+            "deep": "#0da666"
+          },
+          "secondary": {
+            "soft": "#ffdcf4",
+            "base": "#ef9fda",
+            "deep": "#c464ad"
+          },
+          "neutral": {
+            "soft": "#dedede",
+            "base": "#c4c4c4",
+            "deep": "#a4a4a4"
+          },
+          "white": {
+            "soft": "#fdfdfd",
+            "base": "#f4f4f4",
+            "deep": "#ebebeb"
+          }
+        },
+        "material": {
+          "roughness": 0.06,
+          "specular": 0.8,
+          "sheen": 0,
+          "subsurface": 0,
+          "bump": 0,
+          "coat": 0,
+          "transmission": 0.9,
+          "ior": 1.45,
+          "iridescence": 0.45
+        },
+        "accentMaterial": {
+          "metallic": 0.85,
+          "roughness": 0.18,
+          "coat": 1,
+          "iridescence": 0.35
+        },
+        "light": {
+          "key": {
+            "azimuth": -30,
+            "elevation": 55,
+            "energy": 420,
+            "size": 12,
+            "tint": "#ffffff"
+          },
+          "fill": {
+            "azimuth": 50,
+            "elevation": 18,
+            "energy": 200,
+            "size": 12,
+            "tint": "#f4f4f4"
+          },
+          "rim": {
+            "azimuth": 150,
+            "elevation": 30,
+            "energy": 320,
+            "size": 8,
+            "tint": "#ffffff"
+          },
+          "ambient": 0.85,
+          "exposure": 0,
+          "shadow": {
+            "softness": 1,
+            "strength": 0.04
+          }
+        },
+        "camera": {
+          "azimuth": 0,
+          "elevation": 3,
+          "lens": 100,
+          "fit": 0.72
+        },
+        "shape": {
+          "bevel": 0.34,
+          "subdivision": 3
+        },
+        "motion": {
+          "squash": 0.11,
+          "hop": 0.14,
+          "wiggle": 4.9,
+          "breathe": 0.025,
+          "fps": 24,
+          "frames": 36
+        },
+        "render": {
+          "still": 512,
+          "anim": 256
+        }
       }
     },
     "blue": {
@@ -263,7 +363,10 @@ export const CLAY = {
           "sheen": 0.35,
           "subsurface": 0.12,
           "bump": 0.05,
-          "coat": 0
+          "coat": 0,
+          "transmission": 0,
+          "ior": 1.45,
+          "iridescence": 0
         },
         "accentMaterial": {
           "metallic": 0,
@@ -354,7 +457,10 @@ export const CLAY = {
           "sheen": 0.1,
           "subsurface": 0.1,
           "bump": 0,
-          "coat": 0.6
+          "coat": 0.6,
+          "transmission": 0,
+          "ior": 1.45,
+          "iridescence": 0
         },
         "accentMaterial": {
           "metallic": 0.85,
@@ -413,6 +519,100 @@ export const CLAY = {
           "still": 512,
           "anim": 256
         }
+      },
+      "glass": {
+        "preset": "blue",
+        "finish": "glass",
+        "palette": {
+          "primary": {
+            "soft": "#dce8ff",
+            "base": "#9cbeff",
+            "deep": "#5a89e6"
+          },
+          "secondary": {
+            "soft": "#f8e6c3",
+            "base": "#e3b65c",
+            "deep": "#b38300"
+          },
+          "neutral": {
+            "soft": "#d7dfe9",
+            "base": "#bdc5cf",
+            "deep": "#9ea5af"
+          },
+          "white": {
+            "soft": "#fcfdff",
+            "base": "#eef5ff",
+            "deep": "#e4ecf6"
+          }
+        },
+        "material": {
+          "roughness": 0.06,
+          "specular": 0.8,
+          "sheen": 0,
+          "subsurface": 0,
+          "bump": 0,
+          "coat": 0,
+          "transmission": 0.9,
+          "ior": 1.45,
+          "iridescence": 0.45
+        },
+        "accentMaterial": {
+          "metallic": 0.85,
+          "roughness": 0.18,
+          "coat": 1,
+          "iridescence": 0.35
+        },
+        "light": {
+          "key": {
+            "azimuth": -30,
+            "elevation": 55,
+            "energy": 420,
+            "size": 12,
+            "tint": "#ffffff"
+          },
+          "fill": {
+            "azimuth": 50,
+            "elevation": 18,
+            "energy": 200,
+            "size": 12,
+            "tint": "#eef5ff"
+          },
+          "rim": {
+            "azimuth": 150,
+            "elevation": 30,
+            "energy": 320,
+            "size": 8,
+            "tint": "#ffffff"
+          },
+          "ambient": 0.85,
+          "exposure": 0,
+          "shadow": {
+            "softness": 1,
+            "strength": 0.04
+          }
+        },
+        "camera": {
+          "azimuth": 0,
+          "elevation": 3,
+          "lens": 100,
+          "fit": 0.72
+        },
+        "shape": {
+          "bevel": 0.39,
+          "subdivision": 3
+        },
+        "motion": {
+          "squash": 0.11,
+          "hop": 0.14,
+          "wiggle": 4.9,
+          "breathe": 0.025,
+          "fps": 24,
+          "frames": 36
+        },
+        "render": {
+          "still": 512,
+          "anim": 256
+        }
       }
     }
   },
@@ -421,6 +621,7 @@ export const CLAY = {
     {
       "id": "bell",
       "name": "알림 종",
+      "group": "finance",
       "motion": "wiggle",
       "parts": 4,
       "accent": false,
@@ -441,6 +642,10 @@ export const CLAY = {
         "gloss": {
           "personal": false,
           "blue": false
+        },
+        "glass": {
+          "personal": false,
+          "blue": false
         }
       },
       "rendered": {
@@ -455,6 +660,16 @@ export const CLAY = {
           }
         },
         "gloss": {
+          "personal": {
+            "still": false,
+            "motions": []
+          },
+          "blue": {
+            "still": false,
+            "motions": []
+          }
+        },
+        "glass": {
           "personal": {
             "still": false,
             "motions": []
@@ -497,6 +712,36 @@ export const CLAY = {
           }
         },
         "gloss": {
+          "personal": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 4
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          },
+          "blue": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 4
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          }
+        },
+        "glass": {
           "personal": {
             "pass": true,
             "errors": 0,
@@ -531,6 +776,7 @@ export const CLAY = {
     {
       "id": "card",
       "name": "카드",
+      "group": "finance",
       "motion": "wiggle",
       "parts": 3,
       "accent": false,
@@ -550,6 +796,10 @@ export const CLAY = {
         "gloss": {
           "personal": false,
           "blue": false
+        },
+        "glass": {
+          "personal": false,
+          "blue": false
         }
       },
       "rendered": {
@@ -564,6 +814,16 @@ export const CLAY = {
           }
         },
         "gloss": {
+          "personal": {
+            "still": false,
+            "motions": []
+          },
+          "blue": {
+            "still": false,
+            "motions": []
+          }
+        },
+        "glass": {
           "personal": {
             "still": false,
             "motions": []
@@ -606,6 +866,36 @@ export const CLAY = {
           }
         },
         "gloss": {
+          "personal": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 3
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          },
+          "blue": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 3
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          }
+        },
+        "glass": {
           "personal": {
             "pass": true,
             "errors": 0,
@@ -640,6 +930,7 @@ export const CLAY = {
     {
       "id": "chart",
       "name": "차트 막대",
+      "group": "finance",
       "motion": "bounce",
       "parts": 4,
       "accent": false,
@@ -660,6 +951,10 @@ export const CLAY = {
         "gloss": {
           "personal": false,
           "blue": false
+        },
+        "glass": {
+          "personal": false,
+          "blue": false
         }
       },
       "rendered": {
@@ -674,6 +969,16 @@ export const CLAY = {
           }
         },
         "gloss": {
+          "personal": {
+            "still": false,
+            "motions": []
+          },
+          "blue": {
+            "still": false,
+            "motions": []
+          }
+        },
+        "glass": {
           "personal": {
             "still": false,
             "motions": []
@@ -716,6 +1021,36 @@ export const CLAY = {
           }
         },
         "gloss": {
+          "personal": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 4
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          },
+          "blue": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 4
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          }
+        },
+        "glass": {
           "personal": {
             "pass": true,
             "errors": 0,
@@ -750,6 +1085,7 @@ export const CLAY = {
     {
       "id": "coin",
       "name": "동전",
+      "group": "finance",
       "motion": "bounce",
       "parts": 6,
       "accent": true,
@@ -770,6 +1106,10 @@ export const CLAY = {
         "gloss": {
           "personal": true,
           "blue": true
+        },
+        "glass": {
+          "personal": true,
+          "blue": false
         }
       },
       "rendered": {
@@ -784,6 +1124,16 @@ export const CLAY = {
           }
         },
         "gloss": {
+          "personal": {
+            "still": false,
+            "motions": []
+          },
+          "blue": {
+            "still": false,
+            "motions": []
+          }
+        },
+        "glass": {
           "personal": {
             "still": false,
             "motions": []
@@ -826,6 +1176,36 @@ export const CLAY = {
           }
         },
         "gloss": {
+          "personal": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 6
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          },
+          "blue": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 6
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          }
+        },
+        "glass": {
           "personal": {
             "pass": true,
             "errors": 0,
@@ -860,6 +1240,7 @@ export const CLAY = {
     {
       "id": "gift",
       "name": "선물",
+      "group": "finance",
       "motion": "bounce",
       "parts": 6,
       "accent": true,
@@ -880,6 +1261,10 @@ export const CLAY = {
         "gloss": {
           "personal": false,
           "blue": false
+        },
+        "glass": {
+          "personal": false,
+          "blue": false
         }
       },
       "rendered": {
@@ -894,6 +1279,16 @@ export const CLAY = {
           }
         },
         "gloss": {
+          "personal": {
+            "still": false,
+            "motions": []
+          },
+          "blue": {
+            "still": false,
+            "motions": []
+          }
+        },
+        "glass": {
           "personal": {
             "still": false,
             "motions": []
@@ -936,6 +1331,36 @@ export const CLAY = {
           }
         },
         "gloss": {
+          "personal": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 6
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          },
+          "blue": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 6
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          }
+        },
+        "glass": {
           "personal": {
             "pass": true,
             "errors": 0,
@@ -970,6 +1395,7 @@ export const CLAY = {
     {
       "id": "home",
       "name": "집",
+      "group": "finance",
       "motion": "bounce",
       "parts": 5,
       "accent": false,
@@ -992,6 +1418,10 @@ export const CLAY = {
         "gloss": {
           "personal": false,
           "blue": false
+        },
+        "glass": {
+          "personal": false,
+          "blue": false
         }
       },
       "rendered": {
@@ -1006,6 +1436,16 @@ export const CLAY = {
           }
         },
         "gloss": {
+          "personal": {
+            "still": false,
+            "motions": []
+          },
+          "blue": {
+            "still": false,
+            "motions": []
+          }
+        },
+        "glass": {
           "personal": {
             "still": false,
             "motions": []
@@ -1048,6 +1488,36 @@ export const CLAY = {
           }
         },
         "gloss": {
+          "personal": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 5
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          },
+          "blue": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 5
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          }
+        },
+        "glass": {
           "personal": {
             "pass": true,
             "errors": 0,
@@ -1082,6 +1552,7 @@ export const CLAY = {
     {
       "id": "lock",
       "name": "자물쇠",
+      "group": "finance",
       "motion": "wiggle",
       "parts": 3,
       "accent": true,
@@ -1104,6 +1575,10 @@ export const CLAY = {
         "gloss": {
           "personal": false,
           "blue": false
+        },
+        "glass": {
+          "personal": false,
+          "blue": false
         }
       },
       "rendered": {
@@ -1118,6 +1593,16 @@ export const CLAY = {
           }
         },
         "gloss": {
+          "personal": {
+            "still": false,
+            "motions": []
+          },
+          "blue": {
+            "still": false,
+            "motions": []
+          }
+        },
+        "glass": {
           "personal": {
             "still": false,
             "motions": []
@@ -1160,6 +1645,36 @@ export const CLAY = {
           }
         },
         "gloss": {
+          "personal": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 3
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          },
+          "blue": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 3
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          }
+        },
+        "glass": {
           "personal": {
             "pass": true,
             "errors": 0,
@@ -1194,6 +1709,7 @@ export const CLAY = {
     {
       "id": "piggy",
       "name": "돼지 저금통",
+      "group": "finance",
       "motion": "bounce",
       "parts": 10,
       "accent": false,
@@ -1217,6 +1733,10 @@ export const CLAY = {
         "gloss": {
           "personal": true,
           "blue": true
+        },
+        "glass": {
+          "personal": true,
+          "blue": false
         }
       },
       "rendered": {
@@ -1231,6 +1751,16 @@ export const CLAY = {
           }
         },
         "gloss": {
+          "personal": {
+            "still": false,
+            "motions": []
+          },
+          "blue": {
+            "still": false,
+            "motions": []
+          }
+        },
+        "glass": {
           "personal": {
             "still": false,
             "motions": []
@@ -1273,6 +1803,36 @@ export const CLAY = {
           }
         },
         "gloss": {
+          "personal": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 10
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          },
+          "blue": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 10
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          }
+        },
+        "glass": {
           "personal": {
             "pass": true,
             "errors": 0,
@@ -1307,6 +1867,7 @@ export const CLAY = {
     {
       "id": "receipt",
       "name": "영수증",
+      "group": "finance",
       "motion": "breathe",
       "parts": 8,
       "accent": false,
@@ -1329,6 +1890,10 @@ export const CLAY = {
         "gloss": {
           "personal": false,
           "blue": false
+        },
+        "glass": {
+          "personal": false,
+          "blue": false
         }
       },
       "rendered": {
@@ -1343,6 +1908,16 @@ export const CLAY = {
           }
         },
         "gloss": {
+          "personal": {
+            "still": false,
+            "motions": []
+          },
+          "blue": {
+            "still": false,
+            "motions": []
+          }
+        },
+        "glass": {
           "personal": {
             "still": false,
             "motions": []
@@ -1385,6 +1960,36 @@ export const CLAY = {
           }
         },
         "gloss": {
+          "personal": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 8
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          },
+          "blue": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 8
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          }
+        },
+        "glass": {
           "personal": {
             "pass": true,
             "errors": 0,
@@ -1419,6 +2024,7 @@ export const CLAY = {
     {
       "id": "send",
       "name": "송금 화살표",
+      "group": "finance",
       "motion": "pop",
       "parts": 4,
       "accent": false,
@@ -1439,6 +2045,10 @@ export const CLAY = {
         "gloss": {
           "personal": false,
           "blue": false
+        },
+        "glass": {
+          "personal": false,
+          "blue": false
         }
       },
       "rendered": {
@@ -1453,6 +2063,16 @@ export const CLAY = {
           }
         },
         "gloss": {
+          "personal": {
+            "still": false,
+            "motions": []
+          },
+          "blue": {
+            "still": false,
+            "motions": []
+          }
+        },
+        "glass": {
           "personal": {
             "still": false,
             "motions": []
@@ -1495,6 +2115,36 @@ export const CLAY = {
           }
         },
         "gloss": {
+          "personal": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 4
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          },
+          "blue": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 4
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          }
+        },
+        "glass": {
           "personal": {
             "pass": true,
             "errors": 0,
@@ -1529,6 +2179,7 @@ export const CLAY = {
     {
       "id": "shield",
       "name": "방패와 체크",
+      "group": "finance",
       "motion": "pop",
       "parts": 6,
       "accent": false,
@@ -1550,6 +2201,10 @@ export const CLAY = {
         "gloss": {
           "personal": true,
           "blue": true
+        },
+        "glass": {
+          "personal": true,
+          "blue": false
         }
       },
       "rendered": {
@@ -1564,6 +2219,16 @@ export const CLAY = {
           }
         },
         "gloss": {
+          "personal": {
+            "still": false,
+            "motions": []
+          },
+          "blue": {
+            "still": false,
+            "motions": []
+          }
+        },
+        "glass": {
           "personal": {
             "still": false,
             "motions": []
@@ -1606,6 +2271,36 @@ export const CLAY = {
           }
         },
         "gloss": {
+          "personal": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 6
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          },
+          "blue": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 6
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          }
+        },
+        "glass": {
           "personal": {
             "pass": true,
             "errors": 0,
@@ -1640,6 +2335,7 @@ export const CLAY = {
     {
       "id": "wallet",
       "name": "지갑",
+      "group": "finance",
       "motion": "wiggle",
       "parts": 4,
       "accent": false,
@@ -1660,6 +2356,10 @@ export const CLAY = {
         "gloss": {
           "personal": true,
           "blue": true
+        },
+        "glass": {
+          "personal": true,
+          "blue": false
         }
       },
       "rendered": {
@@ -1674,6 +2374,16 @@ export const CLAY = {
           }
         },
         "gloss": {
+          "personal": {
+            "still": false,
+            "motions": []
+          },
+          "blue": {
+            "still": false,
+            "motions": []
+          }
+        },
+        "glass": {
           "personal": {
             "still": false,
             "motions": []
@@ -1737,6 +2447,648 @@ export const CLAY = {
             "violations": [],
             "metrics": {
               "parts": 4
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          }
+        },
+        "glass": {
+          "personal": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 4
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          },
+          "blue": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 4
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "won",
+      "name": "원",
+      "group": "hangul",
+      "motion": "pop",
+      "parts": 1,
+      "accent": false,
+      "roles": [
+        "primary"
+      ],
+      "shapes": [
+        "glyph"
+      ],
+      "code": "{\n \"id\": \"won\",\n \"name\": \"원\",\n \"motion\": \"pop\",\n \"parts\": [\n  { \"shape\": \"glyph\", \"text\": \"원\", \"font\": \"Pretendard\", \"weight\": 900, \"round\": 0.35, \"pos\": [ 0, 0, 1 ], \"size\": [ 2, 0.5 ], \"color\": \"primary\"\n  }\n ],\n \"group\": \"hangul\"\n}",
+      "ref": {
+        "clay": {
+          "personal": true,
+          "blue": false
+        },
+        "gloss": {
+          "personal": false,
+          "blue": false
+        },
+        "glass": {
+          "personal": false,
+          "blue": false
+        }
+      },
+      "rendered": {
+        "clay": {
+          "personal": {
+            "still": false,
+            "motions": []
+          },
+          "blue": {
+            "still": false,
+            "motions": []
+          }
+        },
+        "gloss": {
+          "personal": {
+            "still": false,
+            "motions": []
+          },
+          "blue": {
+            "still": false,
+            "motions": []
+          }
+        },
+        "glass": {
+          "personal": {
+            "still": false,
+            "motions": []
+          },
+          "blue": {
+            "still": false,
+            "motions": []
+          }
+        }
+      },
+      "lint": {
+        "clay": {
+          "personal": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 1
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          },
+          "blue": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 1
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          }
+        },
+        "gloss": {
+          "personal": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 1
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          },
+          "blue": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 1
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          }
+        },
+        "glass": {
+          "personal": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 1
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          },
+          "blue": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 1
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "han",
+      "name": "한",
+      "group": "hangul",
+      "motion": "bounce",
+      "parts": 1,
+      "accent": false,
+      "roles": [
+        "primary"
+      ],
+      "shapes": [
+        "glyph"
+      ],
+      "code": "{\n \"id\": \"han\",\n \"name\": \"한\",\n \"motion\": \"bounce\",\n \"parts\": [\n  { \"shape\": \"glyph\", \"text\": \"한\", \"font\": \"Pretendard\", \"weight\": 900, \"round\": 0.35, \"pos\": [ 0, 0, 1 ], \"size\": [ 2, 0.5 ], \"color\": \"primary\", \"tone\": \"deep\"\n  }\n ],\n \"group\": \"hangul\"\n}",
+      "ref": {
+        "clay": {
+          "personal": true,
+          "blue": false
+        },
+        "gloss": {
+          "personal": false,
+          "blue": false
+        },
+        "glass": {
+          "personal": false,
+          "blue": false
+        }
+      },
+      "rendered": {
+        "clay": {
+          "personal": {
+            "still": false,
+            "motions": []
+          },
+          "blue": {
+            "still": false,
+            "motions": []
+          }
+        },
+        "gloss": {
+          "personal": {
+            "still": false,
+            "motions": []
+          },
+          "blue": {
+            "still": false,
+            "motions": []
+          }
+        },
+        "glass": {
+          "personal": {
+            "still": false,
+            "motions": []
+          },
+          "blue": {
+            "still": false,
+            "motions": []
+          }
+        }
+      },
+      "lint": {
+        "clay": {
+          "personal": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 1
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          },
+          "blue": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 1
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          }
+        },
+        "gloss": {
+          "personal": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 1
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          },
+          "blue": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 1
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          }
+        },
+        "glass": {
+          "personal": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 1
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          },
+          "blue": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 1
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "giyeok",
+      "name": "ㄱ",
+      "group": "hangul",
+      "motion": "wiggle",
+      "parts": 1,
+      "accent": false,
+      "roles": [
+        "secondary"
+      ],
+      "shapes": [
+        "glyph"
+      ],
+      "code": "{\n \"id\": \"giyeok\",\n \"name\": \"ㄱ\",\n \"motion\": \"wiggle\",\n \"parts\": [\n  { \"shape\": \"glyph\", \"text\": \"ㄱ\", \"font\": \"Pretendard\", \"weight\": 900, \"round\": 0.35, \"pos\": [ 0, 0, 1 ], \"size\": [ 2, 0.5 ], \"color\": \"secondary\"\n  }\n ],\n \"group\": \"hangul\"\n}",
+      "ref": {
+        "clay": {
+          "personal": true,
+          "blue": false
+        },
+        "gloss": {
+          "personal": false,
+          "blue": false
+        },
+        "glass": {
+          "personal": false,
+          "blue": false
+        }
+      },
+      "rendered": {
+        "clay": {
+          "personal": {
+            "still": false,
+            "motions": []
+          },
+          "blue": {
+            "still": false,
+            "motions": []
+          }
+        },
+        "gloss": {
+          "personal": {
+            "still": false,
+            "motions": []
+          },
+          "blue": {
+            "still": false,
+            "motions": []
+          }
+        },
+        "glass": {
+          "personal": {
+            "still": false,
+            "motions": []
+          },
+          "blue": {
+            "still": false,
+            "motions": []
+          }
+        }
+      },
+      "lint": {
+        "clay": {
+          "personal": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 1
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          },
+          "blue": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 1
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          }
+        },
+        "gloss": {
+          "personal": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 1
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          },
+          "blue": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 1
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          }
+        },
+        "glass": {
+          "personal": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 1
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          },
+          "blue": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 1
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "don",
+      "name": "돈",
+      "group": "hangul",
+      "motion": "breathe",
+      "parts": 1,
+      "accent": false,
+      "roles": [
+        "secondary"
+      ],
+      "shapes": [
+        "glyph"
+      ],
+      "code": "{\n \"id\": \"don\",\n \"name\": \"돈\",\n \"motion\": \"breathe\",\n \"parts\": [\n  { \"shape\": \"glyph\", \"text\": \"돈\", \"font\": \"Pretendard\", \"weight\": 900, \"round\": 0.35, \"pos\": [ 0, 0, 1 ], \"size\": [ 2, 0.5 ], \"color\": \"secondary\", \"tone\": \"deep\"\n  }\n ],\n \"group\": \"hangul\"\n}",
+      "ref": {
+        "clay": {
+          "personal": true,
+          "blue": false
+        },
+        "gloss": {
+          "personal": false,
+          "blue": false
+        },
+        "glass": {
+          "personal": false,
+          "blue": false
+        }
+      },
+      "rendered": {
+        "clay": {
+          "personal": {
+            "still": false,
+            "motions": []
+          },
+          "blue": {
+            "still": false,
+            "motions": []
+          }
+        },
+        "gloss": {
+          "personal": {
+            "still": false,
+            "motions": []
+          },
+          "blue": {
+            "still": false,
+            "motions": []
+          }
+        },
+        "glass": {
+          "personal": {
+            "still": false,
+            "motions": []
+          },
+          "blue": {
+            "still": false,
+            "motions": []
+          }
+        }
+      },
+      "lint": {
+        "clay": {
+          "personal": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 1
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          },
+          "blue": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 1
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          }
+        },
+        "gloss": {
+          "personal": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 1
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          },
+          "blue": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 1
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          }
+        },
+        "glass": {
+          "personal": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 1
+            },
+            "checked": [
+              "icon/palette-role",
+              "icon/shape",
+              "icon/part-count"
+            ]
+          },
+          "blue": {
+            "pass": true,
+            "errors": 0,
+            "warns": 0,
+            "violations": [],
+            "metrics": {
+              "parts": 1
             },
             "checked": [
               "icon/palette-role",

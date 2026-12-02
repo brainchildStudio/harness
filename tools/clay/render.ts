@@ -15,14 +15,18 @@ export const BUILD_DIR = join(ROOT, "build/clay");
 export const OUT_DIR = join(ROOT, "public/clay");
 export const BLENDER = process.env.BLENDER ?? "/Applications/Blender.app/Contents/MacOS/Blender";
 
-export const loadIcons = (): ClayIcon[] => readdirSync(ICON_DIR).filter((f) => f.endsWith(".json")).sort().map((f) => JSON.parse(readFileSync(join(ICON_DIR, f), "utf8")));
+const readDir = (dir: string, group?: "hangul"): ClayIcon[] => readdirSync(dir).filter((f) => f.endsWith(".json")).sort().map((f) => ({ ...JSON.parse(readFileSync(join(dir, f), "utf8")), ...(group ? { group } : {}) }));
+/** 금융 아이콘 12개(icons/) 다음에 한글 글자 아이콘(icons/hangul/) */
+const HANGUL_ORDER = ["won", "han", "giyeok", "don"];
+export const loadIcons = (): ClayIcon[] => [...readDir(ICON_DIR), ...readDir(join(ICON_DIR, "hangul"), "hangul").sort((a, b) => HANGUL_ORDER.indexOf(a.id) - HANGUL_ORDER.indexOf(b.id))];
+export const iconPath = (i: ClayIcon) => join(ICON_DIR, i.group === "hangul" ? "hangul" : "", `${i.id}.json`);
 
 /** anim: default 는 아이콘마다 기본 움직임 하나, all 은 4종 전부, none 은 정지만. finish 는 clay 또는 gloss */
 export function renderPreset(preset: string, finish: string, ids: string[], anim: "default" | "all" | "none" = "default") {
   writeClayTokens();
   const icons = loadIcons().filter((i) => !ids.length || ids.includes(i.id));
   const work = join(BUILD_DIR, finish, preset);
-  const args = ["-b", "--python", join(HERE, "blender/clay_build.py"), "--", "--tokens", TOKENS_PATH, "--preset", preset, "--finish", finish, "--icons", ...icons.map((i) => join(ICON_DIR, `${i.id}.json`)), "--out", work];
+  const args = ["-b", "--python", join(HERE, "blender/clay_build.py"), "--", "--tokens", TOKENS_PATH, "--preset", preset, "--finish", finish, "--icons", ...icons.map(iconPath), "--out", work];
   if (anim === "all") args.push("--anim", ...CLAY_MOTIONS);
   else if (anim === "default") args.push("--anim", "--default-motion");
   if (anim === "none") args.push("--anim");
