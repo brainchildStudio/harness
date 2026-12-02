@@ -82,6 +82,7 @@ jobs:
         with:
           name: design-check
           path: .design-check
+          include-hidden-files: true
           retention-days: 7
 
       - name: 판정
