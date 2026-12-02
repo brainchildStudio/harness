@@ -27,7 +27,7 @@ export function Shelf({ name, entries, onInspect }: { name: string; entries: Ent
         initial={{ opacity: 0, y: 6 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45, ease: EASE }}
-        className="m-0 mb-5 flex items-baseline gap-2.5 text-[15px] font-semibold text-heading"
+        className="m-0 mb-5 flex items-baseline gap-3 text-[16px] font-semibold text-heading"
       >
         {name}
         <span className="text-[12px] font-normal tabular text-tertiary">{entries.length}</span>
@@ -42,7 +42,7 @@ export function Shelf({ name, entries, onInspect }: { name: string; entries: Ent
               </div>
               <button type="button" onClick={() => onInspect(entry)} className="absolute inset-x-0 top-full mt-3 block min-h-11 cursor-pointer px-1 text-center">
                 <span className="block text-[14px] font-medium text-heading">{entry.title}</span>
-                <span className="mt-0.5 block text-[12px] text-tertiary">{entry.description}</span>
+                <span className="mt-1 block text-[12px] text-tertiary">{entry.description}</span>
               </button>
             </div>
           );

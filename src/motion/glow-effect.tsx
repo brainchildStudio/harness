@@ -24,7 +24,7 @@ export interface GlowEffectProps {
  * inside a rounded box instead of a rotating square showing its corners.
  */
 export function GlowEffect({
-  colors = ["#0A84FF", "#BF5AF2", "#FF375F", "#FF9F0A", "#30D158"],
+  colors = ["var(--series-1)", "var(--series-2)", "var(--series-3)", "var(--series-4)", "var(--series-5)"],
   mode = "rotate",
   blur = 24,
   duration = 6,

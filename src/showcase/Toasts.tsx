@@ -14,7 +14,7 @@ export function Toasts() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8 }}
             transition={{ type: "spring", stiffness: 420, damping: 32 }}
-            className="rounded-full bg-[var(--surface-inverse)] px-4 py-2.5 text-[14px] font-medium text-[var(--text-inverse)] shadow-[0_8px_24px_rgb(0_0_0/0.25)]"
+            className="rounded-full bg-[var(--surface-inverse)] px-4 py-3 text-[14px] font-medium text-[var(--text-inverse)] shadow-[var(--elev-pop)]"
           >
             {t.text}
           </motion.div>

@@ -4,7 +4,7 @@ import { Widget } from "@/motion/widget";
 import { Amount, Badge, BottomCTA, Button, Card, Delta, ListRow, Tabs, TextField } from "@/ui";
 import { krw } from "@/format";
 
-const title = "text-[13px] font-semibold text-heading";
+const title = "text-[14px] font-semibold text-heading";
 const hint = "text-[12px] text-tertiary";
 
 /** 버튼 세 종류: 강조, 보조, 약한 */
@@ -14,7 +14,7 @@ export function ButtonDemo({ index }: { index?: number }) {
       <div className={title}>버튼</div>
       <div className={hint}>높이는 44px 아래로 내려가지 않아요</div>
       <div className="mt-3 flex flex-wrap gap-2">
-        <Button>송금하기</Button>
+        <Button>송금</Button>
         <Button variant="secondary">취소</Button>
         <Button variant="weak">나중에</Button>
       </div>
@@ -200,7 +200,7 @@ export function CtaDemo({ index }: { index?: number }) {
         </div>
         <BottomCTA note="수수료 0원 · 오늘 안에 도착해요">
           <Button variant="secondary">취소</Button>
-          <Button>송금하기</Button>
+          <Button>송금</Button>
         </BottomCTA>
       </div>
     </Widget>

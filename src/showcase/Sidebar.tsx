@@ -17,7 +17,7 @@ export function Sidebar({ items, value, onChange }: { items: SideItem[]; value: 
               onClick={() => !on && onChange(it.slug)}
               aria-current={on ? "true" : undefined}
               className={cn(
-                "relative flex min-h-11 shrink-0 cursor-pointer items-center gap-2.5 rounded-[var(--radius-2)] px-3 text-left text-[14px] font-medium transition-colors duration-mid md:w-full",
+                "relative flex min-h-11 shrink-0 cursor-pointer items-center gap-3 rounded-[var(--radius-2)] px-3 text-left text-[14px] font-medium transition-colors duration-mid md:w-full",
                 on ? "text-accent-text" : "text-secondary hover:bg-accent-soft",
               )}
             >

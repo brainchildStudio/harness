@@ -166,8 +166,9 @@ export function fitOnColor(hex: string, white: string, ink: string): { bg: strin
 
 // 시리즈 색 6개: 브랜드 색상각에서 출발해 고르게 벌린다. 채움은 3:1, 글자는 4.5:1 을 바탕에서 넘긴다
 const SERIES_OFFSET = [0, 150, 55, 215, 285, 330];
-const SERIES_L = { light: 0.6, dark: 0.74 };
-const SERIES_C = 0.16;
+const SERIES_L = { light: 0.6, dark: 0.72 };
+// 다크에서는 채도를 더 낮춰 막대와 점이 튀지 않고 차분히 놓이게 한다
+const SERIES_C = { light: 0.13, dark: 0.085 };
 
 export function buildSemantic(dials: Dials, accent: string[], neutral: string[]): { semantic: Semantic; fixes: Fix[] } {
   const fixes: Fix[] = [];
@@ -283,7 +284,7 @@ export function buildSemantic(dials: Dials, accent: string[], neutral: string[])
   const seriesText: string[] = [];
   SERIES_OFFSET.forEach((off, i) => {
     const h = (dials.hue + off) % 360;
-    let fill = oklchToHex({ l: sl, c: SERIES_C, h });
+    let fill = oklchToHex({ l: sl, c: dark ? SERIES_C.dark : SERIES_C.light, h });
     if (contrast(fill, surface.raised) < NON_TEXT_MIN) {
       const o = hexToOklch(fill);
       const fixed = nudgeForContrast(h, o.l, o.c, dark ? 1 : -1, [surface.raised], NON_TEXT_MIN);
@@ -400,6 +401,10 @@ export function buildTokens(dials: Dials): Tokens {
   vars["--widget-page"] = "var(--surface-canvas)";
   vars["--widget-surface"] = "var(--surface-raised)";
   vars["--widget-ring"] = dials.paper === "white" && !dark ? "var(--line-default)" : dark ? "rgb(255 255 255 / 0.08)" : "rgb(0 0 0 / 0.05)";
+  // 떠 있는 것의 그림자, 눌림 바탕, 선택 테두리. 같은 값을 여러 곳에서 쓰니 토큰으로 둔다.
+  vars["--elev-pop"] = dark ? "0 8px 24px rgb(0 0 0 / 0.5)" : "0 8px 24px rgb(0 0 0 / 0.16)";
+  vars["--elev-thumb"] = dark ? "0 2px 6px rgb(0 0 0 / 0.5)" : "0 2px 6px rgb(0 0 0 / 0.2)";
+  vars["--ring-sel"] = dark ? "rgb(255 255 255 / 0.55)" : "rgb(0 0 0 / 0.3)";
   vars["--widget-radius"] = "var(--radius-4)";
   vars["--widget-pad"] = `${round(16 * mult)}px`;
   vars["--widget-gap"] = `${round(16 * mult)}px`;

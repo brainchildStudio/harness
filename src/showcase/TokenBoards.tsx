@@ -18,7 +18,7 @@ function Board({ title, note, children }: { title: string; note?: string; childr
   return (
     <section className="sc-panel mt-6 p-5">
       <h3 className="m-0 text-[16px] font-bold text-heading">{title}</h3>
-      {note ? <p className="m-0 mt-1 text-[13px] text-secondary">{note}</p> : null}
+      {note ? <p className="m-0 mt-1 text-[14px] text-secondary">{note}</p> : null}
       <div className="mt-4">{children}</div>
     </section>
   );
@@ -30,7 +30,7 @@ function Ramp({ steps, colors }: { steps: readonly number[]; colors: string[] })
       {steps.map((s, i) => (
         <div key={s} className="min-w-0 text-center">
           <div className="h-12 rounded-[var(--radius-1)] ring-1 ring-inset ring-black/10" style={{ background: colors[i] }} />
-          <div className="mt-1 text-[11px] font-semibold tabular text-secondary">{s}</div>
+          <div className="mt-1 text-[12px] font-semibold tabular text-secondary">{s}</div>
         </div>
       ))}
     </div>
@@ -40,7 +40,7 @@ function Ramp({ steps, colors }: { steps: readonly number[]; colors: string[] })
 function Role({ name, hex, on }: { name: string; hex: string; on: string }) {
   const ratio = contrast(hex, on);
   return (
-    <li className="flex items-center gap-3 py-1.5">
+    <li className="flex items-center gap-3 py-2">
       <span className="size-8 shrink-0 rounded-full ring-1 ring-black/15" style={{ background: hex }} />
       <span className="min-w-0 flex-1">
         <span className="block truncate font-mono text-[12px] text-heading">{name}</span>
@@ -63,7 +63,7 @@ function Motion() {
         {([m.d1, m.d2, m.d3] as const).map((ms, i) => (
           <div key={i} className="rounded-[var(--radius-3)] p-3 ring-1 ring-inset ring-line">
             <div className="font-mono text-[12px] text-tertiary">duration.{i + 1}</div>
-            <div className="text-[20px] font-bold tabular text-heading">{ms}ms</div>
+            <div className="text-[22px] font-bold tabular text-heading">{ms}ms</div>
             <div className="relative mt-3 h-2 rounded-full bg-line">
               <span className="absolute left-0 top-1/2 size-4 -translate-y-1/2 rounded-full bg-accent" style={{ transform: `translate(${on ? "calc(100cqw - 100%)" : "0"}, -50%)`, left: on ? "calc(100% - 16px)" : 0, transition: `left ${ms}ms ${m.ease}` }} />
             </div>
@@ -116,12 +116,12 @@ export function TokenBoards({ section }: { section: string }) {
                 <Role key={n} name={n} hex={hex} on={s.surface.raised} />
               ))}
             </ul>
-            <div className="mt-4 text-[13px] font-semibold text-secondary">시리즈 색</div>
+            <div className="mt-4 text-[14px] font-semibold text-secondary">시리즈 색</div>
             <div className="mt-2 grid grid-cols-6 gap-2">
               {s.series.fill.map((hex, i) => (
                 <div key={hex + i} className="text-center">
                   <div className="h-10 rounded-[var(--radius-2)]" style={{ background: hex }} />
-                  <div className="mt-1 font-mono text-[11px] text-tertiary">series.{i + 1}</div>
+                  <div className="mt-1 font-mono text-[12px] text-tertiary">series.{i + 1}</div>
                 </div>
               ))}
             </div>
@@ -137,7 +137,7 @@ export function TokenBoards({ section }: { section: string }) {
                 <li key={t.name} className="flex items-baseline gap-3">
                   <span className="w-12 shrink-0 font-mono text-[12px] text-tertiary">{t.name}</span>
                   <span className="truncate text-heading" style={{ fontSize: t.px, lineHeight: 1.25, fontWeight: 600 }}>
-                    가나다 송금하기 123
+                    가나다 송금 123
                   </span>
                 </li>
               ))}
@@ -159,7 +159,7 @@ export function TokenBoards({ section }: { section: string }) {
       {show("shape") ? (
         <Board title="간격과 모서리" note="간격은 밀도 다이얼이, 모서리는 모서리 다이얼이 정해요.">
           <div className="grid gap-6 md:grid-cols-2">
-            <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
+            <ul className="m-0 flex list-none flex-col gap-2 p-0">
               {SPACE_SCALE.map((_, i) => (
                 <li key={i} className="flex items-center gap-3">
                   <span className="w-16 shrink-0 font-mono text-[12px] text-tertiary">space.{i + 1}</span>
@@ -172,8 +172,8 @@ export function TokenBoards({ section }: { section: string }) {
               {[1, 2, 3, 4].map((n) => (
                 <div key={n} className="text-center">
                   <div className="aspect-square ring-2 ring-inset ring-[var(--accent-default)]" style={{ borderRadius: `var(--radius-${n})`, background: "var(--accent-soft)" }} />
-                  <div className="mt-1 font-mono text-[11px] text-tertiary">radius.{n}</div>
-                  <div className="font-mono text-[11px] tabular text-tertiary">{tokens.vars[`--radius-${n}`]}</div>
+                  <div className="mt-1 font-mono text-[12px] text-tertiary">radius.{n}</div>
+                  <div className="font-mono text-[12px] tabular text-tertiary">{tokens.vars[`--radius-${n}`]}</div>
                 </div>
               ))}
             </div>
@@ -194,15 +194,15 @@ export function TokenBoards({ section }: { section: string }) {
             ["어두운 모드", dark.fixes],
           ].map(([name, fixes]) => (
             <div key={name as string} className="mb-3 last:mb-0">
-              <div className="mb-1 text-[13px] font-semibold text-secondary">
+              <div className="mb-1 text-[14px] font-semibold text-secondary tabular">
                 {name as string} · {(fixes as typeof light.fixes).length}건
               </div>
               {(fixes as typeof light.fixes).length === 0 ? (
-                <p className="m-0 text-[13px] text-tertiary">보정이 필요한 색이 없어요</p>
+                <p className="m-0 text-[14px] text-tertiary">보정이 필요한 색이 없어요</p>
               ) : (
                 <ul className="m-0 list-none p-0">
                   {(fixes as typeof light.fixes).map((f) => (
-                    <li key={f.token} className={cn("flex items-center gap-3 py-1.5 text-[12px]")}>
+                    <li key={f.token} className={cn("flex items-center gap-3 py-2 text-[12px]")}>
                       <span className="w-36 shrink-0 font-mono text-heading">{f.token}</span>
                       <span className="size-5 rounded-full ring-1 ring-black/15" style={{ background: f.from }} />
                       <span className="font-mono text-tertiary">{f.from}</span>

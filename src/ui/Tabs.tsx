@@ -25,7 +25,7 @@ export function Tabs<T extends string>({
         return (
           <button key={it.value} type="button" role="tab" aria-selected={on} className="h-tab" onClick={() => onChange(it.value)}>
             {it.label}
-            {it.count !== undefined ? <span style={{ color: "var(--text-subtle)", fontWeight: 500 }}>{it.count}</span> : null}
+            {it.count !== undefined ? <span className="tabular" style={{ color: "var(--text-subtle)", fontWeight: 500 }}>{it.count}</span> : null}
             {on && variant === "line" ? <motion.span layoutId={`tab-${id}`} className="h-tab-bar" transition={{ type: "spring", stiffness: 500, damping: 40 }} /> : null}
           </button>
         );

@@ -14,7 +14,7 @@ function Row({ label, value, children }: { label: string; value?: ReactNode; chi
   return (
     <div className="min-w-0">
       <div className="mb-1 flex items-baseline justify-between gap-2">
-        <span className="text-[13px] font-semibold text-secondary">{label}</span>
+        <span className="text-[14px] font-semibold text-secondary">{label}</span>
         {value !== undefined ? <span className="text-[12px] tabular text-tertiary">{value}</span> : null}
       </div>
       {children}
@@ -57,7 +57,7 @@ export function DialPanel() {
         >
           <div className="sc-panel mt-3 p-4 md:p-5">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-              <span className="text-[13px] font-semibold text-secondary">프리셋</span>
+              <span className="text-[14px] font-semibold text-secondary">프리셋</span>
               {PRESETS.map((p) => {
                 const on = current?.slug === p.slug;
                 return (
@@ -66,7 +66,7 @@ export function DialPanel() {
                     type="button"
                     aria-pressed={on}
                     onClick={() => applyPreset(p.slug)}
-                    className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-3.5 text-[14px] font-semibold ring-1 ring-inset transition-colors duration-mid"
+                    className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-4 text-[14px] font-semibold ring-1 ring-inset transition-colors duration-mid"
                     style={{ color: on ? "var(--accent-text)" : "var(--text-default)", background: on ? "var(--accent-soft)" : "transparent", ["--tw-ring-color" as string]: on ? "var(--accent-default)" : "var(--line-strong)" } as CSSProperties}
                   >
                     <span className="flex -space-x-1" aria-hidden>
@@ -79,7 +79,7 @@ export function DialPanel() {
                 );
               })}
               {!current ? <span className="text-[12px] text-tertiary">직접 조정한 값이에요</span> : null}
-              <button type="button" onClick={reset} disabled={isDefault} className="sc-iconbtn ml-auto w-auto gap-1.5 px-3 text-[13px] font-semibold" style={{ display: "inline-flex", alignItems: "center" }}>
+              <button type="button" onClick={reset} disabled={isDefault} className="sc-iconbtn ml-auto w-auto gap-2 px-3 text-[14px] font-semibold" style={{ display: "inline-flex", alignItems: "center" }}>
                 <ArrowReset20Regular />
                 초기화
               </button>
@@ -89,7 +89,7 @@ export function DialPanel() {
               <Row
                 label="브랜드 색"
                 value={
-                  <span className="inline-flex items-center gap-1.5">
+                  <span className="inline-flex items-center gap-2">
                     <span className="size-3 rounded-full ring-1 ring-black/15" style={{ background: accent }} />
                     {accent} · {dials.hue}°
                   </span>

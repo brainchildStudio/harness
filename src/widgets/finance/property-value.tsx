@@ -6,10 +6,11 @@ import { Widget, WidgetHeader } from "@/motion/widget";
 import { PCT1S } from "@/format";
 import { cn } from "@/ui/kit/lib/utils";
 import { ChartContainer } from "@/ui/kit/ui/recharts-chart";
-import { Segmented } from "@/ui/kit/ui/segmented";
+import { Segment } from "@/ui/Segment";
 
 type Range = "1년" | "3년" | "5년";
 const MONTHS: Record<Range, number> = { "1년": 12, "3년": 36, "5년": 60 };
+const RANGES = ["1년", "3년", "5년"] as const;
 
 /** 60개월 동안 대체로 오르는 시세, 자연스러운 출렁임을 섞었어요 (가짜 값). */
 const HISTORY = (() => {
@@ -42,28 +43,27 @@ export function PropertyValueWidget({ index }: { index?: number }) {
         title="단풍마을 3단지"
         subtitle="서울 · 전용 84㎡"
         extra={
-          <Segmented
-            size="small"
+          <Segment
+            label="기간"
             value={range}
             onChange={(v) => {
-              setRange(v as Range);
+              setRange(v);
               setHover(null);
             }}
-            options={["1년", "3년", "5년"]}
-            className="text-[11px]"
+            options={RANGES}
           />
         }
       />
 
       <div className="mt-2 flex items-baseline-last gap-2">
-        <span className="flex items-baseline gap-0.5">
+        <span className="flex items-baseline gap-1">
           <AnimatedNumber value={point.value} format={{ notation: "compact", maximumFractionDigits: 2 }} className="num-md text-heading" />
           <span className="text-[14px] font-semibold text-secondary">원</span>
         </span>
-        <span className={cn("mb-0.5 inline-flex items-center rounded-full px-1.5 py-0.5 text-[12px] font-semibold", up ? "bg-trend-up-soft text-trend-up-text" : "bg-trend-down-soft text-trend-down-text")}>
+        <span className={cn("mb-1 inline-flex items-center rounded-full px-2 py-1 text-[12px] font-semibold", up ? "bg-trend-up-soft text-trend-up-text" : "bg-trend-down-soft text-trend-down-text")}>
           <AnimatedNumber value={change} format={PCT1S} />
         </span>
-        <span className="mb-0.5 ml-auto text-[12px] text-tertiary tabular">{hover === null ? "오늘 추정 시세" : point.date}</span>
+        <span className="mb-1 ml-auto text-[12px] text-tertiary tabular">{hover === null ? "오늘 추정 시세" : point.date}</span>
       </div>
 
       <ChartContainer

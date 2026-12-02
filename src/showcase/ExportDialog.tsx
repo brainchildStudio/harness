@@ -64,7 +64,7 @@ export function ExportDialog({ onClose }: { onClose: () => void }) {
           </button>
         </div>
         <Tabs label="내보내기 형식" value={kind} onChange={setKind} items={EXPORTS.map((e) => ({ value: e.kind, label: e.file }))} />
-        <p className="m-0 text-[13px] text-secondary">{meta.note}</p>
+        <p className="m-0 text-[14px] text-secondary">{meta.note}</p>
         <pre className="sc-pre" tabIndex={0} aria-label={`${meta.file} 미리보기`}>
           {text}
         </pre>

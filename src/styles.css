@@ -72,10 +72,20 @@
 
 /* 선택한 칸 테두리: 바탕색을 한 단계 진하게 보이게 하는 얇은 안쪽 선 */
 .ring-sel {
-  --tw-ring-color: rgb(0 0 0 / 0.3);
+  --tw-ring-color: var(--ring-sel);
 }
-:root.dark .ring-sel {
-  --tw-ring-color: rgb(255 255 255 / 0.55);
+
+/* 눌리는 모양은 작아도 누르는 영역은 44px. 눈에 안 보이는 ::after 가 위아래로 넓혀 준다. */
+@utility hit-44 {
+  /* 쓰는 쪽이 relative 나 absolute 로 자리를 잡아 둬야 한다 */
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    height: 44px;
+    translate: 0 -50%;
+  }
 }
 
 @layer base {

@@ -82,11 +82,11 @@ export function App() {
         <main className="min-w-0">
           <motion.div key={`${tab}/${cat}`} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease: EASE }}>
             <h1 className="m-0 text-[22px] font-bold tracking-tight text-heading">{intro.title}</h1>
-            <p className="mt-2 max-w-[580px] text-[14.5px] leading-relaxed text-secondary">{intro.body}</p>
+            <p className="mt-2 max-w-[580px] text-[14px] leading-relaxed text-secondary">{intro.body}</p>
 
             {tab === "tokens" ? <TokenBoards section={cat} /> : cat === "all" ? <Bento entries={shown} onInspect={setPicked} /> : <Shelf name={catName} entries={shown} onInspect={setPicked} />}
 
-            <footer className="mt-24 text-[13px] text-tertiary">{copy.tagline}</footer>
+            <footer className="mt-24 text-[14px] text-tertiary">{copy.tagline}</footer>
           </motion.div>
         </main>
       </div>

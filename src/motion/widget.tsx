@@ -164,15 +164,15 @@ export function WidgetHeader({
     <div className="flex items-start gap-2">
       {icon ? (
         <span
-          className="grid size-7 shrink-0 place-items-center rounded-full text-[15px] text-white dark:text-canvas"
+          className="grid size-7 shrink-0 place-items-center rounded-full text-[16px] text-white dark:text-canvas"
           style={{ background: chipFill(tint) }}
         >
           {icon}
         </span>
       ) : null}
       <div className="min-w-0 flex-1 leading-tight">
-        <div className="truncate text-[13px] font-semibold text-heading">{title}</div>
-        {subtitle ? <div className="truncate text-[11px] text-tertiary">{subtitle}</div> : null}
+        <div className="truncate text-[14px] font-semibold text-heading">{title}</div>
+        {subtitle ? <div className="truncate text-[12px] text-tertiary">{subtitle}</div> : null}
       </div>
       {extra}
     </div>

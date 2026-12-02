@@ -24,7 +24,7 @@ export function InspectBadge({ visible }: { visible: boolean }) {
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
           transition={{ type: "spring", stiffness: 520, damping: 26 }}
-          className="absolute -right-2 -top-2 z-30 grid size-7 cursor-pointer place-items-center rounded-full bg-[var(--chip-bg)] text-[var(--chip-fg)] shadow-[0_4px_12px_rgb(0_0_0/0.25)]"
+          className="hit-44 absolute -right-2 -top-2 z-30 grid size-7 cursor-pointer place-items-center rounded-full bg-[var(--chip-bg)] text-[var(--chip-fg)] shadow-[var(--elev-pop)]"
         >
           <Code16Regular />
         </motion.button>

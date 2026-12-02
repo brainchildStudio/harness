@@ -123,7 +123,7 @@
     border-radius: var(--radius-full);
     background: var(--accent-soft);
     color: var(--accent-text);
-    font-size: 20px;
+    font-size: var(--text-xl);
   }
   .h-row-body {
     flex: 1;
@@ -135,7 +135,7 @@
     line-height: 1.35;
   }
   .h-row-sub {
-    margin-top: 2px;
+    margin-top: 4px;
     font-size: var(--text-sm);
     color: var(--text-muted);
     line-height: 1.35;
@@ -326,7 +326,7 @@
   .h-amount {
     display: inline-flex;
     align-items: baseline;
-    gap: 2px;
+    gap: 4px;
     color: var(--text-default);
     font-weight: var(--amount-weight);
     letter-spacing: var(--amount-tracking);
@@ -349,7 +349,7 @@
   .h-delta {
     display: inline-flex;
     align-items: center;
-    gap: 2px;
+    gap: 4px;
     font-size: var(--text-sm);
     font-weight: 700;
     font-variant-numeric: tabular-nums;

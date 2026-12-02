@@ -40,14 +40,14 @@ export function Inspector({ entry, onClose }: { entry: Entry; onClose: () => voi
         <div className="flex items-start justify-between gap-3">
           <div>
             <h2 className="m-0 text-[18px] font-bold text-heading">{entry.title}</h2>
-            <p className="m-0 mt-1 text-[13px] text-secondary">{entry.description}</p>
+            <p className="m-0 mt-1 text-[14px] text-secondary">{entry.description}</p>
           </div>
           <button type="button" className="sc-iconbtn shrink-0" aria-label="닫기" onClick={onClose}>
             <Dismiss20Regular />
           </button>
         </div>
-        <div className="text-[13px] font-semibold text-secondary">쓰는 토큰</div>
-        <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
+        <div className="text-[14px] font-semibold text-secondary">쓰는 토큰</div>
+        <ul className="m-0 flex list-none flex-col gap-2 p-0">
           {entry.tokens.map((name) => {
             const chain = resolveToken(name, tokens);
             if (!chain) return null;

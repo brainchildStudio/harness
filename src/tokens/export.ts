@@ -1,4 +1,5 @@
 // 지금 다이얼에서 세 가지 산출물을 만든다: tokens.css, DTCG tokens.json, DESIGN.md.
+import { rulesSection } from "../../rules/render.ts";
 import { ACCENT_STEPS, NEUTRAL_STEPS, PAIRING_META, SPACE_SCALE, TYPE_STEPS, activePreset, buildTokens, dialsToQuery, type Dials, type Tokens } from "./engine.ts";
 
 export type ExportKind = "css" | "json" | "md";
@@ -161,10 +162,11 @@ AI 디자인 하네스에서 내보낸 디자인 규칙이에요.
 
 ## 6. 문구
 
-- 버튼, 탭, 라벨은 명사형으로 써요. 예: \`송금하기\`, \`내보내기\`
+- 버튼, 탭, 라벨은 명사형으로 써요. 예: \`송금\`, \`내보내기\`
 - 설명 문장은 해요체로 써요. 예: \`링크를 복사했어요\`
 - 가짜 숫자와 가짜 이름만 쓰고, 얼굴 사진은 쓰지 않아요.
-`;
+
+${rulesSection()}`;
 }
 
 const lv = (t: Tokens, key: string) => t.vars[key];
