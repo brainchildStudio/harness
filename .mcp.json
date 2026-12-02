@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ds": {
+      "command": "node",
+      "args": ["tools/ds-mcp/index.ts"]
+    }
+  }
+}

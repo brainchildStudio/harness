@@ -27,3 +27,5 @@ dist-ssr
 .env.*
 .omc/
 .DS_Store
+.design-check/
+tests/visual/baseline/darwin/
