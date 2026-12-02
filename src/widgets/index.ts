@@ -7,3 +7,4 @@ export { SpendCalendarWidget } from "./finance/spend-calendar";
 export { SpendingWidget } from "./finance/spending";
 export { UpcomingBillsWidget } from "./finance/upcoming-bills";
 export { WatchlistWidget } from "./finance/watchlist";
+export * from "./ecommerce";

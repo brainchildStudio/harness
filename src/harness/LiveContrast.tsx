@@ -120,7 +120,7 @@ function Fixes() {
       <h4 className="m-0 text-sm font-bold text-heading">
         지금 다이얼에서 엔진이 고친 토큰 <span className="tabular">{list.length}</span>건
       </h4>
-      <p className="m-0 mt-1 text-xs text-secondary">위의 다이얼에서 색상이나 테마를 바꾸면 이 목록도 바로 달라져요.</p>
+      <p className="m-0 mt-1 text-xs text-secondary">다이얼에서 색상이나 테마를 바꾸면 이 목록도 바로 달라져요.</p>
       {list.length === 0 ? (
         <p className="m-0 mt-3 text-sm text-secondary">고친 토큰이 없어요. 처음 값이 모두 기준을 넘어요.</p>
       ) : (

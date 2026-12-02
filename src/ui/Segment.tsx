@@ -18,7 +18,7 @@ export function Segment<T extends string>({
   className?: string;
 }) {
   return (
-    <div role="radiogroup" aria-label={label} className={cn("inline-flex shrink-0 gap-1 rounded-full p-1 ring-1 ring-line-strong ring-inset", className)}>
+    <div role="radiogroup" aria-label={label} className={cn("inline-flex shrink-0 gap-1 rounded-full p-1 ring-1 ring-line ring-inset", className)}>
       {options.map((o) => {
         const on = o === value;
         return (

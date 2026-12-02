@@ -252,7 +252,7 @@ function TokenBoard({ finish }: { finish: ClayFinish }) {
     <div className="mt-4 space-y-4">
       <div className="rounded-[var(--card-radius)] bg-raised p-4 ring-1 ring-line">
         <h4 className="m-0 text-sm font-bold text-heading">팔레트</h4>
-        <p className="m-0 mt-1 text-[12px] text-secondary">다이얼의 색상각과 중성색 온도에서 나와요. 위의 다이얼을 돌려 보세요.</p>
+        <p className="m-0 mt-1 text-[12px] text-secondary">다이얼의 색상각과 중성색 온도에서 나와요. 다이얼을 돌려 보세요.</p>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           {CLAY_ROLES.map((r) => (
             <div key={r} className="flex items-center gap-4">

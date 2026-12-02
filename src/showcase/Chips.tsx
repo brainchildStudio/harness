@@ -1,0 +1,31 @@
+import { motion } from "motion/react";
+import { cn } from "@/ui/kit/lib/utils";
+
+export type SideItem = { slug: string; label: string; count: number };
+
+/** 캔버스 위 분류 칩. 개수는 지금 탭의 것이고, 좁으면 줄을 바꿔 쌓여요. */
+export function Chips({ items, value, onChange }: { items: SideItem[]; value: string; onChange: (slug: string) => void }) {
+  return (
+    <nav aria-label="분류" className="flex flex-wrap gap-2">
+      {items.map((it) => {
+        const on = value === it.slug;
+        return (
+          <button
+            key={it.slug}
+            type="button"
+            onClick={() => !on && onChange(it.slug)}
+            aria-current={on ? "true" : undefined}
+            className={cn(
+              "relative inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full px-4 text-[14px] font-semibold ring-1 ring-inset transition-colors duration-mid",
+              on ? "text-accent-text ring-accent-soft" : "text-secondary ring-line hover:bg-accent-soft",
+            )}
+          >
+            {on ? <motion.span layoutId="chip-pill" className="absolute inset-0 rounded-full bg-accent-soft" transition={{ type: "spring", stiffness: 500, damping: 40 }} /> : null}
+            <span className="relative whitespace-nowrap">{it.label}</span>
+            <em className={cn("relative text-[12px] not-italic tabular", on ? "text-accent-text" : "text-tertiary")}>{it.count}</em>
+          </button>
+        );
+      })}
+    </nav>
+  );
+}

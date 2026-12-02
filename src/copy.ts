@@ -2,7 +2,7 @@
 export const copy = {
   product: "AI 디자인 하네스",
   tagline: "다이얼 하나로 금융 화면 전체가 바뀌는 디자인 시스템",
-  tabs: { widgets: "위젯", components: "컴포넌트", tokens: "토큰", icons: "아이콘", harness: "하네스" },
+  tabs: { widgets: "위젯", components: "컴포넌트", tokens: "토큰", icons: "아이콘", harness: "하네스", docs: "문서" },
   toast: {
     fixed: (n: number) => `대비가 모자란 색 ${n}개를 자동으로 고쳤어요`,
     reset: "기본값으로 돌렸어요",

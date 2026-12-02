@@ -7,7 +7,7 @@ export type Pairing = "pretendard" | "geist" | "manrope";
 export type Density = "compact" | "regular" | "airy";
 export type Motion = "off" | "calm" | "lively";
 export type Theme = "light" | "dark";
-export type Paper = "tint" | "white";
+export type Paper = "tint" | "white" | "ink";
 export type Trend = "kr" | "global";
 
 export type Dials = {
@@ -15,7 +15,7 @@ export type Dials = {
   primary: string | null; // 프리셋의 브랜드 색(hex). 있으면 램프 대신 accent.default 가 된다
   secondary: string | null; // 프리셋의 둘째 색(hex). 없으면 accent 와 같다
   neutral: Neutral; // 중성색 온도
-  paper: Paper; // 밝은 테마의 바탕. tint 는 연한 회색 바탕 + 흰 카드, white 는 순백 + 선
+  paper: Paper; // 밝은 테마의 바탕. tint 는 연한 회색 바탕 + 흰 카드, white 는 순백 + 선, ink 는 white 에 셸(상단 바와 시트 바깥)만 어둡게
   pairing: Pairing;
   radius: number; // 0..20. 버튼 기준 값, 카드는 두 배
   scale: number; // 90..130. 큰 숫자 크기(%)
@@ -30,7 +30,7 @@ export const PAIRINGS: Pairing[] = ["pretendard", "geist", "manrope"];
 export const DENSITIES: Density[] = ["compact", "regular", "airy"];
 export const MOTIONS: Motion[] = ["off", "calm", "lively"];
 export const THEMES: Theme[] = ["light", "dark"];
-export const PAPERS: Paper[] = ["tint", "white"];
+export const PAPERS: Paper[] = ["tint", "white", "ink"];
 export const TRENDS: Trend[] = ["kr", "global"];
 
 export const RADIUS_MAX = 20;
@@ -123,9 +123,10 @@ export type Fix = { token: string; from: string; to: string; reason: string };
 export const NON_TEXT_MIN = 3;
 
 export type Semantic = {
-  surface: { canvas: string; raised: string; sunken: string; inverse: string };
-  text: { default: string; muted: string; subtle: string; inverse: string };
-  line: { default: string; strong: string };
+  /** shell 은 상단 바와 시트 바깥. 글자는 shell 끼리만 대비를 맞춰요(시트 안 canvas 와 따로) */
+  surface: { canvas: string; raised: string; sunken: string; inverse: string; shell: string; shellRaised: string; shellActive: string };
+  text: { default: string; muted: string; subtle: string; inverse: string; onShell: string; onShellMuted: string; onShellActive: string; onShellIcon: string };
+  line: { default: string; strong: string; shell: string; shellStrong: string };
   accent: { default: string; on: string; text: string; soft: string; secondary: string; secondaryOn: string };
   trend: { up: string; down: string; upText: string; downText: string; upSoft: string; downSoft: string };
   status: { positive: string; negative: string; warning: string };
@@ -178,7 +179,7 @@ export function buildSemantic(dials: Dials, accent: string[], neutral: string[])
 
   const surface = dark
     ? { canvas: n(1000), raised: n(950), sunken: n(900), inverse: n(50) }
-    : dials.paper === "white"
+    : dials.paper === "white" || dials.paper === "ink"
       ? { canvas: "#ffffff", raised: "#ffffff", sunken: n(50), inverse: n(1000) }
       : { canvas: n(100), raised: "#ffffff", sunken: n(50), inverse: n(1000) };
   const textDefault = dark ? n(50) : n(1000);
@@ -198,6 +199,22 @@ export function buildSemantic(dials: Dials, accent: string[], neutral: string[])
     subtle: pick("text.subtle", dark ? 400 : 600, [surface.canvas, surface.raised]),
     inverse: textInverse,
   };
+
+  // 셸: tint/white 는 canvas 와 같은 값(지금 모습 그대로). ink 는 거의 검정, 다크 테마는 canvas 보다 한 단계 더 어둡게
+  const shellDark = dark || dials.paper === "ink";
+  // 어두운 셸 값은 팀 스페이스 상단 바 실측 그대로(중성색 온도와 상관없이 무채색)
+  const shellSurface = shellDark
+    ? { shell: "#000000", shellRaised: "#101010", shellActive: "#171717" }
+    : { shell: surface.canvas, shellRaised: surface.raised, shellActive: surface.inverse };
+  const onShell = shellDark ? "#ffffff" : textDefault;
+  let onShellMuted = shellDark ? "#a3a3a3" : text.muted;
+  if (contrast(onShellMuted, shellSurface.shell) < AA_TEXT) {
+    fixes.push({ token: "text.onShellMuted", from: onShellMuted, to: textDefault, reason: "AA on shell" });
+    onShellMuted = textDefault;
+  }
+  const onShellIcon = shellDark ? "#cccccc" : onShellMuted;
+  const onShellActive = shellDark ? "#ffffff" : textInverse;
+  const shellLine = shellDark ? { shell: "#1f1f1f", shellStrong: "#434343" } : { shell: line.default, shellStrong: line.strong };
 
   const white = "#ffffff";
   const ink = neutral[neutral.length - 1];
@@ -298,9 +315,9 @@ export function buildSemantic(dials: Dials, accent: string[], neutral: string[])
 
   return {
     semantic: {
-      surface,
-      text,
-      line,
+      surface: { ...surface, ...shellSurface },
+      text: { ...text, onShell, onShellMuted, onShellActive, onShellIcon },
+      line: { ...line, ...shellLine },
       accent: { default: accentDefault, on, text: accentText, soft, secondary, secondaryOn },
       trend: { up, down, upText, downText, upSoft, downSoft },
       status,
@@ -371,6 +388,15 @@ export function buildTokens(dials: Dials): Tokens {
   vars["--surface-raised"] = s.surface.raised;
   vars["--surface-sunken"] = s.surface.sunken;
   vars["--surface-inverse"] = s.surface.inverse;
+  vars["--surface-shell"] = s.surface.shell;
+  vars["--surface-shell-raised"] = s.surface.shellRaised;
+  vars["--surface-shell-active"] = s.surface.shellActive;
+  vars["--text-on-shell"] = s.text.onShell;
+  vars["--text-on-shell-muted"] = s.text.onShellMuted;
+  vars["--text-on-shell-active"] = s.text.onShellActive;
+  vars["--text-on-shell-icon"] = s.text.onShellIcon;
+  vars["--line-shell"] = s.line.shell;
+  vars["--line-shell-strong"] = s.line.shellStrong;
   vars["--text-default"] = s.text.default;
   vars["--text-muted"] = s.text.muted;
   vars["--text-subtle"] = s.text.subtle;
@@ -400,9 +426,10 @@ export function buildTokens(dials: Dials): Tokens {
   // 컴포넌트
   vars["--widget-page"] = "var(--surface-canvas)";
   vars["--widget-surface"] = "var(--surface-raised)";
-  vars["--widget-ring"] = dials.paper === "white" && !dark ? "var(--line-default)" : dark ? "rgb(255 255 255 / 0.08)" : "rgb(0 0 0 / 0.05)";
+  vars["--widget-ring"] = (dials.paper === "white" || dials.paper === "ink") && !dark ? "var(--line-default)" : dark ? "rgb(255 255 255 / 0.08)" : "rgb(0 0 0 / 0.05)";
   // 떠 있는 것의 그림자, 눌림 바탕, 선택 테두리. 같은 값을 여러 곳에서 쓰니 토큰으로 둔다.
   vars["--elev-pop"] = dark ? "0 8px 24px rgb(0 0 0 / 0.5)" : "0 8px 24px rgb(0 0 0 / 0.16)";
+  vars["--elev-card"] = dark ? "0 1px 2px rgb(0 0 0 / 0.3)" : "0 1px 2px rgb(0 0 0 / 0.06)";
   vars["--elev-thumb"] = dark ? "0 2px 6px rgb(0 0 0 / 0.5)" : "0 2px 6px rgb(0 0 0 / 0.2)";
   vars["--ring-sel"] = dark ? "rgb(255 255 255 / 0.55)" : "rgb(0 0 0 / 0.3)";
   vars["--widget-radius"] = "var(--radius-4)";
@@ -487,13 +514,13 @@ export type Preset = { slug: string; name: string; note: string; swatches: strin
 export const hueOf = (hex: string) => Math.round(hexToOklch(hex).h);
 
 export const PRESETS: Preset[] = [
-  // 개인: 흰 종이, 먹 버튼, 초록 한 점, 각진 모서리. 포트폴리오 스튜디오의 기본값과 같은 결
+  // 개인: 흰 종이(바깥 셸은 어둡게), 먹 버튼, 초록 한 점, 각진 모서리. 포트폴리오 스튜디오의 기본값과 같은 결
   {
     slug: "personal",
     name: "개인",
     note: "먹색 버튼, 초록 한 점",
     swatches: ["#ffffff", "#0e0e0e", "#1f7a4d"],
-    dials: { hue: hueOf("#1f7a4d"), primary: "#0e0e0e", secondary: "#1f7a4d", neutral: "neutral", paper: "white", pairing: "geist", radius: 4, scale: 100, density: "regular", motion: "calm", trend: "kr" },
+    dials: { hue: hueOf("#1f7a4d"), primary: "#0e0e0e", secondary: "#1f7a4d", neutral: "neutral", paper: "ink", pairing: "geist", radius: 4, scale: 100, density: "regular", motion: "calm", trend: "kr" },
   },
   // 블루 핀테크: 선명한 파랑, 차분한 차가운 중성색, 큰 숫자, 둥근 카드
   {

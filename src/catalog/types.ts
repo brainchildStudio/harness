@@ -8,6 +8,8 @@ export interface Entry {
   /** 무엇을 보여 주고 어떻게 움직이는지 한 문장 (해요체) */
   description: string;
   size: WidgetSize;
+  /** src/widgets 아래 파일 이름(확장자 없이). 폴더가 없으면 finance 로 봐요. 소스 탭이 읽어요 */
+  file?: string;
   /** 사이드바 항목 slug */
   category: string;
   /** 전체 보기에서 4열 격자의 고정 자리 [열, 행] (1부터) */

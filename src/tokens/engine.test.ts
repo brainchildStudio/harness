@@ -48,6 +48,28 @@ describe("원시 색", () => {
   });
 });
 
+describe("셸 대비", () => {
+  test("셸 글자는 셸 바탕 위에서 AA, 아이콘 선은 3:1", () => {
+    for (const paper of ["tint", "white", "ink"] as const)
+      for (const theme of ["light", "dark"] as const) {
+        const s = buildTokens({ ...DEFAULT_DIALS, paper, theme }).semantic;
+        const where = `${paper}/${theme}`;
+        expect(contrast(s.text.onShell, s.surface.shell), `${where} onShell`).toBeGreaterThanOrEqual(AA_TEXT);
+        expect(contrast(s.text.onShellMuted, s.surface.shell), `${where} onShellMuted`).toBeGreaterThanOrEqual(AA_TEXT);
+        expect(contrast(s.text.onShellActive, s.surface.shellActive), `${where} onShellActive`).toBeGreaterThanOrEqual(AA_TEXT);
+        expect(contrast(s.text.onShellMuted, s.surface.shellRaised), `${where} muted on raised`).toBeGreaterThanOrEqual(3);
+      }
+  });
+  test("ink 는 시트 안 바탕이 white 와 같고 셸만 어둡다", () => {
+    const ink = buildTokens({ ...DEFAULT_DIALS, paper: "ink" }).semantic.surface;
+    const white = buildTokens({ ...DEFAULT_DIALS, paper: "white" }).semantic.surface;
+    expect([ink.canvas, ink.raised, ink.sunken]).toEqual([white.canvas, white.raised, white.sunken]);
+    expect(luminance(ink.shell)).toBeLessThan(0.02);
+    const tint = buildTokens({ ...DEFAULT_DIALS, paper: "tint" }).semantic.surface;
+    expect(tint.shell).toBe(tint.canvas);
+  });
+});
+
 describe("대비 보정", () => {
   test("모든 프리셋 x 라이트·다크 x 등락 방식에서 글자 토큰이 AA 를 넘는다", () => {
     for (const p of PRESETS)

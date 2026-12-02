@@ -7,3 +7,4 @@ export { ListRow } from "./ListRow";
 export { Segment } from "./Segment";
 export { Tabs } from "./Tabs";
 export { TextField } from "./TextField";
+export { Tile } from "./Tile";

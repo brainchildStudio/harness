@@ -2,7 +2,7 @@ import { Code16Regular } from "@fluentui/react-icons";
 import { createContext, useContext } from "react";
 import { AnimatePresence, motion } from "motion/react";
 
-/** 보여 주기 화면이 위젯마다 감싸 준다. 호버하면 껍데기가 토큰 보기 버튼을 띄운다. */
+/** 보여 주기 화면이 위젯마다 감싸 준다. 호버하면 껍데기가 코드 보기 버튼을 띄운다. */
 export const InspectContext = createContext<(() => void) | null>(null);
 
 export function InspectBadge({ visible }: { visible: boolean }) {
@@ -13,7 +13,7 @@ export function InspectBadge({ visible }: { visible: boolean }) {
       {visible ? (
         <motion.button
           type="button"
-          aria-label="토큰 보기"
+          aria-label="코드 보기"
           onClick={(e) => {
             e.stopPropagation();
             onInspect();
