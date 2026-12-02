@@ -140,6 +140,19 @@ export const RULES: Rule[] = [
     exception: "`// ds-allow copy/haeyo: 사유`. 법적 고지 원문은 그대로 둬요.",
   },
   {
+    id: "copy/hapsyo",
+    group: "copy",
+    title: "설명 문장은 합쇼체 (합쇼체 앱 전용)",
+    summary: "합쇼체로 쓰는 앱은 안내와 설명 문장을 「~합니다」「~입니다」로 끝내요. 「~해요」「~예요」를 섞지 않아요. 버튼과 라벨은 명사형 그대로예요.",
+    why: "앱마다 말투가 달라요. 합쇼체로 정한 앱은 한 문장만 해요체여도 화면이 두 사람이 쓴 것처럼 보여요. `copyTone: \"hapsyo\"` 로 켜고, 이때 `copy/haeyo` 는 꺼져요.",
+    severity: "warn",
+    fix: "manual",
+    how: "문장 끝만 바꾸는 일이 아니라 문장을 다시 읽어야 해서 자동 수정은 하지 않아요. 고칠 후보 끝맺음을 알려 줘요.",
+    good: `수수료는 1,000원이 듭니다`,
+    bad: `수수료는 1,000원이 들어요`,
+    exception: "`// ds-allow copy/hapsyo: 사유`. 사용자가 쓴 글이나 인용문은 그대로 둬요.",
+  },
+  {
     id: "copy/no-emdash",
     group: "copy",
     title: "긴 줄표 금지",
@@ -206,3 +219,6 @@ export const HAEYO_HINT: [RegExp, string][] = [
   [/(합니다|됩니다|입니다|습니다)[.!]?$/, "~해요, ~예요 로 끝내요"],
   [/(한다|된다|있다|없다|이다)[.!]?$/, "~해요, ~예요 로 끝내요"],
 ];
+
+/** 합쇼체로 바꿀 때 알려 줄 끝맺음 후보 */
+export const HAPSYO_HINT: [RegExp, string][] = [[/(어요|아요|해요|에요|예요|세요|네요|죠)[.!?]?$/, "~합니다, ~입니다 로 끝내요"]];

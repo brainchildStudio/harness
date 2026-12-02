@@ -1,7 +1,7 @@
 // CSS 정적 검사. postcss 로 선언을 훑는다.
 import postcss from "postcss";
 import type { Declaration, Rule as CssRule } from "postcss";
-import { TOKENS, TOUCH_MIN_PX, worstContrast, suggestOnBg } from "./palette.ts";
+import { P, worstContrast, suggestOnBg } from "./palette.ts";
 import { classFindings as _unused, closeParen, colorFinding, colorLiterals, emDashEdit, haeyoFindings as _h, sizeFinding, spaceFindingsInValue, SPACE_PROP, type Finding } from "./detect.ts";
 import { addComment, newSuppressions, type Suppressions } from "./suppress.ts";
 import { roleOfCssProp, type RawHit } from "./ts.ts";
@@ -36,7 +36,7 @@ export function evalLength(value: string, locals: Record<string, string>, depth 
   if (s === "0") return 0;
   m = s.match(/^var\((--[\w-]+)(?:\s*,\s*(.*))?\)$/s);
   if (m) {
-    const raw = locals[m[1]] ?? TOKENS.light.vars[m[1]] ?? m[2];
+    const raw = locals[m[1]] ?? P.vars[P.themes[0]]?.[m[1]] ?? m[2];
     return raw === undefined ? null : evalLength(raw, locals, depth + 1);
   }
   m = s.match(/^(max|min)\((.*)\)$/s);
@@ -81,8 +81,9 @@ export function scanCss(file: string, text: string, cfg: LintConfig): { hits: Ra
     const value = d.value;
     if (d.raws.value?.raw && d.raws.value.raw !== value) return; // 주석이 낀 값은 위치가 어긋나므로 건너뛴다
 
-    // color/token-only
-    if (!prop.startsWith("--") || true) {
+    // color/token-only. :root 의 커스텀 속성은 토큰을 정의하는 자리라서 건너뛴다
+    const defines = prop.startsWith("--") && d.parent?.type === "rule" && (d.parent as CssRule).selector.split(",").some((x) => x.trim() === ":root");
+    if (!defines) {
       const lits = colorLiterals(value);
       const whole = lits.length === 1 && lits[0].start === 0 && lits[0].end === value.length;
       for (const hit of lits) {
@@ -112,7 +113,7 @@ export function scanCss(file: string, text: string, cfg: LintConfig): { hits: Ra
     if (!/::?(after|before)/.test(r.selector)) return;
     let big = false;
     r.walkDecls((d) => {
-      if (/^(min-)?(height|block-size)$/.test(d.prop) && (evalLength(d.value, {}) ?? 0) >= TOUCH_MIN_PX) big = true;
+      if (/^(min-)?(height|block-size)$/.test(d.prop) && (evalLength(d.value, {}) ?? 0) >= P.touchMinPx) big = true;
     });
     if (big) r.selector.split(",").forEach((s) => expanded.add(s.replace(/::?(after|before)/g, "").trim()));
   });
@@ -135,11 +136,11 @@ export function scanCss(file: string, text: string, cfg: LintConfig): { hits: Ra
         const d = get(p);
         if (!d) continue;
         const px = evalLength(d.value, locals);
-        if (px === null) continue;
+        if (px === null || px === 0) continue; // 0 은 「정해진 높이 없음」(min-height: 0)
         eff = Math.max(eff ?? 0, px);
         if (!at || px < (evalLength(at.value, locals) ?? Infinity)) at = d;
       }
-      if (eff !== null && eff < TOUCH_MIN_PX && at) {
+      if (eff !== null && eff < P.touchMinPx && at) {
         const vs = valueStartOf(at);
         pushAt("touch/min-44", vs, vs + at.value.length, `누르는 요소(${r.selector.replace(/\s+/g, " ")})의 높이가 ${eff}px 예요 (44px 미만)`, `${at.prop} 를 var(--touch-min)(44px) 이상으로 올리거나, 보이는 크기는 두고 ::after 로 누르는 영역을 넓혀요`, at.prop.startsWith("min-") || at.prop === "height" ? "var(--touch-min)" : undefined);
         const last = hits[hits.length - 1];

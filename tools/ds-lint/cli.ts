@@ -1,6 +1,8 @@
 #!/usr/bin/env node
-// pnpm ds-lint [경로...] [--fix] [--json] [--no-ignore] [--rule id]
-import { relative } from "node:path";
+// pnpm ds-lint [경로...] [--fix] [--json] [--no-ignore] [--rule id] [--root 폴더] [--config 파일] [--suppressed]
+//   --root: 다른 폴더(앱)를 검사해요. 경로와 설정 안의 경로가 그 폴더 기준이에요.
+//   --config: 앱 레포 밖에 둔 설정 파일을 써요. --suppressed: 주석 예외로 건너뛴 위반도 세요.
+import { relative, resolve } from "node:path";
 import { RULE_BY_ID } from "../../rules/rules.ts";
 import { fixPaths, lintPaths, loadConfig, summarize, type Violation } from "./lint.ts";
 
@@ -12,16 +14,16 @@ const valueOf = (n: string) => {
 };
 const skip = new Set<number>();
 args.forEach((a, i) => {
-  if (a === "--rule") skip.add(i + 1);
+  if (a === "--rule" || a === "--root" || a === "--config") skip.add(i + 1);
 });
 const paths = args.filter((a, i) => !a.startsWith("--") && !skip.has(i));
-const root = process.cwd();
-const cfg = loadConfig(root);
+const root = resolve(valueOf("--root") ?? process.cwd());
+const cfg = { ...loadConfig(root, valueOf("--config")), ...(flag("--suppressed") ? { reportSuppressed: true } : {}) };
 const targets = paths.length ? paths : cfg.include;
 const only = valueOf("--rule");
 const filter = (vs: Violation[]) => (only ? vs.filter((v) => v.ruleId === only) : vs);
 
-const asJson = (v: Violation) => ({ file: v.file, line: v.line, col: v.col, rule: v.ruleId, severity: v.severity, message: v.message, how: v.how, fixable: !!v.fix, ...(v.snippet ? { snippet: v.snippet } : {}) });
+const asJson = (v: Violation) => ({ file: v.file, line: v.line, col: v.col, rule: v.ruleId, severity: v.severity, message: v.message, how: v.how, fixable: !!v.fix, ...(v.suppressed ? { suppressed: true } : {}), ...(v.snippet ? { snippet: v.snippet } : {}) });
 
 function printText(vs: Violation[]) {
   let cur = "";
@@ -59,7 +61,7 @@ const s = summarize(vs);
 if (flag("--json")) {
   console.log(JSON.stringify({ files: r.files, summary: s, violations: vs.map(asJson) }, null, 2));
 } else {
-  printText(vs);
-  console.log(vs.length ? `\n위반 ${s.violations}건 (error ${s.errors}, warn ${s.warnings}), 자동 수정 가능 ${s.fixable}건 · 검사한 파일 ${r.files}개` : `위반 없음 · 검사한 파일 ${r.files}개`);
+  printText(vs.filter((v) => !v.suppressed));
+  console.log(s.violations ? `\n위반 ${s.violations}건 (error ${s.errors}, warn ${s.warnings}), 자동 수정 가능 ${s.fixable}건 · 검사한 파일 ${r.files}개` : `위반 없음 · 검사한 파일 ${r.files}개`);
 }
-process.exit(vs.length ? 1 : 0);
+process.exit(s.violations ? 1 : 0);

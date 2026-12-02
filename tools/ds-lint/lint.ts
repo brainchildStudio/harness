@@ -4,6 +4,8 @@ import { extname, join, relative, resolve, sep } from "node:path";
 import { RULE_BY_ID } from "../../rules/rules.ts";
 import { scanCss } from "./css.ts";
 import { EM_DASH, emDashEdit } from "./detect.ts";
+import { useProfile } from "./palette.ts";
+import { profileFor } from "./profile.ts";
 import { isSuppressed } from "./suppress.ts";
 import { scanTs, type RawHit } from "./ts.ts";
 import { DEFAULT_CONFIG, type Edit, type LintConfig, type Violation } from "./types.ts";
@@ -11,11 +13,12 @@ import { DEFAULT_CONFIG, type Edit, type LintConfig, type Violation } from "./ty
 export { DEFAULT_CONFIG };
 export type { Edit, LintConfig, Violation };
 
-export function loadConfig(root: string): LintConfig {
-  const p = join(root, "ds-lint.config.json");
-  if (!existsSync(p)) return DEFAULT_CONFIG;
+/** 설정 파일을 읽는다. file 을 주면 그 파일(앱 레포를 건드리지 않고 밖에서 검사할 때), 아니면 root/ds-lint.config.json */
+export function loadConfig(root: string, file?: string): LintConfig {
+  const p = file ? resolve(file) : join(root, "ds-lint.config.json");
+  if (!existsSync(p)) return { ...DEFAULT_CONFIG, root };
   const user = JSON.parse(readFileSync(p, "utf8")) as Partial<LintConfig>;
-  return { ...DEFAULT_CONFIG, ...user };
+  return { ...DEFAULT_CONFIG, ...user, root };
 }
 
 // ** 는 폴더 여러 겹, * 는 한 칸. 자리표시자를 거쳐서 바꿔야 .* 의 별이 다시 치환되지 않아요.
@@ -50,10 +53,13 @@ const lineIndex = (text: string) => {
 
 /** 소스 문자열 하나를 검사한다. file 은 확장자와 보고용 이름으로만 쓴다. */
 export function lintSource(file: string, text: string, cfg: LintConfig = DEFAULT_CONFIG): Violation[] {
+  useProfile(profileFor(cfg));
   const ext = extname(file);
   const raw: RawHit[] = [];
+  // JSX 가 없는 JS, TS 의 색 문자열은 캔버스, 지도 라이브러리처럼 var() 를 못 읽는 곳일 수 있어 자동 수정하지 않는다
+  const plainJs = /^\.(js|mjs|ts)$/.test(ext);
   let sup;
-  if (ext === ".ts" || ext === ".tsx") {
+  if (/^\.(ts|tsx|js|jsx|mjs)$/.test(ext)) {
     const r = scanTs(file, text, cfg);
     raw.push(...r.hits);
     sup = r.sup;
@@ -76,8 +82,13 @@ export function lintSource(file: string, text: string, cfg: LintConfig = DEFAULT
   const seen = new Set<string>();
   for (const h of raw) {
     const rule = RULE_BY_ID[h.ruleId];
+    const mode = cfg.rules?.[h.ruleId];
+    if (mode === "off") continue;
+    const scope = cfg.ruleScopes?.[h.ruleId];
+    if (scope && !matchesAny(file, scope)) continue;
     const { line, col } = at(h.start);
-    if (isSuppressed(sup, h.ruleId, line)) continue;
+    const suppressed = isSuppressed(sup, h.ruleId, line);
+    if (suppressed && !cfg.reportSuppressed) continue;
     const key = `${h.ruleId}:${h.start}:${h.end}`;
     if (seen.has(key)) continue;
     seen.add(key);
@@ -87,11 +98,12 @@ export function lintSource(file: string, text: string, cfg: LintConfig = DEFAULT
       line,
       col,
       ruleId: h.ruleId,
-      severity: rule.severity,
+      severity: mode ?? rule.severity,
       message: h.message,
       how: h.how,
-      fix: h.replacement !== undefined && rule.fix !== "manual" && rule.fix !== "suggest" ? { start: ex.editStart ?? h.start, end: ex.editEnd ?? h.end, text: h.replacement } : undefined,
+      fix: !suppressed && !(plainJs && h.ruleId === "color/token-only") && h.replacement !== undefined && rule.fix !== "manual" && rule.fix !== "suggest" ? { start: ex.editStart ?? h.start, end: ex.editEnd ?? h.end, text: h.replacement } : undefined,
       snippet: text.slice(h.start, Math.min(h.end, h.start + 60)).replace(/\s+/g, " "),
+      ...(suppressed ? { suppressed: true } : {}),
     });
   }
   return out.sort((a, b) => a.line - b.line || a.col - b.col || a.ruleId.localeCompare(b.ruleId));
@@ -152,7 +164,7 @@ export function collectFiles(paths: string[], root: string, cfg: LintConfig, opt
         if (name === "node_modules" || name.startsWith(".")) continue;
         visit(join(abs, name));
       }
-    } else if (EXTS.has(extname(abs)) || (opts.explicitMd && extname(abs) === ".md")) out.push(abs);
+    } else if ((cfg.extensions ? cfg.extensions.includes(extname(abs)) : EXTS.has(extname(abs))) || (opts.explicitMd && extname(abs) === ".md")) out.push(abs);
   };
   for (const p of paths) {
     const abs = resolve(root, p);
@@ -192,14 +204,19 @@ export function fixPaths(paths: string[], root: string, cfg: LintConfig, opts: {
   return { files: files.length, applied, remaining };
 }
 
-export function summarize(violations: Violation[]) {
+export function summarize(all: Violation[]) {
+  const violations = all.filter((v) => !v.suppressed);
   const byRule: Record<string, number> = {};
   for (const v of violations) byRule[v.ruleId] = (byRule[v.ruleId] ?? 0) + 1;
+  const suppressedByRule: Record<string, number> = {};
+  for (const v of all) if (v.suppressed) suppressedByRule[v.ruleId] = (suppressedByRule[v.ruleId] ?? 0) + 1;
   return {
     violations: violations.length,
     errors: violations.filter((v) => v.severity === "error").length,
     warnings: violations.filter((v) => v.severity === "warn").length,
     fixable: violations.filter((v) => v.fix).length,
     byRule,
+    suppressed: all.length - violations.length,
+    suppressedByRule,
   };
 }

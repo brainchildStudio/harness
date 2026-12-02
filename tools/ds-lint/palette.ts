@@ -20,6 +20,54 @@ export const SPACE_STEPS = [...SPACE_SCALE] as number[];
 /** 글자 크기 px -> 쓸 토큰. 큰 숫자 단계는 다이얼에 따라 달라지므로 토큰을 쓰지 않는다. */
 export const TYPE_TOKEN: Record<number, string> = Object.fromEntries(TYPE_STEPS.map((s) => [s.px, `var(--text-${s.name})`]));
 
+/**
+ * 검사 기준 묶음. 기본값은 하네스 자기 토큰이고, 앱 설정(ds-lint.config.json)이 있으면 그 앱의 토큰 CSS 에서 만든다.
+ * lintSource 가 시작할 때 useProfile 로 바꿔 끼운다. 아래 함수들은 모두 이 묶음을 읽는다.
+ */
+export interface Profile {
+  vars: Partial<Record<Theme, Record<string, string>>>;
+  themes: Theme[];
+  /** 역할별 색 토큰 후보. 앱은 이름 규칙으로 나눈다 */
+  roleVars: Record<Exclude<Role, "any">, string[]>;
+  scalePx: number[];
+  typeToken: Record<number, string>;
+  minTextPx: number;
+  touchMinPx: number;
+  /** 간격 단위(px). 기본 4 */
+  spaceStep: number;
+  /** 단위에 안 맞아도 통과하는 값(헤어라인 1px 등) */
+  spaceAllow: number[];
+  /** 알파 색을 \`rgb(var(--토큰-rgb) / 알파)\` 로 옮길 때 붙는 이름 꼬리. 없으면 알파 색은 자동 수정하지 않아요 */
+  channelSuffix?: string;
+  /** 앱 토큰을 쓰는지 */
+  custom: boolean;
+}
+
+const SERIES_IDS = [1, 2, 3, 4, 5, 6];
+const DEFAULT_ROLE_VARS: Profile["roleVars"] = {
+  text: ["--text-default", "--text-muted", "--text-subtle", "--text-inverse", "--accent-text", "--accent-on", "--trend-up-text", "--trend-down-text", "--status-positive", "--status-negative", "--status-warning", ...SERIES_IDS.map((i) => `--series-${i}-text`)],
+  bg: ["--surface-canvas", "--surface-raised", "--surface-sunken", "--surface-inverse", "--accent-default", "--accent-soft"],
+  line: ["--line-default", "--line-strong", "--accent-default", "--surface-inverse"],
+};
+
+export const DEFAULT_PROFILE: Profile = {
+  vars: { light: TOKENS.light.vars, dark: TOKENS.dark.vars },
+  themes: ["light", "dark"],
+  roleVars: DEFAULT_ROLE_VARS,
+  scalePx: SCALE_PX,
+  typeToken: TYPE_TOKEN,
+  minTextPx: MIN_TEXT_PX,
+  touchMinPx: TOUCH_MIN_PX,
+  spaceStep: 4,
+  spaceAllow: [],
+  custom: false,
+};
+
+export const P: Profile = { ...DEFAULT_PROFILE };
+export function useProfile(p: Profile) {
+  Object.assign(P, p);
+}
+
 /** 가장 가까운 단계. 같은 거리면 큰 쪽 */
 export function nearestStep(px: number, steps: number[]): number {
   let best = steps[0];
@@ -31,10 +79,12 @@ export function nearestStep(px: number, steps: number[]): number {
   return best;
 }
 
+/** 간격 단위(기본 4px)에서 가장 가까운 값. 같은 거리면 큰 쪽 */
 export const round4 = (px: number) => {
-  const lo = Math.floor(px / 4) * 4;
-  const hi = lo + 4;
-  return px - lo < hi - px ? lo : hi; // 같은 거리면 큰 쪽
+  const u = P.spaceStep;
+  const lo = Math.floor(px / u) * u;
+  const hi = lo + u;
+  return px - lo < hi - px ? lo : hi;
 };
 
 // ---------- 색 ----------
@@ -53,7 +103,7 @@ export function normHex(v: string): string | null {
 
 /** var(--x) 를 따라가 hex 로. 못 풀면 null */
 export function resolveVar(name: string, theme: Theme): string | null {
-  const vars = TOKENS[theme].vars;
+  const vars = P.vars[theme] ?? {};
   let cur = vars[name];
   for (let i = 0; i < 8 && cur !== undefined; i++) {
     const m = cur.match(/^var\((--[a-z0-9-]+)\)$/);
@@ -66,6 +116,7 @@ export function resolveVar(name: string, theme: Theme): string | null {
 /** 색 표현 하나를 해당 테마의 hex 로. hex 리터럴, var(--토큰), 토큰 이름이 대상 */
 export function colorToHex(expr: string, theme: Theme): string | null {
   const t = expr.trim();
+  if (/^#([0-9a-f]{4}|[0-9a-f]{8})$/i.test(t)) return null; // 알파가 있으면 뒤에 깔린 색을 몰라 대비를 잴 수 없어요
   const hex = normHex(t);
   if (hex) return hex;
   const v = t.match(/^var\((--[a-z0-9-]+)(?:\s*,.*)?\)$/);
@@ -102,13 +153,7 @@ export const TW_COLOR_VAR: Record<string, string> = {
 };
 
 export type Role = "text" | "bg" | "line" | "any";
-const SERIES = [1, 2, 3, 4, 5, 6];
-const ROLE_VARS: Record<Exclude<Role, "any">, string[]> = {
-  text: ["--text-default", "--text-muted", "--text-subtle", "--text-inverse", "--accent-text", "--accent-on", "--trend-up-text", "--trend-down-text", "--status-positive", "--status-negative", "--status-warning", ...SERIES.map((i) => `--series-${i}-text`)],
-  bg: ["--surface-canvas", "--surface-raised", "--surface-sunken", "--surface-inverse", "--accent-default", "--accent-soft"],
-  line: ["--line-default", "--line-strong", "--accent-default", "--surface-inverse"],
-};
-const roleVars = (role: Role) => (role === "any" ? [...new Set([...ROLE_VARS.text, ...ROLE_VARS.bg, ...ROLE_VARS.line])] : ROLE_VARS[role]);
+const roleVars = (role: Role): string[] => (role === "any" ? [...new Set([...P.roleVars.text, ...P.roleVars.bg, ...P.roleVars.line])] : P.roleVars[role]);
 
 const lab = (hex: string) => {
   const o: Oklch = hexToOklch(hex);
@@ -122,12 +167,13 @@ export function colorDistance(a: string, b: string): number {
 }
 
 /** 쓰임에 맞는 토큰 중 가장 가까운 것 (밝은 테마 값 기준) */
-export function nearestToken(hex: string, role: Role): { name: string; value: string; distance: number } | null {
+export function nearestToken(hex: string, role: Role, accept?: (name: string) => boolean): { name: string; value: string; distance: number } | null {
   const norm = normHex(hex);
   if (!norm) return null;
   let best: { name: string; value: string; distance: number } | null = null;
   for (const name of roleVars(role)) {
-    const value = resolveVar(name, "light");
+    if (accept && !accept(name)) continue;
+    const value = resolveVar(name, P.themes[0]);
     if (!value) continue;
     const distance = colorDistance(norm, value);
     if (!best || distance < best.distance) best = { name, value, distance };
@@ -136,7 +182,7 @@ export function nearestToken(hex: string, role: Role): { name: string; value: st
 }
 
 /** 두 색의 대비를 밝은·어두운 테마 양쪽에서 잰다. 최악의 값을 돌려준다. */
-export function worstContrast(fg: string, bg: string, themes: Theme[] = ["light", "dark"]): { ratio: number; theme: Theme; fg: string; bg: string } | null {
+export function worstContrast(fg: string, bg: string, themes: Theme[] = P.themes): { ratio: number; theme: Theme; fg: string; bg: string } | null {
   let worst: { ratio: number; theme: Theme; fg: string; bg: string } | null = null;
   for (const th of themes) {
     const f = colorToHex(fg, th);

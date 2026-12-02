@@ -4,7 +4,7 @@ import { Segment } from "@/ui";
 import { cn } from "@/ui/kit/lib/utils";
 import { HARNESS } from "./data.generated";
 
-const SHORT: Record<string, string> = {
+export const SHORT: Record<string, string> = {
   "color/token-only": "색",
   "type/scale": "글자",
   "touch/min-44": "터치",
@@ -13,6 +13,7 @@ const SHORT: Record<string, string> = {
   "number/tabular": "숫자",
   "copy/button-noun": "버튼말",
   "copy/haeyo": "해요체",
+  "copy/hapsyo": "합쇼체",
   "copy/no-emdash": "줄표",
   "a11y/label": "이름",
 };

@@ -1,7 +1,7 @@
 // 문자열 한 조각에서 규칙 위반을 찾는 순수 함수 모음. TSX, CSS 검사기가 함께 쓴다.
 // 반환하는 start, end 는 넘긴 문자열 안의 위치예요. 호출한 쪽이 원본 위치를 더해요.
-import { BUTTON_NOUN, HAEYO_HINT } from "../../rules/rules.ts";
-import { MIN_TEXT_PX, SCALE_PX, TYPE_TOKEN, isHex, nearestStep, nearestToken, normHex, round4, type Role, v } from "./palette.ts";
+import { BUTTON_NOUN, HAEYO_HINT, HAPSYO_HINT } from "../../rules/rules.ts";
+import { P, isHex, nearestStep, nearestToken, normHex, round4, type Role, v } from "./palette.ts";
 
 export interface Finding {
   ruleId: string;
@@ -52,7 +52,9 @@ export function colorLiterals(s: string): ColorHit[] {
     if (inSkip(m.index!)) continue;
     const end = closeParen(s, m.index! + m[0].length - 1);
     if (end < 0) continue;
-    hits.push({ start: m.index!, end, text: s.slice(m.index!, end), kind: "fn" });
+    const text = s.slice(m.index!, end);
+    if (/var\(/.test(text)) continue; // rgb(var(--ink-rgb) / .2) 는 토큰을 거친 색이에요
+    hits.push({ start: m.index!, end, text, kind: "fn" });
   }
   return hits.sort((a, b) => a.start - b.start);
 }
@@ -68,9 +70,39 @@ export interface ColorOpts {
   wrap?: (token: string) => string;
 }
 
+/** 알파가 있는 색(#rrggbbaa, rgba())를 (r, g, b, 알파)로 읽는다. 못 읽으면 null */
+function parseAlphaColor(text: string): { hex: string; alpha: number } | null {
+  const h = text.match(/^#([0-9a-f]{4}|[0-9a-f]{8})$/i);
+  if (h) {
+    const x = h[1].length === 4 ? h[1].split("").map((c) => c + c).join("") : h[1];
+    return { hex: `#${x.slice(0, 6).toLowerCase()}`, alpha: parseInt(x.slice(6), 16) / 255 };
+  }
+  const f = text.match(/^rgba?\(\s*(\d{1,3})[\s,]+(\d{1,3})[\s,]+(\d{1,3})(?:\s*[,/]\s*([\d.]+)(%?))?\s*\)$/i);
+  if (!f) return null;
+  const [r, g, b] = [f[1], f[2], f[3]].map(Number);
+  if (r > 255 || g > 255 || b > 255) return null;
+  const a = f[4] === undefined ? 1 : f[5] ? parseFloat(f[4]) / 100 : parseFloat(f[4]);
+  return { hex: `#${[r, g, b].map((n) => n.toString(16).padStart(2, "0")).join("")}`, alpha: a };
+}
+
+export const alphaText = (a: number) => String(Math.round(a * 1000) / 1000).replace(/^0\./, ".");
+
 export function colorFinding(hit: ColorHit, o: ColorOpts): Finding {
   const base = { ruleId: "color/token-only", start: hit.start, end: hit.end };
-  if (hit.kind === "fn" || normHex(hit.text) === null || hit.text.length === 9 || hit.text.length === 5) {
+  const alphaForm = hit.kind === "fn" || normHex(hit.text) === null || hit.text.length === 9 || hit.text.length === 5;
+  if (alphaForm) {
+    // 알파 색: 앱이 rgb 채널 토큰(--이름-rgb)을 갖고 있으면 그걸로 옮긴다
+    const al = P.channelSuffix ? parseAlphaColor(hit.text) : null;
+    if (al) {
+      const near = nearestToken(al.hex, o.role, al.alpha >= 1 ? undefined : (n) => P.vars[P.themes[0]]?.[`${n}${P.channelSuffix}`] !== undefined);
+      if (near && near.distance <= o.maxDistance) {
+        const chan = `${near.name}${P.channelSuffix}`;
+        const tok = al.alpha >= 1 ? v(near.name) : `rgb(var(${chan}) / ${alphaText(al.alpha)})`;
+        if (al.alpha >= 1 || P.vars[P.themes[0]]?.[chan] !== undefined) {
+          return { ...base, message: `색 값 ${hit.text} 을 코드에 직접 썼어요`, how: `${tok} 로 바꿔요 (${near.value}, 거리 ${near.distance.toFixed(2)})`, replacement: o.wrap ? o.wrap(tok) : tok };
+        }
+      }
+    }
     return { ...base, message: `색 값 ${hit.text} 을 코드에 직접 썼어요`, how: "알파가 있는 색은 토큰으로 바로 옮길 수 없어요. 그림자, 스크림은 토큰(`--shadow-*`, `--scrim`)을 쓰고, 장식이면 `// ds-decor: 사유` 를 달아요." };
   }
   const near = nearestToken(hit.text, o.role);
@@ -79,7 +111,7 @@ export function colorFinding(hit: ColorHit, o: ColorOpts): Finding {
   const tok = v(near.name);
   const msg = `색 값 ${hit.text} 을 코드에 직접 썼어요`;
   if (!close) return { ...base, message: msg, how: `가장 가까운 토큰 ${tok}(${near.value})도 색이 많이 달라요. 토큰에 없는 색이면 토큰부터 만들고, 있으면 쓰임에 맞는 토큰을 골라요.` };
-  if (o.decorative) return { ...base, message: msg, how: `${tok}(${near.value}) 로 바꾸거나, 장식이면 \`// ds-decor: 사유\` 를 달아요.` };
+  if (o.decorative && !P.custom) return { ...base, message: msg, how: `${tok}(${near.value}) 로 바꾸거나, 장식이면 \`// ds-decor: 사유\` 를 달아요.` };
   return { ...base, message: msg, how: `${tok} 로 바꿔요 (${near.value}, 거리 ${near.distance.toFixed(2)})`, replacement: o.wrap ? o.wrap(tok) : tok };
 }
 
@@ -88,16 +120,16 @@ export function colorFinding(hit: ColorHit, o: ColorOpts): Finding {
 export function sizeMessage(px: number): { message: string; step: number } | null {
   if (px === 0) return null;
   const rounded = Math.round(px * 100) / 100;
-  if (SCALE_PX.includes(rounded)) return null;
-  const step = nearestStep(rounded, SCALE_PX);
-  const message = rounded < MIN_TEXT_PX ? `글자 크기 ${rounded}px 는 9px 미만이라 읽을 수 없어요` : `글자 크기 ${rounded}px 는 타입 단계(${SCALE_PX.join(", ")})에 없어요`;
+  if (P.scalePx.includes(rounded)) return null;
+  const step = nearestStep(rounded, P.scalePx);
+  const message = rounded < P.minTextPx ? `글자 크기 ${rounded}px 는 ${P.minTextPx}px 미만이라 읽을 수 없어요` : `글자 크기 ${rounded}px 는 타입 단계(${P.scalePx.join(", ")})에 없어요`;
   return { message, step };
 }
 
 export function sizeFinding(px: number, start: number, end: number, form: "css" | "tw" | "plain" | "number"): Finding | null {
   const r = sizeMessage(px);
   if (!r) return null;
-  const tok = TYPE_TOKEN[r.step];
+  const tok = P.typeToken[r.step];
   let replacement: string;
   if (form === "css") replacement = tok ?? `${r.step}px`;
   else if (form === "tw") replacement = `text-[${r.step}px]`;
@@ -115,9 +147,9 @@ export const SPACE_PROP = /^(padding|margin)(-(top|right|bottom|left|inline|bloc
 
 export function spaceMessage(px: number): { message: string; step: number } | null {
   const abs = Math.abs(px);
-  if (abs % 4 === 0) return null;
+  if (abs % P.spaceStep === 0 || P.spaceAllow.includes(abs)) return null;
   const step = round4(abs);
-  return { message: `간격 ${px}px 는 4의 배수가 아니에요`, step };
+  return { message: `간격 ${px}px 는 ${P.spaceStep}의 배수가 아니에요`, step };
 }
 
 function twSpace(neg: string, prefix: string, px: number): string {
@@ -258,6 +290,21 @@ export function haeyoFindings(text: string): Finding[] {
     const hint = HAEYO_HINT.find(([re]) => re.test(piece))?.[1] ?? "~해요, ~예요 로 끝내요";
     const lead = m[0].length - m[0].trimStart().length;
     out.push({ ruleId: "copy/haeyo", start: m.index! + lead, end: m.index! + m[0].trimEnd().length, message: `설명 문장 「${piece.trim().slice(-14)}」이 해요체가 아니에요`, how: hint });
+  }
+  return out;
+}
+
+/** 설명 문장이 합쇼체가 아닌지 (해요체로 끝나는 문장을 찾는다) */
+export function hapsyoFindings(text: string): Finding[] {
+  if (!HANGUL.test(text)) return [];
+  const out: Finding[] = [];
+  for (const m of text.matchAll(/[^.!?\n]+[.!?]?/g)) {
+    const piece = m[0].trimEnd();
+    if (piece.length < 4) continue;
+    if (!/(어요|아요|해요|에요|예요|세요|네요|군요|래요|돼요|워요|려요|까요|지요|죠)[.!?]?$/.test(piece)) continue;
+    const hint = HAPSYO_HINT.find(([re]) => re.test(piece))?.[1] ?? "~합니다, ~입니다 로 끝내요";
+    const lead = m[0].length - m[0].trimStart().length;
+    out.push({ ruleId: "copy/hapsyo", start: m.index! + lead, end: m.index! + m[0].trimEnd().length, message: `설명 문장 「${piece.trim().slice(-14)}」이 합쇼체가 아니에요`, how: hint });
   }
   return out;
 }

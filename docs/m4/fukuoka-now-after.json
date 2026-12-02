@@ -1,0 +1,26 @@
+{
+  "app": "fukuoka-now",
+  "stage": "after",
+  "measuredAt": "2026-12-02T09:21:51.419Z",
+  "repo": {
+    "branch": "harness/ds-lint",
+    "commit": "fafa6c1"
+  },
+  "config": "docs/m4/configs/fukuoka-now.json",
+  "scannedFiles": 74,
+  "total": 0,
+  "errors": 0,
+  "warnings": 0,
+  "autoFixable": 0,
+  "suppressed": 79,
+  "byRule": {},
+  "byRuleFixable": {},
+  "suppressedByRule": {
+    "color/token-only": 71,
+    "copy/haeyo": 1,
+    "contrast/aa": 7
+  },
+  "byFile": {},
+  "byRuleFile": {},
+  "violations": []
+}

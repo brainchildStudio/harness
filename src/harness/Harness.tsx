@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { AiFlow } from "./AiFlow";
+import { AppResults } from "./AppResults";
 import { BeforeAfter } from "./BeforeAfter";
 import { LiveContrast } from "./LiveContrast";
 import { Scoreboard } from "./Scoreboard";
@@ -8,6 +9,7 @@ export const HARNESS_SECTIONS = [
   { slug: "compare", label: "전후 비교" },
   { slug: "contrast", label: "실시간 대비" },
   { slug: "board", label: "점수판" },
+  { slug: "apps", label: "실제 앱 적용" },
   { slug: "flow", label: "AI 로 화면 만들기" },
 ] as const;
 export type HarnessSection = (typeof HARNESS_SECTIONS)[number]["slug"];
@@ -39,6 +41,11 @@ export function Harness({ section }: { section: string }) {
       {show("board") ? (
         <Board title="점수판" note="위젯 코드 전체를 규칙 열 개로 검사한 결과예요. M0 때 처음 잰 값에서 지금까지, 고친 기록을 함께 남겼어요.">
           <Scoreboard />
+        </Board>
+      ) : null}
+      {show("apps") ? (
+        <Board title="실제 앱 적용" note="이미 출시한 두 앱에 같은 검사기를 앱 설정만 바꿔 돌렸어요. 막대는 처음 위반 수이고, 색으로 자동 수정, 직접 고침, 예외를 나눴어요. 예외는 이유를 주석으로 적고 따로 세요.">
+          <AppResults />
         </Board>
       ) : null}
       {show("flow") ? (

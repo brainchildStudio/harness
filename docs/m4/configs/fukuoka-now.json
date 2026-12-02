@@ -1,0 +1,50 @@
+{
+  "include": [
+    "src"
+  ],
+  "ignore": [
+    "**/node_modules/**",
+    "src/design/**",
+    "src/ui/**",
+    "**/*.test.ts",
+    "**/*.test.tsx"
+  ],
+  "tokensCss": [
+    "src/index.css"
+  ],
+  "tokenTheme": "light",
+  "channelSuffix": "-rgb",
+  "typeScale": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    20,
+    22,
+    24,
+    28,
+    30,
+    32,
+    34,
+    36,
+    40,
+    44,
+    46,
+    48,
+    52,
+    96
+  ],
+  "minTextPx": 9,
+  "spaceStep": 2,
+  "spaceAllow": [
+    1
+  ],
+  "maxColorDistance": 0.015,
+  "copyTone": "haeyo"
+}

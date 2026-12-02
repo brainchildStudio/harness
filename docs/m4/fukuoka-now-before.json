@@ -1,0 +1,3433 @@
+{
+  "app": "fukuoka-now",
+  "stage": "before",
+  "measuredAt": "2026-12-02T09:06:38.854Z",
+  "repo": {
+    "branch": "HEAD",
+    "commit": "f1b9eb0"
+  },
+  "config": "docs/m4/configs/fukuoka-now.json",
+  "scannedFiles": 74,
+  "total": 412,
+  "errors": 331,
+  "warnings": 81,
+  "autoFixable": 179,
+  "suppressed": 0,
+  "byRule": {
+    "color/token-only": 266,
+    "type/scale": 40,
+    "space/scale": 39,
+    "number/tabular": 38,
+    "contrast/aa": 19,
+    "copy/haeyo": 4,
+    "a11y/label": 3,
+    "touch/min-44": 3
+  },
+  "byRuleFixable": {
+    "color/token-only": {
+      "total": 266,
+      "auto": 62
+    },
+    "number/tabular": {
+      "total": 38,
+      "auto": 38
+    },
+    "a11y/label": {
+      "total": 3,
+      "auto": 0
+    },
+    "copy/haeyo": {
+      "total": 4,
+      "auto": 0
+    },
+    "contrast/aa": {
+      "total": 19,
+      "auto": 0
+    },
+    "space/scale": {
+      "total": 39,
+      "auto": 39
+    },
+    "type/scale": {
+      "total": 40,
+      "auto": 40
+    },
+    "touch/min-44": {
+      "total": 3,
+      "auto": 0
+    }
+  },
+  "suppressedByRule": {},
+  "byFile": {
+    "src/index.css": 348,
+    "src/app/AreaCards.tsx": 9,
+    "src/app/LogTab.tsx": 9,
+    "src/lib/mines.ts": 8,
+    "src/app/Home.tsx": 7,
+    "src/app/settings.css": 5,
+    "src/app/Tax.tsx": 4,
+    "src/app/Departure.tsx": 3,
+    "src/app/Food.tsx": 2,
+    "src/app/Kana.tsx": 2,
+    "src/app/Mines.tsx": 2,
+    "src/app/Settings.tsx": 2,
+    "src/app/YataiTab.tsx": 2,
+    "src/app/Play.tsx": 1,
+    "src/app/Prep.tsx": 1,
+    "src/app/Shop.tsx": 1,
+    "src/app/Stay.tsx": 1,
+    "src/app/Sudoku.tsx": 1,
+    "src/app/Words.tsx": 1,
+    "src/app/YataiDetail.tsx": 1,
+    "src/domain/phrases.ts": 1,
+    "src/domain/yatai.ts": 1
+  },
+  "byRuleFile": {
+    "color/token-only": {
+      "src/index.css": 250,
+      "src/lib/mines.ts": 8,
+      "src/app/AreaCards.tsx": 5,
+      "src/app/settings.css": 2,
+      "src/app/LogTab.tsx": 1
+    },
+    "number/tabular": {
+      "src/app/Home.tsx": 7,
+      "src/app/LogTab.tsx": 7,
+      "src/app/AreaCards.tsx": 4,
+      "src/app/Tax.tsx": 4,
+      "src/app/Departure.tsx": 3,
+      "src/app/Food.tsx": 2,
+      "src/app/Kana.tsx": 2,
+      "src/app/Mines.tsx": 2,
+      "src/app/Play.tsx": 1,
+      "src/app/Prep.tsx": 1,
+      "src/app/Shop.tsx": 1,
+      "src/app/Sudoku.tsx": 1,
+      "src/app/Words.tsx": 1,
+      "src/app/YataiDetail.tsx": 1,
+      "src/app/YataiTab.tsx": 1
+    },
+    "a11y/label": {
+      "src/app/LogTab.tsx": 1,
+      "src/app/Stay.tsx": 1,
+      "src/app/YataiTab.tsx": 1
+    },
+    "copy/haeyo": {
+      "src/app/Settings.tsx": 2,
+      "src/domain/phrases.ts": 1,
+      "src/domain/yatai.ts": 1
+    },
+    "contrast/aa": {
+      "src/index.css": 17,
+      "src/app/settings.css": 2
+    },
+    "space/scale": {
+      "src/index.css": 38,
+      "src/app/settings.css": 1
+    },
+    "type/scale": {
+      "src/index.css": 40
+    },
+    "touch/min-44": {
+      "src/index.css": 3
+    }
+  },
+  "violations": [
+    {
+      "file": "src/app/AreaCards.tsx",
+      "line": 21,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#ff6f98"
+    },
+    {
+      "file": "src/app/AreaCards.tsx",
+      "line": 22,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#3fd1a0"
+    },
+    {
+      "file": "src/app/AreaCards.tsx",
+      "line": 23,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#ffc23d"
+    },
+    {
+      "file": "src/app/AreaCards.tsx",
+      "line": 24,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#ff7a45"
+    },
+    {
+      "file": "src/app/AreaCards.tsx",
+      "line": 25,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#9fb6ff"
+    },
+    {
+      "file": "src/app/AreaCards.tsx",
+      "line": 602,
+      "rule": "number/tabular",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": ""
+    },
+    {
+      "file": "src/app/AreaCards.tsx",
+      "line": 603,
+      "rule": "number/tabular",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": ""
+    },
+    {
+      "file": "src/app/AreaCards.tsx",
+      "line": 621,
+      "rule": "number/tabular",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": ""
+    },
+    {
+      "file": "src/app/AreaCards.tsx",
+      "line": 663,
+      "rule": "number/tabular",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": ""
+    },
+    {
+      "file": "src/app/Departure.tsx",
+      "line": 338,
+      "rule": "number/tabular",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": ""
+    },
+    {
+      "file": "src/app/Departure.tsx",
+      "line": 462,
+      "rule": "number/tabular",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": ""
+    },
+    {
+      "file": "src/app/Departure.tsx",
+      "line": 464,
+      "rule": "number/tabular",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": ""
+    },
+    {
+      "file": "src/app/Food.tsx",
+      "line": 103,
+      "rule": "number/tabular",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": ""
+    },
+    {
+      "file": "src/app/Food.tsx",
+      "line": 164,
+      "rule": "number/tabular",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": ""
+    },
+    {
+      "file": "src/app/Home.tsx",
+      "line": 98,
+      "rule": "number/tabular",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": ""
+    },
+    {
+      "file": "src/app/Home.tsx",
+      "line": 101,
+      "rule": "number/tabular",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": ""
+    },
+    {
+      "file": "src/app/Home.tsx",
+      "line": 102,
+      "rule": "number/tabular",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": ""
+    },
+    {
+      "file": "src/app/Home.tsx",
+      "line": 129,
+      "rule": "number/tabular",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": ""
+    },
+    {
+      "file": "src/app/Home.tsx",
+      "line": 289,
+      "rule": "number/tabular",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": ""
+    },
+    {
+      "file": "src/app/Home.tsx",
+      "line": 314,
+      "rule": "number/tabular",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": ""
+    },
+    {
+      "file": "src/app/Home.tsx",
+      "line": 343,
+      "rule": "number/tabular",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": ""
+    },
+    {
+      "file": "src/app/Kana.tsx",
+      "line": 246,
+      "rule": "number/tabular",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": ""
+    },
+    {
+      "file": "src/app/Kana.tsx",
+      "line": 266,
+      "rule": "number/tabular",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": ""
+    },
+    {
+      "file": "src/app/LogTab.tsx",
+      "line": 211,
+      "rule": "number/tabular",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": ""
+    },
+    {
+      "file": "src/app/LogTab.tsx",
+      "line": 226,
+      "rule": "number/tabular",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": ""
+    },
+    {
+      "file": "src/app/LogTab.tsx",
+      "line": 352,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#e8456b"
+    },
+    {
+      "file": "src/app/LogTab.tsx",
+      "line": 456,
+      "rule": "number/tabular",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": ""
+    },
+    {
+      "file": "src/app/LogTab.tsx",
+      "line": 460,
+      "rule": "number/tabular",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": ""
+    },
+    {
+      "file": "src/app/LogTab.tsx",
+      "line": 469,
+      "rule": "number/tabular",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": ""
+    },
+    {
+      "file": "src/app/LogTab.tsx",
+      "line": 688,
+      "rule": "a11y/label",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "<input ref={fileRef} type=\"file\" accept=\"image/*\" multiple h"
+    },
+    {
+      "file": "src/app/LogTab.tsx",
+      "line": 837,
+      "rule": "number/tabular",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": ""
+    },
+    {
+      "file": "src/app/LogTab.tsx",
+      "line": 837,
+      "rule": "number/tabular",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": ""
+    },
+    {
+      "file": "src/app/Mines.tsx",
+      "line": 204,
+      "rule": "number/tabular",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": ""
+    },
+    {
+      "file": "src/app/Mines.tsx",
+      "line": 238,
+      "rule": "number/tabular",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": ""
+    },
+    {
+      "file": "src/app/Play.tsx",
+      "line": 310,
+      "rule": "number/tabular",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": ""
+    },
+    {
+      "file": "src/app/Prep.tsx",
+      "line": 26,
+      "rule": "number/tabular",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": ""
+    },
+    {
+      "file": "src/app/Settings.tsx",
+      "line": 291,
+      "rule": "copy/haeyo",
+      "severity": "warn",
+      "fixable": false,
+      "snippet": "지운 데이터는 되돌릴 수 없습니다."
+    },
+    {
+      "file": "src/app/Settings.tsx",
+      "line": 291,
+      "rule": "copy/haeyo",
+      "severity": "warn",
+      "fixable": false,
+      "snippet": "기록을 남겨 두려면 먼저 기록 탭에서 「내보내기」를 해 두어야 합니다."
+    },
+    {
+      "file": "src/app/Shop.tsx",
+      "line": 76,
+      "rule": "number/tabular",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": ""
+    },
+    {
+      "file": "src/app/Stay.tsx",
+      "line": 122,
+      "rule": "a11y/label",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "<input className=\"mt\" value={where} onChange={(e) => setWher"
+    },
+    {
+      "file": "src/app/Sudoku.tsx",
+      "line": 211,
+      "rule": "number/tabular",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": ""
+    },
+    {
+      "file": "src/app/Tax.tsx",
+      "line": 37,
+      "rule": "number/tabular",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": ""
+    },
+    {
+      "file": "src/app/Tax.tsx",
+      "line": 38,
+      "rule": "number/tabular",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": ""
+    },
+    {
+      "file": "src/app/Tax.tsx",
+      "line": 48,
+      "rule": "number/tabular",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": ""
+    },
+    {
+      "file": "src/app/Tax.tsx",
+      "line": 87,
+      "rule": "number/tabular",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": ""
+    },
+    {
+      "file": "src/app/Words.tsx",
+      "line": 108,
+      "rule": "number/tabular",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": ""
+    },
+    {
+      "file": "src/app/YataiDetail.tsx",
+      "line": 95,
+      "rule": "number/tabular",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": ""
+    },
+    {
+      "file": "src/app/YataiTab.tsx",
+      "line": 219,
+      "rule": "number/tabular",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": ""
+    },
+    {
+      "file": "src/app/YataiTab.tsx",
+      "line": 289,
+      "rule": "a11y/label",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "<input type=\"range\" min={0} max={5000} step={500} value={f.b"
+    },
+    {
+      "file": "src/app/settings.css",
+      "line": 21,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff"
+    },
+    {
+      "file": "src/app/settings.css",
+      "line": 21,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(16 19 26 / 0.2)"
+    },
+    {
+      "file": "src/app/settings.css",
+      "line": 27,
+      "rule": "contrast/aa",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "var(--ink-2)"
+    },
+    {
+      "file": "src/app/settings.css",
+      "line": 28,
+      "rule": "contrast/aa",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "var(--open)"
+    },
+    {
+      "file": "src/app/settings.css",
+      "line": 32,
+      "rule": "space/scale",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": "7px"
+    },
+    {
+      "file": "src/domain/phrases.ts",
+      "line": 12,
+      "rule": "copy/haeyo",
+      "severity": "warn",
+      "fixable": false,
+      "snippet": "감사합니다"
+    },
+    {
+      "file": "src/domain/yatai.ts",
+      "line": 31,
+      "rule": "copy/haeyo",
+      "severity": "warn",
+      "fixable": false,
+      "snippet": "하카타의 밤은 야타이 불빛에서 시작된다."
+    },
+    {
+      "file": "src/index.css",
+      "line": 100,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(16 19 26 / 0.05)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 123,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgba(232, 69, 107, 0.14)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 124,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgba(232, 69, 107, 0.05)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 130,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#dedfe2"
+    },
+    {
+      "file": "src/index.css",
+      "line": 130,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgba(255, 255, 255, 0.72)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 146,
+      "rule": "space/scale",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": "5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 148,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgba(16, 19, 26, 0.2)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 148,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgba(16, 19, 26, 0.08)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 151,
+      "rule": "space/scale",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": "7px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 151,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#8a8f99"
+    },
+    {
+      "file": "src/index.css",
+      "line": 169,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 182,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 187,
+      "rule": "space/scale",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": "5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 187,
+      "rule": "space/scale",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": "9px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 188,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 195,
+      "rule": "space/scale",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": "3px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 201,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#777b84"
+    },
+    {
+      "file": "src/index.css",
+      "line": 211,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#777b84"
+    },
+    {
+      "file": "src/index.css",
+      "line": 213,
+      "rule": "type/scale",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "19px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 227,
+      "rule": "space/scale",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": "3px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 237,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#5b3a26"
+    },
+    {
+      "file": "src/index.css",
+      "line": 238,
+      "rule": "space/scale",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": "3px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 242,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 242,
+      "rule": "contrast/aa",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#fff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 243,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgba(0, 0, 0, 0.08)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 245,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#fff3c4"
+    },
+    {
+      "file": "src/index.css",
+      "line": 245,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#ffb547"
+    },
+    {
+      "file": "src/index.css",
+      "line": 245,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgba(255, 181, 71, 0.7)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 259,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#777b84"
+    },
+    {
+      "file": "src/index.css",
+      "line": 264,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgba(16, 19, 26, 0.12)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 266,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 267,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgba(255, 255, 255, 0.18)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 270,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgba(16, 19, 26, 0.62)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 271,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgba(255, 255, 255, 0.65)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 278,
+      "rule": "space/scale",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": "11px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 279,
+      "rule": "contrast/aa",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "var(--open)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 280,
+      "rule": "contrast/aa",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "var(--ink-3)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 294,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 307,
+      "rule": "type/scale",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "12.5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 311,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#e9e9e6"
+    },
+    {
+      "file": "src/index.css",
+      "line": 315,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgba(255, 255, 255, 0.94)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 318,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 322,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 332,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#3f6fd8"
+    },
+    {
+      "file": "src/index.css",
+      "line": 335,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 335,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgba(16, 19, 26, 0.28)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 337,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgba(255, 255, 255, 0.94)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 337,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgba(0, 0, 0, 0.15)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 341,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 347,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 347,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgba(16, 19, 26, 0.2)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 348,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 348,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 348,
+      "rule": "type/scale",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "11.5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 348,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgba(16, 19, 26, 0.25)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 353,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgba(255, 255, 255, 0.82)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 353,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgba(16, 19, 26, 0.1)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 353,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgba(16, 19, 26, 0.12)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 358,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgba(16, 19, 26, 0.06)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 358,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgba(16, 19, 26, 0.3)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 369,
+      "rule": "type/scale",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "11.5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 373,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#3f6fd8"
+    },
+    {
+      "file": "src/index.css",
+      "line": 390,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 390,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgba(16, 19, 26, 0.3)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 395,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#3b82f6"
+    },
+    {
+      "file": "src/index.css",
+      "line": 395,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 395,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgba(59, 130, 246, 0.22)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 398,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgba(16, 19, 26, 0.4)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 404,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#777b84"
+    },
+    {
+      "file": "src/index.css",
+      "line": 410,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 415,
+      "rule": "space/scale",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": "3px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 416,
+      "rule": "type/scale",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "19px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 418,
+      "rule": "type/scale",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "13.5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 430,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgba(16, 19, 26, 0.08)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 444,
+      "rule": "type/scale",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "14.5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 454,
+      "rule": "space/scale",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": "3px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 454,
+      "rule": "contrast/aa",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "var(--maybe)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 455,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 458,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgba(255, 255, 255, 0.65)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 458,
+      "rule": "type/scale",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "13.5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 463,
+      "rule": "type/scale",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "12.5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 463,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgba(255, 255, 255, 0.6)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 464,
+      "rule": "space/scale",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": "9px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 464,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgba(255, 255, 255, 0.08)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 469,
+      "rule": "type/scale",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "13.5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 473,
+      "rule": "type/scale",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "12.5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 485,
+      "rule": "space/scale",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": "3px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 487,
+      "rule": "type/scale",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "13.5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 492,
+      "rule": "type/scale",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "12.5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 503,
+      "rule": "type/scale",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "12.5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 513,
+      "rule": "space/scale",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": "9px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 513,
+      "rule": "contrast/aa",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "var(--ink-3)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 527,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#f59e0b"
+    },
+    {
+      "file": "src/index.css",
+      "line": 528,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#8a94a6"
+    },
+    {
+      "file": "src/index.css",
+      "line": 529,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#3b82f6"
+    },
+    {
+      "file": "src/index.css",
+      "line": 530,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#60a5fa"
+    },
+    {
+      "file": "src/index.css",
+      "line": 534,
+      "rule": "type/scale",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "12.5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 540,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#e7f6ec"
+    },
+    {
+      "file": "src/index.css",
+      "line": 540,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#1e7a45"
+    },
+    {
+      "file": "src/index.css",
+      "line": 541,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff4d6"
+    },
+    {
+      "file": "src/index.css",
+      "line": 541,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#8a6100"
+    },
+    {
+      "file": "src/index.css",
+      "line": 542,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#ffe7dc"
+    },
+    {
+      "file": "src/index.css",
+      "line": 542,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#b4441c"
+    },
+    {
+      "file": "src/index.css",
+      "line": 543,
+      "rule": "space/scale",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": "3px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 545,
+      "rule": "type/scale",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "12.5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 546,
+      "rule": "type/scale",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "11.5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 547,
+      "rule": "space/scale",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": "7px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 547,
+      "rule": "type/scale",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "10.5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 556,
+      "rule": "type/scale",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "14.5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 579,
+      "rule": "type/scale",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "11.5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 581,
+      "rule": "type/scale",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "13.5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 581,
+      "rule": "space/scale",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": "3px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 583,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#d23a3a"
+    },
+    {
+      "file": "src/index.css",
+      "line": 592,
+      "rule": "type/scale",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "12.5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 606,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#d23a3a"
+    },
+    {
+      "file": "src/index.css",
+      "line": 607,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#3a6fd2"
+    },
+    {
+      "file": "src/index.css",
+      "line": 609,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#ffe3ec"
+    },
+    {
+      "file": "src/index.css",
+      "line": 610,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#ffe3ec"
+    },
+    {
+      "file": "src/index.css",
+      "line": 611,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#ffe3ec"
+    },
+    {
+      "file": "src/index.css",
+      "line": 638,
+      "rule": "space/scale",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": "7px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 662,
+      "rule": "contrast/aa",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "var(--crowd-busy-ink)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 663,
+      "rule": "contrast/aa",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "var(--crowd-mid-ink)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 664,
+      "rule": "contrast/aa",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "var(--crowd-calm-ink)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 670,
+      "rule": "space/scale",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": "7px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 672,
+      "rule": "contrast/aa",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "var(--ink-3)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 673,
+      "rule": "type/scale",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "14.5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 676,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 684,
+      "rule": "space/scale",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": "5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 695,
+      "rule": "space/scale",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": "5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 695,
+      "rule": "type/scale",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "11.5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 719,
+      "rule": "touch/min-44",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "34px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 722,
+      "rule": "space/scale",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": "3px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 724,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 737,
+      "rule": "space/scale",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": "9px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 743,
+      "rule": "type/scale",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "11.5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 766,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(16 19 26 / 0.05)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 773,
+      "rule": "space/scale",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": "3px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 775,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(16 19 26 / 0.1)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 775,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(16 19 26 / 0.04)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 779,
+      "rule": "space/scale",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": "5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 779,
+      "rule": "touch/min-44",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "32px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 779,
+      "rule": "type/scale",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "13.5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 797,
+      "rule": "type/scale",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "19px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 810,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgba(16, 19, 26, 0.6)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 811,
+      "rule": "type/scale",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "12.5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 830,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgba(255, 255, 255, 0.94)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 831,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 831,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 831,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(0 0 0 / 0.25)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 836,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 837,
+      "rule": "contrast/aa",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "var(--ink-3)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 839,
+      "rule": "type/scale",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "12.5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 846,
+      "rule": "contrast/aa",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "var(--ink-3)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 848,
+      "rule": "space/scale",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": "5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 848,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(0 0 0 / 0.55)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 848,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 851,
+      "rule": "contrast/aa",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "var(--ink-3)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 857,
+      "rule": "space/scale",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": "3px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 876,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgba(255, 255, 255, 0.7)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 887,
+      "rule": "type/scale",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "12.5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 912,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#e4e2db"
+    },
+    {
+      "file": "src/index.css",
+      "line": 914,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#86dcbc"
+    },
+    {
+      "file": "src/index.css",
+      "line": 915,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#f2c14e"
+    },
+    {
+      "file": "src/index.css",
+      "line": 916,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#ff8a5c"
+    },
+    {
+      "file": "src/index.css",
+      "line": 917,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#9fb6ff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 918,
+      "rule": "space/scale",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": "5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 918,
+      "rule": "space/scale",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": "7px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 918,
+      "rule": "type/scale",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "12.5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 922,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#86dcbc"
+    },
+    {
+      "file": "src/index.css",
+      "line": 923,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#f2c14e"
+    },
+    {
+      "file": "src/index.css",
+      "line": 936,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#ff6f98"
+    },
+    {
+      "file": "src/index.css",
+      "line": 938,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 938,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(18 23 43 / 0.2)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 939,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#ffd3e1"
+    },
+    {
+      "file": "src/index.css",
+      "line": 939,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff6f9"
+    },
+    {
+      "file": "src/index.css",
+      "line": 939,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#ff9fbf"
+    },
+    {
+      "file": "src/index.css",
+      "line": 939,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#ffe7d6"
+    },
+    {
+      "file": "src/index.css",
+      "line": 939,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#f4c2ff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 939,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#ffffff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 939,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#ff8fb3"
+    },
+    {
+      "file": "src/index.css",
+      "line": 939,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#ffd3e1"
+    },
+    {
+      "file": "src/index.css",
+      "line": 940,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#c6f3e1"
+    },
+    {
+      "file": "src/index.css",
+      "line": 940,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#f4fffb"
+    },
+    {
+      "file": "src/index.css",
+      "line": 940,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#86dcbc"
+    },
+    {
+      "file": "src/index.css",
+      "line": 940,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#d6efff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 940,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#b2f0d6"
+    },
+    {
+      "file": "src/index.css",
+      "line": 940,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#ffffff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 940,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#6ccfab"
+    },
+    {
+      "file": "src/index.css",
+      "line": 940,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#c6f3e1"
+    },
+    {
+      "file": "src/index.css",
+      "line": 941,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#fff2c2"
+    },
+    {
+      "file": "src/index.css",
+      "line": 941,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#f2c14e"
+    },
+    {
+      "file": "src/index.css",
+      "line": 941,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#fffbe8"
+    },
+    {
+      "file": "src/index.css",
+      "line": 941,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#ffb3d9"
+    },
+    {
+      "file": "src/index.css",
+      "line": 941,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#b7e8ff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 941,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#fff3c4"
+    },
+    {
+      "file": "src/index.css",
+      "line": 941,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#e0a52a"
+    },
+    {
+      "file": "src/index.css",
+      "line": 941,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#ffe59a"
+    },
+    {
+      "file": "src/index.css",
+      "line": 941,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#fff2c2"
+    },
+    {
+      "file": "src/index.css",
+      "line": 942,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#ffd2bf"
+    },
+    {
+      "file": "src/index.css",
+      "line": 942,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff4ee"
+    },
+    {
+      "file": "src/index.css",
+      "line": 942,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#ff8a5c"
+    },
+    {
+      "file": "src/index.css",
+      "line": 942,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#ffe3c2"
+    },
+    {
+      "file": "src/index.css",
+      "line": 942,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#ff6a3d"
+    },
+    {
+      "file": "src/index.css",
+      "line": 942,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#ffffff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 942,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#ffb08a"
+    },
+    {
+      "file": "src/index.css",
+      "line": 942,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#ffd2bf"
+    },
+    {
+      "file": "src/index.css",
+      "line": 943,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#e3e9ff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 943,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#ffffff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 943,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#b4c4ff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 943,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#f1e6ff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 943,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#cfe8ff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 943,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#ffffff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 943,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#9fb0ee"
+    },
+    {
+      "file": "src/index.css",
+      "line": 943,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#e3e9ff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 945,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#12172b"
+    },
+    {
+      "file": "src/index.css",
+      "line": 948,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#232b52"
+    },
+    {
+      "file": "src/index.css",
+      "line": 948,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#12172b"
+    },
+    {
+      "file": "src/index.css",
+      "line": 948,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#0a0d1b"
+    },
+    {
+      "file": "src/index.css",
+      "line": 951,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(255 255 255 / 0.24)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 951,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#000"
+    },
+    {
+      "file": "src/index.css",
+      "line": 951,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#000"
+    },
+    {
+      "file": "src/index.css",
+      "line": 951,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#000"
+    },
+    {
+      "file": "src/index.css",
+      "line": 951,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#000"
+    },
+    {
+      "file": "src/index.css",
+      "line": 952,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(255 255 255 / 0.17)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 952,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(255 255 255 / 0.17)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 952,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(255 255 255 / 0.17)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 952,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(255 255 255 / 0.12)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 952,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(255 255 255 / 0.12)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 952,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(255 255 255 / 0.12)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 953,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#000"
+    },
+    {
+      "file": "src/index.css",
+      "line": 953,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#000"
+    },
+    {
+      "file": "src/index.css",
+      "line": 953,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#000"
+    },
+    {
+      "file": "src/index.css",
+      "line": 953,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#000"
+    },
+    {
+      "file": "src/index.css",
+      "line": 954,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(255 255 255 / 0.85)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 954,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(255 255 255 / 0.5)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 954,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 958,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(255 255 255 / 0.5)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 959,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 960,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#12172b"
+    },
+    {
+      "file": "src/index.css",
+      "line": 960,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(255 255 255 / 0.45)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 964,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(0 0 0 / 0.5)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 967,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 967,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(0 0 0 / 0.6)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 968,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(255 255 255 / 0.5)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 969,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 970,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(255 255 255 / 0.4)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 971,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(255 255 255 / 0.42)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 971,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(255 255 255 / 0.07)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 971,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(255 255 255 / 0.94)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 972,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 973,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(255 255 255 / 0.84)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 974,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(255 255 255 / 0.4)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 976,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(255 255 255 / 0.5)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 978,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(255 255 255 / 0.28)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 979,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 980,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#12172b"
+    },
+    {
+      "file": "src/index.css",
+      "line": 980,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(255 255 255 / 0.85)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 984,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 984,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 984,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(18 23 43 / 0.6)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1001,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(255 255 255 / 0.1)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1001,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(255 255 255 / 0.03)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1001,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#1d2342"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1001,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#10142a"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1001,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#191f3b"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1004,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#2c3566"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1004,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#12172b"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1005,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(255 255 255 / 0.82)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1006,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1007,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(255 255 255 / 0.66)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1010,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(255 255 255 / 0.76)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1011,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1011,
+      "rule": "contrast/aa",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#fff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1011,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(232 69 107 / 0.35)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1015,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(255 255 255 / 0.35)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1028,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(18 23 43 / 0.86)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1028,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1028,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(255 255 255 / 0.5)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1030,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(255 255 255 / 0.6)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1033,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(16 19 26 / 0.72)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1034,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1037,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1058,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(255 255 255 / 0.55)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1064,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(255 255 255 / 0.9)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1065,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(255 255 255 / 0.16)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1065,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#000"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1065,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#000"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1068,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1069,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#ffd36b"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1071,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#86dcbc"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1076,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(16 19 26 / 0.5)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1082,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#1f8a63"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1083,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#a86b00"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1084,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#c4501e"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1085,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#4a5fc1"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1088,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#ff6f98"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1089,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#1b2240"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1089,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#12172b"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1089,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#0e1224"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1090,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#3fd1a0"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1091,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#ffc23d"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1092,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#ff7a45"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1093,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#9fb6ff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1095,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#000"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1095,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#000"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1097,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(255 255 255 / 0.66)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1098,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1103,
+      "rule": "type/scale",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "13.5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1138,
+      "rule": "space/scale",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": "7px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1138,
+      "rule": "space/scale",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": "13px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1148,
+      "rule": "space/scale",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": "11px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1148,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1156,
+      "rule": "type/scale",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "12.5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1157,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgba(0, 0, 0, 0.04)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1161,
+      "rule": "space/scale",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": "9px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1166,
+      "rule": "type/scale",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "11.5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1173,
+      "rule": "space/scale",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": "5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1183,
+      "rule": "contrast/aa",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "var(--open)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1196,
+      "rule": "space/scale",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": "3px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1205,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgba(184, 38, 76, 0.18)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1210,
+      "rule": "type/scale",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "10.5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1217,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1217,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#5b3a26"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1217,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgba(255, 181, 71, 0.5)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1220,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#8a8f99"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1221,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1224,
+      "rule": "space/scale",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": "3px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1234,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgba(184, 38, 76, 0.22)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1234,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgba(255, 255, 255, 0.55)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1236,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#f3f1ea"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1241,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgba(240, 82, 45, 0.25)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1263,
+      "rule": "type/scale",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "12.5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1268,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(16 19 26 / 0.86)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1268,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#fff"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1296,
+      "rule": "touch/min-44",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "40px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1299,
+      "rule": "space/scale",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": "5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1300,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgb(16 19 26 / 0.12)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1302,
+      "rule": "contrast/aa",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "var(--ink-3)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1303,
+      "rule": "space/scale",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": "5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1325,
+      "rule": "space/scale",
+      "severity": "warn",
+      "fixable": true,
+      "snippet": "5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1351,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "#eeece5"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1405,
+      "rule": "contrast/aa",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "var(--accent)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1406,
+      "rule": "type/scale",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "11.5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1406,
+      "rule": "contrast/aa",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "var(--ink-3)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1413,
+      "rule": "type/scale",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "13.5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1416,
+      "rule": "type/scale",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "12.5px"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1419,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "rgba(16, 19, 26, 0.22)"
+    },
+    {
+      "file": "src/index.css",
+      "line": 1425,
+      "rule": "type/scale",
+      "severity": "error",
+      "fixable": true,
+      "snippet": "13.5px"
+    },
+    {
+      "file": "src/lib/mines.ts",
+      "line": 272,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#2f55d4"
+    },
+    {
+      "file": "src/lib/mines.ts",
+      "line": 272,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#1d7a46"
+    },
+    {
+      "file": "src/lib/mines.ts",
+      "line": 272,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#c62f22"
+    },
+    {
+      "file": "src/lib/mines.ts",
+      "line": 272,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#5a32c8"
+    },
+    {
+      "file": "src/lib/mines.ts",
+      "line": 272,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#9a4a0a"
+    },
+    {
+      "file": "src/lib/mines.ts",
+      "line": 272,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#0b6f7d"
+    },
+    {
+      "file": "src/lib/mines.ts",
+      "line": 272,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#10131a"
+    },
+    {
+      "file": "src/lib/mines.ts",
+      "line": 272,
+      "rule": "color/token-only",
+      "severity": "error",
+      "fixable": false,
+      "snippet": "#545966"
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 // TS, TSX 정적 검사. oxc 파서로 구문 트리를 만들어 JSX 속성, 스타일 객체, 문자열을 훑는다.
 import { parseSync } from "oxc-parser";
 import { RULE_BY_ID } from "../../rules/rules.ts";
-import { TW_COLOR_VAR, TOUCH_MIN_PX, worstContrast, suggestOnBg, normHex, type Role } from "./palette.ts";
-import { buttonNounFinding, classFindings, colorFinding, colorLiterals, haeyoFindings, sizeFinding, spaceFindingsInValue, spaceMessage, SPACE_PROP, hasHangul, type Finding } from "./detect.ts";
+import { P, TW_COLOR_VAR, worstContrast, suggestOnBg, normHex, type Role } from "./palette.ts";
+import { buttonNounFinding, classFindings, colorFinding, colorLiterals, haeyoFindings, hapsyoFindings, sizeFinding, spaceFindingsInValue, spaceMessage, SPACE_PROP, hasHangul, type Finding } from "./detect.ts";
 import { addComment, newSuppressions, type Suppressions } from "./suppress.ts";
 import type { LintConfig } from "./types.ts";
 
@@ -50,6 +50,8 @@ interface Ctx {
   tabular: boolean;
   /** <label> 안에 있는지 */
   inLabel?: boolean;
+  /** JSX style={{...}} 안인지. 거기가 아닌 객체(지도, 캔버스 라이브러리 옵션)의 색은 var() 를 읽는지 알 수 없어요 */
+  inStyle?: boolean;
 }
 
 export function scanTs(file: string, text: string, cfg: LintConfig): { hits: RawHit[]; sup: Suppressions } {
@@ -68,7 +70,7 @@ export function scanTs(file: string, text: string, cfg: LintConfig): { hits: Raw
     return lo + 1;
   };
 
-  const lang = file.endsWith(".tsx") ? "tsx" : "ts";
+  const lang = /\.(tsx|jsx)$/.test(file) ? "tsx" : /\.(js|mjs|cjs)$/.test(file) ? "js" : "ts";
   const res = parseSync(file, text, { lang });
   for (const c of res.comments) addComment(sup, c.value, lineOf(c.start), lineOf(c.end));
 
@@ -84,7 +86,7 @@ export function scanTs(file: string, text: string, cfg: LintConfig): { hits: Raw
 
   // ---- 문자열 한 조각 ----
   const onText = (value: string, base: number, safe: boolean, ctx: Ctx, kind: "string" | "jsx") => {
-    const fixable = (f: Finding): Finding => (safe ? f : { ...f, replacement: undefined });
+    const fixable = (f: Finding): Finding => (safe && !(f.ruleId === "color/token-only" && ctx.key && !ctx.inStyle && !ctx.attr) ? f : { ...f, replacement: undefined });
     // Tailwind 클래스 안의 대괄호 값, 이름 단계
     if (value.length > 3) for (const f of classFindings(value, ctx.cls, cfg.maxColorDistance)) push(fixable(f), base);
     // 색 값을 직접 받는 자리
@@ -117,7 +119,7 @@ export function scanTs(file: string, text: string, cfg: LintConfig): { hits: Raw
       if (ctx.button) {
         const f = buttonNounFinding(value);
         if (f) push(fixable(f), base);
-      } else for (const f of haeyoFindings(value)) push(f, base);
+      } else for (const f of cfg.copyTone === "hapsyo" ? hapsyoFindings(value) : haeyoFindings(value)) push(f, base);
     }
   };
 
@@ -263,15 +265,15 @@ export function scanTs(file: string, text: string, cfg: LintConfig): { hits: Raw
     // touch/min-44
     const hasHit = tokens.some((t) => t === "hit-44" || t === "hit-44-items");
     const pressable = intrinsic && (baseTag === "button" || baseTag === "a" || (role !== null && PRESS_ROLES.has(role)) || attrs.some((a) => a.type === "JSXAttribute" && ["onClick", "onPointerDown", "onMouseDown"].includes(nameOf(a.name) ?? "")));
-    if (pressable && !hasHit && TOUCH_MIN_PX > 0) {
+    if (pressable && !hasHit && P.touchMinPx > 0) {
       const h = heightOf(tokens, style);
-      if (h !== null && h < TOUCH_MIN_PX) pushAt("touch/min-44", open.start, open.end, `누르는 요소 <${tag}> 의 높이가 ${h}px 예요 (44px 미만)`, "높이를 `min-h-11` 로 올리거나, 보이는 크기는 두고 `hit-44` 로 누르는 영역만 넓혀요");
+      if (h !== null && h < P.touchMinPx) pushAt("touch/min-44", open.start, open.end, `누르는 요소 <${tag}> 의 높이가 ${h}px 예요 (44px 미만)`, "높이를 `min-h-11` 로 올리거나, 보이는 크기는 두고 `hit-44` 로 누르는 영역만 넓혀요");
     }
     const src = imports.get(tag.split(".")[0]);
     if (src && src.includes("/kit/") && cfg.kitHeights[tag] && !hasHit) {
       const sizeAttr = strOf(attrByName("size")?.value) ?? "default";
       const h = cfg.kitHeights[tag][sizeAttr] ?? cfg.kitHeights[tag].default;
-      if (h !== undefined && h < TOUCH_MIN_PX) pushAt("touch/min-44", open.start, open.end, `키트 ${tag}(size=${sizeAttr}) 의 눈에 보이는 높이가 ${h}px 예요 (44px 미만)`, `\`hit-44\` 를 className 에 더해 누르는 영역을 44px 로 넓혀요`);
+      if (h !== undefined && h < P.touchMinPx) pushAt("touch/min-44", open.start, open.end, `키트 ${tag}(size=${sizeAttr}) 의 눈에 보이는 높이가 ${h}px 예요 (44px 미만)`, `\`hit-44\` 를 className 에 더해 누르는 영역을 44px 로 넓혀요`);
     }
 
     // a11y/label
@@ -352,7 +354,7 @@ export function scanTs(file: string, text: string, cfg: LintConfig): { hits: Raw
       case "JSXAttribute": {
         const name = nameOf(n.name) ?? "";
         const isCls = name === "className" || name === "class";
-        walk(n.value, { ...ctx, cls: isCls, attr: name, key: name === "fontSize" ? "fontSize" : undefined }, tabular);
+        walk(n.value, { ...ctx, cls: isCls, attr: name, inStyle: name === "style", key: name === "fontSize" ? "fontSize" : undefined }, tabular);
         return;
       }
       case "JSXText": {
@@ -382,6 +384,11 @@ export function scanTs(file: string, text: string, cfg: LintConfig): { hits: Raw
       }
       case "JSXExpressionContainer":
         walk(n.expression, ctx, tabular);
+        return;
+      case "BinaryExpression":
+        // fontSize: cell * 0.5 의 0.5 는 크기가 아니라 곱하는 수예요. 스타일 키를 이어 가지 않는다
+        walk(n.left, { ...ctx, key: undefined }, tabular);
+        walk(n.right, { ...ctx, key: undefined }, tabular);
         return;
       default:
         for (const k of Object.keys(n)) {
