@@ -18,7 +18,19 @@ export function loadConfig(root: string): LintConfig {
   return { ...DEFAULT_CONFIG, ...user };
 }
 
-const globToRe = (g: string) => new RegExp("^" + g.replace(/[.+^${}()|[\]\\]/g, "\\$&").replace(/\*\*\//g, "(?:.*/)?").replace(/\*\*/g, ".*").replace(/\*/g, "[^/]*") + "$");
+// ** 는 폴더 여러 겹, * 는 한 칸. 자리표시자를 거쳐서 바꿔야 .* 의 별이 다시 치환되지 않아요.
+const globToRe = (g: string) =>
+  new RegExp(
+    "^" +
+      g
+        .replace(/[.+^${}()|[\]\\]/g, "\\$&")
+        .replace(/\*\*\//g, "\u0001")
+        .replace(/\*\*/g, "\u0002")
+        .replace(/\*/g, "[^/]*")
+        .replace(/\u0001/g, "(?:.*/)?")
+        .replace(/\u0002/g, ".*") +
+      "$",
+  );
 export const matchesAny = (path: string, globs: string[]) => globs.some((g) => globToRe(g).test(path));
 
 const lineIndex = (text: string) => {

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { RULES, RULE_IDS } from "../../rules/rules.ts";
-import { DEFAULT_CONFIG, fixSource, lintSource } from "./lint.ts";
+import { DEFAULT_CONFIG, fixSource, lintSource, matchesAny } from "./lint.ts";
 
 const EM = String.fromCharCode(0x2014);
 const lint = (src: string, file = "src/x.tsx") => lintSource(file, src, DEFAULT_CONFIG);
@@ -172,5 +172,14 @@ describe("--fix 안전", () => {
     const src = `export const a = <div className="p-[13px] text-[13px]" style={{ color: "#111111", gap: 6 }}><button>확인하기</button></div>;`;
     const out = fixSource("src/x.tsx", src, DEFAULT_CONFIG);
     expect(out.remaining.filter((v) => v.fix)).toHaveLength(0);
+  });
+});
+
+describe("제외 경로 패턴", () => {
+  it("** 는 폴더가 몇 겹이어도 맞아요", () => {
+    expect(matchesAny("src/harness/data.generated.ts", ["**/*.generated.ts"])).toBe(true);
+    expect(matchesAny("a.generated.ts", ["**/*.generated.ts"])).toBe(true);
+    expect(matchesAny("src/ui/kit/ui/x.tsx", ["src/ui/kit/**"])).toBe(true);
+    expect(matchesAny("src/ui/x.tsx", ["src/ui/kit/**"])).toBe(false);
   });
 });

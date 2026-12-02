@@ -1,0 +1,1269 @@
+// scripts/harness-snapshot.ts 가 만든 파일이에요. 직접 고치지 않아요. 다시 만들기: pnpm harness:snapshot
+export const HARNESS = {
+  "rules": [
+    {
+      "id": "color/token-only",
+      "title": "토큰 밖 색 금지",
+      "summary": "색은 `var(--surface-*)`, `var(--text-*)`, `var(--accent-*)` 같은 토큰으로만 써요. hex, rgb, hsl, oklch 값을 코드에 직접 적지 않아요.",
+      "why": "색 값이 코드에 박히면 다크 모드, 두 번째 테마, 대비 보정이 그 자리에서 끊겨요. 토큰을 거치면 다이얼 하나로 전체가 같이 바뀌어요.",
+      "severity": "error",
+      "fix": "auto",
+      "how": "가장 가까운 토큰으로 바꿔요. 쓰임(글자, 바탕, 선)에 맞는 토큰만 후보로 삼고, 너무 멀면 고치지 않고 알려만 줘요.",
+      "good": "<span style={{ color: \"var(--text-muted)\" }}>",
+      "bad": "<span style={{ color: \"#8a8a8a\" }}>",
+      "baseline": 18,
+      "now": 0,
+      "widgetBaseline": 7,
+      "widgetNow": 0,
+      "widgetFailBaseline": 2,
+      "widgetFailNow": 0,
+      "sample": {
+        "snippet": "#0A84FF",
+        "how": "var(--trend-down) 로 바꿔요 (#007df2, 거리 0.03)"
+      },
+      "autoFixable": 3
+    },
+    {
+      "id": "type/scale",
+      "title": "글자 크기는 타입 단계만",
+      "summary": "글자 크기는 타입 단계(12, 14, 16, 18, 22, 28, 36)와 큰 숫자 단계(24, 30, 34)만 써요. 9px 미만은 어떤 경우에도 쓰지 않아요.",
+      "why": "크기가 제각각이면 위계가 흐려져요. 9px 미만은 읽을 수 없어서 규칙 위반 중에서도 가장 무거워요.",
+      "severity": "error",
+      "fix": "auto",
+      "how": "가장 가까운 단계로 바꿔요. 같은 거리면 큰 쪽을 골라요. `var(--text-*)` 로 적은 값은 그대로 둬요.",
+      "good": "className=\"text-[14px]\"  /  font-size: var(--text-sm)",
+      "bad": "className=\"text-[13px]\"  /  font-size: 10px",
+      "baseline": 42,
+      "now": 0,
+      "widgetBaseline": 17,
+      "widgetNow": 0,
+      "widgetFailBaseline": 9,
+      "widgetFailNow": 0,
+      "sample": {
+        "snippet": "text-[14.5px]",
+        "how": "14px(var(--text-sm)) 로 바꿔요"
+      },
+      "autoFixable": 42
+    },
+    {
+      "id": "space/scale",
+      "title": "간격은 4의 배수 단계만",
+      "summary": "padding, margin, gap 은 4의 배수(4, 8, 12, 16, 24, 32, 48...)만 써요. 6px, 10px, 2.5 단계 같은 반 칸은 쓰지 않아요.",
+      "why": "4px 격자에서 벗어난 간격은 눈으로는 안 보이지만 화면이 쌓일수록 줄이 어긋나요. 밀도 다이얼도 4의 배수 단계를 기준으로 계산해요.",
+      "severity": "warn",
+      "fix": "auto",
+      "how": "가장 가까운 4의 배수로 반올림해요. 같은 거리면 큰 쪽을 골라요.",
+      "good": "className=\"gap-2 p-4\"  /  padding: 0 var(--space-4)",
+      "bad": "className=\"gap-[7px] p-2.5\"  /  padding: 0 10px",
+      "baseline": 49,
+      "now": 0,
+      "widgetBaseline": 32,
+      "widgetNow": 0,
+      "widgetFailBaseline": 9,
+      "widgetFailNow": 0,
+      "sample": {
+        "snippet": "px-3.5",
+        "how": "16px 로 바꿔요"
+      },
+      "autoFixable": 49
+    },
+    {
+      "id": "touch/min-44",
+      "title": "누르는 요소는 44px 이상",
+      "summary": "버튼, 탭, 누르는 행은 높이가 44px 이상이어야 해요. 눈에 보이는 크기가 작을 때는 `hit-44` 로 누르는 영역만 넓혀요.",
+      "why": "손가락 끝은 약 44px 예요. 작은 버튼은 잘못 눌리고, 금융 화면에서는 잘못 누른 한 번이 송금 실수로 이어져요.",
+      "severity": "error",
+      "fix": "suggest",
+      "how": "높이를 `min-h-11`(44px)로 올리거나, 보이는 크기를 두고 누르는 영역만 `hit-44` 클래스로 넓혀요. 안쪽 간격을 바꾸는 일이라 자동 수정은 하지 않아요.",
+      "good": "<button className=\"min-h-11 px-4\">  /  <Segmented className=\"hit-44\" />",
+      "bad": "<button className=\"h-8 px-3\">  /  .chip { height: 32px; cursor: pointer }",
+      "baseline": 3,
+      "now": 0,
+      "widgetBaseline": 1,
+      "widgetNow": 0,
+      "widgetFailBaseline": 1,
+      "widgetFailNow": 0,
+      "sample": {
+        "snippet": "38px",
+        "how": "min-height 를 var(--touch-min)(44px) 이상으로 올리거나, 보이는 크기는 두고 ::after 로 누르는 영역을 넓혀요"
+      },
+      "autoFixable": 0
+    },
+    {
+      "id": "contrast/aa",
+      "title": "글자 대비 4.5:1",
+      "summary": "글자색과 바탕색의 대비는 4.5:1 이상이어야 해요. 토큰 엔진의 대비 계산(WCAG)을 그대로 써요.",
+      "why": "연한 회색 글자는 밝은 화면 밖에서 읽히지 않아요. 토큰 쪽은 엔진이 알아서 보정하지만 코드에 직접 쓴 색은 아무도 보정해 주지 않아요.",
+      "severity": "error",
+      "fix": "suggest",
+      "how": "엔진의 `nudgeForContrast` 로 밝기만 밀어 기준을 넘기는 첫 값을 찾아 알려 줘요. 색 선택은 디자인 판단이라 자동 수정은 하지 않아요.",
+      "good": "color: var(--text-muted); background: var(--surface-raised)",
+      "bad": "color: #b0b8c1; background: #ffffff  /* 2.0:1 */",
+      "baseline": 0,
+      "now": 0,
+      "widgetBaseline": 0,
+      "widgetNow": 0,
+      "widgetFailBaseline": 0,
+      "widgetFailNow": 0,
+      "sample": null,
+      "autoFixable": 0
+    },
+    {
+      "id": "number/tabular",
+      "title": "바뀌는 숫자는 고정폭",
+      "summary": "금액, 퍼센트, 개수처럼 값이 바뀌는 숫자는 `tabular-nums`(고정폭 숫자)로 써요.",
+      "why": "폭이 제각각인 숫자는 값이 바뀔 때마다 글자가 좌우로 흔들려요. 세로로 쌓인 금액은 자릿수가 줄 맞춰 보여야 비교돼요.",
+      "severity": "warn",
+      "fix": "auto",
+      "how": "요소에 `tabular` 클래스(`font-variant-numeric: tabular-nums`)를 더해요. 부모가 이미 고정폭이면 통과예요.",
+      "good": "<span className=\"tabular\">{krw(balance)}</span>",
+      "bad": "<span>{krw(balance)}</span>",
+      "baseline": 2,
+      "now": 0,
+      "widgetBaseline": 0,
+      "widgetNow": 0,
+      "widgetFailBaseline": 0,
+      "widgetFailNow": 0,
+      "sample": {
+        "snippet": "",
+        "how": "`tabular` 클래스를 더해요"
+      },
+      "autoFixable": 2
+    },
+    {
+      "id": "copy/button-noun",
+      "title": "버튼 문구는 명사형",
+      "summary": "버튼 문구는 동작을 명사로 써요. 「확인하기」가 아니라 「확인」, 「송금하기」가 아니라 「송금」이에요.",
+      "why": "버튼은 짧을수록 빨리 읽혀요. 「~하기」는 같은 뜻인데 두 글자가 더 들고, 화면마다 「~하기」와 「~」가 섞이면 말투가 들쭉날쭉해져요.",
+      "severity": "warn",
+      "fix": "auto",
+      "how": "사전에 있는 문구를 명사형으로 바꿔요. 사전에 없는 「~하기」는 알려만 주고 고치지 않아요.",
+      "good": "<Button>확인</Button>  <Button>송금</Button>",
+      "bad": "<Button>확인하기</Button>  <Button>송금하기</Button>",
+      "baseline": 2,
+      "now": 0,
+      "widgetBaseline": 0,
+      "widgetNow": 0,
+      "widgetFailBaseline": 0,
+      "widgetFailNow": 0,
+      "sample": {
+        "snippet": "송금하기",
+        "how": "「송금」으로 바꿔요"
+      },
+      "autoFixable": 2
+    },
+    {
+      "id": "copy/haeyo",
+      "title": "설명 문장은 해요체",
+      "summary": "안내와 설명 문장은 해요체로 써요. 「~합니다」「~한다」가 아니라 「~해요」예요. 한 화면에서 말투를 섞지 않아요.",
+      "why": "금융 앱은 딱딱해지기 쉬워요. 같은 정보도 해요체로 쓰면 가깝게 읽히고, 한 말투로 맞추면 화면이 한 사람이 쓴 것처럼 보여요.",
+      "severity": "warn",
+      "fix": "manual",
+      "how": "문장 끝만 바꾸는 일이 아니라 문장을 다시 읽어야 해서 자동 수정은 하지 않아요. 고칠 후보 끝맺음을 알려 줘요.",
+      "good": "수수료는 1,000원이 들어요",
+      "bad": "수수료는 1,000원이 발생합니다",
+      "baseline": 0,
+      "now": 0,
+      "widgetBaseline": 0,
+      "widgetNow": 0,
+      "widgetFailBaseline": 0,
+      "widgetFailNow": 0,
+      "sample": null,
+      "autoFixable": 0
+    },
+    {
+      "id": "copy/no-emdash",
+      "title": "긴 줄표 금지",
+      "summary": "긴 줄표(U+2014)를 화면 문구, 코드, 주석, 커밋 어디에도 쓰지 않아요. 쉼표, 하이픈, 괄호로 바꿔요.",
+      "why": "긴 줄표는 문장을 기계가 쓴 것처럼 보이게 해요. 쓰지 않는 쪽으로 한 번 정하면 더 이상 고민할 일이 없어요.",
+      "severity": "warn",
+      "fix": "auto",
+      "how": "앞뒤 띄어쓰기를 포함한 긴 줄표를 쉼표와 공백(`, `)으로 바꿔요.",
+      "good": "수수료가 없어요, 바로 도착해요",
+      "bad": "수수료가 없어요 (U+2014) 바로 도착해요, 처럼 두 문장 사이에 긴 줄표를 넣은 문장",
+      "baseline": 0,
+      "now": 0,
+      "widgetBaseline": 0,
+      "widgetNow": 0,
+      "widgetFailBaseline": 0,
+      "widgetFailNow": 0,
+      "sample": null,
+      "autoFixable": 0
+    },
+    {
+      "id": "a11y/label",
+      "title": "아이콘 버튼과 입력창에는 이름",
+      "summary": "아이콘만 있는 버튼과 입력창에는 `aria-label` 을 달아요. 화면에 글자가 없어도 읽어 주는 이름이 있어야 해요. placeholder 는 이름이 아니에요.",
+      "why": "스크린 리더는 아이콘을 읽지 못해요. 이름이 없으면 「버튼」이라고만 나와서 무엇을 누르는지 알 수 없어요.",
+      "severity": "error",
+      "fix": "suggest",
+      "how": "버튼이 하는 일을 명사로 `aria-label` 에 적어요. 이름은 동작을 알아야 정할 수 있어서 자동 수정은 하지 않아요.",
+      "good": "<button aria-label=\"링크 복사\"><Link20Regular /></button>",
+      "bad": "<button><Link20Regular /></button>",
+      "baseline": 0,
+      "now": 0,
+      "widgetBaseline": 0,
+      "widgetNow": 0,
+      "widgetFailBaseline": 0,
+      "widgetFailNow": 0,
+      "sample": null,
+      "autoFixable": 0
+    }
+  ],
+  "board": {
+    "srcFiles": 48,
+    "baselineFiles": 42,
+    "baselineTotal": 116,
+    "nowTotal": 0,
+    "widgetFiles": 9,
+    "widgetBaselineTotal": 57,
+    "widgetNowTotal": 0,
+    "widgets": [
+      {
+        "name": "finance/account-balance",
+        "baseline": 8,
+        "now": 0
+      },
+      {
+        "name": "finance/credit-score",
+        "baseline": 6,
+        "now": 0
+      },
+      {
+        "name": "finance/fx-transfer",
+        "baseline": 6,
+        "now": 0
+      },
+      {
+        "name": "finance/property-value",
+        "baseline": 6,
+        "now": 0
+      },
+      {
+        "name": "finance/savings-goal",
+        "baseline": 9,
+        "now": 0
+      },
+      {
+        "name": "finance/spend-calendar",
+        "baseline": 4,
+        "now": 0
+      },
+      {
+        "name": "finance/spending",
+        "baseline": 5,
+        "now": 0
+      },
+      {
+        "name": "finance/upcoming-bills",
+        "baseline": 9,
+        "now": 0
+      },
+      {
+        "name": "finance/watchlist",
+        "baseline": 4,
+        "now": 0
+      }
+    ],
+    "matrix": {
+      "baseline": [
+        [
+          3,
+          2,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          2,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "now": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "nowSummary": {
+      "violations": 0,
+      "errors": 0,
+      "warnings": 0,
+      "fixable": 0,
+      "byRule": {}
+    }
+  },
+  "fixture": {
+    "before": {
+      "elements": [
+        {
+          "tag": "div",
+          "text": ""
+        },
+        {
+          "tag": "div",
+          "text": ""
+        },
+        {
+          "tag": "p",
+          "text": "받는 분"
+        },
+        {
+          "tag": "p",
+          "text": "이서아 · 새온은행 100"
+        },
+        {
+          "tag": "p",
+          "text": "보낼 금액"
+        },
+        {
+          "tag": "div",
+          "text": "원"
+        },
+        {
+          "tag": "p",
+          "text": "수수료 0원 · 오늘 안에"
+        },
+        {
+          "tag": "input",
+          "text": ""
+        },
+        {
+          "tag": "div",
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "text": "다음으로"
+        },
+        {
+          "tag": "button",
+          "text": "송금하기"
+        },
+        {
+          "tag": "button",
+          "text": ""
+        },
+        {
+          "tag": "svg",
+          "text": ""
+        },
+        {
+          "tag": "path",
+          "text": ""
+        },
+        {
+          "tag": "p",
+          "text": "송금 후에는 취소할 수 없"
+        }
+      ],
+      "violations": [
+        {
+          "line": 5,
+          "col": 32,
+          "rule": "color/token-only",
+          "severity": "error",
+          "message": "색 값 #f4f4f4 을 코드에 직접 썼어요",
+          "how": "var(--surface-sunken) 로 바꿔요 (#f4f4f4, 거리 0.00)",
+          "fixable": true,
+          "element": 0
+        },
+        {
+          "line": 5,
+          "col": 52,
+          "rule": "space/scale",
+          "severity": "warn",
+          "message": "간격 13px 는 4의 배수가 아니에요",
+          "how": "12px 로 바꿔요",
+          "fixable": true,
+          "element": 0
+        },
+        {
+          "line": 5,
+          "col": 79,
+          "rule": "color/token-only",
+          "severity": "error",
+          "message": "색 값 #222222 을 코드에 직접 썼어요",
+          "how": "var(--text-default) 로 바꿔요 (#0e0e0e, 거리 0.09)",
+          "fixable": true,
+          "element": 0
+        },
+        {
+          "line": 6,
+          "col": 34,
+          "rule": "color/token-only",
+          "severity": "error",
+          "message": "색 값 #ffffff 을 코드에 직접 썼어요",
+          "how": "var(--surface-canvas) 로 바꿔요 (#ffffff, 거리 0.00)",
+          "fixable": true,
+          "element": 1
+        },
+        {
+          "line": 6,
+          "col": 71,
+          "rule": "space/scale",
+          "severity": "warn",
+          "message": "간격 18px 는 4의 배수가 아니에요",
+          "how": "20px 로 바꿔요",
+          "fixable": true,
+          "element": 1
+        },
+        {
+          "line": 7,
+          "col": 9,
+          "rule": "contrast/aa",
+          "severity": "error",
+          "message": "글자 #999999 와 바탕 var(--surface-raised) 의 대비가 2.85:1 이에요 (밝은 모드, 기준 4.5:1)",
+          "how": "글자를 #757575 쯤으로 바꾸거나 토큰(--text-muted 등)을 써요",
+          "fixable": false,
+          "element": 2
+        },
+        {
+          "line": 7,
+          "col": 31,
+          "rule": "type/scale",
+          "severity": "error",
+          "message": "글자 크기 13px 는 타입 단계(12, 14, 16, 18, 22, 24, 28, 30, 34, 36)에 없어요",
+          "how": "14px(var(--text-sm)) 로 바꿔요",
+          "fixable": true,
+          "element": 2
+        },
+        {
+          "line": 7,
+          "col": 43,
+          "rule": "color/token-only",
+          "severity": "error",
+          "message": "색 값 #999999 을 코드에 직접 썼어요",
+          "how": "가장 가까운 토큰 var(--text-subtle)(#6c6c6c)도 색이 많이 달라요. 토큰에 없는 색이면 토큰부터 만들고, 있으면 쓰임에 맞는 토큰을 골라요.",
+          "fixable": false,
+          "element": 2
+        },
+        {
+          "line": 8,
+          "col": 31,
+          "rule": "type/scale",
+          "severity": "error",
+          "message": "글자 크기 15px 는 타입 단계(12, 14, 16, 18, 22, 24, 28, 30, 34, 36)에 없어요",
+          "how": "16px(var(--text-base)) 로 바꿔요",
+          "fixable": true,
+          "element": 3
+        },
+        {
+          "line": 8,
+          "col": 61,
+          "rule": "space/scale",
+          "severity": "warn",
+          "message": "간격 5px 는 4의 배수가 아니에요",
+          "how": "4px 로 바꿔요",
+          "fixable": true,
+          "element": 3
+        },
+        {
+          "line": 8,
+          "col": 67,
+          "rule": "space/scale",
+          "severity": "warn",
+          "message": "간격 14px 는 4의 배수가 아니에요",
+          "how": "16px 로 바꿔요",
+          "fixable": true,
+          "element": 3
+        },
+        {
+          "line": 9,
+          "col": 9,
+          "rule": "contrast/aa",
+          "severity": "error",
+          "message": "글자 #999999 와 바탕 var(--surface-raised) 의 대비가 2.85:1 이에요 (밝은 모드, 기준 4.5:1)",
+          "how": "글자를 #757575 쯤으로 바꾸거나 토큰(--text-muted 등)을 써요",
+          "fixable": false,
+          "element": 4
+        },
+        {
+          "line": 9,
+          "col": 31,
+          "rule": "type/scale",
+          "severity": "error",
+          "message": "글자 크기 13px 는 타입 단계(12, 14, 16, 18, 22, 24, 28, 30, 34, 36)에 없어요",
+          "how": "14px(var(--text-sm)) 로 바꿔요",
+          "fixable": true,
+          "element": 4
+        },
+        {
+          "line": 9,
+          "col": 43,
+          "rule": "color/token-only",
+          "severity": "error",
+          "message": "색 값 #999999 을 코드에 직접 썼어요",
+          "how": "가장 가까운 토큰 var(--text-subtle)(#6c6c6c)도 색이 많이 달라요. 토큰에 없는 색이면 토큰부터 만들고, 있으면 쓰임에 맞는 토큰을 골라요.",
+          "fixable": false,
+          "element": 4
+        },
+        {
+          "line": 10,
+          "col": 9,
+          "rule": "contrast/aa",
+          "severity": "error",
+          "message": "글자 #111111 와 바탕 var(--surface-raised) 의 대비가 1.11:1 이에요 (어두운 모드, 기준 4.5:1)",
+          "how": "글자를 #000000 쯤으로 바꾸거나 토큰(--text-muted 등)을 써요",
+          "fixable": false,
+          "element": 5
+        },
+        {
+          "line": 10,
+          "col": 13,
+          "rule": "number/tabular",
+          "severity": "warn",
+          "message": "바뀌는 숫자를 보여 주는 <div> 가 고정폭 숫자(tabular-nums)가 아니에요",
+          "how": "`tabular` 클래스를 더해요",
+          "fixable": true,
+          "element": 5
+        },
+        {
+          "line": 10,
+          "col": 62,
+          "rule": "color/token-only",
+          "severity": "error",
+          "message": "색 값 #111111 을 코드에 직접 썼어요",
+          "how": "var(--text-default) 로 바꿔요 (#0e0e0e, 거리 0.01)",
+          "fixable": true,
+          "element": 5
+        },
+        {
+          "line": 11,
+          "col": 9,
+          "rule": "contrast/aa",
+          "severity": "error",
+          "message": "글자 #bbbbbb 와 바탕 #ffffff 의 대비가 1.92:1 이에요 (밝은 모드, 기준 4.5:1)",
+          "how": "글자를 #757575 쯤으로 바꾸거나 토큰(--text-muted 등)을 써요",
+          "fixable": false,
+          "element": 6
+        },
+        {
+          "line": 11,
+          "col": 31,
+          "rule": "type/scale",
+          "severity": "error",
+          "message": "글자 크기 11px 는 타입 단계(12, 14, 16, 18, 22, 24, 28, 30, 34, 36)에 없어요",
+          "how": "12px(var(--text-xs)) 로 바꿔요",
+          "fixable": true,
+          "element": 6
+        },
+        {
+          "line": 11,
+          "col": 43,
+          "rule": "color/token-only",
+          "severity": "error",
+          "message": "색 값 #bbbbbb 을 코드에 직접 썼어요",
+          "how": "가장 가까운 토큰 var(--text-inverse)(#f4f4f4)도 색이 많이 달라요. 토큰에 없는 색이면 토큰부터 만들고, 있으면 쓰임에 맞는 토큰을 골라요.",
+          "fixable": false,
+          "element": 6
+        },
+        {
+          "line": 11,
+          "col": 66,
+          "rule": "color/token-only",
+          "severity": "error",
+          "message": "색 값 #ffffff 을 코드에 직접 썼어요",
+          "how": "var(--surface-canvas) 로 바꿔요 (#ffffff, 거리 0.00)",
+          "fixable": true,
+          "element": 6
+        },
+        {
+          "line": 11,
+          "col": 85,
+          "rule": "space/scale",
+          "severity": "warn",
+          "message": "간격 6px 는 4의 배수가 아니에요",
+          "how": "8px 로 바꿔요",
+          "fixable": true,
+          "element": 6
+        },
+        {
+          "line": 13,
+          "col": 7,
+          "rule": "a11y/label",
+          "severity": "error",
+          "message": "입력 요소 <input> 에 이름이 없어요 (placeholder 는 이름이 아니에요)",
+          "how": "`aria-label` 을 달거나 <label htmlFor> 와 `id` 로 이어요. 예: aria-label=\"메모\"",
+          "fixable": false,
+          "element": 7
+        },
+        {
+          "line": 13,
+          "col": 103,
+          "rule": "space/scale",
+          "severity": "warn",
+          "message": "간격 10px 는 4의 배수가 아니에요",
+          "how": "12px 로 바꿔요",
+          "fixable": true,
+          "element": 7
+        },
+        {
+          "line": 13,
+          "col": 124,
+          "rule": "space/scale",
+          "severity": "warn",
+          "message": "간격 13px 는 4의 배수가 아니에요",
+          "how": "12px 로 바꿔요",
+          "fixable": true,
+          "element": 7
+        },
+        {
+          "line": 14,
+          "col": 43,
+          "rule": "space/scale",
+          "severity": "warn",
+          "message": "간격 6px 는 4의 배수가 아니에요",
+          "how": "8px 로 바꿔요",
+          "fixable": true,
+          "element": 8
+        },
+        {
+          "line": 15,
+          "col": 9,
+          "rule": "touch/min-44",
+          "severity": "error",
+          "message": "누르는 요소 <button> 의 높이가 36px 예요 (44px 미만)",
+          "how": "높이를 `min-h-11` 로 올리거나, 보이는 크기는 두고 `hit-44` 로 누르는 영역만 넓혀요",
+          "fixable": false,
+          "element": 9
+        },
+        {
+          "line": 15,
+          "col": 78,
+          "rule": "color/token-only",
+          "severity": "error",
+          "message": "색 값 #eeeeee 을 코드에 직접 썼어요",
+          "how": "var(--surface-sunken) 로 바꿔요 (#f4f4f4, 거리 0.02)",
+          "fixable": true,
+          "element": 9
+        },
+        {
+          "line": 15,
+          "col": 133,
+          "rule": "copy/button-noun",
+          "severity": "warn",
+          "message": "버튼 문구 「다음으로」가 「~하기」 꼴이에요",
+          "how": "「다음」으로 바꿔요",
+          "fixable": true,
+          "element": 9
+        },
+        {
+          "line": 16,
+          "col": 9,
+          "rule": "contrast/aa",
+          "severity": "error",
+          "message": "글자 #8fb2ff 와 바탕 #2b6cff 의 대비가 2.13:1 이에요 (밝은 모드, 기준 4.5:1)",
+          "how": "글자를 #fafcff 쯤으로 바꾸거나 토큰(--text-muted 등)을 써요",
+          "fixable": false,
+          "element": 10
+        },
+        {
+          "line": 16,
+          "col": 9,
+          "rule": "touch/min-44",
+          "severity": "error",
+          "message": "누르는 요소 <button> 의 높이가 32px 예요 (44px 미만)",
+          "how": "높이를 `min-h-11` 로 올리거나, 보이는 크기는 두고 `hit-44` 로 누르는 영역만 넓혀요",
+          "fixable": false,
+          "element": 10
+        },
+        {
+          "line": 16,
+          "col": 78,
+          "rule": "color/token-only",
+          "severity": "error",
+          "message": "색 값 #2b6cff 을 코드에 직접 썼어요",
+          "how": "가장 가까운 토큰 var(--surface-sunken)(#f4f4f4)도 색이 많이 달라요. 토큰에 없는 색이면 토큰부터 만들고, 있으면 쓰임에 맞는 토큰을 골라요.",
+          "fixable": false,
+          "element": 10
+        },
+        {
+          "line": 16,
+          "col": 96,
+          "rule": "color/token-only",
+          "severity": "error",
+          "message": "색 값 #8fb2ff 을 코드에 직접 썼어요",
+          "how": "가장 가까운 토큰 var(--series-2-text)(#8f63b6)도 색이 많이 달라요. 토큰에 없는 색이면 토큰부터 만들고, 있으면 쓰임에 맞는 토큰을 골라요.",
+          "fixable": false,
+          "element": 10
+        },
+        {
+          "line": 16,
+          "col": 168,
+          "rule": "copy/button-noun",
+          "severity": "warn",
+          "message": "버튼 문구 「송금하기」가 「~하기」 꼴이에요",
+          "how": "「송금」으로 바꿔요",
+          "fixable": true,
+          "element": 10
+        },
+        {
+          "line": 18,
+          "col": 7,
+          "rule": "a11y/label",
+          "severity": "error",
+          "message": "글자가 없는 버튼 <button> 에 이름(aria-label)이 없어요",
+          "how": "버튼이 하는 일을 명사로 `aria-label` 에 적어요. 예: aria-label=\"링크 복사\"",
+          "fixable": false,
+          "element": 11
+        },
+        {
+          "line": 18,
+          "col": 49,
+          "rule": "space/scale",
+          "severity": "warn",
+          "message": "간격 10px 는 4의 배수가 아니에요",
+          "how": "12px 로 바꿔요",
+          "fixable": true,
+          "element": 11
+        },
+        {
+          "line": 19,
+          "col": 96,
+          "rule": "color/token-only",
+          "severity": "error",
+          "message": "색 값 #333333 을 코드에 직접 썼어요",
+          "how": "var(--text-muted) 로 바꿔요 (#525252, 거리 0.12)",
+          "fixable": true,
+          "element": 13
+        },
+        {
+          "line": 21,
+          "col": 7,
+          "rule": "contrast/aa",
+          "severity": "error",
+          "message": "글자 #777777 와 바탕 var(--surface-raised) 의 대비가 3.81:1 이에요 (어두운 모드, 기준 4.5:1)",
+          "how": "글자를 #868686 쯤으로 바꾸거나 토큰(--text-muted 등)을 써요",
+          "fixable": false,
+          "element": 14
+        },
+        {
+          "line": 21,
+          "col": 29,
+          "rule": "type/scale",
+          "severity": "error",
+          "message": "글자 크기 11px 는 타입 단계(12, 14, 16, 18, 22, 24, 28, 30, 34, 36)에 없어요",
+          "how": "12px(var(--text-xs)) 로 바꿔요",
+          "fixable": true,
+          "element": 14
+        },
+        {
+          "line": 21,
+          "col": 41,
+          "rule": "color/token-only",
+          "severity": "error",
+          "message": "색 값 #777777 을 코드에 직접 썼어요",
+          "how": "var(--text-subtle) 로 바꿔요 (#6c6c6c, 거리 0.04)",
+          "fixable": true,
+          "element": 14
+        },
+        {
+          "line": 21,
+          "col": 60,
+          "rule": "space/scale",
+          "severity": "warn",
+          "message": "간격 10px 는 4의 배수가 아니에요",
+          "how": "12px 로 바꿔요",
+          "fixable": true,
+          "element": 14
+        },
+        {
+          "line": 21,
+          "col": 73,
+          "rule": "copy/haeyo",
+          "severity": "warn",
+          "message": "설명 문장 「에는 취소할 수 없습니다.」이 해요체가 아니에요",
+          "how": "~해요, ~예요 로 끝내요",
+          "fixable": false,
+          "element": 14
+        }
+      ]
+    },
+    "after": {
+      "elements": [
+        {
+          "tag": "div",
+          "text": ""
+        },
+        {
+          "tag": "div",
+          "text": ""
+        },
+        {
+          "tag": "p",
+          "text": "받는 분"
+        },
+        {
+          "tag": "p",
+          "text": "이서아 · 새온은행 100"
+        },
+        {
+          "tag": "p",
+          "text": "보낼 금액"
+        },
+        {
+          "tag": "div",
+          "text": "원"
+        },
+        {
+          "tag": "p",
+          "text": "수수료 0원 · 오늘 안에"
+        },
+        {
+          "tag": "input",
+          "text": ""
+        },
+        {
+          "tag": "div",
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "text": "다음"
+        },
+        {
+          "tag": "button",
+          "text": "송금"
+        },
+        {
+          "tag": "button",
+          "text": ""
+        },
+        {
+          "tag": "svg",
+          "text": ""
+        },
+        {
+          "tag": "path",
+          "text": ""
+        },
+        {
+          "tag": "p",
+          "text": "송금 후에는 취소할 수 없"
+        }
+      ],
+      "violations": [
+        {
+          "line": 7,
+          "col": 9,
+          "rule": "contrast/aa",
+          "severity": "error",
+          "message": "글자 #999999 와 바탕 var(--surface-raised) 의 대비가 2.85:1 이에요 (밝은 모드, 기준 4.5:1)",
+          "how": "글자를 #757575 쯤으로 바꾸거나 토큰(--text-muted 등)을 써요",
+          "fixable": false,
+          "element": 2
+        },
+        {
+          "line": 7,
+          "col": 43,
+          "rule": "color/token-only",
+          "severity": "error",
+          "message": "색 값 #999999 을 코드에 직접 썼어요",
+          "how": "가장 가까운 토큰 var(--text-subtle)(#6c6c6c)도 색이 많이 달라요. 토큰에 없는 색이면 토큰부터 만들고, 있으면 쓰임에 맞는 토큰을 골라요.",
+          "fixable": false,
+          "element": 2
+        },
+        {
+          "line": 9,
+          "col": 9,
+          "rule": "contrast/aa",
+          "severity": "error",
+          "message": "글자 #999999 와 바탕 var(--surface-raised) 의 대비가 2.85:1 이에요 (밝은 모드, 기준 4.5:1)",
+          "how": "글자를 #757575 쯤으로 바꾸거나 토큰(--text-muted 등)을 써요",
+          "fixable": false,
+          "element": 4
+        },
+        {
+          "line": 9,
+          "col": 43,
+          "rule": "color/token-only",
+          "severity": "error",
+          "message": "색 값 #999999 을 코드에 직접 썼어요",
+          "how": "가장 가까운 토큰 var(--text-subtle)(#6c6c6c)도 색이 많이 달라요. 토큰에 없는 색이면 토큰부터 만들고, 있으면 쓰임에 맞는 토큰을 골라요.",
+          "fixable": false,
+          "element": 4
+        },
+        {
+          "line": 11,
+          "col": 9,
+          "rule": "contrast/aa",
+          "severity": "error",
+          "message": "글자 #bbbbbb 와 바탕 var(--surface-canvas) 의 대비가 1.92:1 이에요 (밝은 모드, 기준 4.5:1)",
+          "how": "글자를 #757575 쯤으로 바꾸거나 토큰(--text-muted 등)을 써요",
+          "fixable": false,
+          "element": 6
+        },
+        {
+          "line": 11,
+          "col": 43,
+          "rule": "color/token-only",
+          "severity": "error",
+          "message": "색 값 #bbbbbb 을 코드에 직접 썼어요",
+          "how": "가장 가까운 토큰 var(--text-inverse)(#f4f4f4)도 색이 많이 달라요. 토큰에 없는 색이면 토큰부터 만들고, 있으면 쓰임에 맞는 토큰을 골라요.",
+          "fixable": false,
+          "element": 6
+        },
+        {
+          "line": 13,
+          "col": 7,
+          "rule": "a11y/label",
+          "severity": "error",
+          "message": "입력 요소 <input> 에 이름이 없어요 (placeholder 는 이름이 아니에요)",
+          "how": "`aria-label` 을 달거나 <label htmlFor> 와 `id` 로 이어요. 예: aria-label=\"메모\"",
+          "fixable": false,
+          "element": 7
+        },
+        {
+          "line": 15,
+          "col": 9,
+          "rule": "touch/min-44",
+          "severity": "error",
+          "message": "누르는 요소 <button> 의 높이가 36px 예요 (44px 미만)",
+          "how": "높이를 `min-h-11` 로 올리거나, 보이는 크기는 두고 `hit-44` 로 누르는 영역만 넓혀요",
+          "fixable": false,
+          "element": 9
+        },
+        {
+          "line": 16,
+          "col": 9,
+          "rule": "contrast/aa",
+          "severity": "error",
+          "message": "글자 #8fb2ff 와 바탕 #2b6cff 의 대비가 2.13:1 이에요 (밝은 모드, 기준 4.5:1)",
+          "how": "글자를 #fafcff 쯤으로 바꾸거나 토큰(--text-muted 등)을 써요",
+          "fixable": false,
+          "element": 10
+        },
+        {
+          "line": 16,
+          "col": 9,
+          "rule": "touch/min-44",
+          "severity": "error",
+          "message": "누르는 요소 <button> 의 높이가 32px 예요 (44px 미만)",
+          "how": "높이를 `min-h-11` 로 올리거나, 보이는 크기는 두고 `hit-44` 로 누르는 영역만 넓혀요",
+          "fixable": false,
+          "element": 10
+        },
+        {
+          "line": 16,
+          "col": 78,
+          "rule": "color/token-only",
+          "severity": "error",
+          "message": "색 값 #2b6cff 을 코드에 직접 썼어요",
+          "how": "가장 가까운 토큰 var(--surface-sunken)(#f4f4f4)도 색이 많이 달라요. 토큰에 없는 색이면 토큰부터 만들고, 있으면 쓰임에 맞는 토큰을 골라요.",
+          "fixable": false,
+          "element": 10
+        },
+        {
+          "line": 16,
+          "col": 96,
+          "rule": "color/token-only",
+          "severity": "error",
+          "message": "색 값 #8fb2ff 을 코드에 직접 썼어요",
+          "how": "가장 가까운 토큰 var(--series-2-text)(#8f63b6)도 색이 많이 달라요. 토큰에 없는 색이면 토큰부터 만들고, 있으면 쓰임에 맞는 토큰을 골라요.",
+          "fixable": false,
+          "element": 10
+        },
+        {
+          "line": 18,
+          "col": 7,
+          "rule": "a11y/label",
+          "severity": "error",
+          "message": "글자가 없는 버튼 <button> 에 이름(aria-label)이 없어요",
+          "how": "버튼이 하는 일을 명사로 `aria-label` 에 적어요. 예: aria-label=\"링크 복사\"",
+          "fixable": false,
+          "element": 11
+        },
+        {
+          "line": 21,
+          "col": 84,
+          "rule": "copy/haeyo",
+          "severity": "warn",
+          "message": "설명 문장 「에는 취소할 수 없습니다.」이 해요체가 아니에요",
+          "how": "~해요, ~예요 로 끝내요",
+          "fixable": false,
+          "element": 14
+        }
+      ]
+    },
+    "final": {
+      "elements": [
+        {
+          "tag": "div",
+          "text": ""
+        },
+        {
+          "tag": "div",
+          "text": ""
+        },
+        {
+          "tag": "p",
+          "text": "받는 분"
+        },
+        {
+          "tag": "p",
+          "text": "이서아 · 새온은행 100"
+        },
+        {
+          "tag": "p",
+          "text": "보낼 금액"
+        },
+        {
+          "tag": "div",
+          "text": "원"
+        },
+        {
+          "tag": "p",
+          "text": "수수료 0원 · 오늘 안에"
+        },
+        {
+          "tag": "input",
+          "text": ""
+        },
+        {
+          "tag": "div",
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "text": "다음"
+        },
+        {
+          "tag": "button",
+          "text": "송금"
+        },
+        {
+          "tag": "button",
+          "text": ""
+        },
+        {
+          "tag": "svg",
+          "text": ""
+        },
+        {
+          "tag": "path",
+          "text": ""
+        },
+        {
+          "tag": "p",
+          "text": "송금 후에는 취소할 수 없"
+        }
+      ],
+      "violations": []
+    }
+  },
+  "hook": {
+    "violating": {
+      "code": 2,
+      "stderr": "ds-lint: src/_hook_probe.tsx 에 규칙 위반 6건이 있어요 (자동 수정 3건).\n- src/_hook_probe.tsx:2 contrast/aa 글자 #999999 와 바탕 var(--surface-raised) 의 대비가 2.85:1 이에요 (밝은 모드, 기준 4.5:1) -> 글자를 #757575 쯤으로 바꾸거나 토큰(--text-muted 등)을 써요\n- src/_hook_probe.tsx:2 touch/min-44 누르는 요소 <button> 의 높이가 32px 예요 (44px 미만) -> 높이를 `min-h-11` 로 올리거나, 보이는 크기는 두고 `hit-44` 로 누르는 영역만 넓혀요\n- src/_hook_probe.tsx:2 type/scale 글자 크기 13px 는 타입 단계(12, 14, 16, 18, 22, 24, 28, 30, 34, 36)에 없어요 -> 14px(var(--text-sm)) 로 바꿔요 [자동 수정]\n- src/_hook_probe.tsx:2 color/token-only 색 값 #999999 을 코드에 직접 썼어요 -> 가장 가까운 토큰 var(--text-subtle)(#6c6c6c)도 색이 많이 달라요. 토큰에 없는 색이면 토큰부터 만들고, 있으면 쓰임에 맞는 토큰을 골라요.\n- src/_hook_probe.tsx:2 space/scale 간격 13px 는 4의 배수가 아니에요 -> 12px 로 바꿔요 [자동 수정]\n- src/_hook_probe.tsx:3 copy/button-noun 버튼 문구 「확인하기」가 「~하기」 꼴이에요 -> 「확인」으로 바꿔요 [자동 수정]\n자동 수정은 `pnpm ds-lint --fix src/_hook_probe.tsx` 로 해요. 나머지는 안내대로 고치고, 위반이 0건이 될 때까지 다시 확인해요.",
+      "input": "{\"tool_name\":\"Write\",\"tool_input\":{\"file_path\":\"$CLAUDE_PROJECT_DIR/src/_hook_probe.tsx\"},\"cwd\":\"$CLAUDE_PROJECT_DIR\"}"
+    },
+    "clean": {
+      "code": 0,
+      "stderr": "",
+      "input": "{\"tool_name\":\"Write\",\"tool_input\":{\"file_path\":\"$CLAUDE_PROJECT_DIR/src/_hook_probe.tsx\"},\"cwd\":\"$CLAUDE_PROJECT_DIR\"}"
+    }
+  }
+} as const;

@@ -1,0 +1,51 @@
+import type { ReactNode } from "react";
+import { AiFlow } from "./AiFlow";
+import { BeforeAfter } from "./BeforeAfter";
+import { LiveContrast } from "./LiveContrast";
+import { Scoreboard } from "./Scoreboard";
+
+export const HARNESS_SECTIONS = [
+  { slug: "compare", label: "전후 비교" },
+  { slug: "contrast", label: "실시간 대비" },
+  { slug: "board", label: "점수판" },
+  { slug: "flow", label: "AI 로 화면 만들기" },
+] as const;
+export type HarnessSection = (typeof HARNESS_SECTIONS)[number]["slug"];
+
+function Board({ title, note, children }: { title: string; note: string; children: ReactNode }) {
+  return (
+    <section className="sc-panel mt-6 p-4 sm:p-5">
+      <h3 className="m-0 text-base font-bold text-heading">{title}</h3>
+      <p className="m-0 mt-1 max-w-[620px] text-sm text-secondary">{note}</p>
+      <div className="mt-5">{children}</div>
+    </section>
+  );
+}
+
+export function Harness({ section }: { section: string }) {
+  const show = (s: HarnessSection) => section === "all" || section === s;
+  return (
+    <div>
+      {show("compare") ? (
+        <Board title="전후 비교" note="일부러 규칙을 어긴 송금 확인 화면이에요. 번호 핀이 위반 위치이고, 단계를 눌러 자동 수정과 손질 뒤를 봐요.">
+          <BeforeAfter />
+        </Board>
+      ) : null}
+      {show("contrast") ? (
+        <Board title="실시간 대비" note="글자 밝기를 움직여 대비를 깨 보세요. 규칙이 바로 위반을 알리고, 엔진 보정을 켜면 색상은 두고 밝기만 밀어 기준을 맞춰요.">
+          <LiveContrast />
+        </Board>
+      ) : null}
+      {show("board") ? (
+        <Board title="점수판" note="위젯 코드 전체를 규칙 열 개로 검사한 결과예요. M0 때 처음 잰 값에서 지금까지, 고친 기록을 함께 남겼어요.">
+          <Scoreboard />
+        </Board>
+      ) : null}
+      {show("flow") ? (
+        <Board title="AI 로 화면 만들기" note="규칙을 한 번 적으면 사람, AI, 검사기가 같은 것을 읽어요. AI 가 어기면 훅이 바로 돌려보내요.">
+          <AiFlow />
+        </Board>
+      ) : null}
+    </div>
+  );
+}
