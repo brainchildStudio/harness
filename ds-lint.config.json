@@ -1,0 +1,7 @@
+{
+  "include": ["src"],
+  "ignore": ["**/node_modules/**", "src/ui/kit/**", "src/tokens/**", "**/*.test.ts", "**/*.test.tsx", "**/*.generated.ts"],
+  "hookIgnore": ["fixtures/**"],
+  "kitHeights": {},
+  "maxColorDistance": 0.14
+}
