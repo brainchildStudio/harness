@@ -1,0 +1,22 @@
+[
+ {
+  "icon": "coin",
+  "preset": "personal",
+  "finish": "clay",
+  "iou": 0.731,
+  "colorDist": 0.042,
+  "pass": false,
+  "note": "",
+  "iteration": 1
+ },
+ {
+  "icon": "coin",
+  "preset": "personal",
+  "finish": "clay",
+  "iou": 0.913,
+  "colorDist": 0.03,
+  "pass": true,
+  "note": "Cycles 그림자 바닥",
+  "iteration": 2
+ }
+]

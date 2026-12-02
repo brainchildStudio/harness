@@ -279,12 +279,27 @@ def build_stage(tokens, height):
     bg.inputs[0].default_value = (1, 1, 1, 1)
     bg.inputs[1].default_value = L["ambient"]
     scene.world = w
-    for eng in ("BLENDER_EEVEE", "BLENDER_EEVEE_NEXT"):
+    # 그림자 받는 바닥(is_shadow_catcher)은 Cycles 에서만 먹는다. EEVEE 는 바닥을 회색 판으로 찍는다.
+    catcher = bpy.data.objects.get("shadow") is not None
+    engines = ("CYCLES",) if catcher else ("BLENDER_EEVEE", "BLENDER_EEVEE_NEXT")
+    for eng in engines:
         try:
             scene.render.engine = eng
             break
         except TypeError:
             pass
+    if catcher:
+        cy = scene.cycles
+        cy.samples, cy.use_denoising = 96, True
+        try:
+            prefs = bpy.context.preferences.addons["cycles"].preferences
+            prefs.compute_device_type = "METAL"
+            prefs.get_devices()
+            for d in prefs.devices:
+                d.use = True
+            cy.device = "GPU"
+        except Exception:
+            cy.device = "CPU"
     ev = scene.eevee
     for k, v in (("taa_render_samples", 48), ("use_raytracing", True), ("use_shadows", True)):
         try:
