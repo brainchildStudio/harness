@@ -4,6 +4,7 @@ import { AppResults } from "./AppResults";
 import { BeforeAfter } from "./BeforeAfter";
 import { LiveContrast } from "./LiveContrast";
 import { Scoreboard } from "./Scoreboard";
+import { TeamInfra } from "./TeamInfra";
 
 export const HARNESS_SECTIONS = [
   { slug: "compare", label: "전후 비교" },
@@ -11,6 +12,7 @@ export const HARNESS_SECTIONS = [
   { slug: "board", label: "점수판" },
   { slug: "apps", label: "실제 앱 적용" },
   { slug: "flow", label: "AI 로 화면 만들기" },
+  { slug: "infra", label: "팀 인프라" },
 ] as const;
 export type HarnessSection = (typeof HARNESS_SECTIONS)[number]["slug"];
 
@@ -51,6 +53,11 @@ export function Harness({ section }: { section: string }) {
       {show("flow") ? (
         <Board title="AI 로 화면 만들기" note="규칙을 한 번 적으면 사람, AI, 검사기가 같은 것을 읽어요. AI 가 어기면 훅이 바로 돌려보내요.">
           <AiFlow />
+        </Board>
+      ) : null}
+      {show("infra") ? (
+        <Board title="팀 인프라" note="혼자 쓰던 하네스를 디자인 챕터 전체가 쓰는 층으로 넓혔어요. 규칙 원천에서 MCP 와 PR 검사까지 같은 규칙을 읽어요.">
+          <TeamInfra />
         </Board>
       ) : null}
     </div>
