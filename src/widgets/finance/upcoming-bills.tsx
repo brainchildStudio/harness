@@ -42,7 +42,7 @@ export function UpcomingBillsWidget({ index }: { index?: number }) {
                 <button
                   type="button"
                   onClick={() => setPaid((p) => [...p, next.id])}
-                  className="mt-auto h-11 cursor-pointer rounded-[var(--button-radius)] bg-[var(--button-bg)] px-3 text-sm font-semibold whitespace-nowrap text-[var(--button-fg)] tabular"
+                  className="mt-auto h-11 shrink-0 cursor-pointer rounded-[var(--button-radius)] bg-[var(--button-bg)] px-3 text-sm font-semibold whitespace-nowrap text-[var(--button-fg)] tabular"
                 >
                   {krwShort(next.amount)}원 납부
                 </button>
@@ -51,7 +51,7 @@ export function UpcomingBillsWidget({ index }: { index?: number }) {
               <motion.div key="done" className="flex min-h-0 flex-1 flex-col" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
                 <div className="text-lg font-bold text-heading">모두 납부</div>
                 <div className="mt-1 text-sm text-secondary">3주 일정 끝</div>
-                <button type="button" onClick={() => setPaid([])} className="mt-auto h-11 cursor-pointer rounded-[var(--button-radius)] bg-accent-soft px-3 text-sm font-semibold text-accent-text">
+                <button type="button" onClick={() => setPaid([])} className="mt-auto h-11 shrink-0 cursor-pointer rounded-[var(--button-radius)] bg-accent-soft px-3 text-sm font-semibold text-accent-text">
                   되돌리기
                 </button>
               </motion.div>
