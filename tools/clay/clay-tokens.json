@@ -67,7 +67,7 @@
             "tint": "#ffffff"
           },
           "ambient": 0.5,
-          "exposure": 0,
+          "exposure": -0.4,
           "shadow": {
             "softness": 0.6,
             "strength": 0.28
@@ -351,7 +351,7 @@
             "tint": "#ffffff"
           },
           "ambient": 0.5,
-          "exposure": 0,
+          "exposure": -0.4,
           "shadow": {
             "softness": 0.6,
             "strength": 0.28

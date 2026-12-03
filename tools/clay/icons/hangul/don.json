@@ -3,6 +3,6 @@
   "name": "돈",
   "motion": "breathe",
   "parts": [
-    { "shape": "glyph", "text": "돈", "font": "Pretendard", "weight": 900, "round": 0.35, "pos": [0, 0, 1], "size": [2, 0.5], "color": "secondary", "tone": "deep" }
+    { "shape": "glyph", "text": "돈", "font": "Pretendard", "weight": 900, "round": 0.35, "pos": [0, 0, 1], "size": [2, 0.5], "color": "primary", "tone": "deep" }
   ]
 }

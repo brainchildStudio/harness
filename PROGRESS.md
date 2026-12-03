@@ -11,9 +11,13 @@
 
 ## 다음 할 일
 
-1. 클레이 아이콘: 워크트리 `../ai-design-harness-clay`, 브랜치 `feat/clay-icons`(푸시됨, master 미병합). 12-03 집·돼지·방패·영수증을 눈 기준으로 다듬고 노출 -0.4 EV. 남은 흠은 방패 아랫부분, 분홍 채도. 쇼케이스 확인 뒤 master 병합.
-2. 시연 영상: 워크트리 `../ai-design-harness-video`, 브랜치 `demo/video`(푸시 안 함), 결과 `out/harness-demo.mp4`. 12-03 장면 3 을 규칙을 읽은 첫 실행 결과로 다시 찍음.
-3. M6: Figma 연결.
+1. 시연 영상: 워크트리 `../ai-design-harness-video`, 브랜치 `demo/video`(푸시 안 함), 결과 `out/harness-demo.mp4`. 12-03 장면 3 을 규칙을 읽은 첫 실행 결과로 다시 찍음.
+2. M6: Figma 연결.
+
+## 클레이 아이콘
+
+- 12-03 정지 아이콘은 GPT 기준 그림을 투명 배경으로 딴 것(`public/clay/still/`, `scripts/clay-cutouts.ts`), 움직임은 CSS. 기준 그림이 개인 색뿐이라 아이콘 탭은 개인 프리셋 고정.
+- Blender 도형 조합 3D(`tools/clay/`)는 실험으로 남김. 결이 기준 그림만 못해 화면에는 쓰지 않는다.
 
 ## 규칙
 

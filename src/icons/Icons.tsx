@@ -1,5 +1,4 @@
 import { useMemo, useState } from "react";
-import { PRESETS, activePreset, hueOf } from "@/tokens/engine";
 import { CLAY_ROLES, CLAY_TONES, FINISH_NAME, buildClayTokens, type ClayFinish, type ClayRole } from "@/tokens/clay";
 import { Segment } from "@/ui/Segment";
 import { useTokens } from "@/tokens/useTokens";
@@ -33,21 +32,10 @@ const GROUP_LABELS = GROUPS.map((g) => g.label) as unknown as readonly [string, 
 type Icon = (typeof CLAY.icons)[number];
 type LintCell = { pass: boolean; errors: number; warns: number; violations: readonly { ruleId: string; message: string }[]; metrics: Record<string, unknown>; checked: readonly string[] };
 
-/** 지금 다이얼이 가리키는 프리셋. 직접 조정이면 색상각이 가까운 쪽 */
-function usePresetSlug(): { slug: string; exact: boolean } {
-  const { dials } = useTokens();
-  const hit = activePreset(dials);
-  if (hit) return { slug: hit.slug, exact: true };
-  const near = [...PRESETS].sort((a, b) => Math.abs(hueOf(a.swatches[1]) - dials.hue) - Math.abs(hueOf(b.swatches[1]) - dials.hue))[0];
-  return { slug: near.slug, exact: false };
-}
-
-/** 렌더가 있으면 렌더, 없으면 GPT 기준 그림. 렌더는 호버에서 움직임으로 바뀌어요. */
-function IconImage({ icon, preset, finish, hover, big }: { icon: Icon; preset: string; finish: ClayFinish; hover: boolean; big?: boolean }) {
-  const r = icon.rendered[finish][preset as "personal"];
-  const hasRef = icon.ref[finish][preset as "personal"];
+/** GPT 기준 그림을 투명 배경으로 딴 정지 그림. 올리면 CSS 로 움직이고, 누르면 말랑하게 눌려요. */
+function IconImage({ icon, finish, hover, big }: { icon: Icon; finish: ClayFinish; hover: boolean; big?: boolean }) {
   const size = big ? "size-60" : "size-24";
-  if (!r.still && !hasRef)
+  if (!icon.ref[finish].personal)
     return (
       <span className={cn("grid place-items-center text-center text-[12px] text-secondary", size)}>
         기준 그림
@@ -55,15 +43,16 @@ function IconImage({ icon, preset, finish, hover, big }: { icon: Icon; preset: s
         준비 중
       </span>
     );
-  const src = r.still ? `${BASE}clay/${finish}/${preset}/${icon.id}.png` : `${BASE}clay/ref/${finish}/${preset}/${icon.id}.webp`;
-  const anim = r.still && (r.motions as readonly string[]).includes(icon.motion) ? `${BASE}clay/${finish}/${preset}/${icon.id}.${icon.motion}.webp` : null;
-  return <img src={hover && anim ? anim : src} alt={`${icon.name} 아이콘`} width={big ? 240 : 96} height={big ? 240 : 96} loading="lazy" className={cn("block select-none object-contain", size)} draggable={false} />;
+  return (
+    <span className="clay-press inline-block">
+      <img src={`${BASE}clay/still/${finish}/personal/${icon.id}.webp`} alt={`${icon.name} 아이콘`} width={big ? 240 : 96} height={big ? 240 : 96} loading="lazy" data-motion={icon.motion} data-live={hover ? "on" : "off"} className={cn("clay-ico block select-none object-contain", size)} draggable={false} />
+    </span>
+  );
 }
 
-function Tile({ icon, preset, finish, on, onPick }: { icon: Icon; preset: string; finish: ClayFinish; on: boolean; onPick: () => void }) {
+function Tile({ icon, finish, on, onPick }: { icon: Icon; finish: ClayFinish; on: boolean; onPick: () => void }) {
   const [hover, setHover] = useState(false);
-  const rendered = icon.rendered[finish][preset as "personal"].still;
-  const ready = rendered || icon.ref[finish][preset as "personal"];
+  const ready = icon.ref[finish].personal;
   return (
     <button
       type="button"
@@ -77,10 +66,10 @@ function Tile({ icon, preset, finish, on, onPick }: { icon: Icon; preset: string
     >
       {/* ds-allow color/token-only: 기준 그림의 흰 바탕과 같은 흰색 판이에요 */}
       <span className="grid w-full place-items-center overflow-hidden rounded-[var(--radius-3)] bg-[#ffffff] py-2">
-        <IconImage icon={icon} preset={preset} finish={finish} hover={hover} />
+        <IconImage icon={icon} finish={finish} hover={hover} />
       </span>
       <span className="text-[14px] font-semibold text-heading">{icon.name}</span>
-      <span className="text-[12px] text-secondary">{rendered ? `움직임 ${MOTION_NAME[icon.motion]}` : ready ? "Blender 재현 예정" : "그림 준비 중"}</span>
+      <span className="text-[12px] text-secondary">{ready ? `움직임 ${MOTION_NAME[icon.motion]}` : "그림 준비 중"}</span>
     </button>
   );
 }
@@ -135,9 +124,9 @@ function Detail({ icon, preset, finish, onClose }: { onClose: () => void; icon: 
         <div onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)}>
           {/* ds-allow color/token-only: 기준 그림의 흰 바탕과 같은 흰색 판이에요 */}
           <div className="grid place-items-center overflow-hidden rounded-[var(--card-radius)] bg-[#ffffff]">
-            <IconImage icon={icon} preset={preset} finish={finish} hover={hover} big />
+            <IconImage icon={icon} finish={finish} hover={hover} big />
           </div>
-          <p className="m-0 mt-2 text-[12px] text-secondary">{icon.rendered[finish][preset as "personal"].still ? "Blender 렌더예요. 올리면 움직여요." : "GPT 기준 그림이에요. Blender 재현은 집 맥에서 이어서 해요."}</p>
+          <p className="m-0 mt-2 text-[12px] text-secondary">GPT 기준 그림을 투명 배경으로 땄어요. 올리면 움직이고 누르면 눌려요.</p>
         </div>
         <div className="min-w-0 space-y-5">
           <div>
@@ -176,22 +165,21 @@ function Detail({ icon, preset, finish, onClose }: { onClose: () => void; icon: 
   );
 }
 
-function Grid({ preset, finish, exact, group }: { preset: string; finish: ClayFinish; exact: boolean; group: GroupId }) {
-  const [picked, setPicked] = useState<string | undefined>(undefined);
+function Grid({ preset, finish, group }: { preset: string; finish: ClayFinish; group: GroupId }) {
+  const [picked, setPicked] = useState<string | null>(null);
   const icons = CLAY.icons.filter((i) => i.group === group);
   const pick = icons.find((i) => i.id === picked);
-  const name = PRESETS.find((p) => p.slug === preset)?.name ?? preset;
   return (
     <div>
       <p className="m-0 mt-4 text-[12px] text-secondary">
-        {name} 프리셋의 아이콘이에요. {exact ? "" : "직접 조정한 값이라 색상각이 가까운 프리셋을 보여 줘요. "}프리셋을 바꾸면 세트가 바뀌어요.
+        기준 그림이 개인 색 하나뿐이라 개인 프리셋만 보여 줘요.
       </p>
       <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 min-[964px]:grid-cols-4">
         {icons.map((i) => (
-          <Tile key={i.id} icon={i} preset={preset} finish={finish} on={picked === i.id} onPick={() => setPicked(picked === i.id ? undefined : i.id)} />
+          <Tile key={i.id} icon={i} finish={finish} on={picked === i.id} onPick={() => setPicked(picked === i.id ? null : i.id)} />
         ))}
       </div>
-      {pick ? <Detail icon={pick} preset={preset} finish={finish} onClose={() => setPicked(undefined)} /> : null}
+      {pick ? <Detail icon={pick} preset={preset} finish={finish} onClose={() => setPicked(null)} /> : null}
     </div>
   );
 }
@@ -206,7 +194,7 @@ const STEPS = [
   },
   {
     who: "Claude 가 Blender 로 옮김",
-    title: "도형 조합 재현",
+    title: "도형 조합 재현 (실험 중)",
     lines: ["기준 그림을 보고 구, 캡슐, 둥근 상자, 원기둥, 토러스를 조합한 정의(JSON)로 옮겨요.", "재질, 조명, 카메라는 3D 토큰이 정하고, 색은 역할로만 적어요.", "결은 클레이, 소프트 글로시, 글래스 셋이에요. 같은 정의에 토큰만 바꿔 세 결이 나와요.", "기준 그림과 렌더를 나란히 놓고 실루엣 IoU 와 색 거리를 재서, 미달이면 정의를 고쳐 다시 렌더해요."],
     by: "스크립트로 옮긴 것",
     from: "붐치, 호치, 솔치 때 Blender 파이썬에 쓰던 재질, 3점 조명, 부피 유지 바운스 키프레임을 같은 방식으로 담았어요.",
@@ -214,7 +202,7 @@ const STEPS = [
   {
     who: "사람이 고름, 판단",
     title: "품질 판단",
-    lines: ["어떤 기준 그림을 쓸지 고르고, 비교판에서 어긋난 곳을 짚어요.", "작게 줄였을 때 읽히는지, 움직임이 귀여운지, 대표작에 실을 만한지 마지막으로 봐요.", "clay-lint 는 규칙만 보고, 취향은 사람이 정해요."],
+    lines: ["어떤 기준 그림을 쓸지 고르고, 비교판에서 어긋난 곳을 짚어요.", "작게 줄였을 때 읽히는지, 움직임이 귀여운지, 대표작에 실을 만한지 마지막으로 봐요.", "clay-lint 는 규칙만 보고, 취향은 사람이 정해요.", "도형 조합은 결이 기준 그림만 못해 정지 그림은 기준 그림을 쓰기로 했어요."],
     by: "사람이 남겨 둔 것",
     from: "손맛이 좋은지 나쁜지는 규칙으로 못 재서 끝까지 사람 눈이 맡아요.",
   },
@@ -296,6 +284,9 @@ function LintBoard() {
   const cells = CLAY.icons.flatMap((i) => Object.values(i.lint).flatMap((byPreset) => Object.values(byPreset).map((l) => ({ id: i.id, l: l as unknown as LintCell }))));
   const pass = cells.filter((c) => c.l.pass).length;
   const compare = CLAY.compare as readonly { icon: string; preset: string; finish: string; iteration: number; iou: number; colorDist: number; pass: boolean }[];
+  const latest = [...new Map(compare.filter((c) => c.preset === "personal" && c.finish === "clay").map((c) => [c.icon, c])).values()];
+  const nameOf = (id: string) => CLAY.icons.find((i) => i.id === id)?.name ?? id;
+  const misses = latest.filter((c) => !c.pass).map((c) => `${nameOf(c.icon)}(${c.iou})`).join(", ");
   return (
     <div className="mt-4 space-y-4">
       <div className="rounded-[var(--card-radius)] bg-raised p-4 ring-1 ring-line">
@@ -319,35 +310,34 @@ function LintBoard() {
         <p className="m-0 mt-1 text-[12px] text-secondary">
           기준은 실루엣 IoU {CLAY.threshold.iou} 이상, 색 거리 {CLAY.threshold.colorDist} 이하예요.
         </p>
-        {compare.length ? (
-          <table className="mt-3 w-full text-left text-[14px]">
-            <thead>
-              <tr className="text-[12px] text-secondary">
-                <th className="py-1 font-semibold">아이콘</th>
-                <th className="font-semibold">결</th>
-                <th className="font-semibold">프리셋</th>
-                <th className="font-semibold">판</th>
-                <th className="font-semibold">IoU</th>
-                <th className="font-semibold">색 거리</th>
-                <th className="font-semibold">결과</th>
-              </tr>
-            </thead>
-            <tbody>
-              {compare.map((c) => (
-                <tr key={`${c.finish}-${c.preset}-${c.icon}-${c.iteration}`} className="tabular">
-                  <td className="py-1">{c.icon}</td>
-                  <td>{c.finish}</td>
-                  <td>{c.preset}</td>
-                  <td>{c.iteration}</td>
-                  <td>{c.iou}</td>
-                  <td>{c.colorDist}</td>
-                  <td>{c.pass ? "통과" : "미달"}</td>
+        {latest.length ? (
+          <>
+            <table className="mt-3 w-full text-left text-[14px]">
+              <thead>
+                <tr className="text-[12px] text-secondary">
+                  <th className="py-1 font-semibold">아이콘</th>
+                  <th className="font-semibold">판</th>
+                  <th className="font-semibold">IoU</th>
+                  <th className="font-semibold">색 거리</th>
+                  <th className="font-semibold">결과</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {latest.map((c) => (
+                  <tr key={c.icon} className="tabular">
+                    <td className="py-1">{nameOf(c.icon)}</td>
+                    <td>{c.iteration}</td>
+                    <td>{c.iou}</td>
+                    <td>{c.colorDist}</td>
+                    <td>{c.pass ? "통과" : "미달"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="m-0 mt-3 text-[12px] text-secondary tabular">개인 클레이 {latest.length}개의 마지막 판이에요. {misses ? `미달은 ${misses}예요.` : "모두 통과했어요."}</p>
+          </>
         ) : (
-          <p className="m-0 mt-3 text-[14px] text-secondary">Blender 재현 전이라 아직 기록이 없어요. 재현이 시작되면 판마다 점수가 쌓여요.</p>
+          <p className="m-0 mt-3 text-[14px] text-secondary">아직 비교 기록이 없어요.</p>
         )}
       </div>
     </div>
@@ -365,7 +355,6 @@ function Board({ title, note, children }: { title: string; note: string; childre
 }
 
 export function Icons({ section }: { section: string }) {
-  const { slug, exact } = usePresetSlug();
   const [finishLabel, setFinishLabel] = useState<string>(FINISH_NAME.clay);
   const finish = FINISH_BY_LABEL[finishLabel];
   const [groupLabel, setGroupLabel] = useState<string>(GROUPS[0].label);
@@ -384,7 +373,7 @@ export function Icons({ section }: { section: string }) {
       </div>
       {show("grid") ? (
         <Board title="아이콘 그리드" note={`${group.note} 아이콘을 누르면 정의 코드, 쓰인 3D 토큰, 검사 결과를 봐요.`}>
-          <Grid preset={slug} finish={finish} exact={exact} group={group.id} />
+          <Grid preset="personal" finish={finish} group={group.id} />
         </Board>
       ) : null}
       {show("process") ? (

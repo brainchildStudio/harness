@@ -262,3 +262,28 @@ body {
     scrollbar-color: var(--line-strong) transparent;
   }
 }
+
+/* 아이콘 탭: 기준 그림에 CSS 움직임. 올리면 움직이고 누르면 말랑하게 눌려요. */
+.clay-press {
+  transform-origin: 50% 92%;
+  transition: transform 160ms ease-out;
+}
+button:active > span > .clay-press,
+button:active .clay-press {
+  transform: scale(1.06, 0.9);
+}
+.clay-ico {
+  transform-origin: 50% 92%;
+}
+.clay-ico[data-live="on"][data-motion="bounce"] { animation: clay-bounce 0.9s ease-in-out infinite; }
+.clay-ico[data-live="on"][data-motion="wiggle"] { animation: clay-wiggle 0.8s ease-in-out infinite; }
+.clay-ico[data-live="on"][data-motion="breathe"] { animation: clay-breathe 1.6s ease-in-out infinite; }
+.clay-ico[data-live="on"][data-motion="pop"] { animation: clay-pop 0.9s ease-out infinite; }
+@keyframes clay-bounce { 0%, 100% { transform: translateY(0) scale(1.04, 0.94); } 45% { transform: translateY(-8%) scale(0.97, 1.04); } }
+@keyframes clay-wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+@keyframes clay-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+@keyframes clay-pop { 0% { transform: scale(1); } 35% { transform: scale(1.1); } 60% { transform: scale(0.97); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .clay-ico { animation: none !important; }
+  .clay-press { transition: none; }
+}

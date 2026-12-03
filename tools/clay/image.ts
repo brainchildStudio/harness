@@ -71,8 +71,44 @@ export function onWhite(img: Img): Img {
 export type Mask = { w: number; h: number; on: Uint8Array };
 
 /** 알파가 있는 이미지: 알파 > thr. 바탕이 흰색인 이미지(기준 그림): 가장자리에서 이어진 밝고 채도 낮은 영역을 바탕으로 보고 나머지가 물체. */
+/** 실루엣 비교용: 바깥과 이어지지 않은 구멍(손잡이 안쪽 같은 곳)은 채운다. 기준 그림은 구멍 안이 배경색이어도 바깥과 안 이어져 채워지고, 렌더는 알파가 비는 차이를 없앤다. */
+function fillHoles(m: Mask): Mask {
+  const { w, h, on } = m;
+  const out = new Uint8Array(on);
+  const seen = new Uint8Array(w * h);
+  const stack: number[] = [];
+  const push = (i: number) => {
+    if (!seen[i] && !on[i]) {
+      seen[i] = 1;
+      stack.push(i);
+    }
+  };
+  for (let x = 0; x < w; x++) {
+    push(x);
+    push((h - 1) * w + x);
+  }
+  for (let y = 0; y < h; y++) {
+    push(y * w);
+    push(y * w + w - 1);
+  }
+  while (stack.length) {
+    const i = stack.pop()!;
+    const x = i % w, y = (i - x) / w;
+    if (x > 0) push(i - 1);
+    if (x < w - 1) push(i + 1);
+    if (y > 0) push(i - w);
+    if (y < h - 1) push(i + w);
+  }
+  for (let i = 0; i < w * h; i++) if (!seen[i]) out[i] = 1;
+  return { w, h, on: out };
+}
+
 export function maskOf(img: Img, opt: { alpha?: number; bgMin?: number; bgSat?: number } = {}): Mask {
-  const { alpha = 96, bgMin = 215, bgSat = 18 } = opt;
+  return fillHoles(rawMaskOf(img, opt));
+}
+
+function rawMaskOf(img: Img, opt: { alpha?: number; bgMin?: number; bgSat?: number } = {}): Mask {
+  const { alpha = 96, bgMin = 238, bgSat = 18 } = opt;
   const n = img.w * img.h;
   let transparent = 0;
   for (let i = 0; i < n; i++) if (img.data[i * 4 + 3] < 250) transparent++;

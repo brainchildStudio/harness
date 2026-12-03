@@ -3,9 +3,9 @@
   "name": "지갑",
   "motion": "wiggle",
   "parts": [
-    { "shape": "roundbox", "pos": [-0.05, 0.12, 1.62], "size": [1.7, 0.5, 0.4], "color": "primary", "tone": "soft" },
-    { "shape": "roundbox", "pos": [0, 0, 0.8], "size": [2, 0.9, 1.6], "color": "primary" },
-    { "shape": "roundbox", "pos": [0.8, -0.5, 0.78], "size": [0.95, 0.3, 0.7], "color": "primary", "tone": "deep" },
-    { "shape": "sphere", "pos": [0.78, -0.66, 0.78], "size": [0.17, 0.1, 0.17], "color": "white" }
+    {"shape": "roundbox", "pos": [0.1, 0.2, 1.85], "size": [1.9, 0.6, 0.55], "color": "primary", "tone": "soft"},
+    {"shape": "roundbox", "pos": [0, 0, 0.85], "size": [2, 1.0, 1.7], "color": "primary"},
+    {"shape": "roundbox", "pos": [0.68, -0.55, 0.9], "size": [0.95, 0.34, 0.95], "color": "primary", "tone": "deep"},
+    {"shape": "sphere", "pos": [0.66, -0.74, 0.9], "size": [0.18, 0.1, 0.18], "color": "white"}
   ]
 }
