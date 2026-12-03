@@ -174,6 +174,91 @@ export const WIDGET_LINT = {
       ],
       "violations": []
     },
+    "weather": {
+      "path": "src/widgets/daily/weather.tsx",
+      "score": 100,
+      "errors": 0,
+      "warnings": 0,
+      "ui": [
+        "Segment"
+      ],
+      "motion": [
+        "AnimatedNumber",
+        "jitter",
+        "useTicker",
+        "usePresets",
+        "useMotion",
+        "Widget",
+        "WidgetHeader"
+      ],
+      "violations": []
+    },
+    "sleep": {
+      "path": "src/widgets/daily/sleep.tsx",
+      "score": 100,
+      "errors": 0,
+      "warnings": 0,
+      "ui": [],
+      "motion": [
+        "AnimatedNumber",
+        "jitter",
+        "useLiveSeries",
+        "usePresets",
+        "useMotion",
+        "Widget",
+        "WidgetHeader"
+      ],
+      "violations": []
+    },
+    "steps": {
+      "path": "src/widgets/daily/steps.tsx",
+      "score": 100,
+      "errors": 0,
+      "warnings": 0,
+      "ui": [],
+      "motion": [
+        "AnimatedNumber",
+        "useTicker",
+        "usePresets",
+        "useMotion",
+        "Widget",
+        "WidgetHeader"
+      ],
+      "violations": []
+    },
+    "music": {
+      "path": "src/widgets/daily/music.tsx",
+      "score": 100,
+      "errors": 0,
+      "warnings": 0,
+      "ui": [],
+      "motion": [
+        "AnimatedNumber",
+        "useTicker",
+        "usePresets",
+        "useMotion",
+        "Widget",
+        "WidgetHeader"
+      ],
+      "violations": []
+    },
+    "smart-home": {
+      "path": "src/widgets/daily/smart-home.tsx",
+      "score": 100,
+      "errors": 0,
+      "warnings": 0,
+      "ui": [],
+      "motion": [
+        "AnimatedNumber",
+        "jitter",
+        "useLiveSeries",
+        "useTicker",
+        "usePresets",
+        "Widget",
+        "WidgetHeader"
+      ],
+      "violations": []
+    },
     "spending": {
       "path": "src/widgets/finance/spending.tsx",
       "score": 100,
