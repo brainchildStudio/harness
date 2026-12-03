@@ -11,9 +11,14 @@
 
 ## 다음 할 일
 
-1. 클레이 아이콘: 워크트리 `../ai-design-harness-clay`, 브랜치 `feat/clay-icons`(푸시 안 함). 실루엣이 기준 그림과 어긋난 9개(집, 영수증이 특히 멀다)의 정의를 다듬고 다시 비교한 뒤 푸시. Blender 단계는 `tools/clay/HOME-NEXT.md`.
-2. M3: 사례 페이지(한·영), 녹화 영상, 포트폴리오 14~16쪽.
+1. 클레이 아이콘: 워크트리 `../ai-design-harness-clay`, 브랜치 `feat/clay-icons`(푸시됨, master 미병합). 12-03 집·돼지·방패·영수증을 눈 기준으로 다듬고 노출 -0.4 EV. 남은 흠은 방패 아랫부분, 분홍 채도. 쇼케이스 확인 뒤 master 병합.
+2. 시연 영상: 워크트리 `../ai-design-harness-video`, 브랜치 `demo/video`(푸시 안 함), 결과 `out/harness-demo.mp4`. 12-03 장면 3 을 규칙을 읽은 첫 실행 결과로 다시 찍음.
 3. M6: Figma 연결.
+
+## 규칙
+
+- 12개(`rules/rules.ts`). 12-03 `token/exists`(토큰 CSS 에 없는 `var(--이름)`) 추가. 해요체와 합쇼체는 앱마다 하나만 켜므로 한 앱에 켜지는 것은 11개.
+- 정당한 지역 변수는 `ds-lint.config.json` 의 `tokenAllow` 로 예외 처리한다.
 
 ## 확인 명령
 
