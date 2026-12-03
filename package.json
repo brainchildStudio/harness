@@ -21,7 +21,8 @@
     "clay:snapshot": "node scripts/clay-snapshot.ts",
     "motion-audit": "node scripts/motion-audit.mjs",
     "starter:build": "node scripts/build-starter.mjs",
-    "registry:build": "node scripts/build-registry.mjs"
+    "registry:build": "node scripts/build-registry.mjs",
+    "figma": "node scripts/figma-sync.ts"
   },
   "dependencies": {
     "@fluentui/react-icons": "2.0.341",
