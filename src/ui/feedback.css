@@ -32,6 +32,10 @@
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 30%, transparent);
     color: var(--text-default);
   }
+  /* 정보 톤은 주색이 무채색인 프리셋에서 회색 면이 되므로 흰 면에 선만 둬요 */
+  .h-alert[data-tone="info"] {
+    background: var(--surface-raised);
+  }
   .h-alert-icon {
     display: grid;
     place-items: center;
