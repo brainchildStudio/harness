@@ -11,13 +11,12 @@
 
 ## 다음 할 일
 
-1. 시연 영상: 워크트리 `../ai-design-harness-video`, 브랜치 `demo/video`(푸시 안 함), 결과 `out/harness-demo.mp4`. 12-03 장면 3 을 규칙을 읽은 첫 실행 결과로 다시 찍음.
-2. 정리: 클레이 워크트리 `../ai-design-harness-clay` 에 커밋 안 한 비교판 png 가 남아 있다. 필요 없으면 지우고 워크트리를 없앤다(브랜치는 master 에 병합됨).
-3. M6: Figma 연결.
+1. M6: Figma 연결(토큰을 Figma 변수로 내보내고 받기, 개인 Figma 계정).
+2. 시연 영상: 브랜치 `demo/video` 는 12-03 푸시함(스크립트만). 영상 `out/harness-demo.mp4` 는 워크트리 `../ai-design-harness-video` 에만 있다.
 
 ## 클레이 아이콘
 
-- 12-03 정지 아이콘은 GPT 기준 그림을 투명 배경으로 딴 것(`public/clay/still/`, `scripts/clay-cutouts.ts`), 움직임은 CSS. 기준 그림이 개인 색뿐이라 아이콘 탭은 개인 프리셋 고정.
+- 12-03 정지 아이콘은 GPT 기준 그림을 투명 배경으로 딴 것(`public/clay/still/`, `scripts/clay-cutouts.ts`), 움직임은 CSS. 기준 그림은 개인 색으로 그렸고, 지금 주색과 개인 주색의 색상각 차이만큼 `hue-rotate` 로 돌려 브랜드 색을 따라간다(중성 부분은 그대로).
 - Blender 도형 조합 3D(`tools/clay/`)는 실험으로 남김. 결이 기준 그림만 못해 화면에는 쓰지 않는다.
 
 ## 규칙
