@@ -1,16 +1,15 @@
 // 위젯 패널의 「규칙」「AI」 탭이 보여 줄 검사 결과를 src/showcase/widget-lint.generated.ts 로 쓴다. 사용: pnpm widgets:snapshot
-// 대상은 src/catalog/index.ts 의 widgets 배열 전부. 카탈로그를 읽어 따라가므로 위젯이 늘면 다시 돌리기만 하면 돼요.
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+// 대상은 src/widgets/*/catalog.ts 의 entries 전부. 카탈로그를 읽어 따라가므로 위젯이 늘면 다시 돌리기만 하면 돼요.
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { GROUP_LABEL, RULES } from "../rules/rules.ts";
 import { lintSource, loadConfig, summarize, type LintConfig } from "../tools/ds-lint/lint.ts";
 import { designScore } from "../tools/ds-lint/score.ts";
 
-/** 카탈로그 widgets 배열에서 id 와 file 을 뽑아요. file 에 폴더가 없으면 finance 예요 */
-export function catalogWidgets(indexSource: string): { id: string; path: string }[] {
-  const from = indexSource.indexOf("export const widgets");
-  const to = indexSource.indexOf("export const componentCategories");
-  const block = indexSource.slice(from, to > from ? to : undefined);
+/** 분야 catalog.ts 의 entries 배열에서 id 와 file 을 뽑아요. file 에 폴더가 없으면 finance 예요 */
+export function catalogWidgets(catalogSource: string): { id: string; path: string }[] {
+  const from = catalogSource.indexOf("export const entries");
+  const block = from >= 0 ? catalogSource.slice(from) : catalogSource;
   return [...block.matchAll(/\{\s*id:\s*"([^"]+)"\s*,\s*file:\s*"([^"]+)"/g)].map((m) => ({ id: m[1], path: `src/widgets/${m[2].includes("/") ? m[2] : `finance/${m[2]}`}.tsx` }));
 }
 
@@ -44,7 +43,9 @@ export function lintWidget(path: string, text: string, cfg: LintConfig) {
 export function buildSnapshot(root: string) {
   const cfg = loadConfig(root);
   const widgets: Record<string, ReturnType<typeof lintWidget>> = {};
-  for (const { id, path } of catalogWidgets(readFileSync(join(root, "src/catalog/index.ts"), "utf8"))) {
+  const dirs = readdirSync(join(root, "src/widgets"), { withFileTypes: true }).filter((d) => d.isDirectory() && existsSync(join(root, "src/widgets", d.name, "catalog.ts")));
+  const list = dirs.flatMap((d) => catalogWidgets(readFileSync(join(root, "src/widgets", d.name, "catalog.ts"), "utf8")));
+  for (const { id, path } of list) {
     if (existsSync(join(root, path))) widgets[id] = lintWidget(path, readFileSync(join(root, path), "utf8"), cfg);
   }
   const rules = RULES.map((r) => ({ id: r.id, group: GROUP_LABEL[r.group], title: r.title, severity: r.severity, fix: r.fix, how: r.how }));

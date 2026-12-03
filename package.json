@@ -17,7 +17,8 @@
     "infra:snapshot": "node scripts/infra-snapshot.ts",
     "clay": "node tools/clay/cli.ts",
     "clay-lint": "node tools/clay/cli.ts lint",
-    "clay:snapshot": "node scripts/clay-snapshot.ts"
+    "clay:snapshot": "node scripts/clay-snapshot.ts",
+    "motion-audit": "node scripts/motion-audit.mjs"
   },
   "dependencies": {
     "@fluentui/react-icons": "2.0.341",

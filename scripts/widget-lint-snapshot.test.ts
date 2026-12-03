@@ -4,7 +4,7 @@ import { buildSnapshot, catalogWidgets, lintWidget, uiImports } from "./widget-l
 
 describe("widget-lint-snapshot", () => {
   it("카탈로그의 file 을 경로로 풀어요 (폴더가 없으면 finance)", () => {
-    const src = `export const widgets: Entry[] = [\n  { id: "a", file: "spending", title: "x" },\n  { id: "b", file: "extra/low-stock", title: "y" },\n];\nexport const componentCategories = [];\n  { id: "c", file: "nope" }`;
+    const src = `export const categories = [{ id: "c", file: "nope" }];\nexport const entries: Entry[] = [\n  { id: "a", file: "spending", title: "x" },\n  { id: "b", file: "extra/low-stock", title: "y" },\n];\n`;
     expect(catalogWidgets(src)).toEqual([
       { id: "a", path: "src/widgets/finance/spending.tsx" },
       { id: "b", path: "src/widgets/extra/low-stock.tsx" },
