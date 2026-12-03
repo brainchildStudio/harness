@@ -40,3 +40,5 @@ public/harness-starter.zip
 
 # shadcn 레지스트리 산출물(pnpm registry:build)
 public/r/
+.vercel
+.env*
