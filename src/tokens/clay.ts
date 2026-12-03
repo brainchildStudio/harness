@@ -146,7 +146,7 @@ export function buildClayTokens(dials: Dials, preset = "custom", finish: ClayFin
       fill: { azimuth: 52, elevation: 18, energy: 150, size: 8, tint: t.neutral[2] },
       rim: { azimuth: 160, elevation: 40, energy: 220, size: 5, tint: "#ffffff" },
       ambient: dark ? 0.3 : 0.5,
-      exposure: 0,
+      exposure: -0.4,
       shadow: { softness: 0.6, strength: dark ? 0.5 : 0.28 },
     },
     camera: { azimuth: -16, elevation: 13, lens: 90, fit: 0.7 },

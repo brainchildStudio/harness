@@ -748,5 +748,195 @@
   "pass": true,
   "note": "최종 확인",
   "iteration": 5
+ },
+ {
+  "icon": "home",
+  "preset": "personal",
+  "finish": "clay",
+  "iou": 0.866,
+  "colorDist": 0.037,
+  "pass": true,
+  "note": "눈 기준 1차",
+  "iteration": 9
+ },
+ {
+  "icon": "piggy",
+  "preset": "personal",
+  "finish": "clay",
+  "iou": 0.866,
+  "colorDist": 0.048,
+  "pass": true,
+  "note": "눈 기준 1차",
+  "iteration": 9
+ },
+ {
+  "icon": "shield",
+  "preset": "personal",
+  "finish": "clay",
+  "iou": 0.806,
+  "colorDist": 0.033,
+  "pass": false,
+  "note": "눈 기준 1차",
+  "iteration": 9
+ },
+ {
+  "icon": "receipt",
+  "preset": "personal",
+  "finish": "clay",
+  "iou": 0.891,
+  "colorDist": 0.032,
+  "pass": true,
+  "note": "눈 기준 1차",
+  "iteration": 6
+ },
+ {
+  "icon": "home",
+  "preset": "personal",
+  "finish": "clay",
+  "iou": 0.849,
+  "colorDist": 0.037,
+  "pass": false,
+  "note": "눈 기준 2차",
+  "iteration": 10
+ },
+ {
+  "icon": "shield",
+  "preset": "personal",
+  "finish": "clay",
+  "iou": 0.823,
+  "colorDist": 0.033,
+  "pass": false,
+  "note": "눈 기준 2차",
+  "iteration": 10
+ },
+ {
+  "icon": "home",
+  "preset": "personal",
+  "finish": "clay",
+  "iou": 0.827,
+  "colorDist": 0.037,
+  "pass": false,
+  "note": "눈 기준 3차",
+  "iteration": 11
+ },
+ {
+  "icon": "home",
+  "preset": "personal",
+  "finish": "clay",
+  "iou": 0.849,
+  "colorDist": 0.037,
+  "pass": false,
+  "note": "눈 기준 4차(되돌림)",
+  "iteration": 12
+ },
+ {
+  "icon": "bell",
+  "preset": "personal",
+  "finish": "clay",
+  "iou": 0.864,
+  "colorDist": 0.035,
+  "pass": true,
+  "note": "노출 -0.4 확인",
+  "iteration": 7
+ },
+ {
+  "icon": "card",
+  "preset": "personal",
+  "finish": "clay",
+  "iou": 0.862,
+  "colorDist": 0.049,
+  "pass": true,
+  "note": "노출 -0.4 확인",
+  "iteration": 7
+ },
+ {
+  "icon": "chart",
+  "preset": "personal",
+  "finish": "clay",
+  "iou": 0.852,
+  "colorDist": 0.044,
+  "pass": true,
+  "note": "노출 -0.4 확인",
+  "iteration": 8
+ },
+ {
+  "icon": "coin",
+  "preset": "personal",
+  "finish": "clay",
+  "iou": 0.888,
+  "colorDist": 0.023,
+  "pass": true,
+  "note": "노출 -0.4 확인",
+  "iteration": 7
+ },
+ {
+  "icon": "gift",
+  "preset": "personal",
+  "finish": "clay",
+  "iou": 0.868,
+  "colorDist": 0.026,
+  "pass": true,
+  "note": "노출 -0.4 확인",
+  "iteration": 6
+ },
+ {
+  "icon": "lock",
+  "preset": "personal",
+  "finish": "clay",
+  "iou": 0.89,
+  "colorDist": 0.032,
+  "pass": true,
+  "note": "노출 -0.4 확인",
+  "iteration": 6
+ },
+ {
+  "icon": "piggy",
+  "preset": "personal",
+  "finish": "clay",
+  "iou": 0.866,
+  "colorDist": 0.048,
+  "pass": true,
+  "note": "노출 -0.4 확인",
+  "iteration": 10
+ },
+ {
+  "icon": "receipt",
+  "preset": "personal",
+  "finish": "clay",
+  "iou": 0.891,
+  "colorDist": 0.032,
+  "pass": true,
+  "note": "노출 -0.4 확인",
+  "iteration": 7
+ },
+ {
+  "icon": "send",
+  "preset": "personal",
+  "finish": "clay",
+  "iou": 0.925,
+  "colorDist": 0.039,
+  "pass": true,
+  "note": "노출 -0.4 확인",
+  "iteration": 6
+ },
+ {
+  "icon": "shield",
+  "preset": "personal",
+  "finish": "clay",
+  "iou": 0.823,
+  "colorDist": 0.033,
+  "pass": false,
+  "note": "노출 -0.4 확인",
+  "iteration": 11
+ },
+ {
+  "icon": "wallet",
+  "preset": "personal",
+  "finish": "clay",
+  "iou": 0.877,
+  "colorDist": 0.044,
+  "pass": true,
+  "note": "노출 -0.4 확인",
+  "iteration": 7
  }
 ]
