@@ -97,8 +97,7 @@ export const WIDGET_LINT = {
       "errors": 0,
       "warnings": 0,
       "ui": [
-        "Segment",
-        "cn"
+        "Segment"
       ],
       "motion": [
         "AnimatedNumber",
@@ -113,8 +112,7 @@ export const WIDGET_LINT = {
       "errors": 0,
       "warnings": 0,
       "ui": [
-        "Segment",
-        "cn"
+        "Segment"
       ],
       "motion": [
         "AnimatedNumber",
@@ -129,8 +127,7 @@ export const WIDGET_LINT = {
       "errors": 0,
       "warnings": 0,
       "ui": [
-        "Segment",
-        "cn"
+        "Segment"
       ],
       "motion": [
         "AnimatedNumber",
@@ -144,9 +141,7 @@ export const WIDGET_LINT = {
       "score": 100,
       "errors": 0,
       "warnings": 0,
-      "ui": [
-        "cn"
-      ],
+      "ui": [],
       "motion": [
         "AnimatedNumber",
         "Widget",
@@ -172,9 +167,7 @@ export const WIDGET_LINT = {
       "score": 100,
       "errors": 0,
       "warnings": 0,
-      "ui": [
-        "cn"
-      ],
+      "ui": [],
       "motion": [
         "AnimatedNumber",
         "Widget",
@@ -187,9 +180,7 @@ export const WIDGET_LINT = {
       "score": 100,
       "errors": 0,
       "warnings": 0,
-      "ui": [
-        "cn"
-      ],
+      "ui": [],
       "motion": [
         "AnimatedNumber",
         "Widget",
@@ -202,9 +193,7 @@ export const WIDGET_LINT = {
       "score": 100,
       "errors": 0,
       "warnings": 0,
-      "ui": [
-        "cn"
-      ],
+      "ui": [],
       "motion": [
         "AnimatedNumber",
         "Widget",
@@ -217,9 +206,7 @@ export const WIDGET_LINT = {
       "score": 100,
       "errors": 0,
       "warnings": 0,
-      "ui": [
-        "cn"
-      ],
+      "ui": [],
       "motion": [
         "AnimatedNumber",
         "Widget",
@@ -232,9 +219,7 @@ export const WIDGET_LINT = {
       "score": 100,
       "errors": 0,
       "warnings": 0,
-      "ui": [
-        "cn"
-      ],
+      "ui": [],
       "motion": [
         "AnimatedNumber",
         "Widget",
@@ -247,9 +232,7 @@ export const WIDGET_LINT = {
       "score": 100,
       "errors": 0,
       "warnings": 0,
-      "ui": [
-        "cn"
-      ],
+      "ui": [],
       "motion": [
         "AnimatedNumber",
         "Widget",
@@ -263,8 +246,7 @@ export const WIDGET_LINT = {
       "errors": 0,
       "warnings": 0,
       "ui": [
-        "Segment",
-        "cn"
+        "Segment"
       ],
       "motion": [
         "AnimatedNumber",
@@ -278,9 +260,7 @@ export const WIDGET_LINT = {
       "score": 100,
       "errors": 0,
       "warnings": 0,
-      "ui": [
-        "cn"
-      ],
+      "ui": [],
       "motion": [
         "AnimatedNumber",
         "Widget",
@@ -293,9 +273,7 @@ export const WIDGET_LINT = {
       "score": 100,
       "errors": 0,
       "warnings": 0,
-      "ui": [
-        "cn"
-      ],
+      "ui": [],
       "motion": [
         "AnimatedNumber",
         "Widget",
