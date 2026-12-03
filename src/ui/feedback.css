@@ -220,7 +220,7 @@
     flex: none;
     height: 12px;
     border-radius: var(--radius-1);
-    background: color-mix(in srgb, var(--text-subtle) 22%, var(--surface-raised));
+    background: color-mix(in srgb, var(--text-subtle) 36%, var(--surface-raised));
     overflow: hidden;
   }
   .h-skeleton[data-shape="circle"] {

@@ -408,6 +408,7 @@ export function PaletteDemo({ index }: DemoProps) {
   const [open, setOpen] = useState(false);
   const [hist, setHist] = useState<PaletteCommand[]>([]);
   const ran = hist[0] ?? null;
+  const run = (c: PaletteCommand) => setHist((h) => [c, ...h.filter((x) => x.id !== c.id)].slice(0, 3));
   return (
     <Widget size="large" index={index} label="커맨드 팔레트">
       <DemoHead title="커맨드 팔레트" hint="입력으로 걸러 방향키와 Enter 로 골라요" />
@@ -422,26 +423,33 @@ export function PaletteDemo({ index }: DemoProps) {
           </div>
         </div>
       </div>
-      <ul className="m-0 mt-3 flex list-none flex-col p-0">
-        {hist.slice(1).map((c) => (
-          <li key={c.id} className="flex min-h-8 items-center gap-2 text-[14px] text-secondary">
-            <span aria-hidden className="grid size-5 place-items-center text-[16px]">
+      <div className="mt-4" aria-hidden />
+      <Cap>자주 쓰는 명령</Cap>
+      <div className="mt-2 grid grid-cols-2 gap-2">
+        {COMMANDS.slice(0, 4).map((c) => (
+          <button
+            key={c.id}
+            type="button"
+            onClick={() => run(c)}
+            className="flex min-h-11 cursor-pointer items-center gap-2 rounded-[var(--radius-2)] bg-raised px-3 text-left text-[14px] font-medium text-heading ring-1 ring-line ring-inset"
+          >
+            <span aria-hidden className="grid size-5 shrink-0 place-items-center text-[16px] text-accent-text">
               {c.icon}
             </span>
-            {c.label}
-          </li>
+            <span className="min-w-0 flex-1 truncate">{c.label}</span>
+            {c.hint ? <kbd className="tabular text-[12px] text-tertiary">{c.hint}</kbd> : null}
+          </button>
         ))}
-        {hist.length < 2 ? <li className="text-[12px] text-tertiary">실행하면 최근 명령이 여기에 쌓여요</li> : null}
-      </ul>
+      </div>
+      <div className="mt-3 text-[12px] text-tertiary" aria-live="polite">
+        {hist.length > 1 ? `최근 ${hist.slice(1).map((c) => c.label).join(", ")}` : "실행하면 최근 명령이 여기에 쌓여요"}
+      </div>
       <div className="mt-auto flex flex-col gap-2">
         <Button variant="weak" block onClick={() => setOpen(true)}>
           명령 찾기
         </Button>
-        <Cap>
-          명령 <span className="tabular">{COMMANDS.length}</span>개 중에서 골라요
-        </Cap>
       </div>
-      <CommandPalette open={open} onClose={() => setOpen(false)} commands={COMMANDS} onRun={(c) => setHist((h) => [c, ...h.filter((x) => x.id !== c.id)].slice(0, 3))} contained />
+      <CommandPalette open={open} onClose={() => setOpen(false)} commands={COMMANDS} onRun={run} contained />
     </Widget>
   );
 }
