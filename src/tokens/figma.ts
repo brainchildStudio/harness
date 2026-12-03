@@ -144,36 +144,43 @@ const hex = (h) => ({ r: parseInt(h.slice(1, 3), 16) / 255, g: parseInt(h.slice(
 const existing = await figma.variables.getLocalVariableCollectionsAsync();
 const all = await figma.variables.getLocalVariablesAsync();
 const byName = new Map();
-const report = { collections: [], created: 0, updated: 0, modeErrors: [] };
+const later = [];
+const report = { collections: [], created: 0, updated: 0, splitModes: [] };
+const upsert = (col, v) => {
+  let variable = all.find((x) => x.name === v.name && x.variableCollectionId === col.id);
+  if (!variable) { variable = figma.variables.createVariable(v.name, col, v.type); report.created++; } else report.updated++;
+  variable.scopes = v.scopes;
+  variable.setVariableCodeSyntax("WEB", "var(" + v.css + ")");
+  return variable;
+};
+const collection = (name) => existing.find((x) => x.name === name) ?? figma.variables.createVariableCollection(name);
 for (const c of spec.collections) {
-  let col = existing.find((x) => x.name === c.name);
-  if (!col) col = figma.variables.createVariableCollection(c.name);
+  const col = collection(c.name);
   col.renameMode(col.modes[0].modeId, c.modes[0]);
-  const modeIds = {};
-  for (const name of c.modes) {
+  const modeIds = { [c.modes[0]]: col.modes[0].modeId };
+  for (const name of c.modes.slice(1)) {
     let m = col.modes.find((x) => x.name === name);
-    if (!m) {
-      try { col.addMode(name); m = col.modes.find((x) => x.name === name); }
-      catch (e) { report.modeErrors.push(c.name + "/" + name + ": " + String(e)); }
-    }
-    if (m) modeIds[name] = m.modeId;
+    if (!m) { try { col.addMode(name); m = col.modes.find((x) => x.name === name); } catch (e) { m = null; } }
+    if (m) { modeIds[name] = m.modeId; continue; }
+    // 무료 플랜은 컬렉션마다 모드가 하나라서, 남은 모드는 「컬렉션 이름 + 모드 이름」 컬렉션으로 따로 둔다
+    const side = collection(c.name + " " + name);
+    side.renameMode(side.modes[0].modeId, name);
+    for (const v of c.vars) later.push({ variable: upsert(side, v), v, mode: name, modeId: side.modes[0].modeId });
+    report.splitModes.push(side.name);
+    report.collections.push({ id: side.id, name: side.name, modes: [name], vars: c.vars.length });
   }
   for (const v of c.vars) {
-    let variable = all.find((x) => x.name === v.name && x.variableCollectionId === col.id);
-    if (!variable) { variable = figma.variables.createVariable(v.name, col, v.type); report.created++; } else report.updated++;
-    variable.scopes = v.scopes;
-    variable.setVariableCodeSyntax("WEB", "var(" + v.css + ")");
-    byName.set(v.name, { variable, v, modeIds });
+    const variable = upsert(col, v);
+    byName.set(v.name, variable);
+    for (const [mode, modeId] of Object.entries(modeIds)) later.push({ variable, v, mode, modeId });
   }
   report.collections.push({ id: col.id, name: c.name, modes: col.modes.map((m) => m.name), vars: c.vars.length });
 }
-for (const { variable, v, modeIds } of byName.values()) {
-  for (const [mode, val] of Object.entries(v.values)) {
-    const modeId = modeIds[mode];
-    if (!modeId) continue;
-    if (typeof val === "object") variable.setValueForMode(modeId, figma.variables.createVariableAlias(byName.get(val.alias).variable));
-    else variable.setValueForMode(modeId, v.type === "COLOR" ? hex(val) : val);
-  }
+for (const { variable, v, mode, modeId } of later) {
+  const val = v.values[mode];
+  if (val === undefined) continue;
+  if (typeof val === "object") variable.setValueForMode(modeId, figma.variables.createVariableAlias(byName.get(val.alias)));
+  else variable.setValueForMode(modeId, v.type === "COLOR" ? hex(val) : val);
 }
 return report;`;
 }

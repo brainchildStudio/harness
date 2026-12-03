@@ -11,8 +11,15 @@
 
 ## 다음 할 일
 
-1. M6: Figma 연결(토큰을 Figma 변수로 내보내고 받기, 개인 Figma 계정).
+1. M6 마무리: 문서 탭에 「Figma 연결」 장 넣기, 공개 배포. 아래 Figma 연결 참고.
 2. 시연 영상: 브랜치 `demo/video` 는 12-03 푸시함(스크립트만). 영상 `out/harness-demo.mp4` 는 워크트리 `../ai-design-harness-video` 에만 있다.
+
+## Figma 연결 (M6)
+
+- 코드: `src/tokens/figma.ts`(다이얼 → 변수 명세, 넣기·읽기 스크립트, 읽은 값 → 다이얼), 왕복 테스트 `figma.test.ts`.
+- 명령: `pnpm figma push "?preset=blue"` → `build/figma/push.js` 를 Figma MCP `use_figma` 로 실행. `pnpm figma pull` → `pull.js` 실행 결과를 json 으로 저장 → `pnpm figma read <json> "?기준"` 이 다이얼 주소를 준다.
+- 컬렉션: 「하네스 원시」(52개), 「하네스 시맨틱」(27개, 밝게). 무료 플랜은 모드가 하나뿐이라 어둡게는 「하네스 시맨틱 어둡게」 컬렉션으로 따로 들어간다.
+- 12-03 실측: Figma 계정 brainchild.idea@gmail.com(무료, View 좌석)의 임시 파일 `yWqDj42jDQEAOiI2QLlLba` 에 79개 넣음, 견본 판(노드 5:30) 변수 연결. Figma 에서 radius/2=6, accent/default=#e4572e 로 바꾸고 읽으니 그 두 값만 다이얼에 잡힘. View 좌석은 MCP 읽기가 한 달 20번이라 아껴 쓴다.
 
 ## 클레이 아이콘
 
