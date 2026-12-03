@@ -296,6 +296,71 @@ export const WIDGET_LINT = {
       ],
       "violations": []
     },
+    "rebalance": {
+      "path": "src/widgets/finance/portfolio-rebalance.tsx",
+      "score": 100,
+      "errors": 0,
+      "warnings": 0,
+      "ui": [],
+      "motion": [
+        "AnimatedNumber",
+        "Widget",
+        "WidgetHeader"
+      ],
+      "violations": []
+    },
+    "dividends": {
+      "path": "src/widgets/finance/dividend-calendar.tsx",
+      "score": 100,
+      "errors": 0,
+      "warnings": 0,
+      "ui": [],
+      "motion": [
+        "AnimatedNumber",
+        "Widget",
+        "WidgetHeader"
+      ],
+      "violations": []
+    },
+    "loan": {
+      "path": "src/widgets/finance/loan-repay.tsx",
+      "score": 100,
+      "errors": 0,
+      "warnings": 0,
+      "ui": [],
+      "motion": [
+        "AnimatedNumber",
+        "Widget",
+        "WidgetHeader"
+      ],
+      "violations": []
+    },
+    "pension": {
+      "path": "src/widgets/finance/pension-growth.tsx",
+      "score": 100,
+      "errors": 0,
+      "warnings": 0,
+      "ui": [],
+      "motion": [
+        "AnimatedNumber",
+        "Widget",
+        "WidgetHeader"
+      ],
+      "violations": []
+    },
+    "tax-refund": {
+      "path": "src/widgets/finance/tax-refund.tsx",
+      "score": 100,
+      "errors": 0,
+      "warnings": 0,
+      "ui": [],
+      "motion": [
+        "AnimatedNumber",
+        "Widget",
+        "WidgetHeader"
+      ],
+      "violations": []
+    },
     "live-sales": {
       "path": "src/widgets/ecommerce/live-sales.tsx",
       "score": 100,

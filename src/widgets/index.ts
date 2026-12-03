@@ -1,6 +1,11 @@
 export { AccountBalanceWidget } from "./finance/account-balance";
 export { CreditScoreWidget } from "./finance/credit-score";
 export { FxTransferWidget } from "./finance/fx-transfer";
+export { DividendCalendarWidget } from "./finance/dividend-calendar";
+export { LoanRepayWidget } from "./finance/loan-repay";
+export { PensionGrowthWidget } from "./finance/pension-growth";
+export { PortfolioRebalanceWidget } from "./finance/portfolio-rebalance";
+export { TaxRefundWidget } from "./finance/tax-refund";
 export { PropertyValueWidget } from "./finance/property-value";
 export { SavingsGoalWidget } from "./finance/savings-goal";
 export { SpendCalendarWidget } from "./finance/spend-calendar";
