@@ -4,7 +4,7 @@ import { useState } from "react";
 import { AnimatedNumber } from "@/motion/animated-number";
 import { Widget, WidgetHeader } from "@/motion/widget";
 import { PCT0, krwShort } from "@/format";
-import { cn } from "@/ui/kit/lib/utils";
+import { cn } from "@/ui/cn";
 
 const GOAL = 4_500_000;
 const STEP = 100_000;

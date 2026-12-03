@@ -2,7 +2,7 @@
 import { Checkmark16Regular, Copy16Regular } from "@fluentui/react-icons";
 import { useId, useState } from "react";
 import { Button } from "@/ui";
-import { cn } from "@/ui/kit/lib/utils";
+import { cn } from "@/ui/cn";
 import type { DialMode } from "./dialView";
 import { OPTION_LABELS, TONES, polish, type PolishResult, type ToneId } from "./polish";
 import { SideSheet } from "./SideSheet";

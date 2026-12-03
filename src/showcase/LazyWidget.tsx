@@ -2,7 +2,7 @@ import { type CSSProperties, type RefObject, useEffect, useRef, useState } from 
 import type { Entry } from "@/catalog/types";
 import { InspectContext } from "@/motion/inspect";
 import { SPAN } from "@/motion/widget";
-import { cn } from "@/ui/kit/lib/utils";
+import { cn } from "@/ui/cn";
 
 /** 화면에 들어오기 400px 전에 붙이고… */
 const MOUNT_MARGIN = "400px 0px";

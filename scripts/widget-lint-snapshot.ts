@@ -14,11 +14,11 @@ export function catalogWidgets(indexSource: string): { id: string; path: string 
   return [...block.matchAll(/\{\s*id:\s*"([^"]+)"\s*,\s*file:\s*"([^"]+)"/g)].map((m) => ({ id: m[1], path: `src/widgets/${m[2].includes("/") ? m[2] : `finance/${m[2]}`}.tsx` }));
 }
 
-/** 소스가 `@/ui`, `@/ui/Segment` 처럼 우리 컴포넌트(kit 제외)에서 가져오는 이름. from 을 주면 그 경로(예: `@/motion`)로 */
+/** 소스가 `@/ui`, `@/ui/Segment` 처럼 우리 컴포넌트에서 가져오는 이름. from 을 주면 그 경로(예: `@/motion`)로 */
 export function uiImports(text: string, from = "@/ui"): string[] {
   const names = new Set<string>();
   const esc = from.replace(/[/]/g, "\\/");
-  for (const m of text.matchAll(new RegExp(`import\\s+(?:type\\s+)?\\{([^}]*)\\}\\s*from\\s*["']${esc}(?:\\/(?!kit\\/)[\\w-]+)?["']`, "g"))) {
+  for (const m of text.matchAll(new RegExp(`import\\s+(?:type\\s+)?\\{([^}]*)\\}\\s*from\\s*["']${esc}(?:\\/(?!cn["'])[\\w-]+)?["']`, "g"))) {
     for (const part of m[1].split(",")) {
       const n = part.trim().split(/\s+as\s+/)[0].trim();
       if (n) names.add(n);

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { AnimatedNumber } from "@/motion/animated-number";
 import { Widget, WidgetHeader } from "@/motion/widget";
 import { krwShort } from "@/format";
-import { cn } from "@/ui/kit/lib/utils";
+import { cn } from "@/ui/cn";
 
 /** 매달 나가는 구독. 마지막으로 쓴 날로부터 한 달이 넘으면 안 쓴 것으로 표시해요. 가짜 값이에요. */
 const SUBS = [

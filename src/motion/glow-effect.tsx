@@ -1,86 +1,63 @@
+import { cn } from "@/ui/cn";
 import { motion } from "motion/react";
-import { type CSSProperties, useEffect, useState } from "react";
-import { cn } from "@/ui/kit/lib/utils";
+import { useEffect, useState, type CSSProperties } from "react";
+import { useMotion } from "./tokens";
 
 export interface GlowEffectProps {
-  /** Gradient stops, in order around the conic sweep. */
+  /** 한 바퀴를 이루는 색들 */
   colors?: string[];
-  /** `rotate` sweeps the gradient, `pulse` breathes its opacity and scale, `static` holds still. */
-  mode?: "rotate" | "pulse" | "static";
-  /** Blur radius in px. */
+  /** rotate 는 돌고, pulse 는 숨 쉬고, static 은 멈춰 있어요 */
+  mode?: "static" | "pulse" | "rotate";
+  /** 흐림 반경(px) */
   blur?: number;
-  /** Seconds per sweep or breath. */
+  /** 한 바퀴 또는 한 숨의 초 */
   duration?: number;
-  /** Shown when true; fades out otherwise. */
+  /** 켜짐. 꺼지면 서서히 사라지고 떼어 내요 */
   active?: boolean;
-  /** How far the glow spills past its parent, in px. */
+  /** 부모 밖으로 번지는 거리(px) */
   spread?: number;
   className?: string;
 }
 
-/**
- * A blurred conic gradient behind a surface. The sweep animates a registered
- * `--glow-angle` custom property (see styles.css), so the gradient turns
- * inside a rounded box instead of a rotating square showing its corners.
- */
-export function GlowEffect({
-  colors = ["var(--series-1)", "var(--series-2)", "var(--series-3)", "var(--series-4)", "var(--series-5)"],
-  mode = "rotate",
-  blur = 24,
-  duration = 6,
-  active = true,
-  spread = 2,
-  className,
-}: GlowEffectProps) {
-  // Mounted only while lit and through the fade-out. Left in place at opacity 0, the
-  // sweep kept animating and every glowing widget kept a blurred layer alive for good.
-  const [shown, setShown] = useState(active);
-  useEffect(() => {
-    if (active) setShown(true);
-  }, [active]);
-  if (!shown && !active) return null;
+const SPECTRUM = ["var(--series-1)", "var(--series-2)", "var(--series-3)", "var(--series-4)", "var(--series-5)"];
+const FADE = [0.4, 0, 0.2, 1] as const;
 
-  const stops = [...colors, colors[0]].join(", ");
+/**
+ * 카드 뒤에서 번지는 빛. 각도를 CSS 변수(--glow-angle, styles.css 에 등록)로 돌려서
+ * 모서리가 둥근 상자 안에서 그라데이션이 돈다. 꺼진 동안에는 아예 그리지 않는다.
+ */
+export function GlowEffect({ colors = SPECTRUM, active = true, mode = "rotate", duration = 6, blur = 24, spread = 2, className }: GlowEffectProps) {
+  const { off, ease } = useMotion();
+  const [mounted, setMounted] = useState(active);
+  useEffect(() => {
+    if (active) setMounted(true);
+  }, [active]);
+  if (!active && !mounted) return null;
+
+  const ring = [...colors, colors[0]].join(", ");
+  const spin = mode === "rotate" && !off;
   const style: CSSProperties = {
     inset: -spread,
-    background: `conic-gradient(from var(--glow-angle, 0deg), ${stops})`,
-    // Kept soft: a glow is a hint behind the card, not a halo around it.
-    filter: `blur(${Math.round(blur * 0.7)}px)`,
-    animation:
-      mode === "rotate"
-        ? `glow-spin ${duration}s linear infinite`
-        : undefined,
-    // Stay on the GPU layer: dropping it as opacity reaches 0 re-rasterises the
-    // blur and the last bit of glow pops instead of fading.
     willChange: "opacity, transform",
+    background: `conic-gradient(from var(--glow-angle, 0deg), ${ring})`,
+    filter: `blur(${Math.round(blur * 0.7)}px)`,
+    animation: spin ? `glow-spin ${duration}s linear infinite` : undefined,
   };
+  const pulse = mode === "pulse" && !off;
+  const target = !active ? { scale: 0.96, opacity: 0 } : pulse ? { scale: [0.99, 1.01, 0.99], opacity: [0.2, 0.42, 0.2] } : { scale: 1, opacity: 0.4 };
+  const transition = !active ? { duration: off ? 0 : 0.9, ease: FADE } : pulse ? { duration, repeat: Infinity, ease: "easeInOut" as const } : { duration: off ? 0 : 0.45, ease };
+
   return (
     <motion.div
       aria-hidden
-      className={cn(
-        "pointer-events-none absolute -z-10",
-        className,
-      )}
+      className={cn("pointer-events-none absolute -z-10", className)}
       style={style}
       initial={{ opacity: 0, scale: 0.96 }}
+      animate={target}
+      transition={transition}
       onAnimationComplete={() => {
-        if (!active) setShown(false);
+        if (!active) setMounted(false);
       }}
-      animate={
-        !active
-          ? { opacity: 0, scale: 0.96 }
-          : mode === "pulse"
-            ? { opacity: [0.2, 0.42, 0.2], scale: [0.99, 1.01, 0.99] }
-            : { opacity: 0.4, scale: 1 }
-      }
-      transition={
-        !active
-          ? // Fade out slowly on a gentle curve so the tail dissolves instead of cutting.
-            { duration: 0.9, ease: [0.4, 0, 0.2, 1] }
-          : mode === "pulse"
-            ? { duration, repeat: Infinity, ease: "easeInOut" }
-            : { duration: 0.45, ease: [0.22, 1, 0.36, 1] }
-      }
     />
   );
 }

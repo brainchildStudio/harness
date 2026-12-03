@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { AnimatedNumber } from "@/motion/animated-number";
 import { Segment } from "@/ui";
-import { cn } from "@/ui/kit/lib/utils";
+import { cn } from "@/ui/cn";
 import { HARNESS } from "./data.generated";
 
 export const SHORT: Record<string, string> = {
@@ -21,7 +21,6 @@ const WIDGET_NAME: Record<string, string> = {
   "finance/account-balance": "통장 잔액",
   "finance/credit-score": "신용점수",
   "finance/fx-transfer": "해외송금",
-  "finance/property-value": "집 시세",
   "finance/savings-goal": "여행 적금",
   "finance/spend-calendar": "하루 소비",
   "finance/spending": "체크카드",

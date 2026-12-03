@@ -2,7 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./app";
 import { TokenProvider } from "./tokens/store";
-import { KitProvider } from "./ui/kit/providers/kit-provider";
+import { ThemeRoot } from "./ui/ThemeRoot";
 import "./styles.css";
 
 const root = document.getElementById("root");
@@ -12,9 +12,9 @@ createRoot(root).render(
   <StrictMode>
     <TokenProvider>
       {(tokens) => (
-        <KitProvider tokens={tokens}>
+        <ThemeRoot dark={tokens.dials.theme === "dark"}>
           <App />
-        </KitProvider>
+        </ThemeRoot>
       )}
     </TokenProvider>
   </StrictMode>,

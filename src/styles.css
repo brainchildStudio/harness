@@ -1,10 +1,9 @@
-@layer theme, base, antd, antdx, components, utilities;
+@layer theme, base, components, utilities;
 @import "tailwindcss";
-@import "tw-animate-css";
+@custom-variant dark (&:where(.dark, .dark *));
 @import "pretendard/dist/web/variable/pretendardvariable.css";
 @import "@fontsource-variable/geist";
 @import "@fontsource-variable/manrope";
-@import "./ui/kit/styles/kit.css";
 @import "./ui/ui.css";
 @import "./showcase/showcase.css";
 
@@ -44,6 +43,54 @@
   --color-status-positive: var(--status-positive);
   --color-status-negative: var(--status-negative);
   --color-status-warning: var(--status-warning);
+
+  /* 글자색 이름 */
+  --color-heading: var(--text-default);
+  --color-secondary: var(--text-muted);
+  --color-tertiary: var(--text-subtle);
+
+  /* 글자 크기. 본문 14px 을 기준으로 한 작은 네 단계 */
+  --text-sm: 12px;
+  --text-sm--line-height: 1.6667;
+  --text-base: 14px;
+  --text-base--line-height: 1.5714;
+  --text-lg: 16px;
+  --text-lg--line-height: 1.5;
+  --text-xl: 20px;
+  --text-xl--line-height: 1.5714;
+
+  /* 모서리는 모서리 다이얼, 간격 이름은 고정 */
+  --radius: var(--radius-2);
+  --radius-lg: min(calc(var(--radius-2) * 1.17), 16px);
+  --spacing-xxs: 4px;
+  --spacing-xs: 8px;
+  --spacing-sm: 12px;
+  --spacing-md: 20px;
+  --spacing-lg: 24px;
+  --font-sans: var(--font-body);
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+@theme {
+  --breakpoint-2xl: 1600px;
+  --breakpoint-xl: 1200px;
+  --breakpoint-lg: 992px;
+  --breakpoint-md: 768px;
+  --breakpoint-sm: 576px;
+}
+
+/* 표시 방식이 모서리 다이얼과 모션 다이얼을 따르는 작은 도구들 */
+@utility corner-squircle {
+  corner-shape: squircle;
+}
+@utility duration-fast {
+  transition-duration: var(--duration-1);
+}
+@utility duration-mid {
+  transition-duration: var(--duration-2);
+}
+@utility duration-slow {
+  transition-duration: var(--duration-3);
 }
 
 /* 큰 숫자 세 단계. 크기는 숫자 크기 다이얼(--num-scale)을 따라 같이 자란다. */
@@ -66,8 +113,8 @@
   letter-spacing: var(--amount-tracking);
 }
 @utility tabular {
-  font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums;
 }
 
 /* 선택한 칸 테두리: 바탕색을 한 단계 진하게 보이게 하는 얇은 안쪽 선 */
@@ -89,9 +136,12 @@
 }
 
 @layer base {
-  .ant-btn-sm svg.fui-Icon {
-    width: 14px;
-    height: 14px;
+  /* 앱 루트: 본문 14px 에 줄 높이 1.5714 */
+  .app-root {
+    color: var(--text-default);
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.5714;
   }
   :focus-visible {
     outline: 2px solid var(--focus-ring, currentColor);
@@ -105,20 +155,40 @@
 
 /* 글로우의 회전각을 각도 값으로 등록해 애니메이션할 수 있게 한다 */
 @property --glow-angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
   inherits: false;
+  initial-value: 0deg;
+  syntax: "<angle>";
 }
 @keyframes glow-spin {
+  from {
+    --glow-angle: 0deg;
+  }
   to {
     --glow-angle: 360deg;
   }
+}
+/* 위젯 테두리를 도는 빛: 테두리 두께만 남기고 가운데를 마스크로 뚫는다 */
+.widget-beam {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  padding: 1.5px; /* ds-allow space/scale: 빛 두께 */
+  pointer-events: none;
+  background: conic-gradient(from var(--glow-angle), transparent 0 62%, var(--beam-color, var(--accent-default)) 100%);
+  mask:
+    linear-gradient(var(--text-default) 0 0) content-box,
+    linear-gradient(var(--text-default) 0 0);
+  mask-composite: exclude;
+  animation: glow-spin var(--beam-duration, 4s) linear infinite;
+}
+.widget-beam[data-reverse="true"] {
+  animation-direction: reverse;
 }
 
 /* 위젯 격자. 열은 너비에 맞춰 늘어 가로를 채우고, 행 높이는 위젯을 설계한 196px 로 고정해요.
  * 칸이 가로로만 넓어지니 위젯 안에 세로 빈 곳이 생기지 않아요. 비는 칸은 app 이 위젯을 늘려 채워요. */
 .shelf-grid {
-  container-type: inline-size;
+  container: shelf / inline-size;
 }
 .bento,
 .gallery {
@@ -131,8 +201,8 @@
 }
 .gallery {
   align-items: start;
-  gap: 52px 16px;
   padding-bottom: 36px;
+  gap: 52px 16px;
 }
 .gallery-box {
   display: grid;
@@ -180,12 +250,12 @@ body {
 
 /* 가는 스크롤바: 스크롤하거나 올려 둘 때만 보인다 */
 ::-webkit-scrollbar {
-  width: 6px;
   height: 6px;
+  width: 6px;
 }
-::-webkit-scrollbar-track,
-::-webkit-scrollbar-corner {
-  background: transparent;
+::-webkit-scrollbar-corner,
+::-webkit-scrollbar-track {
+  background: none;
 }
 ::-webkit-scrollbar-thumb {
   border-radius: 999px;
@@ -197,8 +267,8 @@ body {
 }
 @supports not selector(::-webkit-scrollbar) {
   * {
-    scrollbar-width: thin;
     scrollbar-color: transparent transparent;
+    scrollbar-width: thin;
   }
   [data-scrolling],
   :not(html, body):hover {

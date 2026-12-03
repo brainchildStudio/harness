@@ -1,4 +1,4 @@
-// 구조는 참고 키트의 첫 화면 벤토(분류마다 하나씩 뽑아 크기가 섞인 한 판)를 옮긴 것. 열 수는 폭에 따라 달라서 Bento 의 채우기 규칙을 그대로 써요
+// 첫 화면 벤토: 분류마다 하나씩 뽑아 크기가 섞인 한 판. 열 수는 폭에 따라 달라서 Bento 의 채우기 규칙을 써요
 import type { Entry } from "@/catalog/types";
 import { Bento } from "./Gallery";
 

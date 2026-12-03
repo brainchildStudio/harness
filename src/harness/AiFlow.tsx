@@ -1,6 +1,6 @@
 import { ArrowDown20Regular, ArrowLeft20Regular, ArrowRight20Regular, Checkmark16Filled, Pause20Filled, Play20Filled } from "@fluentui/react-icons";
 import { useEffect, useState } from "react";
-import { cn } from "@/ui/kit/lib/utils";
+import { cn } from "@/ui/cn";
 import { useTokens } from "@/tokens/useTokens";
 import { HARNESS } from "./data.generated";
 

@@ -3,7 +3,7 @@ import { motion } from "motion/react";
 import { type KeyboardEvent, type PointerEvent, useState } from "react";
 import { AnimatedNumber } from "@/motion/animated-number";
 import { Widget, WidgetHeader } from "@/motion/widget";
-import { cn } from "@/ui/kit/lib/utils";
+import { cn } from "@/ui/cn";
 
 /** 11월 1일(일)부터 오늘 12월 2일(수)까지 하루 카드 사용액(원). 가짜 값이에요. */
 const SPEND = [

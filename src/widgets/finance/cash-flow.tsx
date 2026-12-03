@@ -4,7 +4,7 @@ import { useState } from "react";
 import { AnimatedNumber } from "@/motion/animated-number";
 import { Widget, WidgetHeader } from "@/motion/widget";
 import { PCT0, krw } from "@/format";
-import { cn } from "@/ui/kit/lib/utils";
+import { cn } from "@/ui/cn";
 
 /** 월별 들어온 돈과 나간 돈(원). 마지막 달은 오늘까지의 합계예요. 가짜 값이에요. */
 const MONTHS = [

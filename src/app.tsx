@@ -15,7 +15,7 @@ import { Chips, type SideItem } from "@/showcase/Chips";
 import { Docs } from "@/showcase/Docs";
 import { Hero } from "@/showcase/Hero";
 import { TOKEN_SECTIONS, TokenBoards } from "@/showcase/TokenBoards";
-import { cn } from "@/ui/kit/lib/utils";
+import { cn } from "@/ui/cn";
 import { Toasts } from "@/showcase/Toasts";
 import { Tile } from "@/ui";
 import { Apps20Regular, Color20Regular, ShieldCheckmark20Regular, Tag20Regular } from "@fluentui/react-icons";
@@ -26,7 +26,7 @@ import { useTokens } from "@/tokens/useTokens";
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 const INTRO: Record<Tab, { title: string; body: string }> = {
-  widgets: { title: "위젯", body: "금융과 쇼핑 위젯이 모두 같은 토큰에서 색, 모서리, 숫자 크기를 받아요. 다이얼을 돌리면 이 화면이 바로 달라져요." },
+  widgets: { title: "위젯", body: "금융 위젯이 모두 같은 토큰에서 색, 모서리, 숫자 크기를 받아요. 다이얼을 돌리면 이 화면이 바로 달라져요." },
   components: { title: "공통 컴포넌트", body: "버튼, 리스트 행, 입력창, 금액, 탭, 배지, 카드, 하단 CTA예요. 색과 크기를 직접 정하지 않고 컴포넌트 토큰만 읽어요." },
   harness: { title: "하네스", body: "디자인 규칙을 사람이 아니라 시스템이 지키게 해요. 규칙 하나를 사람과 AI와 검사기가 같이 읽고, 규칙을 어긴 화면은 바로 되돌아와요." },
   icons: { title: "아이콘", body: "토큰이 지키는 클레이 3D 아이콘이에요. GPT 가 그린 기준 그림을 Blender 도형 조합으로 옮기고, 색은 역할로만 적어서 프리셋을 바꾸면 같은 아이콘이 새 색으로 나와요." },

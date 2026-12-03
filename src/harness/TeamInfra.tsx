@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Segment } from "@/ui";
-import { cn } from "@/ui/kit/lib/utils";
+import { cn } from "@/ui/cn";
 import { INFRA } from "./infra.generated";
 
 const L = INFRA.comment.lint;

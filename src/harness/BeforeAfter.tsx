@@ -2,7 +2,7 @@ import { Checkmark16Filled, ChevronRight20Regular } from "@fluentui/react-icons"
 import { AnimatePresence, motion } from "motion/react";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { AnimatedNumber } from "@/motion/animated-number";
-import { cn } from "@/ui/kit/lib/utils";
+import { cn } from "@/ui/cn";
 import { TransferConfirmAfter } from "../../fixtures/transfer-confirm.after";
 import { TransferConfirmBefore } from "../../fixtures/transfer-confirm.before";
 import { TransferConfirmFinal } from "../../fixtures/transfer-confirm.final";

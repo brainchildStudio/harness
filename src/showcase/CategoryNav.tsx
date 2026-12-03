@@ -1,8 +1,8 @@
-// 구조는 참고 키트의 왼쪽 목록(전체 줄, 묶음 제목, 아이콘과 개수)을 옮기고 우리 토큰과 44px 높이로 맞춘 것
-import { Apps20Regular, ArrowSwap20Regular, Cart20Regular, ChartMultiple20Regular, Grid20Regular, Payment20Regular, PanelLeftContract20Regular, PanelLeftExpand20Regular, Receipt20Regular, Target20Regular, Wallet20Regular } from "@fluentui/react-icons";
+// 왼쪽 목록: 전체 줄, 묶음 제목, 아이콘과 개수. 우리 토큰과 44px 높이를 따라요
+import { Apps20Regular, ArrowSwap20Regular, ChartMultiple20Regular, Grid20Regular, Payment20Regular, PanelLeftContract20Regular, PanelLeftExpand20Regular, Receipt20Regular, Target20Regular, Wallet20Regular } from "@fluentui/react-icons";
 import { motion } from "motion/react";
 import { useState, useSyncExternalStore, type ComponentType, type ReactNode } from "react";
-import { cn } from "@/ui/kit/lib/utils";
+import { cn } from "@/ui/cn";
 import type { SideItem } from "./Chips";
 
 type Icon = ComponentType<{ className?: string }>;
@@ -15,7 +15,6 @@ const META: Record<string, { Icon: Icon; group: string }> = {
   card: { Icon: Payment20Regular, group: "금융" },
   spend: { Icon: Receipt20Regular, group: "금융" },
   goal: { Icon: Target20Regular, group: "금융" },
-  shop: { Icon: Cart20Regular, group: "커머스" },
 };
 const FALLBACK = { Icon: Apps20Regular, group: "그 밖" };
 

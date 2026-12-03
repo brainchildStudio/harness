@@ -2,7 +2,7 @@ import { CalendarMonth20Filled } from "@fluentui/react-icons";
 import { useState } from "react";
 import { AnimatedNumber } from "@/motion/animated-number";
 import { Widget, WidgetHeader } from "@/motion/widget";
-import { cn } from "@/ui/kit/lib/utils";
+import { cn } from "@/ui/cn";
 
 /** 열두 달 배당금(원). 0 은 받는 일이 없는 달이에요. 가짜 값이에요. */
 const PAY = [0, 0, 128_000, 0, 0, 96_000, 0, 0, 142_000, 0, 0, 214_000];

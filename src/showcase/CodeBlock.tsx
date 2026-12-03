@@ -1,4 +1,4 @@
-// 줄 번호, 복사, 작은 정규식 하이라이터의 구조는 참고 키트의 코드 블록을 우리 토큰으로 옮긴 것
+// 줄 번호, 복사, 작은 정규식 하이라이터를 갖춘 코드 블록
 import { Checkmark16Regular, Copy16Regular } from "@fluentui/react-icons";
 import { type ReactNode, useState } from "react";
 

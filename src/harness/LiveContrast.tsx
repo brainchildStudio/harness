@@ -4,7 +4,7 @@ import { AA_TEXT, contrast, oklchToHex } from "@/tokens/color";
 import { nudgeForContrast } from "@/tokens/engine";
 import { useTokens } from "@/tokens/useTokens";
 import { Segment } from "@/ui";
-import { cn } from "@/ui/kit/lib/utils";
+import { cn } from "@/ui/cn";
 
 const CHROMA = 0.15;
 const L_MIN = 0.3;

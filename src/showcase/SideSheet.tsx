@@ -3,7 +3,7 @@ import { Checkmark20Regular, Dismiss20Regular, FullScreenMaximize20Regular, Pane
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { buildTokens } from "@/tokens/engine";
 import { useTokens } from "@/tokens/useTokens";
-import { cn } from "@/ui/kit/lib/utils";
+import { cn } from "@/ui/cn";
 import { leaveFullPage, setDialMode, useDialView, type DialMode } from "./dialView";
 
 const MODE_ITEMS: { mode: DialMode; label: string; Icon: typeof PanelRight20Regular }[] = [

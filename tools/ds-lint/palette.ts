@@ -124,7 +124,7 @@ export function colorToHex(expr: string, theme: Theme): string | null {
   return null;
 }
 
-/** Tailwind 색 이름 -> 토큰 변수. 키트가 정한 이름(heading 등)을 토큰으로 되짚은 표 */
+/** Tailwind 색 이름 -> 토큰 변수. 이름(heading 등)을 토큰으로 되짚은 표 */
 export const TW_COLOR_VAR: Record<string, string> = {
   heading: "--text-default",
   secondary: "--text-muted",

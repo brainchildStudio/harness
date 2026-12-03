@@ -77,7 +77,7 @@ export function scanTs(file: string, text: string, cfg: LintConfig): { hits: Raw
   const push = (f: Finding, base: number) => hits.push({ ...f, start: f.start + base, end: f.end + base });
   const pushAt = (ruleId: string, start: number, end: number, message: string, how: string, replacement?: string) => hits.push({ ruleId, start, end, message, how, replacement });
 
-  // import 경로: 외부 키트 컴포넌트를 알아보기 위한 표
+  // import 경로: 컴포넌트를 알아보기 위한 표
   const imports = new Map<string, string>();
   for (const st of res.program.body as N[]) {
     if (st.type !== "ImportDeclaration") continue;
@@ -270,10 +270,10 @@ export function scanTs(file: string, text: string, cfg: LintConfig): { hits: Raw
       if (h !== null && h < P.touchMinPx) pushAt("touch/min-44", open.start, open.end, `누르는 요소 <${tag}> 의 높이가 ${h}px 예요 (44px 미만)`, "높이를 `min-h-11` 로 올리거나, 보이는 크기는 두고 `hit-44` 로 누르는 영역만 넓혀요");
     }
     const src = imports.get(tag.split(".")[0]);
-    if (src && src.includes("/kit/") && cfg.kitHeights[tag] && !hasHit) {
+    if (src && src.includes("/ui/") && cfg.compHeights[tag] && !hasHit) {
       const sizeAttr = strOf(attrByName("size")?.value) ?? "default";
-      const h = cfg.kitHeights[tag][sizeAttr] ?? cfg.kitHeights[tag].default;
-      if (h !== undefined && h < P.touchMinPx) pushAt("touch/min-44", open.start, open.end, `키트 ${tag}(size=${sizeAttr}) 의 눈에 보이는 높이가 ${h}px 예요 (44px 미만)`, `\`hit-44\` 를 className 에 더해 누르는 영역을 44px 로 넓혀요`);
+      const h = cfg.compHeights[tag][sizeAttr] ?? cfg.compHeights[tag].default;
+      if (h !== undefined && h < P.touchMinPx) pushAt("touch/min-44", open.start, open.end, `${tag}(size=${sizeAttr}) 의 눈에 보이는 높이가 ${h}px 예요 (44px 미만)`, `\`hit-44\` 를 className 에 더해 누르는 영역을 44px 로 넓혀요`);
     }
 
     // a11y/label

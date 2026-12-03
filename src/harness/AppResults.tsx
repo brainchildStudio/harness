@@ -1,5 +1,5 @@
 import { AnimatedNumber } from "@/motion/animated-number";
-import { cn } from "@/ui/kit/lib/utils";
+import { cn } from "@/ui/cn";
 import { APPS } from "./apps.generated";
 import { SHORT } from "./Scoreboard";
 
