@@ -82,7 +82,7 @@ export function PolishPanel({ at, onClose }: { at: DialMode | "sheet"; onClose: 
                   role="radio"
                   aria-checked={on}
                   onClick={() => setTone(t.id)}
-                  className={cn("min-h-11 cursor-pointer rounded-full border-0 px-3 text-[14px] font-semibold ring-1 ring-inset transition-colors duration-mid", on ? "bg-accent-soft text-accent-text ring-accent-soft" : "bg-transparent text-[var(--text-default)] ring-line hover:bg-accent-soft")}
+                  className={cn("min-h-11 cursor-pointer rounded-full border-0 px-3 text-[14px] font-semibold ring-1 ring-inset transition-colors duration-mid", on ? "bg-accent-soft text-accent-text ring-accent-soft" : "bg-transparent text-[var(--text-default)] ring-line hover:bg-[color-mix(in_oklab,var(--text-default)_6%,transparent)]")}
                 >
                   {t.label}
                 </button>

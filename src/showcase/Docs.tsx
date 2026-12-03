@@ -520,7 +520,7 @@ export function Docs({ scroller }: { scroller: RefObject<HTMLDivElement | null> 
               type="button"
               onClick={() => jump(c.id)}
               aria-current={current === c.id ? "true" : undefined}
-              className={cn("min-h-11 cursor-pointer rounded-lg border-0 px-3 text-left text-[14px] transition-colors duration-mid", current === c.id ? "bg-accent-soft font-semibold text-accent-text" : "bg-transparent text-secondary hover:bg-accent-soft")}
+              className={cn("min-h-11 cursor-pointer rounded-lg border-0 px-3 text-left text-[14px] transition-colors duration-mid", current === c.id ? "bg-accent-soft font-semibold text-accent-text" : "bg-transparent text-secondary hover:bg-[color-mix(in_oklab,var(--text-default)_6%,transparent)]")}
             >
               {c.label}
             </button>

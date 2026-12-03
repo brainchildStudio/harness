@@ -83,7 +83,7 @@ function Line({ on, onPick, indent, disabled, left, label, count, trailing }: { 
       className={cn(
         "relative flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-lg border-0 bg-transparent px-3 text-left text-[14px] transition-colors duration-mid disabled:cursor-default disabled:opacity-40",
         indent && "pl-11",
-        on ? "font-semibold text-accent-text" : "text-secondary hover:bg-accent-soft",
+        on ? "font-semibold text-accent-text" : "text-secondary hover:bg-[color-mix(in_oklab,var(--text-default)_6%,transparent)]",
       )}
     >
       {on ? <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-lg bg-accent-soft" transition={PILL} /> : null}
@@ -99,7 +99,7 @@ function Line({ on, onPick, indent, disabled, left, label, count, trailing }: { 
 function Dot({ on, onPick, text, Glyph }: { on: boolean; onPick: () => void; text: string; Glyph: Glyph }) {
   return (
     <Hint text={text}>
-      <button type="button" aria-label={text} aria-current={on ? "true" : undefined} onClick={onPick} className={cn("relative grid size-11 cursor-pointer place-items-center rounded-lg border-0 bg-transparent transition-colors duration-mid", on ? "text-accent-text" : "text-tertiary hover:bg-accent-soft")}>
+      <button type="button" aria-label={text} aria-current={on ? "true" : undefined} onClick={onPick} className={cn("relative grid size-11 cursor-pointer place-items-center rounded-lg border-0 bg-transparent transition-colors duration-mid", on ? "text-accent-text" : "text-tertiary hover:bg-[color-mix(in_oklab,var(--text-default)_6%,transparent)]")}>
         {on ? <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-lg bg-accent-soft" transition={PILL} /> : null}
         <Glyph className="relative size-5" />
       </button>

@@ -19,7 +19,7 @@ export function Chips({ items, value, onChange }: ChipsProps) {
             aria-current={on ? "true" : undefined}
             className={cn(
               "relative inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full px-4 text-[14px] font-semibold ring-1 ring-inset transition-colors duration-mid",
-              on ? "text-accent-text ring-accent-soft" : "text-secondary ring-line hover:bg-accent-soft",
+              on ? "text-accent-text ring-accent-soft" : "text-secondary ring-line hover:bg-[color-mix(in_oklab,var(--text-default)_6%,transparent)]",
             )}
           >
             {on ? <motion.span layoutId="chip-pill" className="absolute inset-0 rounded-full bg-accent-soft" transition={{ type: "spring", stiffness: 470, damping: 40 }} /> : null}
