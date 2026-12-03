@@ -1,68 +1,100 @@
-import { ArrowRepeatAll20Filled } from "@fluentui/react-icons";
-import { motion } from "motion/react";
-import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { useRef, useState } from "react";
+import { useTicker } from "@/motion/live";
+import { usePresets } from "@/motion/presets";
+import { WidgetHeader, Widget } from "@/motion/widget";
+import { useMotion } from "@/motion/tokens";
 import { AnimatedNumber } from "@/motion/animated-number";
-import { Widget, WidgetHeader } from "@/motion/widget";
-import { krwShort } from "@/format";
 import { cn } from "@/ui/cn";
+import { ArrowRepeatAll20Filled } from "@fluentui/react-icons";
 
-/** 매달 나가는 구독. 마지막으로 쓴 날로부터 한 달이 넘으면 안 쓴 것으로 표시해요. 가짜 값이에요. */
+/** 매달 나가는 구독. 결제일과 안 쓴 날수는 가짜 값이에요. */
 const SUBS = [
-  { id: "video", name: "영상 보기", amount: 17_000, idle: 3 },
-  { id: "music", name: "음악 듣기", amount: 10_900, idle: 64 },
-  { id: "cloud", name: "사진 보관", amount: 4_400, idle: 128 },
+  { id: "video", name: "영상 보기", amount: 17_000, day: 6, idle: 3, dot: "bg-series-1" },
+  { id: "music", name: "음악 듣기", amount: 10_900, day: 15, idle: 64, dot: "bg-series-2" },
+  { id: "cloud", name: "사진 보관", amount: 4_400, day: 24, idle: 128, dot: "bg-series-3" },
 ];
 const STALE = 30;
+const DAYS = 30;
 
 /**
- * 소비 · 2x1. 구독을 켜고 끌 수 있어요. 오래 안 쓴 구독에는 경고 표시가 붙고,
- * 끄면 매달 나가는 돈과 1년에 아끼는 돈이 굴러서 바뀌어요.
+ * 소비 · 2x1. 달력 위를 하루씩 지나가는 선이 결제일을 만나면 그 구독 값이 합계에 쌓여요.
+ * 구독을 끄면 결제일 점이 사라지고 합계가 줄어요. 안 쓴 지 오래된 것에는 표시가 붙어요.
  */
-export function SubscriptionsWidget({ index }: { index?: number }) {
-  const [off, setOff] = useState<string[]>([]);
-  const total = SUBS.filter((s) => !off.includes(s.id)).reduce((n, s) => n + s.amount, 0);
-  const saved = SUBS.filter((s) => off.includes(s.id)).reduce((n, s) => n + s.amount, 0);
-  const idle = SUBS.filter((s) => s.idle > STALE && !off.includes(s.id)).length;
+export function SubscriptionsWidget(props: { index?: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const m = useMotion();
+  const presets = usePresets();
+  const [day, setDay] = useState(8);
+  const [on, setOn] = useState<string[]>(SUBS.map((s) => s.id));
+  const [hit, setHit] = useState<string | null>(null);
 
-  const toggle = (id: string) => setOff((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
+  useTicker(
+    () => {
+      const next = day >= DAYS ? 1 : day + 1;
+      setDay(next);
+      setHit(SUBS.find((s) => s.day === next && on.includes(s.id))?.id ?? null);
+    },
+    900,
+    { ref },
+  );
+
+  const active = SUBS.filter((s) => on.includes(s.id));
+  const paid = active.filter((s) => s.day <= day).reduce((t, s) => t + s.amount, 0);
+  const month = active.reduce((t, s) => t + s.amount, 0);
+  const upcoming = active.find((s) => s.day > day);
+  const toggle = (id: string) => setOn((c) => (c.includes(id) ? c.filter((x) => x !== id) : [...c, id]));
 
   return (
-    <Widget size="medium" index={index} label="구독 정리">
-      <WidgetHeader icon={<ArrowRepeatAll20Filled />} tint="series-1" title="구독 정리" subtitle={idle > 0 ? `안 쓴 구독 ${idle}개` : "정리할 구독 없음"} />
+    <Widget size="medium" index={props.index} label="구독 정리">
+      <WidgetHeader icon={<ArrowRepeatAll20Filled />} tint="series-3" title="구독 정리" subtitle={`이번 달 ${day}일`} />
 
-      <div className="mt-2 flex min-h-0 flex-1 gap-3">
-        <div className="flex w-[38%] min-w-0 flex-col whitespace-nowrap">
-          <div className="text-xs text-tertiary">매달 나가는 돈</div>
-          <span className="flex items-baseline gap-px">
-            <AnimatedNumber value={total} format={{ maximumFractionDigits: 0 }} className="text-lg font-semibold text-heading" />
-            <span className="text-xs font-semibold text-secondary">원</span>
-          </span>
-          <div className="mt-auto text-xs text-tertiary">
-            끄면 1년에
-            <div className={cn("flex items-baseline gap-px text-sm font-semibold", saved > 0 ? "text-status-positive" : "text-secondary")}>
-              <AnimatedNumber value={saved * 12} format={{ maximumFractionDigits: 0 }} prefix={saved > 0 ? "+" : ""} />
-              <span className="text-xs">원</span>
+      <div ref={ref} className="mt-2 flex min-h-0 flex-1 gap-4">
+        <div className="flex w-[44%] min-w-0 flex-col justify-between whitespace-nowrap">
+          <div>
+            <div className="text-xs text-tertiary">지금까지 나간 돈</div>
+            <span className="flex items-baseline gap-px">
+              <AnimatedNumber value={paid} format={{ maximumFractionDigits: 0 }} className="text-lg font-semibold text-heading" />
+              <span className="text-xs font-semibold text-secondary">원</span>
+            </span>
+            <div className="truncate text-xs text-tertiary tabular">{upcoming ? `${upcoming.name} ${upcoming.day - day}일 뒤` : "이번 달 결제 끝"}</div>
+          </div>
+          <div className="pb-2">
+            <div className="relative h-1 rounded-full bg-line" aria-hidden>
+              <motion.span className="absolute inset-y-0 left-0 rounded-full bg-accent" animate={{ width: `${(day / DAYS) * 100}%` }} transition={{ ease: "linear", duration: m.d3 * 2 }} />
+              {SUBS.map((s) => (
+                <AnimatePresence key={s.id}>
+                  {on.includes(s.id) ? (
+                    <motion.span key="d" {...presets.presence} className={cn("absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-widget-surface", s.dot, hit === s.id && "scale-150")} style={{ left: `${(s.day / DAYS) * 100}%` }} />
+                  ) : null}
+                </AnimatePresence>
+              ))}
+            </div>
+            <div className="mt-1 flex justify-between text-xs text-tertiary tabular">
+              <span>1일</span>
+              <span>월 {month.toLocaleString("ko-KR")}원</span>
+              <span>30일</span>
             </div>
           </div>
         </div>
 
-        <ul className="m-0 flex min-w-0 flex-1 list-none flex-col p-0">
+        <ul aria-label="구독 목록" className="m-0 flex flex-1 min-w-0 list-none flex-col p-0">
           {SUBS.map((s) => {
-            const on = !off.includes(s.id);
+            const live = on.includes(s.id);
             const stale = s.idle > STALE;
             return (
-              <li key={s.id} className="border-b border-line last:border-b-0">
-                <button type="button" role="switch" aria-checked={on} aria-label={`${s.name} 구독`} onClick={() => toggle(s.id)} className="flex h-11 w-full cursor-pointer items-center gap-2 text-left">
-                  <span className={cn("min-w-0 flex-1 transition-opacity duration-mid", !on && "opacity-50")}>
-                    <span className={cn("block truncate text-sm font-medium text-heading", !on && "line-through")}>{s.name}</span>
-                    <span className={cn("block truncate text-xs tabular", stale && on ? "font-semibold text-status-warning" : "text-tertiary")}>
-                      {s.idle <= 7 ? "이번 주 사용" : `${s.idle}일 안 씀`} · {krwShort(s.amount)}원
-                    </span>
+              <li key={s.id}>
+                <motion.button type="button" role="switch" aria-checked={live} aria-label={`${s.name} 구독`} onClick={() => toggle(s.id)} {...presets.press} className="flex h-11 w-full cursor-pointer items-center gap-2 rounded-lg text-left">
+                  <span className={cn("size-2 shrink-0 rounded-full transition-opacity duration-mid", s.dot, !live && "opacity-30")} aria-hidden />
+                  <span className="min-w-0 flex-1">
+                    <span className={cn("block truncate text-sm font-medium transition-colors duration-mid", live ? "text-heading" : "text-tertiary line-through")}>{s.name}</span>
+                    {stale && live ? <span className="block truncate text-xs text-status-warning">{s.idle}일째 안 썼어요</span> : null}
                   </span>
-                  <span className={cn("relative h-5 w-9 shrink-0 rounded-full transition-colors duration-mid", on ? "bg-accent" : "bg-line-strong")}>
-                    <motion.span className="absolute top-0.5 left-0.5 size-4 rounded-full bg-accent-on" animate={{ x: on ? 16 : 0 }} transition={{ type: "spring", stiffness: 500, damping: 32 }} />
+                  <span className="shrink-0 text-xs font-semibold text-secondary tabular">{s.amount.toLocaleString("ko-KR")}</span>
+                  <span className={cn("relative h-5 w-9 shrink-0 rounded-full transition-colors duration-mid", live ? "bg-accent" : "bg-line-strong")} aria-hidden>
+                    <motion.span className="absolute top-1 size-3 rounded-full bg-widget-surface" animate={{ left: live ? 20 : 4 }} transition={m.spring.settle} />
                   </span>
-                </button>
+                </motion.button>
               </li>
             );
           })}

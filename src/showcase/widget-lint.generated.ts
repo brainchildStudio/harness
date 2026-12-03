@@ -362,9 +362,13 @@ export const WIDGET_LINT = {
       "warnings": 0,
       "ui": [],
       "motion": [
-        "AnimatedNumber",
+        "jitter",
+        "useTicker",
+        "usePresets",
+        "useMotion",
+        "WidgetHeader",
         "Widget",
-        "WidgetHeader"
+        "AnimatedNumber"
       ],
       "violations": []
     },
@@ -373,13 +377,14 @@ export const WIDGET_LINT = {
       "score": 100,
       "errors": 0,
       "warnings": 0,
-      "ui": [
-        "Segment"
-      ],
+      "ui": [],
       "motion": [
-        "AnimatedNumber",
+        "useTicker",
+        "usePresets",
+        "WidgetHeader",
         "Widget",
-        "WidgetHeader"
+        "useMotion",
+        "AnimatedNumber"
       ],
       "violations": []
     },
@@ -390,9 +395,13 @@ export const WIDGET_LINT = {
       "warnings": 0,
       "ui": [],
       "motion": [
-        "AnimatedNumber",
+        "jitter",
+        "useTicker",
+        "usePresets",
+        "WidgetHeader",
         "Widget",
-        "WidgetHeader"
+        "useMotion",
+        "AnimatedNumber"
       ],
       "violations": []
     },
@@ -403,9 +412,12 @@ export const WIDGET_LINT = {
       "warnings": 0,
       "ui": [],
       "motion": [
-        "AnimatedNumber",
+        "useTicker",
+        "usePresets",
+        "WidgetHeader",
         "Widget",
-        "WidgetHeader"
+        "useMotion",
+        "AnimatedNumber"
       ],
       "violations": []
     },
@@ -416,9 +428,12 @@ export const WIDGET_LINT = {
       "warnings": 0,
       "ui": [],
       "motion": [
-        "AnimatedNumber",
+        "useTicker",
+        "usePresets",
+        "WidgetHeader",
         "Widget",
-        "WidgetHeader"
+        "useMotion",
+        "AnimatedNumber"
       ],
       "violations": []
     },
@@ -429,9 +444,12 @@ export const WIDGET_LINT = {
       "warnings": 0,
       "ui": [],
       "motion": [
-        "AnimatedNumber",
+        "useTicker",
+        "usePresets",
+        "WidgetHeader",
         "Widget",
-        "WidgetHeader"
+        "useMotion",
+        "AnimatedNumber"
       ],
       "violations": []
     },
@@ -442,9 +460,12 @@ export const WIDGET_LINT = {
       "warnings": 0,
       "ui": [],
       "motion": [
-        "AnimatedNumber",
+        "useTicker",
+        "usePresets",
+        "WidgetHeader",
         "Widget",
-        "WidgetHeader"
+        "useMotion",
+        "AnimatedNumber"
       ],
       "violations": []
     },
@@ -455,9 +476,12 @@ export const WIDGET_LINT = {
       "warnings": 0,
       "ui": [],
       "motion": [
-        "AnimatedNumber",
+        "useTicker",
+        "usePresets",
+        "WidgetHeader",
         "Widget",
-        "WidgetHeader"
+        "useMotion",
+        "AnimatedNumber"
       ],
       "violations": []
     },
@@ -468,9 +492,12 @@ export const WIDGET_LINT = {
       "warnings": 0,
       "ui": [],
       "motion": [
-        "AnimatedNumber",
+        "useTicker",
+        "usePresets",
+        "WidgetHeader",
         "Widget",
-        "WidgetHeader"
+        "useMotion",
+        "AnimatedNumber"
       ],
       "violations": []
     },
