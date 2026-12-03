@@ -85,7 +85,7 @@ function Tile({ icon, preset, finish, on, onPick }: { icon: Icon; preset: string
   );
 }
 
-function Swatch({ hex, label }: { hex: string; label: string }) {
+function Swatch({ label, hex }: { label: string; hex: string }) {
   return (
     <span className="flex items-center gap-2 text-[12px] text-secondary">
       <i className="inline-block size-4 rounded-full ring-1 ring-line" style={{ background: hex }} />
@@ -113,7 +113,7 @@ function RuleState({ icon, preset, finish, id }: { icon: Icon; preset: string; f
   );
 }
 
-function Detail({ icon, preset, finish, onClose }: { icon: Icon; preset: string; finish: ClayFinish; onClose: () => void }) {
+function Detail({ icon, preset, finish, onClose }: { onClose: () => void; icon: Icon; preset: string; finish: ClayFinish }) {
   const { dials } = useTokens();
   const live = useMemo(() => buildClayTokens(dials, "custom", finish), [dials, finish]);
   const usedRoles = CLAY_ROLES.filter((r) => (icon.roles as readonly string[]).includes(r));
@@ -177,7 +177,7 @@ function Detail({ icon, preset, finish, onClose }: { icon: Icon; preset: string;
 }
 
 function Grid({ preset, finish, exact, group }: { preset: string; finish: ClayFinish; exact: boolean; group: GroupId }) {
-  const [picked, setPicked] = useState<string | null>(null);
+  const [picked, setPicked] = useState<string | undefined>(undefined);
   const icons = CLAY.icons.filter((i) => i.group === group);
   const pick = icons.find((i) => i.id === picked);
   const name = PRESETS.find((p) => p.slug === preset)?.name ?? preset;
@@ -188,10 +188,10 @@ function Grid({ preset, finish, exact, group }: { preset: string; finish: ClayFi
       </p>
       <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 min-[964px]:grid-cols-4">
         {icons.map((i) => (
-          <Tile key={i.id} icon={i} preset={preset} finish={finish} on={picked === i.id} onPick={() => setPicked(picked === i.id ? null : i.id)} />
+          <Tile key={i.id} icon={i} preset={preset} finish={finish} on={picked === i.id} onPick={() => setPicked(picked === i.id ? undefined : i.id)} />
         ))}
       </div>
-      {pick ? <Detail icon={pick} preset={preset} finish={finish} onClose={() => setPicked(null)} /> : null}
+      {pick ? <Detail icon={pick} preset={preset} finish={finish} onClose={() => setPicked(undefined)} /> : null}
     </div>
   );
 }

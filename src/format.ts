@@ -1,9 +1,9 @@
 // 숫자와 날짜 표기. 화면에 나가는 모든 금액은 여기를 지난다.
 export const KRW = { style: "currency", currency: "KRW", maximumFractionDigits: 0 } as const;
-export const KRW_COMPACT = { style: "currency", currency: "KRW", notation: "compact", maximumFractionDigits: 1 } as const;
-export const PCT2 = { style: "percent", minimumFractionDigits: 2, maximumFractionDigits: 2, signDisplay: "always" } as const;
-export const PCT0 = { style: "percent", maximumFractionDigits: 0 } as const;
-export const PCT1S = { style: "percent", maximumFractionDigits: 1, signDisplay: "always" } as const;
+export const KRW_COMPACT = { maximumFractionDigits: 1, notation: "compact", style: "currency", currency: "KRW" } as const;
+export const PCT2 = { signDisplay: "always", style: "percent", minimumFractionDigits: 2, maximumFractionDigits: 2 } as const;
+export const PCT0 = { maximumFractionDigits: 0, style: "percent" } as const;
+export const PCT1S = { signDisplay: "always", maximumFractionDigits: 1, style: "percent" } as const;
 
 export const krw = (n: number) => `${Math.round(n).toLocaleString("ko-KR")}원`;
 

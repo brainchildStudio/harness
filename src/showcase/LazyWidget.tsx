@@ -1,46 +1,43 @@
-import { type CSSProperties, type RefObject, useEffect, useRef, useState } from "react";
-import type { Entry } from "@/catalog/types";
-import { InspectContext } from "@/motion/inspect";
-import { SPAN } from "@/motion/widget";
 import { cn } from "@/ui/cn";
+// 위젯 틀
+import { SPAN } from "@/motion/widget";
+// 코드 보기 연결
+import { InspectContext } from "@/motion/inspect";
+import type { Entry } from "@/catalog/types";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 
-/** 화면에 들어오기 400px 전에 붙이고… */
-const MOUNT_MARGIN = "400px 0px";
-/** …1400px 이상 멀어지면 떼요. 두 값의 틈이 경계에서 붙었다 떨어지는 것을 막아요. */
-const KEEP_MARGIN = "1400px 0px";
+// 가까워지면 붙이고, 많이 멀어져야 떼요. 두 거리가 달라서 경계에서 붙었다 떨어지기를 되풀이하지 않아요.
+const ATTACH_AT = "400px 0px";
+const DETACH_AT = "1400px 0px";
 
-function useIntersecting(ref: RefObject<Element | null>, rootMargin: string) {
-  const [hit, setHit] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => setHit(e.isIntersecting), { rootMargin });
-    io.observe(el);
-    return () => io.disconnect();
-  }, [ref, rootMargin]);
-  return hit;
-}
-
-/** 화면 근처에 있을 때만 살아 있는 위젯. 멀리 있으면 같은 크기의 빈 칸이라 격자가 밀리지 않아요. */
+/** 화면 근처에 있을 때만 살아 움직이는 위젯. 멀리 있으면 같은 크기의 빈 틀만 둬서 격자가 밀리지 않아요 */
 export function LazyWidget({ entry, index, onInspect, style }: { entry: Entry; index: number; onInspect: () => void; style?: CSSProperties }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const near = useIntersecting(ref, MOUNT_MARGIN);
-  const keep = useIntersecting(ref, KEEP_MARGIN);
-  const [mounted, setMounted] = useState(false);
+  const cell = useRef<HTMLDivElement>(null);
+  const [live, setLive] = useState(false);
 
   useEffect(() => {
-    if (near) setMounted(true);
-    else if (!keep) setMounted(false);
-  }, [near, keep]);
+    const node = cell.current;
+    if (!node) return;
+    const attach = new IntersectionObserver((hits) => hits.some((h) => h.isIntersecting) && setLive(true), { rootMargin: ATTACH_AT });
+    const detach = new IntersectionObserver((hits) => hits.every((h) => !h.isIntersecting) && setLive(false), { rootMargin: DETACH_AT });
+    attach.observe(node);
+    detach.observe(node);
+    return () => {
+      attach.disconnect();
+      detach.disconnect();
+    };
+  }, []);
 
+  const Body = entry.Component;
+  const slot = index % 6;
   return (
-    <div ref={ref} className={cn("grid grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)]", SPAN[entry.size])} data-widget={entry.id} style={style}>
-      {mounted ? (
+    <div ref={cell} data-widget={entry.id} style={style} className={cn("grid grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)]", SPAN[entry.size])}>
+      {live ? (
         <InspectContext.Provider value={onInspect}>
-          <entry.Component index={index % 6} />
+          <Body index={slot} />
         </InspectContext.Provider>
       ) : (
-        <div aria-hidden className="rounded-[var(--widget-radius)] bg-widget-surface/50 ring-1 ring-inset ring-widget-ring corner-squircle supports-[corner-shape:squircle]:rounded-[calc(var(--widget-radius)*1.45)]" />
+        <div aria-hidden className="rounded-[var(--widget-radius)] bg-widget-surface/50 ring-1 ring-inset ring-widget-ring" />
       )}
     </div>
   );

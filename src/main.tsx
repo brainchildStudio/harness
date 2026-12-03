@@ -1,14 +1,17 @@
-import { StrictMode } from "react";
+import "./styles.css";
 import { createRoot } from "react-dom/client";
-import { App } from "./app";
+// 앱 바깥 틀
 import { TokenProvider } from "./tokens/store";
 import { ThemeRoot } from "./ui/ThemeRoot";
-import "./styles.css";
+// 앱 본체
+import { App } from "./app";
+// 개발 모드 검사
+import { StrictMode } from "react";
 
-const root = document.getElementById("root");
-if (!root) throw new Error("#root not found");
+const mountPoint = document.querySelector<HTMLElement>("#root");
+if (mountPoint === null) throw new Error("#root 요소가 없어요");
 
-createRoot(root).render(
+createRoot(mountPoint).render(
   <StrictMode>
     <TokenProvider>
       {(tokens) => (

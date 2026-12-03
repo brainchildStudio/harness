@@ -23,9 +23,9 @@ export interface MotionValues {
 
 const SPRING: Record<Exclude<Motion, "off">, MotionValues["spring"]> = {
   calm: {
-    enter: { type: "spring", stiffness: 300, damping: 30 },
+    enter: { type: "spring", stiffness: 310, damping: 30 },
     press: { type: "spring", stiffness: 520, damping: 34 },
-    settle: { type: "spring", stiffness: 380, damping: 32 },
+    settle: { type: "spring", stiffness: 370, damping: 32 },
   },
   lively: {
     enter: { type: "spring", stiffness: 300, damping: 19 },

@@ -92,7 +92,7 @@ export function TokenProvider({ children }: { children: (tokens: ReturnType<type
 
   useEffect(() => {
     const close = () => (hist.current = seal(hist.current));
-    const onKey = (e: KeyboardEvent) => {
+    const onUndoKey = (e: KeyboardEvent) => {
       if (!(e.metaKey || e.ctrlKey) || e.altKey || (e.key !== "z" && e.key !== "Z") || typing(e.target)) return;
       e.preventDefault();
       step(e.shiftKey ? "fwd" : "back");
@@ -100,12 +100,12 @@ export function TokenProvider({ children }: { children: (tokens: ReturnType<type
     window.addEventListener("pointerdown", close, true);
     window.addEventListener("pointerup", close);
     window.addEventListener("keyup", close);
-    window.addEventListener("keydown", onKey);
+    window.addEventListener("keydown", onUndoKey);
     return () => {
       window.removeEventListener("pointerdown", close, true);
       window.removeEventListener("pointerup", close);
       window.removeEventListener("keyup", close);
-      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("keydown", onUndoKey);
     };
   }, [step]);
 

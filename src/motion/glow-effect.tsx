@@ -1,7 +1,7 @@
 import { cn } from "@/ui/cn";
-import { motion } from "motion/react";
 import { useEffect, useState, type CSSProperties } from "react";
 import { useMotion } from "./tokens";
+import { motion } from "motion/react";
 
 export interface GlowEffectProps {
   /** 한 바퀴를 이루는 색들 */
