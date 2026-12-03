@@ -15,7 +15,7 @@
 ## 다음 할 일
 
 1. M3 문서·마무리(사례 페이지, 포폴). M6 Figma 연결은 12-03 문서 탭 장까지 넣고 배포함.
-2. 시연 영상: 브랜치 `demo/video` 는 12-03 푸시함(스크립트만). 영상 `out/harness-demo.mp4` 는 워크트리 `../ai-design-harness-video` 에만 있다.
+2. 시연 영상(12-04 끝): 80초, 문서 탭 「처음이라면」 맨 위(`public/demo/`)와 work.brainchild.kr 하네스 케이스에 실음. 다시 찍기는 워크트리 `../ai-design-harness-video`(브랜치 `demo/video`)에서 `vite --port 5320` 띄우고 `node demo/record.mjs`(`ONLY=03-screen` 처럼 장면만) → `sh demo/assemble.sh`. 다이얼 장면은 공개 사이트를 찍는다.
 
 ## Figma 연결 (M6)
 

@@ -14,7 +14,8 @@ type Block =
   | { kind: "sizes" }
   | { kind: "facts"; rows: [string, string][] }
   | { kind: "cards"; rows: { title: string; body: string; tag: string }[] }
-  | { kind: "sub"; title: string };
+  | { kind: "sub"; title: string }
+  | { kind: "video"; src: string; poster: string; caption: string };
 
 type Chapter = { id: string; label: string; blocks: Block[] };
 
@@ -50,6 +51,12 @@ const CHAPTERS: Chapter[] = [
     label: "처음이라면",
     blocks: [
       { kind: "text", body: "AI에게 화면을 만들어 달라고 하면 색과 간격을 그때그때 다르게 고르곤 해요. 하네스는 디자인 규칙을 미리 정해 두고, AI가 파일을 고칠 때마다 바로 검사해서 어긋난 곳을 고치게 하는 도구 모음이에요." },
+      {
+        kind: "video",
+        src: "/demo/harness-demo.mp4",
+        poster: "/demo/harness-demo.poster.webp",
+        caption: "80초 시연. 규칙을 안 읽힌 AI가 만든 송금 확인 화면에서 훅이 위반 23건을 돌려 주고, AI가 그 안내만 보고 0건까지 고쳐요. 이어서 브랜드 색 토큰과 다이얼로 화면 전체를 바꿔요.",
+      },
       {
         kind: "steps",
         steps: [
@@ -409,6 +416,14 @@ function Draw({ block }: { block: Block }): ReactNode {
   switch (block.kind) {
     case "text":
       return <p className={BODY}>{block.body}</p>;
+    case "video":
+      // 길어서 저절로 돌지 않아요. 소리 트랙은 인코딩에서 뺐어요
+      return (
+        <figure className="m-0">
+          <video src={block.src} poster={block.poster} aria-label={block.caption} muted playsInline controls preload="none" width={1280} height={800} className={cn("block h-auto w-full overflow-hidden bg-black", BOX)} />
+          <figcaption className="mt-2 text-[12px] leading-relaxed text-tertiary">{block.caption}</figcaption>
+        </figure>
+      );
     case "sub":
       return <h3 className="m-0 mt-2 text-[14px] font-semibold text-heading">{block.title}</h3>;
     case "sizes":
