@@ -12,7 +12,8 @@
 ## 다음 할 일
 
 1. 시연 영상: 워크트리 `../ai-design-harness-video`, 브랜치 `demo/video`(푸시 안 함), 결과 `out/harness-demo.mp4`. 12-03 장면 3 을 규칙을 읽은 첫 실행 결과로 다시 찍음.
-2. M6: Figma 연결.
+2. 정리: 클레이 워크트리 `../ai-design-harness-clay` 에 커밋 안 한 비교판 png 가 남아 있다. 필요 없으면 지우고 워크트리를 없앤다(브랜치는 master 에 병합됨).
+3. M6: Figma 연결.
 
 ## 클레이 아이콘
 
