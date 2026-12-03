@@ -1593,9 +1593,7 @@ export const CLAY = {
         "clay": {
           "personal": {
             "still": true,
-            "motions": [
-              "wiggle"
-            ]
+            "motions": []
           },
           "blue": {
             "still": false,
@@ -1626,31 +1624,17 @@ export const CLAY = {
       "lint": {
         "clay": {
           "personal": {
-            "pass": false,
-            "errors": 1,
+            "pass": true,
+            "errors": 0,
             "warns": 0,
-            "violations": [
-              {
-                "ruleId": "icon/file-size",
-                "severity": "error",
-                "message": "webp 가 320KB 예요 (180KB 이하)",
-                "how": "크기를 256px 로 줄이거나 프레임 수, 품질 값을 낮춰요."
-              }
-            ],
+            "violations": [],
             "metrics": {
               "parts": 5,
               "coverage32": 0.29,
               "solidity": 0.91,
               "components": 1,
               "colors": "#f499db:0.54 #000000:0.11 #db8ac5:0.11 #c56aac:0.18",
-              "frames": 36,
-              "fps": 24,
-              "seconds": 1.5,
-              "seam": 0.22,
-              "stepP75": 0.81,
-              "stillBytes": 182561,
-              "webpBytes": 320464,
-              "webmBytes": 24045
+              "stillBytes": 182561
             },
             "checked": [
               "icon/palette-role",
@@ -1658,9 +1642,7 @@ export const CLAY = {
               "icon/part-count",
               "icon/palette-render",
               "icon/silhouette",
-              "icon/file-size",
-              "icon/loop-seam",
-              "icon/frames"
+              "icon/file-size"
             ]
           },
           "blue": {
@@ -1773,9 +1755,7 @@ export const CLAY = {
         "clay": {
           "personal": {
             "still": true,
-            "motions": [
-              "wiggle"
-            ]
+            "motions": []
           },
           "blue": {
             "still": false,
@@ -1806,31 +1786,17 @@ export const CLAY = {
       "lint": {
         "clay": {
           "personal": {
-            "pass": false,
-            "errors": 1,
+            "pass": true,
+            "errors": 0,
             "warns": 0,
-            "violations": [
-              {
-                "ruleId": "icon/file-size",
-                "severity": "error",
-                "message": "webp 가 275KB 예요 (180KB 이하)",
-                "how": "크기를 256px 로 줄이거나 프레임 수, 품질 값을 낮춰요."
-              }
-            ],
+            "violations": [],
             "metrics": {
               "parts": 3,
               "coverage32": 0.25,
               "solidity": 0.94,
               "components": 1,
               "colors": "#5ec58a:0.64 #2da168:0.29",
-              "frames": 36,
-              "fps": 24,
-              "seconds": 1.5,
-              "seam": 0.76,
-              "stepP75": 0.81,
-              "stillBytes": 165846,
-              "webpBytes": 275414,
-              "webmBytes": 17659
+              "stillBytes": 165846
             },
             "checked": [
               "icon/palette-role",
@@ -1838,9 +1804,7 @@ export const CLAY = {
               "icon/part-count",
               "icon/palette-render",
               "icon/silhouette",
-              "icon/file-size",
-              "icon/loop-seam",
-              "icon/frames"
+              "icon/file-size"
             ]
           },
           "blue": {
@@ -1954,9 +1918,7 @@ export const CLAY = {
         "clay": {
           "personal": {
             "still": true,
-            "motions": [
-              "bounce"
-            ]
+            "motions": []
           },
           "blue": {
             "still": false,
@@ -1987,31 +1949,17 @@ export const CLAY = {
       "lint": {
         "clay": {
           "personal": {
-            "pass": false,
-            "errors": 1,
+            "pass": true,
+            "errors": 0,
             "warns": 0,
-            "violations": [
-              {
-                "ruleId": "icon/file-size",
-                "severity": "error",
-                "message": "webp 가 356KB 예요 (180KB 이하)",
-                "how": "크기를 256px 로 줄이거나 프레임 수, 품질 값을 낮춰요."
-              }
-            ],
+            "violations": [],
             "metrics": {
               "parts": 4,
               "coverage32": 0.28,
               "solidity": 0.77,
               "components": 1,
               "colors": "#d7d7d6:0.24 #62c88d:0.3 #eb92d2:0.25 #b7b9b8:0.06",
-              "frames": 36,
-              "fps": 24,
-              "seconds": 1.5,
-              "seam": 0.4,
-              "stepP75": 2.05,
-              "stillBytes": 197020,
-              "webpBytes": 355526,
-              "webmBytes": 37651
+              "stillBytes": 197020
             },
             "checked": [
               "icon/palette-role",
@@ -2019,9 +1967,7 @@ export const CLAY = {
               "icon/part-count",
               "icon/palette-render",
               "icon/silhouette",
-              "icon/file-size",
-              "icon/loop-seam",
-              "icon/frames"
+              "icon/file-size"
             ]
           },
           "blue": {
@@ -2135,9 +2081,7 @@ export const CLAY = {
         "clay": {
           "personal": {
             "still": true,
-            "motions": [
-              "bounce"
-            ]
+            "motions": []
           },
           "blue": {
             "still": false,
@@ -2178,14 +2122,7 @@ export const CLAY = {
               "solidity": 0.95,
               "components": 1,
               "colors": "#fdfefe:0.37 #eb92d4:0.54",
-              "frames": 36,
-              "fps": 24,
-              "seconds": 1.5,
-              "seam": 1.03,
-              "stepP75": 2.09,
-              "stillBytes": 203733,
-              "webpBytes": 100314,
-              "webmBytes": 17518
+              "stillBytes": 203733
             },
             "checked": [
               "icon/palette-role",
@@ -2193,9 +2130,7 @@ export const CLAY = {
               "icon/part-count",
               "icon/palette-render",
               "icon/silhouette",
-              "icon/file-size",
-              "icon/loop-seam",
-              "icon/frames"
+              "icon/file-size"
             ]
           },
           "blue": {
@@ -2309,9 +2244,7 @@ export const CLAY = {
         "clay": {
           "personal": {
             "still": true,
-            "motions": [
-              "bounce"
-            ]
+            "motions": []
           },
           "blue": {
             "still": false,
@@ -2342,31 +2275,17 @@ export const CLAY = {
       "lint": {
         "clay": {
           "personal": {
-            "pass": false,
-            "errors": 1,
+            "pass": true,
+            "errors": 0,
             "warns": 0,
-            "violations": [
-              {
-                "ruleId": "icon/file-size",
-                "severity": "error",
-                "message": "webp 가 360KB 예요 (180KB 이하)",
-                "how": "크기를 256px 로 줄이거나 프레임 수, 품질 값을 낮춰요."
-              }
-            ],
+            "violations": [],
             "metrics": {
               "parts": 6,
               "coverage32": 0.4,
               "solidity": 0.9,
               "components": 1,
               "colors": "#fcfefe:0.22 #62c78d:0.42 #2da469:0.23 #d5e7db:0.04",
-              "frames": 36,
-              "fps": 24,
-              "seconds": 1.5,
-              "seam": 0.62,
-              "stepP75": 3.67,
-              "stillBytes": 205741,
-              "webpBytes": 360102,
-              "webmBytes": 38182
+              "stillBytes": 205741
             },
             "checked": [
               "icon/palette-role",
@@ -2374,9 +2293,7 @@ export const CLAY = {
               "icon/part-count",
               "icon/palette-render",
               "icon/silhouette",
-              "icon/file-size",
-              "icon/loop-seam",
-              "icon/frames"
+              "icon/file-size"
             ]
           },
           "blue": {
@@ -2492,9 +2409,7 @@ export const CLAY = {
         "clay": {
           "personal": {
             "still": true,
-            "motions": [
-              "bounce"
-            ]
+            "motions": []
           },
           "blue": {
             "still": false,
@@ -2525,31 +2440,17 @@ export const CLAY = {
       "lint": {
         "clay": {
           "personal": {
-            "pass": false,
-            "errors": 1,
+            "pass": true,
+            "errors": 0,
             "warns": 0,
-            "violations": [
-              {
-                "ruleId": "icon/file-size",
-                "severity": "error",
-                "message": "webp 가 409KB 예요 (180KB 이하)",
-                "how": "크기를 256px 로 줄이거나 프레임 수, 품질 값을 낮춰요."
-              }
-            ],
+            "violations": [],
             "metrics": {
               "parts": 5,
               "coverage32": 0.36,
               "solidity": 0.84,
               "components": 1,
               "colors": "#faf9fa:0.31 #fbb3e7:0.2 #62c78d:0.09 #ec93d3:0.17 #d4d4d4:0.11",
-              "frames": 36,
-              "fps": 24,
-              "seconds": 1.5,
-              "seam": 0.65,
-              "stepP75": 3.64,
-              "stillBytes": 211468,
-              "webpBytes": 409332,
-              "webmBytes": 49259
+              "stillBytes": 211468
             },
             "checked": [
               "icon/palette-role",
@@ -2557,9 +2458,7 @@ export const CLAY = {
               "icon/part-count",
               "icon/palette-render",
               "icon/silhouette",
-              "icon/file-size",
-              "icon/loop-seam",
-              "icon/frames"
+              "icon/file-size"
             ]
           },
           "blue": {
@@ -2675,9 +2574,7 @@ export const CLAY = {
         "clay": {
           "personal": {
             "still": true,
-            "motions": [
-              "wiggle"
-            ]
+            "motions": []
           },
           "blue": {
             "still": false,
@@ -2708,31 +2605,17 @@ export const CLAY = {
       "lint": {
         "clay": {
           "personal": {
-            "pass": false,
-            "errors": 1,
+            "pass": true,
+            "errors": 0,
             "warns": 0,
-            "violations": [
-              {
-                "ruleId": "icon/file-size",
-                "severity": "error",
-                "message": "webp 가 329KB 예요 (180KB 이하)",
-                "how": "크기를 256px 로 줄이거나 프레임 수, 품질 값을 낮춰요."
-              }
-            ],
+            "violations": [],
             "metrics": {
               "parts": 3,
               "coverage32": 0.31,
               "solidity": 0.94,
               "components": 1,
               "colors": "#e38dcc:0.51 #000000:0.12 #d9d6d7:0.25 #e7a7d5:0.05",
-              "frames": 36,
-              "fps": 24,
-              "seconds": 1.5,
-              "seam": 0.29,
-              "stepP75": 0.9,
-              "stillBytes": 186344,
-              "webpBytes": 328872,
-              "webmBytes": 29558
+              "stillBytes": 186344
             },
             "checked": [
               "icon/palette-role",
@@ -2740,9 +2623,7 @@ export const CLAY = {
               "icon/part-count",
               "icon/palette-render",
               "icon/silhouette",
-              "icon/file-size",
-              "icon/loop-seam",
-              "icon/frames"
+              "icon/file-size"
             ]
           },
           "blue": {
@@ -2858,9 +2739,7 @@ export const CLAY = {
         "clay": {
           "personal": {
             "still": true,
-            "motions": [
-              "bounce"
-            ]
+            "motions": []
           },
           "blue": {
             "still": false,
@@ -2891,31 +2770,17 @@ export const CLAY = {
       "lint": {
         "clay": {
           "personal": {
-            "pass": false,
-            "errors": 1,
+            "pass": true,
+            "errors": 0,
             "warns": 0,
-            "violations": [
-              {
-                "ruleId": "icon/file-size",
-                "severity": "error",
-                "message": "webp 가 345KB 예요 (180KB 이하)",
-                "how": "크기를 256px 로 줄이거나 프레임 수, 품질 값을 낮춰요."
-              }
-            ],
+            "violations": [],
             "metrics": {
               "parts": 10,
               "coverage32": 0.35,
               "solidity": 0.85,
               "components": 1,
               "colors": "#f498dc:0.6 #da89c4:0.22 #000000:0.04 #d9cbd2:0.06 #c567ab:0.06",
-              "frames": 36,
-              "fps": 24,
-              "seconds": 1.5,
-              "seam": 0.49,
-              "stepP75": 2.22,
-              "stillBytes": 206933,
-              "webpBytes": 345162,
-              "webmBytes": 38906
+              "stillBytes": 206933
             },
             "checked": [
               "icon/palette-role",
@@ -2923,9 +2788,7 @@ export const CLAY = {
               "icon/part-count",
               "icon/palette-render",
               "icon/silhouette",
-              "icon/file-size",
-              "icon/loop-seam",
-              "icon/frames"
+              "icon/file-size"
             ]
           },
           "blue": {
@@ -3041,9 +2904,7 @@ export const CLAY = {
         "clay": {
           "personal": {
             "still": true,
-            "motions": [
-              "breathe"
-            ]
+            "motions": []
           },
           "blue": {
             "still": false,
@@ -3074,31 +2935,17 @@ export const CLAY = {
       "lint": {
         "clay": {
           "personal": {
-            "pass": false,
-            "errors": 1,
+            "pass": true,
+            "errors": 0,
             "warns": 0,
-            "violations": [
-              {
-                "ruleId": "icon/file-size",
-                "severity": "error",
-                "message": "webp 가 259KB 예요 (180KB 이하)",
-                "how": "크기를 256px 로 줄이거나 프레임 수, 품질 값을 낮춰요."
-              }
-            ],
+            "violations": [],
             "metrics": {
               "parts": 9,
               "coverage32": 0.3,
               "solidity": 0.96,
               "components": 1,
               "colors": "#fcfcfc:0.68 #e7e8e7:0.22 #c8c8c7:0.06",
-              "frames": 36,
-              "fps": 24,
-              "seconds": 1.5,
-              "seam": 0.18,
-              "stepP75": 0.71,
-              "stillBytes": 165485,
-              "webpBytes": 259074,
-              "webmBytes": 16999
+              "stillBytes": 165485
             },
             "checked": [
               "icon/palette-role",
@@ -3106,9 +2953,7 @@ export const CLAY = {
               "icon/part-count",
               "icon/palette-render",
               "icon/silhouette",
-              "icon/file-size",
-              "icon/loop-seam",
-              "icon/frames"
+              "icon/file-size"
             ]
           },
           "blue": {
@@ -3222,9 +3067,7 @@ export const CLAY = {
         "clay": {
           "personal": {
             "still": true,
-            "motions": [
-              "pop"
-            ]
+            "motions": []
           },
           "blue": {
             "still": false,
@@ -3255,31 +3098,17 @@ export const CLAY = {
       "lint": {
         "clay": {
           "personal": {
-            "pass": false,
-            "errors": 1,
+            "pass": true,
+            "errors": 0,
             "warns": 0,
-            "violations": [
-              {
-                "ruleId": "icon/file-size",
-                "severity": "error",
-                "message": "webp 가 272KB 예요 (180KB 이하)",
-                "how": "크기를 256px 로 줄이거나 프레임 수, 품질 값을 낮춰요."
-              }
-            ],
+            "violations": [],
             "metrics": {
               "parts": 4,
               "coverage32": 0.39,
               "solidity": 0.94,
               "components": 1,
               "colors": "#65d394:0.6 #fdfefe:0.17 #59bd84:0.16",
-              "frames": 36,
-              "fps": 24,
-              "seconds": 1.5,
-              "seam": 0.33,
-              "stepP75": 5.15,
-              "stillBytes": 205284,
-              "webpBytes": 271560,
-              "webmBytes": 18773
+              "stillBytes": 205284
             },
             "checked": [
               "icon/palette-role",
@@ -3287,9 +3116,7 @@ export const CLAY = {
               "icon/part-count",
               "icon/palette-render",
               "icon/silhouette",
-              "icon/file-size",
-              "icon/loop-seam",
-              "icon/frames"
+              "icon/file-size"
             ]
           },
           "blue": {
@@ -3403,9 +3230,7 @@ export const CLAY = {
         "clay": {
           "personal": {
             "still": true,
-            "motions": [
-              "pop"
-            ]
+            "motions": []
           },
           "blue": {
             "still": false,
@@ -3436,31 +3261,17 @@ export const CLAY = {
       "lint": {
         "clay": {
           "personal": {
-            "pass": false,
-            "errors": 1,
+            "pass": true,
+            "errors": 0,
             "warns": 0,
-            "violations": [
-              {
-                "ruleId": "icon/file-size",
-                "severity": "error",
-                "message": "webp 가 274KB 예요 (180KB 이하)",
-                "how": "크기를 256px 로 줄이거나 프레임 수, 품질 값을 낮춰요."
-              }
-            ],
+            "violations": [],
             "metrics": {
               "parts": 6,
               "coverage32": 0.33,
               "solidity": 0.96,
               "components": 1,
               "colors": "#5dc58a:0.5 #fdfefe:0.12 #369764:0.28 #56a879:0.05",
-              "frames": 36,
-              "fps": 24,
-              "seconds": 1.5,
-              "seam": 0.26,
-              "stepP75": 4.84,
-              "stillBytes": 207590,
-              "webpBytes": 273870,
-              "webmBytes": 16106
+              "stillBytes": 207590
             },
             "checked": [
               "icon/palette-role",
@@ -3468,9 +3279,7 @@ export const CLAY = {
               "icon/part-count",
               "icon/palette-render",
               "icon/silhouette",
-              "icon/file-size",
-              "icon/loop-seam",
-              "icon/frames"
+              "icon/file-size"
             ]
           },
           "blue": {
@@ -3584,9 +3393,7 @@ export const CLAY = {
         "clay": {
           "personal": {
             "still": true,
-            "motions": [
-              "wiggle"
-            ]
+            "motions": []
           },
           "blue": {
             "still": false,
@@ -3617,31 +3424,17 @@ export const CLAY = {
       "lint": {
         "clay": {
           "personal": {
-            "pass": false,
-            "errors": 1,
+            "pass": true,
+            "errors": 0,
             "warns": 0,
-            "violations": [
-              {
-                "ruleId": "icon/file-size",
-                "severity": "error",
-                "message": "webp 가 281KB 예요 (180KB 이하)",
-                "how": "크기를 256px 로 줄이거나 프레임 수, 품질 값을 낮춰요."
-              }
-            ],
+            "violations": [],
             "metrics": {
               "parts": 4,
               "coverage32": 0.36,
               "solidity": 0.94,
               "components": 1,
               "colors": "#67d698:0.56 #2d9d65:0.15 #5bba83:0.09 #c7fdda:0.1",
-              "frames": 36,
-              "fps": 24,
-              "seconds": 1.5,
-              "seam": 0.21,
-              "stepP75": 0.73,
-              "stillBytes": 191264,
-              "webpBytes": 280838,
-              "webmBytes": 20408
+              "stillBytes": 191264
             },
             "checked": [
               "icon/palette-role",
@@ -3649,9 +3442,7 @@ export const CLAY = {
               "icon/part-count",
               "icon/palette-render",
               "icon/silhouette",
-              "icon/file-size",
-              "icon/loop-seam",
-              "icon/frames"
+              "icon/file-size"
             ]
           },
           "blue": {
