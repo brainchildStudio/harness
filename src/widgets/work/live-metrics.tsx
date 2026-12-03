@@ -53,7 +53,9 @@ export function LiveMetricsWidget({ index }: WorkProps) {
 
   const now = series.at(-1)!;
   const pts = points(series);
-  const line = pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(2)} ${y.toFixed(2)}`).join(" ");
+  const fmt = (n: number) => n.toFixed(2);
+  const [first, ...rest] = pts;
+  const line = first ? `M${fmt(first[0])} ${fmt(first[1])}` + rest.map(([x, y]) => ` L${fmt(x)} ${fmt(y)}`).join("") : "";
   const area = `${line} L100 40 L0 40 Z`;
   const rate = now / series[0] - 1;
   const last = pts.at(-1)!;
