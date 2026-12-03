@@ -213,6 +213,8 @@
 @container (max-width: 435px) {
   .bento {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* 좁은 폭은 글이 더 많이 접혀 칸이 모자라요. 행은 196px 아래로는 줄지 않고 내용만큼 늘어요 */
+    grid-auto-rows: minmax(var(--row), auto);
   }
 }
 
