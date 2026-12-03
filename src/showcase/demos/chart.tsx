@@ -477,9 +477,7 @@ export function RadialRingsDemo({ index }: DemoProps) {
               <li key={r.key} className={`flex items-center gap-2 rounded-[var(--radius-1)] px-1 ${on === i ? "bg-accent-soft text-accent-text" : "text-secondary"}`}>
                 {dot(r.tone)}
                 <span className="flex-1">{r.label}</span>
-                <span className="text-[14px] font-semibold text-heading">
-                  <AnimatedNumber value={Math.round((r.value / r.max) * 100)} suffix="%" />
-                </span>
+                <span className="tabular inline-block min-w-[4ch] text-right text-[14px] font-semibold text-heading">{Math.round((r.value / r.max) * 100)}%</span>
               </li>
             ))}
           </ul>

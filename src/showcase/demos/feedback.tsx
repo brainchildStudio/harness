@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Box20Regular, Copy20Regular, Delete20Regular, Edit20Regular, ErrorCircle20Regular, Mail20Regular, Search20Regular, Checkmark20Regular, Wifi120Regular, Star20Regular, Shield20Regular } from "@fluentui/react-icons";
-import { AnimatedNumber, usePresets, useTicker, Widget } from "@/motion";
+import { usePresets, useTicker, Widget } from "@/motion";
 import { Button } from "@/ui/Button";
 import { Segment } from "@/ui/Segment";
 import { Notice, type NoticeTone } from "@/ui/Notice";
@@ -120,6 +120,10 @@ export function ToastDemo({ index }: DemoProps) {
   const { items, push, dismiss } = useToastStack(4);
   const n = useRef(0);
   useTicker(() => push(AUTO[n.current++ % AUTO.length]), 5200, { ref });
+  useEffect(() => {
+    push(AUTO[n.current++ % AUTO.length]);
+    push(AUTO[n.current++ % AUTO.length]);
+  }, []);
   return (
     <Widget size="large" index={index} label="토스트">
       <DemoHead title="토스트" hint="쌓이다가 몇 초 뒤 사라져요" />
@@ -154,14 +158,12 @@ export function ProgressDemo({ index }: DemoProps) {
   const done = v >= 100;
   return (
     <Widget size="medium" index={index} label="진행 막대">
-      <DemoHead title="진행 막대" hint="선형과 칸으로 나뉜 막대예요" extra={<Button variant="weak" onClick={() => setV(0)}>처음부터</Button>} />
+      <DemoHead title="진행 막대" hint="선형과 칸으로 나뉜 막대예요" extra={<Button variant="weak" size="sm" onClick={() => setV(0)}>처음부터</Button>} />
       <div ref={ref} className="mt-auto flex flex-col gap-3">
         <div className="flex flex-col gap-1">
           <div className="flex items-baseline justify-between">
             <span className="text-[14px] text-heading">여행사진_모음.zip</span>
-            <span className="text-[14px] font-semibold text-heading">
-              <AnimatedNumber value={Math.round(v)} suffix="%" />
-            </span>
+            <span className="tabular inline-block min-w-[4ch] text-right text-[14px] font-semibold text-heading">{Math.round(v)}%</span>
           </div>
           <ProgressBar value={v} label="업로드 진행률" tone={done ? "success" : "accent"} />
         </div>

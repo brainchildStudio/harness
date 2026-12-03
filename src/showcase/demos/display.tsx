@@ -243,7 +243,7 @@ export function DividerDemo({ index }: DemoProps) {
   return (
     <Widget size="small" index={index} label="구분선">
       <DemoHead title="구분선" hint="가로, 세로, 글자 낀 선" />
-      <div className="mt-auto flex flex-col gap-3">
+      <div className="my-auto flex flex-col gap-5">
         <div className="flex items-stretch gap-3">
           <div className="flex flex-col">
             <span className="tabular text-[18px] font-semibold text-heading">8,420</span>

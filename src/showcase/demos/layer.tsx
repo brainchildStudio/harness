@@ -100,7 +100,7 @@ export function DialogDemo({ index }: DemoProps) {
   return (
     <Widget size="medium" index={index} label="다이얼로그">
       <DemoHead title="다이얼로그" hint="삭제는 취소에 먼저 포커스가 가요" />
-      <div className="mt-auto flex flex-col gap-3">
+      <div className="my-auto flex flex-col gap-3">
         <div className="flex gap-2">
           <Button onClick={() => setWhich("send")}>송금 확인</Button>
           <Button variant="danger" onClick={() => setWhich("del")}>
@@ -133,7 +133,7 @@ export function DrawerDemo({ index }: DemoProps) {
   return (
     <Widget size="medium" index={index} label="서랍">
       <DemoHead title="서랍" hint="옆에서 나오고 바깥을 누르면 닫혀요" />
-      <div className="mt-auto flex flex-col gap-3">
+      <div className="my-auto flex flex-col gap-3">
         <div className="flex gap-2">
           <Button variant="weak" onClick={() => setSide("right")}>
             필터
@@ -248,7 +248,7 @@ export function HoverCardDemo({ index }: DemoProps) {
   return (
     <Widget size="medium" index={index} label="호버 카드">
       <DemoHead title="호버 카드" hint="올리거나 포커스하면 카드가 떠요" />
-      <div className="mt-auto flex flex-wrap gap-2">
+      <div className="my-auto flex flex-wrap gap-2">
         {PEOPLE.map((p) => (
           <HoverCard
             key={p.name}
@@ -320,7 +320,7 @@ export function NotificationDemo({ index }: DemoProps) {
             />
           }
         />
-        <div className="mt-auto">
+        <div className="my-auto">
           <div className="text-[12px] text-tertiary">읽지 않은 알림</div>
           <div className="truncate text-[14px] font-semibold text-heading">
             <span className="tabular">{unread}</span>개 · {items[0]?.title}
@@ -377,7 +377,7 @@ export function ContextMenuDemo({ index }: DemoProps) {
   return (
     <Widget size="medium" index={index} label="컨텍스트 메뉴">
       <DemoHead title="컨텍스트 메뉴" hint="우클릭이나 길게 눌러 열어요" />
-      <ContextMenu items={items} label="파일 메뉴" areaLabel="영수증 파일, 메뉴는 Shift 와 F10" className="mt-auto flex min-h-11 items-center gap-3 rounded-[var(--radius-3)] bg-raised px-3 py-2 ring-1 ring-line ring-inset">
+      <ContextMenu items={items} label="파일 메뉴" areaLabel="영수증 파일, 메뉴는 Shift 와 F10" className="my-auto flex min-h-11 items-center gap-3 rounded-[var(--radius-3)] bg-raised px-3 py-2 ring-1 ring-line ring-inset">
         <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-[var(--radius-2)] bg-accent-soft text-[18px] text-accent-text">
           <Receipt20Regular />
         </span>
