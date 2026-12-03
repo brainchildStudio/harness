@@ -44,6 +44,30 @@
     --_h: calc(var(--button-height) + 8px);
     font-size: var(--text-lg);
   }
+  .h-btn[data-size="sm"] {
+    padding: 0 var(--space-4);
+    font-size: var(--text-sm);
+  }
+  .h-btn[data-icon-only="true"] {
+    width: max(var(--_h), var(--touch-min));
+    padding: 0;
+  }
+  .h-btn[data-loading="true"] {
+    pointer-events: none;
+  }
+  .h-btn-spin {
+    width: 16px;
+    height: 16px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: var(--radius-full);
+    animation: h-btn-turn 0.8s linear infinite;
+  }
+  @keyframes h-btn-turn {
+    to {
+      transform: rotate(360deg);
+    }
+  }
   .h-btn[data-block="true"] {
     display: flex;
     width: 100%;
@@ -264,6 +288,15 @@
     font-size: var(--text-sm);
     color: var(--text-muted);
   }
+  .h-field[data-valid="true"] .h-field-box {
+    border-color: var(--status-positive);
+  }
+  .h-field:has(.h-field-input:disabled) {
+    opacity: 0.5;
+  }
+  .h-field-input:disabled {
+    cursor: not-allowed;
+  }
   .h-field[data-invalid="true"] .h-field-hint {
     color: var(--status-negative);
   }
@@ -334,6 +367,16 @@
     font-size: var(--text-xs);
     font-weight: 700;
     white-space: nowrap;
+  }
+  .h-badge[data-tone="solid"] {
+    background: var(--accent-default);
+    color: var(--accent-on);
+  }
+  .h-badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radius-full);
+    background: currentColor;
   }
   .h-badge[data-tone="up"] {
     background: var(--trend-up-soft);

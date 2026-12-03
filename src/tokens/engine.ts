@@ -431,6 +431,7 @@ export function buildTokens(dials: Dials): Tokens {
   vars["--elev-pop"] = dark ? "0 8px 24px rgb(0 0 0 / 0.5)" : "0 8px 24px rgb(0 0 0 / 0.16)";
   vars["--elev-card"] = dark ? "0 1px 2px rgb(0 0 0 / 0.3)" : "0 1px 2px rgb(0 0 0 / 0.06)";
   vars["--elev-thumb"] = dark ? "0 2px 6px rgb(0 0 0 / 0.5)" : "0 2px 6px rgb(0 0 0 / 0.2)";
+  vars["--scrim"] = dark ? "rgb(0 0 0 / 0.6)" : "rgb(10 12 20 / 0.4)";
   vars["--ring-sel"] = dark ? "rgb(255 255 255 / 0.55)" : "rgb(0 0 0 / 0.3)";
   vars["--widget-radius"] = "var(--radius-4)";
   vars["--widget-pad"] = `${round(16 * mult)}px`;

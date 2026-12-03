@@ -1,0 +1,204 @@
+/* layer 묶음 컴포넌트 스타일. 값은 모두 토큰 변수에서 와요 */
+@layer components {
+  /* 모달 층: 기본은 화면 전체, contained 면 가장 가까운 position 조상 안 */
+  .h-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    display: flex;
+  }
+  .h-layer[data-contained="true"] {
+    position: absolute;
+    z-index: 30;
+  }
+  .h-scrim {
+    position: absolute;
+    inset: 0;
+    background: var(--scrim);
+  }
+  .h-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+    background: var(--surface-raised);
+    color: var(--text-default);
+    box-shadow: var(--elev-pop);
+    outline: none;
+  }
+  .h-layer[data-kind="sheet"] {
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .h-panel[data-kind="sheet"] {
+    width: 100%;
+    max-width: 480px;
+    max-height: 86%;
+    border-radius: var(--radius-4) var(--radius-4) 0 0;
+  }
+  .h-layer[data-kind="dialog"] {
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .h-layer[data-kind="dialog"][data-contained="true"] {
+    padding: 12px;
+  }
+  .h-panel[data-kind="dialog"] {
+    width: 100%;
+    max-width: 360px;
+    max-height: 100%;
+    border-radius: var(--radius-3);
+  }
+  .h-layer[data-kind="drawer"][data-side="right"] {
+    justify-content: flex-end;
+  }
+  .h-panel[data-kind="drawer"] {
+    width: min(360px, 86%);
+    height: 100%;
+  }
+  .h-panel[data-kind="drawer"][data-side="right"] {
+    border-radius: var(--radius-3) 0 0 var(--radius-3);
+  }
+  .h-panel[data-kind="drawer"][data-side="left"] {
+    border-radius: 0 var(--radius-3) var(--radius-3) 0;
+  }
+  .h-layer[data-kind="palette"] {
+    align-items: flex-start;
+    justify-content: center;
+    padding: 48px 16px 16px;
+  }
+  .h-layer[data-kind="palette"][data-contained="true"] {
+    padding: 8px;
+  }
+  .h-panel[data-kind="palette"] {
+    width: 100%;
+    max-width: 480px;
+    max-height: 100%;
+    border-radius: var(--radius-3);
+  }
+  .h-sheet-grab {
+    display: grid;
+    place-items: center;
+    height: 44px;
+    flex-shrink: 0;
+    cursor: grab;
+    touch-action: none;
+  }
+  .h-sheet-grab:active {
+    cursor: grabbing;
+  }
+  .h-sheet-bar {
+    width: 40px;
+    height: 4px;
+    border-radius: var(--radius-full);
+    background: var(--line-strong);
+  }
+  .h-dialog-body {
+    padding: 20px 20px 12px;
+    min-height: 0;
+    overflow-y: auto;
+  }
+  .h-layer[data-contained="true"] .h-dialog-body {
+    padding: 16px 16px 8px;
+  }
+  .h-dialog-actions {
+    display: flex;
+    gap: 8px;
+    padding: 8px 20px 20px;
+  }
+  .h-layer[data-contained="true"] .h-dialog-actions {
+    padding: 8px 16px 16px;
+  }
+  .h-dialog-actions > * {
+    flex: 1 1 0;
+  }
+
+  /* 포털로 뜨는 팝오버, 메뉴 */
+  .h-float {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 80;
+  }
+  .h-float[data-side="bottom"] {
+    transform-origin: top;
+  }
+  .h-float[data-side="top"] {
+    transform-origin: bottom;
+  }
+  .h-float[data-side="left"] {
+    transform-origin: right;
+  }
+  .h-float[data-side="right"] {
+    transform-origin: left;
+  }
+  .h-float-body {
+    outline: none;
+  }
+  .h-fbox {
+    min-width: 160px;
+    max-width: min(320px, calc(100vw - 16px));
+    padding: 12px 0;
+    border-radius: var(--radius-3);
+    background: var(--surface-raised);
+    color: var(--text-default);
+    box-shadow: var(--elev-pop);
+    outline: 1px solid var(--line-default);
+    outline-offset: -1px;
+  }
+  .h-fbox-menu {
+    min-width: 200px;
+    padding: 4px;
+  }
+  .h-notice {
+    width: 320px;
+    max-width: calc(100vw - 16px);
+    padding: 8px 0 0;
+    overflow: hidden;
+  }
+  .h-menu {
+    display: flex;
+    flex-direction: column;
+    outline: none;
+  }
+  .h-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: var(--radius-2);
+    background: transparent;
+    color: var(--text-default);
+    font: inherit;
+    font-size: var(--text-sm);
+    text-align: left;
+    cursor: pointer;
+  }
+  .h-menu-item:hover:not(:disabled),
+  .h-menu-item:focus-visible {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    outline: none;
+  }
+  .h-menu-item:disabled {
+    color: var(--text-subtle);
+    cursor: not-allowed;
+  }
+  .h-menu-item-danger {
+    color: var(--status-negative);
+  }
+  .h-menu-item-danger:hover:not(:disabled),
+  .h-menu-item-danger:focus-visible {
+    background: var(--trend-down-soft);
+    color: var(--trend-down-text);
+  }
+  .h-ctx-area {
+    -webkit-touch-callout: none;
+    user-select: none;
+    outline-offset: -2px;
+  }
+}

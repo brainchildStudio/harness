@@ -4,14 +4,15 @@ export type TextFieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, "classN
   label: string;
   hint?: ReactNode;
   invalid?: boolean;
+  valid?: boolean;
   suffix?: ReactNode;
 };
 
-export function TextField({ label, hint, invalid, suffix, id, ...rest }: TextFieldProps) {
+export function TextField({ label, hint, invalid, valid, suffix, id, ...rest }: TextFieldProps) {
   const auto = useId();
   const fid = id ?? auto;
   return (
-    <div className="h-field" data-invalid={invalid ? "true" : undefined}>
+    <div className="h-field" data-invalid={invalid ? "true" : undefined} data-valid={valid ? "true" : undefined}>
       <label className="h-field-label" htmlFor={fid}>
         {label}
       </label>

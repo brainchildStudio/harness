@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { Apps20Regular, Color20Regular, ShieldCheckmark20Regular, Tag20Regular } from "@fluentui/react-icons";
-import { componentCategories, components, domains, widgetCategories, widgets, type Entry } from "@/catalog";
+import { componentCategories, componentGroups, components, domains, widgetCategories, widgets, type Entry } from "@/catalog";
 import { copy } from "@/copy";
 import { HARNESS } from "@/harness/data.generated";
 import { Harness, HARNESS_SECTIONS } from "@/harness/Harness";
@@ -27,7 +27,7 @@ const FADE_IN = { initial: { opacity: 0, y: 6 }, animate: { opacity: 1, y: 0 }, 
 
 const INTRO: Record<Tab, [string, string]> = {
   widgets: ["위젯", "분야마다 위젯이 모두 같은 토큰에서 색, 모서리, 숫자 크기를 받아요. 다이얼을 돌리면 이 화면이 바로 달라져요."],
-  components: ["공통 컴포넌트", "버튼, 리스트 행, 입력창, 금액, 탭, 배지, 카드, 하단 CTA예요. 색과 크기를 직접 정하지 않고 컴포넌트 토큰만 읽어요."],
+  components: ["공통 컴포넌트", "버튼부터 스위치, 슬라이더, 시트, 표, 차트까지 묶음별로 모았어요. 색과 크기를 직접 정하지 않고 토큰만 읽어요."],
   harness: ["하네스", "디자인 규칙을 사람이 아니라 시스템이 지키게 해요. 규칙 하나를 사람과 AI와 검사기가 같이 읽고, 규칙을 어긴 화면은 바로 되돌아와요."],
   icons: ["아이콘", "토큰이 지키는 클레이 3D 아이콘이에요. 지금 보이는 아이콘은 GPT 가 그린 기준 그림 그대로예요. Blender 도형 조합으로 옮기는 3D 재현은 실험 중이에요."],
   docs: ["문서", "설치부터 위젯 만들기, 다이얼과 토큰, 규칙과 검사까지 이 하네스를 쓰는 방법을 모았어요."],
@@ -41,9 +41,10 @@ function viewFromUrl(): View {
   const q = new URLSearchParams(window.location.search);
   const tab = TABS.find((t) => t === q.get("tab")) ?? "widgets";
   let cat = q.get("cat") ?? "all";
-  if (tab === "widgets" && cat !== "all" && !domains.some((d) => d.slug === cat || widgetCategories.some((c) => catKey(c.domain ?? "", c.slug) === cat))) {
-    // 분야 없이 분류만 적힌 옛 링크
-    const old = widgetCategories.find((c) => c.slug === cat);
+  const shelf = tab === "widgets" ? { groups: domains, cats: widgetCategories } : tab === "components" ? { groups: componentGroups, cats: componentCategories } : null;
+  if (shelf && cat !== "all" && !shelf.groups.some((d) => d.slug === cat || shelf.cats.some((c) => catKey(c.domain ?? "", c.slug) === cat))) {
+    // 묶음 없이 분류만 적힌 옛 링크
+    const old = shelf.cats.find((c) => c.slug === cat);
     cat = old ? catKey(old.domain ?? "", old.slug) : "all";
   }
   return { tab, cat };
@@ -112,16 +113,20 @@ export function App() {
     window.history.replaceState(null, "", `${window.location.pathname}${qs ? `?${qs}` : ""}${window.location.hash}`);
   }, [tab, cat]);
 
-  const navDomains: NavDomain[] = useMemo(
-    () =>
-      domains.map((d) => ({
-        slug: d.slug,
-        name: d.name,
-        count: widgets.filter((e) => e.domain === d.slug).length,
-        categories: widgetCategories.filter((c) => c.domain === d.slug).map((c) => ({ slug: c.slug, name: c.name, count: countIn(widgets, c.slug, d.slug) })),
-      })),
+  // 왼쪽 메뉴의 첫 단계. 위젯 탭은 분야, 컴포넌트 탭은 묶음이에요
+  const shelfOf = useCallback(
+    (t: Tab) => (t === "components" ? { groups: componentGroups, cats: componentCategories, items: components } : { groups: domains, cats: widgetCategories, items: widgets }),
     [],
   );
+  const navDomains: NavDomain[] = useMemo(() => {
+    const { groups, cats, items } = shelfOf(tab);
+    return groups.map((d) => ({
+      slug: d.slug,
+      name: d.name,
+      count: items.filter((e) => e.domain === d.slug).length,
+      categories: cats.filter((c) => c.domain === d.slug).map((c) => ({ slug: c.slug, name: c.name, count: countIn(items, c.slug, d.slug) })),
+    }));
+  }, [tab, shelfOf]);
 
   // 위젯 외 탭의 칩 목록
   const chips: SideItem[] = useMemo(() => {
@@ -129,7 +134,6 @@ export function App() {
     if (tab === "harness") return flat(HARNESS_SECTIONS.length, HARNESS_SECTIONS);
     if (tab === "icons") return flat(ICON_SECTIONS.length, ICON_SECTIONS);
     if (tab === "tokens") return flat(5, TOKEN_SECTIONS);
-    if (tab === "components") return [{ slug: "all", label: "전체", count: components.length }, ...componentCategories.map((c) => ({ slug: c.slug, label: c.name, count: countIn(components, c.slug) }))];
     return [];
   }, [tab]);
 
@@ -146,14 +150,16 @@ export function App() {
     opened ? <WidgetPanel key={opened.id} at={where} entry={opened} onClose={() => setOpened(null)} /> : polish ? <PolishPanel at={where} onClose={() => setPolish(false)} /> : <DialPanel at={where} onExport={() => setExporting(true)} />;
 
   const [domainSlug, categorySlug] = cat.split("/");
-  const domainName = domains.find((d) => d.slug === domainSlug)?.name ?? "";
+  const shelf = shelfOf(tab);
+  const noun = tab === "components" ? "컴포넌트" : "위젯";
+  const domainName = shelf.groups.find((d) => d.slug === domainSlug)?.name ?? "";
 
-  const widgetsView = () => {
+  const shelfView = () => {
     if (cat === "all") {
       return (
         <div className="flex flex-col gap-12">
-          {domains.map((d) => {
-            const own = widgets.filter((e) => e.domain === d.slug);
+          {shelf.groups.map((d) => {
+            const own = shelf.items.filter((e) => e.domain === d.slug);
             return own.length ? (
               <section key={d.slug} aria-label={d.name}>
                 <h2 className="m-0 mb-4 flex items-baseline gap-3 text-[18px] font-semibold text-heading">
@@ -167,8 +173,8 @@ export function App() {
         </div>
       );
     }
-    const list = widgets.filter((e) => e.domain === domainSlug && (!categorySlug || e.category === categorySlug));
-    const catName = widgetCategories.find((c) => c.domain === domainSlug && c.slug === categorySlug)?.name;
+    const list = shelf.items.filter((e) => e.domain === domainSlug && (!categorySlug || e.category === categorySlug));
+    const catName = shelf.cats.find((c) => c.domain === domainSlug && c.slug === categorySlug)?.name;
     return (
       <section aria-label={catName ?? domainName}>
         <h2 className="m-0 mb-4 flex items-baseline gap-3 text-[18px] font-semibold text-heading">
@@ -185,17 +191,15 @@ export function App() {
     if (tab === "harness") return <Harness section={cat} />;
     if (tab === "icons") return <Icons section={cat} />;
     if (tab === "tokens") return <TokenBoards section={cat} />;
-    if (tab === "widgets") return widgetsView();
-    const list = cat === "all" ? components : components.filter((e) => e.category === cat);
-    return <Board entries={list} onInspect={inspect} />;
+    return shelfView();
   };
 
   // 좁은 화면에서 왼쪽 메뉴를 대신하는 칩 줄. 분야를 먼저 고르면 그 분류가 이어서 나와요
   const chosenDomain = navDomains.find((d) => d.slug === domainSlug);
   const narrowChips =
-    tab === "widgets" ? (
+    tab === "widgets" || tab === "components" ? (
       <div className="flex flex-col gap-2 lg:hidden">
-        <Chips items={[{ slug: "all", label: "전체", count: widgets.length }, ...navDomains.map((d) => ({ slug: d.slug, label: d.name, count: d.count }))]} value={domainSlug} onChange={(s) => setView((v) => ({ ...v, cat: s }))} />
+        <Chips items={[{ slug: "all", label: "전체", count: shelf.items.length }, ...navDomains.map((d) => ({ slug: d.slug, label: d.name, count: d.count }))]} value={domainSlug} onChange={(s) => setView((v) => ({ ...v, cat: s }))} />
         {chosenDomain ? <Chips items={[{ slug: chosenDomain.slug, label: "모두", count: chosenDomain.count }, ...chosenDomain.categories.map((c) => ({ slug: catKey(chosenDomain.slug, c.slug), label: c.name, count: c.count }))]} value={cat} onChange={(s) => setView((v) => ({ ...v, cat: s }))} /> : null}
       </div>
     ) : tab === "docs" ? null : (
@@ -214,7 +218,7 @@ export function App() {
     );
   const summary =
     (tab === "widgets" && cat === "all") || tab === "components" ? (
-      <SummaryCards label={tab === "widgets" ? "위젯" : "컴포넌트"} total={tab === "widgets" ? widgets.length : components.length} groups={tab === "widgets" ? ["분야", domains.length] : ["분류", componentCategories.length]} fixes={tokens.fixes.length} />
+      <SummaryCards label={noun} total={shelf.items.length} groups={tab === "widgets" ? ["분야", domains.length] : ["묶음", componentGroups.length]} fixes={tokens.fixes.length} />
     ) : null;
 
   const page = (
@@ -248,9 +252,9 @@ export function App() {
         <div className="flex min-h-0 flex-1 gap-2">
           <main className={cn("sc-sheet min-h-0 min-w-0 flex-1 overflow-hidden", at === "full" && "hidden")}>
             <div ref={sheet} className="h-full overflow-y-auto overscroll-contain p-4 md:p-6">
-              {tab === "widgets" ? (
+              {tab === "widgets" || tab === "components" ? (
                 <div className="lg:grid lg:grid-cols-[var(--nav-w)_minmax(0,1fr)] lg:gap-8 lg:transition-[grid-template-columns] lg:duration-300 motion-reduce:transition-none" style={{ "--nav-w": `${folded ? CAT_W.folded : CAT_W.open}px` } as CSSProperties}>
-                  <CategoryNav total={widgets.length} domains={navDomains} value={cat} onChange={(k) => setView((v) => ({ ...v, cat: k }))} className="hidden lg:sticky lg:top-0 lg:block lg:max-h-[calc(100dvh-11rem)] lg:self-start lg:overflow-y-auto" />
+                  <CategoryNav heading={tab === "components" ? "묶음" : "분야"} total={shelf.items.length} domains={navDomains} value={cat} onChange={(k) => setView((v) => ({ ...v, cat: k }))} className="hidden lg:sticky lg:top-0 lg:block lg:max-h-[calc(100dvh-11rem)] lg:self-start lg:overflow-y-auto" />
                   <div className="min-w-0">{page}</div>
                 </div>
               ) : (

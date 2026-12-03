@@ -1,0 +1,672 @@
+/* display 묶음 컴포넌트 스타일. 값은 모두 토큰 변수에서 와요 */
+@layer components {
+  /* ---- Avatar ---- */
+  .h-avatar {
+    --av: 40px;
+    position: relative;
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    box-sizing: border-box;
+    width: var(--av);
+    height: var(--av);
+    border-radius: var(--radius-full);
+    background: color-mix(in srgb, var(--series-1) 20%, var(--surface-raised));
+    color: var(--series-1-text);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0;
+    user-select: none;
+  }
+  .h-avatar[data-size="sm"] {
+    --av: 28px;
+    font-size: var(--text-xs);
+  }
+  .h-avatar[data-size="lg"] {
+    --av: 56px;
+    font-size: var(--text-lg);
+  }
+  .h-avatar[data-tone="2"] { background: color-mix(in srgb, var(--series-2) 20%, var(--surface-raised)); color: var(--series-2-text); }
+  .h-avatar[data-tone="3"] { background: color-mix(in srgb, var(--series-3) 20%, var(--surface-raised)); color: var(--series-3-text); }
+  .h-avatar[data-tone="4"] { background: color-mix(in srgb, var(--series-4) 20%, var(--surface-raised)); color: var(--series-4-text); }
+  .h-avatar[data-tone="5"] { background: color-mix(in srgb, var(--series-5) 20%, var(--surface-raised)); color: var(--series-5-text); }
+  .h-avatar[data-tone="6"] { background: color-mix(in srgb, var(--series-6) 20%, var(--surface-raised)); color: var(--series-6-text); }
+  .h-avatar-dot {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: max(10px, calc(var(--av) * 0.28));
+    height: max(10px, calc(var(--av) * 0.28));
+    box-sizing: border-box;
+    border: 2px solid var(--surface-raised);
+    border-radius: var(--radius-full);
+    background: var(--text-subtle);
+    transition: background-color var(--duration-2) var(--ease-default);
+  }
+  .h-avatar-dot[data-status="online"] { background: var(--status-positive); }
+  .h-avatar-dot[data-status="away"] { background: var(--status-warning); }
+  .h-avatar-stack {
+    display: inline-flex;
+    align-items: center;
+  }
+  .h-avatar-stack > .h-avatar {
+    box-shadow: 0 0 0 2px var(--surface-raised);
+  }
+  .h-avatar-stack > .h-avatar + .h-avatar {
+    margin-left: -4px;
+  }
+  .h-avatar-stack[data-size="lg"] > .h-avatar + .h-avatar {
+    margin-left: -8px;
+  }
+  .h-avatar-stack > .h-avatar-more {
+    background: var(--surface-sunken);
+    color: var(--text-muted);
+    box-shadow: 0 0 0 2px var(--surface-raised);
+  }
+
+  /* ---- Rating ---- */
+  .h-rating {
+    --star: 24px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .h-star {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    width: var(--star);
+    height: var(--star);
+  }
+  .h-star svg {
+    display: block;
+    width: var(--star);
+    height: var(--star);
+  }
+  .h-star-back {
+    fill: var(--line-strong);
+  }
+  .h-star-clip {
+    position: absolute;
+    inset: 0 auto 0 0;
+    overflow: hidden;
+  }
+  .h-star-front {
+    fill: var(--status-warning);
+  }
+  .h-rating-btn {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    transition: transform var(--duration-1) var(--ease-default);
+  }
+  .h-rating-btn:active {
+    transform: scale(0.88);
+  }
+  .h-rating-btn .h-star {
+    --star: 28px;
+  }
+
+  /* ---- Pager ---- */
+  .h-pager {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+  }
+  .h-pager-btn {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text-muted);
+    font: inherit;
+    font-size: var(--text-base);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .h-pager-btn > span {
+    display: grid;
+    place-items: center;
+    min-width: 36px;
+    height: 36px;
+    border-radius: var(--radius-full);
+    transition: background-color var(--duration-1) var(--ease-default), color var(--duration-1) var(--ease-default);
+  }
+  .h-pager-btn:hover > span {
+    color: var(--text-default);
+  }
+  .h-pager-btn[aria-current="page"] > span {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+  }
+  .h-pager-btn:disabled {
+    color: var(--text-subtle);
+    opacity: 0.5;
+    cursor: default;
+  }
+  .h-pager-gap {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    color: var(--text-subtle);
+  }
+  .h-pager-now {
+    min-width: 64px;
+    text-align: center;
+    color: var(--text-default);
+    font-size: var(--text-base);
+    font-weight: 600;
+  }
+  .h-pager-dot {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  .h-pager-dot > span {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-full);
+    background: var(--line-strong);
+    transition: width var(--duration-2) var(--ease-default), background-color var(--duration-2) var(--ease-default);
+  }
+  .h-pager-dot[aria-current="page"] > span {
+    width: 24px;
+    background: var(--accent-default);
+  }
+
+  /* ---- Accordion ---- */
+  .h-acc {
+    border-top: 1px solid var(--line-default);
+  }
+  .h-acc-item {
+    border-bottom: 1px solid var(--line-default);
+  }
+  .h-acc-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 48px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text-default);
+    font: inherit;
+    font-size: var(--text-base);
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+  }
+  .h-acc-title {
+    flex: 1;
+    min-width: 0;
+  }
+  .h-acc-chev {
+    flex: none;
+    color: var(--text-subtle);
+    transition: transform var(--duration-2) var(--ease-default), color var(--duration-2) var(--ease-default);
+  }
+  .h-acc-item[data-open="true"] .h-acc-chev {
+    transform: rotate(180deg);
+    color: var(--accent-text);
+  }
+  .h-acc-panel {
+    overflow: hidden;
+  }
+  .h-acc-body {
+    padding: 0 0 16px;
+    color: var(--text-muted);
+    font-size: var(--text-base);
+    line-height: 1.5;
+  }
+
+  /* ---- Crumbs ---- */
+  .h-crumbs ol {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .h-crumbs li {
+    display: flex;
+    min-width: 0;
+  }
+  .h-crumb {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-width: 44px;
+    height: 44px;
+    padding: 0 4px;
+    border: 0;
+    background: transparent;
+    color: var(--text-muted);
+    font: inherit;
+    font-size: var(--text-base);
+    text-decoration: none;
+    cursor: pointer;
+    min-inline-size: 0;
+    justify-content: center;
+  }
+  .h-crumb > span {
+    overflow: hidden;
+    max-width: 128px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .h-crumb:hover > span {
+    color: var(--text-default);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .h-crumb-now {
+    color: var(--text-default);
+    font-weight: 600;
+    cursor: default;
+  }
+  .h-crumb-now:hover > span {
+    text-decoration: none;
+  }
+  .h-crumb-more {
+    color: var(--text-subtle);
+  }
+  .h-crumb-sep {
+    flex: none;
+    color: var(--text-subtle);
+  }
+
+  /* ---- NavBar (상단 가로 메뉴) ---- */
+  .h-navbar {
+    overflow-x: auto;
+    border-bottom: 1px solid var(--line-default);
+    scrollbar-width: none;
+  }
+  .h-navbar::-webkit-scrollbar {
+    display: none;
+  }
+  .h-navbar ul {
+    display: flex;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    width: max-content;
+  }
+  .h-navbar-item {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 0;
+    background: transparent;
+    color: var(--text-muted);
+    font: inherit;
+    font-size: var(--text-base);
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color var(--duration-1) var(--ease-default);
+  }
+  .h-navbar-item:hover,
+  .h-navbar-item[aria-current="page"] {
+    color: var(--text-default);
+  }
+  .h-navbar-item[aria-current="page"] {
+    color: var(--accent-text);
+  }
+  .h-navbar-bar {
+    position: absolute;
+    right: 12px;
+    bottom: -1px;
+    left: 12px;
+    height: 2px;
+    border-radius: var(--radius-1);
+    background: var(--accent-default);
+  }
+  .h-navbar-badge {
+    display: inline-grid;
+    place-items: center;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    box-sizing: border-box;
+    border-radius: var(--radius-full);
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    font-size: var(--text-xs);
+    line-height: 1;
+  }
+
+  /* ---- TabBar (하단 탭 막대) ---- */
+  .h-tabbar {
+    border-top: 1px solid var(--line-default);
+    background: var(--surface-raised);
+  }
+  .h-tabbar ul {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(44px, 1fr);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .h-tabbar-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 56px;
+    padding: 4px 0;
+    border: 0;
+    background: transparent;
+    color: var(--text-muted);
+    font: inherit;
+    cursor: pointer;
+    transition: color var(--duration-1) var(--ease-default);
+  }
+  .h-tabbar-item[aria-current="page"] {
+    color: var(--accent-text);
+  }
+  .h-tabbar-icon {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 28px;
+  }
+  .h-tabbar-pill {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-full);
+    background: var(--accent-soft);
+  }
+  .h-tabbar-glyph {
+    position: relative;
+    display: grid;
+    place-items: center;
+    font-size: var(--text-lg);
+    line-height: 1;
+  }
+  .h-tabbar-dot {
+    position: absolute;
+    top: 0;
+    right: 8px;
+    width: 8px;
+    height: 8px;
+    box-sizing: border-box;
+    border: 2px solid var(--surface-raised);
+    border-radius: var(--radius-full);
+    background: var(--status-negative);
+  }
+  .h-tabbar-label {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  /* ---- DataTable ---- */
+  .h-tbl-wrap {
+    overflow: auto;
+    max-width: 100%;
+    border: 1px solid var(--line-default);
+    border-radius: var(--radius-3);
+    background: var(--surface-raised);
+  }
+  .h-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-base);
+  }
+  .h-tbl th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    height: 44px;
+    padding: 0 12px;
+    border-bottom: 1px solid var(--line-default);
+    background: var(--surface-raised);
+    color: var(--text-muted);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    text-align: left;
+    white-space: nowrap;
+  }
+  .h-tbl td {
+    height: 44px;
+    padding: 0 12px;
+    border-bottom: 1px solid var(--line-default);
+    color: var(--text-default);
+    white-space: nowrap;
+  }
+  .h-tbl tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  .h-tbl [data-align="right"] {
+    text-align: right;
+  }
+  .h-tbl [data-align="right"] .h-tbl-sort {
+    flex-direction: row-reverse;
+  }
+  .h-tbl .h-tbl-sel {
+    width: 44px;
+    padding: 0;
+  }
+  .h-tbl tbody tr {
+    transition: background-color var(--duration-1) var(--ease-default);
+  }
+  .h-tbl tbody tr[data-selected="true"] {
+    background: var(--accent-soft);
+  }
+  .h-tbl-plain {
+    font-weight: 600;
+  }
+  .h-tbl-sort {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .h-tbl-sort:hover {
+    color: var(--text-default);
+  }
+  .h-tbl-arrow {
+    display: inline-grid;
+    opacity: 0;
+    transition: opacity var(--duration-1) var(--ease-default);
+  }
+  .h-tbl-sort:hover .h-tbl-arrow {
+    opacity: 0.5;
+  }
+  .h-tbl-arrow:not([data-dir="none"]) {
+    opacity: 1 !important;
+    color: var(--accent-text);
+  }
+  .h-tbl-check {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  .h-tbl-check > span {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    box-sizing: border-box;
+    border: 1.5px solid var(--line-strong);
+    border-radius: var(--radius-1);
+    color: var(--accent-on);
+    transition: background-color var(--duration-1) var(--ease-default), border-color var(--duration-1) var(--ease-default);
+  }
+  .h-tbl-check > span[data-on="true"] {
+    border-color: var(--accent-default);
+    background: var(--accent-default);
+  }
+  .h-tbl-dash {
+    width: 10px;
+    height: 2px;
+    border-radius: var(--radius-1);
+    background: var(--accent-on);
+  }
+
+  /* ---- Divider ---- */
+  .h-divider {
+    flex: none;
+    background: var(--line-default);
+  }
+  .h-divider[data-strong] {
+    background: var(--line-strong);
+  }
+  .h-divider[data-orientation="horizontal"] {
+    width: 100%;
+    height: 1px;
+  }
+  .h-divider[data-orientation="vertical"] {
+    align-self: stretch;
+    width: 1px;
+    min-height: 16px;
+  }
+  .h-divider[data-label] {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: auto;
+    background: transparent;
+    color: var(--text-subtle);
+    font-size: var(--text-xs);
+  }
+  .h-divider[data-label]::before,
+  .h-divider[data-label]::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line-default);
+  }
+  .h-divider[data-label][data-strong]::before,
+  .h-divider[data-label][data-strong]::after {
+    background: var(--line-strong);
+  }
+
+  /* ---- Thumb ---- */
+  .h-thumb {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-3);
+    background: var(--surface-sunken);
+  }
+  button.h-thumb {
+    cursor: pointer;
+    transition: transform var(--duration-2) var(--ease-default);
+  }
+  button.h-thumb:active {
+    transform: scale(0.97);
+  }
+  .h-thumb::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 3px solid transparent;
+    border-radius: inherit;
+    pointer-events: none;
+    transition: border-color var(--duration-2) var(--ease-default);
+  }
+  .h-thumb[data-selected]::after {
+    border-color: var(--accent-default);
+  }
+  .h-thumb-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .h-thumb-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-full);
+    background: color-mix(in srgb, var(--surface-raised) 88%, transparent);
+    color: var(--text-default);
+    box-shadow: var(--elev-thumb);
+    translate: -50% -50%;
+  }
+  .h-thumb-time {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    padding: 0 8px;
+    border-radius: var(--radius-full);
+    background: color-mix(in srgb, var(--surface-raised) 88%, transparent);
+    color: var(--text-default);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    line-height: 20px;
+  }
+  .h-thumb-check {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    box-sizing: border-box;
+    border: 2px solid var(--surface-raised);
+    border-radius: var(--radius-full);
+    background: color-mix(in srgb, var(--surface-raised) 55%, transparent);
+    color: var(--accent-on);
+  }
+  .h-thumb-check[data-on="true"] {
+    border-color: var(--accent-default);
+    background: var(--accent-default);
+  }
+}

@@ -9,6 +9,8 @@
 - 위젯 39개: 금융 19, 우리 앱 5, 일상 5, 일 5, 쇼핑 5. 모두 우리가 처음부터 쓴 코드다. 분야마다 `src/widgets/<분야>/catalog.ts` 로 등록한다(`docs/widget-brief.md`).
 - 받아 가는 것 셋: 토큰 내보내기, 하네스 스타터 zip(`scripts/build-starter.mjs`), 위젯별 설치 명령(shadcn 레지스트리, `scripts/build-registry.mjs`, `/r/<분야>-<id>.json`). 둘 다 `prebuild` 에서 만들어진다.
 
+- 컴포넌트 탭(12-03): 75개 데모(기본 11, 입력·선택 22, 피드백 11, 겹치는 층 9, 표시 11, 차트 11). 왼쪽 메뉴는 위젯 탭과 같은 `CategoryNav` 를 묶음(`componentGroups`) 단위로 재사용한다. 묶음마다 `src/catalog/components/<묶음>.ts`(데모는 `demo()` 로 늦게 불러옴), `src/ui/<묶음>.css`, `src/ui/group-<묶음>.ts`, `src/showcase/demos/<묶음>.tsx`. 번들 트리 흔들기를 위해 package.json 에 `sideEffects: ["**/*.css"]`. 차트는 라이브러리 없이 SVG(`src/ui/chart-kit.tsx`).
+
 ## 다음 할 일
 
 1. M3 문서·마무리(사례 페이지, 포폴). M6 Figma 연결은 12-03 문서 탭 장까지 넣고 배포함.

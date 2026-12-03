@@ -4,7 +4,7 @@ import { SPAN } from "@/motion/widget";
 // 코드 보기 연결
 import { InspectContext } from "@/motion/inspect";
 import type { Entry } from "@/catalog/types";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { Suspense, useEffect, useRef, useState, type CSSProperties } from "react";
 
 // 가까워지면 붙이고, 많이 멀어져야 떼요. 두 거리가 달라서 경계에서 붙었다 떨어지기를 되풀이하지 않아요.
 const ATTACH_AT = "400px 0px";
@@ -30,14 +30,17 @@ export function LazyWidget({ entry, index, onInspect, style }: { entry: Entry; i
 
   const Body = entry.Component;
   const slot = index % 6;
+  const hollow = <div aria-hidden className="rounded-[var(--widget-radius)] bg-widget-surface/50 ring-1 ring-inset ring-widget-ring" />;
   return (
     <div ref={cell} data-widget={entry.id} style={style} className={cn("grid grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)]", SPAN[entry.size])}>
       {live ? (
         <InspectContext.Provider value={onInspect}>
-          <Body index={slot} />
+          <Suspense fallback={hollow}>
+            <Body index={slot} />
+          </Suspense>
         </InspectContext.Provider>
       ) : (
-        <div aria-hidden className="rounded-[var(--widget-radius)] bg-widget-surface/50 ring-1 ring-inset ring-widget-ring" />
+        hollow
       )}
     </div>
   );

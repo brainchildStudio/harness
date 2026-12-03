@@ -1,5 +1,5 @@
 // 위젯 상세: 머리, 메타, 미리보기와 다시 재생, 설명, 사용법과 소스 탭, 경로와 복사
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { componentCategories, loadSource, widgetCategories, type Entry } from "@/catalog";
 import { resolveToken } from "@/tokens/engine";
 import { useTokens } from "@/tokens/useTokens";
@@ -46,7 +46,9 @@ function Preview({ entry }: { entry: Entry }) {
       <div style={{ width: w * scale, height: h * scale }}>
         <div className="shelf-grid origin-top-left" style={{ width: w, height: h, transform: `scale(${scale})` }}>
           <div className="grid grid-cols-[repeat(auto-fill,196px)] gap-4 [grid-auto-rows:196px]">
-            <entry.Component key={replay} />
+            <Suspense fallback={null}>
+              <entry.Component key={replay} />
+            </Suspense>
           </div>
         </div>
       </div>

@@ -2,7 +2,7 @@ import { Widget } from "@/motion/widget";
 import { Amount, Badge, BottomCTA, Button, Card, Delta, ListRow, Tabs, TextField } from "@/ui";
 import { krw } from "@/format";
 // 아이콘
-import { Food20Regular, ArrowSwap20Regular, VehicleCar20Regular, Money20Regular } from "@fluentui/react-icons";
+import { Food20Regular, ArrowSwap20Regular, VehicleCar20Regular, Money20Regular, Add20Regular, Heart20Regular, Send20Regular } from "@fluentui/react-icons";
 // 상태
 import { useState } from "react";
 
@@ -220,6 +220,92 @@ export function CtaDemo({ index }: DemoProps) {
           <Button variant="secondary">취소</Button>
           <Button>송금</Button>
         </BottomCTA>
+      </div>
+    </Widget>
+  );
+}
+
+/** 버튼 크기와 상태: 작게·보통·크게, 처리 중, 아이콘만 있는 버튼 */
+export function ButtonStateDemo({ index }: DemoProps) {
+  const [busy, setBusy] = useState(false);
+  const run = () => {
+    setBusy(true);
+    window.setTimeout(() => setBusy(false), 1800);
+  };
+  return (
+    <Widget size="large" index={index} label="버튼 크기와 상태">
+      <div className={title}>버튼 크기와 상태</div>
+      <div className={hint}>크기가 달라도 누르는 영역은 44px 이상이에요</div>
+      <div className="mt-4 flex flex-col gap-4">
+        <div className="flex items-center gap-2">
+          <span className={`${hint} w-12`}>크기</span>
+          <Button size="sm">작게</Button>
+          <Button>보통</Button>
+          <Button size="lg">크게</Button>
+        </div>
+        <div className="flex items-center gap-2">
+          <span className={`${hint} w-12`}>처리</span>
+          <Button loading={busy} onClick={run}>
+            {busy ? "송금 중" : "송금"}
+          </Button>
+          <Button variant="weak" loading>
+            불러오는 중
+          </Button>
+        </div>
+        <div className="flex items-center gap-2">
+          <span className={`${hint} w-12`}>아이콘</span>
+          <Button iconOnly aria-label="추가" icon={<Add20Regular />} />
+          <Button iconOnly variant="secondary" aria-label="좋아요" icon={<Heart20Regular />} />
+          <Button iconOnly variant="weak" aria-label="보내기" icon={<Send20Regular />} />
+          <Button icon={<Send20Regular />}>보내기</Button>
+        </div>
+        <Button block variant="secondary">
+          전체 너비 버튼
+        </Button>
+      </div>
+    </Widget>
+  );
+}
+
+/** 배지 변형: 점, 채운 배지, 숫자 */
+export function BadgeVariantDemo({ index }: DemoProps) {
+  const [n, setN] = useState(3);
+  return (
+    <Widget size="small" index={index} label="배지 변형">
+      <div className={title}>배지 변형</div>
+      <div className={hint}>점과 숫자를 붙여요</div>
+      <div className="mt-auto flex flex-col gap-2">
+        <div className="flex flex-wrap gap-2">
+          <Badge dot>진행 중</Badge>
+          <Badge tone="up" dot>
+            완료
+          </Badge>
+        </div>
+        <div className="flex items-center gap-2">
+          <Badge tone="solid">
+            새 알림 <span className="tabular">{n}</span>
+          </Badge>
+          <Button size="sm" variant="weak" onClick={() => setN((v) => (v + 1) % 10)}>
+            더하기
+          </Button>
+        </div>
+      </div>
+    </Widget>
+  );
+}
+
+/** 입력창 상태: 기본, 확인됨, 오류, 비활성 */
+export function FieldStateDemo({ index }: DemoProps) {
+  const [v, setV] = useState("seoa@example.com");
+  const ok = /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(v);
+  return (
+    <Widget size="large" index={index} label="입력창 상태">
+      <div className={title}>입력창 상태</div>
+      <div className={hint}>값에 따라 확인됨과 오류가 바뀌어요</div>
+      <div className="mt-3 flex flex-col gap-3">
+        <TextField label="이메일" value={v} valid={ok} invalid={!ok && v.length > 0} hint={ok ? "사용할 수 있는 주소예요" : "주소 형식을 확인해 주세요"} onChange={(e) => setV(e.target.value)} />
+        <TextField label="이름" defaultValue="서아" hint="계좌에 적힌 이름과 같아야 해요" />
+        <TextField label="계좌번호" value="1002-421-4821" disabled readOnly hint="변경할 수 없어요" />
       </div>
     </Widget>
   );

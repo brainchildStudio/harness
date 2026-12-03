@@ -5,7 +5,7 @@ import { cn } from "@/ui/cn";
 // 움직임
 import { motion } from "motion/react";
 // 아이콘
-import { Apps20Regular, Briefcase20Regular, Cart20Regular, ChevronDown16Regular, Grid20Regular, Home20Regular, PanelLeftContract20Regular, PanelLeftExpand20Regular, Phone20Regular, Wallet20Regular } from "@fluentui/react-icons";
+import { Alert20Regular, Apps20Regular, Briefcase20Regular, Cart20Regular, ChevronDown16Regular, DataPie20Regular, Grid20Regular, Home20Regular, Layer20Regular, Options20Regular, PanelLeftContract20Regular, PanelLeftExpand20Regular, Phone20Regular, Square20Regular, Wallet20Regular, Window20Regular } from "@fluentui/react-icons";
 
 export type NavCategory = { slug: string; name: string; count: number };
 export type NavDomain = { slug: string; name: string; count: number; categories: NavCategory[] };
@@ -13,7 +13,7 @@ export type NavDomain = { slug: string; name: string; count: number; categories:
 type Glyph = ComponentType<{ className?: string }>;
 
 /** 분야 아이콘. 목록에 없는 분야는 기본 아이콘이에요 */
-const DOMAIN_GLYPH: Record<string, Glyph> = { finance: Wallet20Regular, apps: Phone20Regular, daily: Home20Regular, work: Briefcase20Regular, shop: Cart20Regular };
+const DOMAIN_GLYPH: Record<string, Glyph> = { finance: Wallet20Regular, apps: Phone20Regular, daily: Home20Regular, work: Briefcase20Regular, shop: Cart20Regular, base: Square20Regular, input: Options20Regular, feedback: Alert20Regular, layer: Layer20Regular, display: Window20Regular, chart: DataPie20Regular };
 const glyphOf = (slug: string): Glyph => DOMAIN_GLYPH[slug] ?? Apps20Regular;
 
 /** 보기 값. 전체는 all, 분야는 분야 slug, 분류는 분야/분류 */
@@ -107,10 +107,10 @@ function Dot({ on, onPick, text, Glyph }: { on: boolean; onPick: () => void; tex
   );
 }
 
-type NavProps = { total: number; domains: NavDomain[]; value: string; onChange: (key: string) => void; className?: string };
+type NavProps = { total: number; domains: NavDomain[]; value: string; onChange: (key: string) => void; className?: string; /** 첫 단계 이름. 위젯 탭은 분야, 컴포넌트 탭은 묶음 */ heading?: string };
 
 /** 넓은 화면의 왼쪽 메뉴. 시트 안에서 스크롤을 따라와요 */
-export function CategoryNav({ total, domains, value, onChange, className }: NavProps) {
+export function CategoryNav({ total, domains, value, onChange, className, heading = "분야" }: NavProps) {
   const shut = useCatFold();
   const activeDomain = value.split("/")[0];
   const label = shut ? "메뉴 펼치기" : "메뉴 접기";
@@ -125,7 +125,7 @@ export function CategoryNav({ total, domains, value, onChange, className }: NavP
 
   if (shut) {
     return (
-      <nav aria-label="분야와 분류" className={cn("pb-4", className)}>
+      <nav aria-label={`${heading}와 분류`} className={cn("pb-4", className)}>
         <div className="flex flex-col items-center gap-1">
           {foldButton}
           <Dot on={value === "all"} onPick={() => onChange("all")} text={`전체 ${total}`} Glyph={Grid20Regular} />
@@ -139,9 +139,9 @@ export function CategoryNav({ total, domains, value, onChange, className }: NavP
   }
 
   return (
-    <nav aria-label="분야와 분류" className={cn("pb-4", className)}>
+    <nav aria-label={`${heading}와 분류`} className={cn("pb-4", className)}>
       <div className="flex items-center justify-between pl-3">
-        <span className="text-[14px] font-semibold text-default">분야</span>
+        <span className="text-[14px] font-semibold text-default">{heading}</span>
         {foldButton}
       </div>
       <Line on={value === "all"} onPick={() => onChange("all")} left={<Grid20Regular className="relative size-5 shrink-0 text-tertiary" />} label="전체" count={total} />
