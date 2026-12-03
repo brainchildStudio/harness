@@ -2,6 +2,7 @@
 
 상위 규칙은 `~/Works_jiyu/CLAUDE.md` 를 그대로 따른다(개인 레인, 한국어 존댓말, em-dash 금지). 아래는 이 레포만의 약속이다.
 
+- 이어받을 때는 `PROGRESS.md` 를 먼저 읽는다. 일을 끝내면 그 파일을 갱신한다.
 - 화면은 `@/ui` 컴포넌트와 토큰으로만 만든다. 화면을 만들기 전에 `ds-screen` 스킬을 먼저 연다.
 - 규칙 원천은 `rules/rules.ts` 하나다. 규칙을 바꾸면 `pnpm rules:build` 로 `llms.txt`, `DESIGN.md` 를 다시 만든다.
 - 코드를 고친 뒤 `pnpm ds-lint <파일>` 로 확인한다. `.claude` 훅이 편집 직후에 같은 검사를 하고 위반을 돌려 준다. 막지는 않는다.
