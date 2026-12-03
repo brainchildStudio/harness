@@ -140,6 +140,27 @@
   }
 }
 
+/* 터치 기기에서는 작은 칩과 버튼도 누르는 영역을 가로세로 44px 로 넓혀요. 보이는 크기는 그대로예요.
+ * 자리 잡기는 base 층이라 absolute 같은 유틸리티가 이겨요. ::after 는 층 밖에 둬서 hit-44 와 컴포넌트의 위아래 넓히기를 덮어써요.
+ * ::after 를 그림으로 쓰는 썸네일만 뺐어요. */
+@media (pointer: coarse) {
+  @layer base {
+    :where(.app-root) :where(button, a[href], [role="tab"], [role="switch"], [role="checkbox"], [role="radio"], [role="option"]):not(.h-thumb) {
+      position: relative;
+    }
+  }
+  .app-root :is(button, a[href], [role="tab"], [role="switch"], [role="checkbox"], [role="radio"], [role="option"]):not(.h-thumb)::after {
+    content: "";
+    position: absolute;
+    inset: auto;
+    left: 50%;
+    top: 50%;
+    width: max(100%, var(--touch-min, 44px));
+    height: max(100%, var(--touch-min, 44px));
+    translate: -50% -50%;
+  }
+}
+
 @layer base {
   /* 앱 루트: 본문 14px 에 줄 높이 1.5714 */
   .app-root {
