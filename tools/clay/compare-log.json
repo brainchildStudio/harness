@@ -18,5 +18,115 @@
   "pass": true,
   "note": "Cycles 그림자 바닥",
   "iteration": 2
+ },
+ {
+  "icon": "bell",
+  "preset": "personal",
+  "finish": "clay",
+  "iou": 0.811,
+  "colorDist": 0.031,
+  "pass": false,
+  "note": "",
+  "iteration": 1
+ },
+ {
+  "icon": "card",
+  "preset": "personal",
+  "finish": "clay",
+  "iou": 0.829,
+  "colorDist": 0.052,
+  "pass": false,
+  "note": "",
+  "iteration": 1
+ },
+ {
+  "icon": "chart",
+  "preset": "personal",
+  "finish": "clay",
+  "iou": 0.779,
+  "colorDist": 0.053,
+  "pass": false,
+  "note": "",
+  "iteration": 1
+ },
+ {
+  "icon": "gift",
+  "preset": "personal",
+  "finish": "clay",
+  "iou": 0.852,
+  "colorDist": 0.033,
+  "pass": true,
+  "note": "",
+  "iteration": 1
+ },
+ {
+  "icon": "home",
+  "preset": "personal",
+  "finish": "clay",
+  "iou": 0.51,
+  "colorDist": 0.051,
+  "pass": false,
+  "note": "",
+  "iteration": 1
+ },
+ {
+  "icon": "lock",
+  "preset": "personal",
+  "finish": "clay",
+  "iou": 0.795,
+  "colorDist": 0.046,
+  "pass": false,
+  "note": "",
+  "iteration": 1
+ },
+ {
+  "icon": "piggy",
+  "preset": "personal",
+  "finish": "clay",
+  "iou": 0.828,
+  "colorDist": 0.033,
+  "pass": false,
+  "note": "",
+  "iteration": 1
+ },
+ {
+  "icon": "receipt",
+  "preset": "personal",
+  "finish": "clay",
+  "iou": 0.433,
+  "colorDist": 0.032,
+  "pass": false,
+  "note": "",
+  "iteration": 1
+ },
+ {
+  "icon": "send",
+  "preset": "personal",
+  "finish": "clay",
+  "iou": 0.952,
+  "colorDist": 0.044,
+  "pass": true,
+  "note": "",
+  "iteration": 1
+ },
+ {
+  "icon": "shield",
+  "preset": "personal",
+  "finish": "clay",
+  "iou": 0.832,
+  "colorDist": 0.051,
+  "pass": false,
+  "note": "",
+  "iteration": 1
+ },
+ {
+  "icon": "wallet",
+  "preset": "personal",
+  "finish": "clay",
+  "iou": 0.772,
+  "colorDist": 0.058,
+  "pass": false,
+  "note": "",
+  "iteration": 1
  }
 ]

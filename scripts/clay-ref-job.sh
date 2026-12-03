@@ -8,5 +8,5 @@ OUT=$(cd "$1" && pwd); finish=$2; preset=$3; id=$4; prompt=$(realpath "$5"); shi
 refs=(); for r in "$@"; do refs+=(-i "$(realpath "$r")"); done
 W=$OUT/work/$finish-$preset-$id; rm -rf "$W"; mkdir -p "$W" "$OUT/$finish/$preset"
 sed "s/<id>/$id/g" "$prompt" > "$W/prompt.txt"
-(cd "$W" && codex exec -s workspace-write --skip-git-repo-check -C "$W" "${refs[@]}" - < prompt.txt > log.txt 2>&1)
+(cd "$W" && codex exec -s workspace-write --skip-git-repo-check -C "$W" ${refs[@]+"${refs[@]}"} - < prompt.txt > log.txt 2>&1)
 if [ -f "$W/$id.png" ]; then cp "$W/$id.png" "$OUT/$finish/$preset/$id.png"; echo "OK $finish/$preset/$id"; else echo "FAIL $finish/$preset/$id (log: $W/log.txt)"; fi
