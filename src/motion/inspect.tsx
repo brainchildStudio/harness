@@ -7,8 +7,11 @@ import { motion, AnimatePresence } from "motion/react";
 /** 보여 주기 화면이 위젯마다 감싸 준다. 값이 있으면 위젯 모서리에 코드 보기 단추가 떠요. */
 export const InspectContext = createContext<null | (() => void)>(null);
 
+// 마우스가 없는 기기(폰·태블릿)는 올려 볼 수 없으니 단추를 늘 띄워요
+const NO_HOVER = typeof window !== "undefined" && window.matchMedia("(hover: none)").matches;
+
 export function InspectBadge(props: { visible: boolean }) {
-  const { visible } = props;
+  const visible = props.visible || NO_HOVER;
   const open = useContext(InspectContext);
   if (!open) return null;
   return (

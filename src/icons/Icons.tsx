@@ -3,7 +3,25 @@ import { CLAY_ROLES, CLAY_TONES, FINISH_NAME, buildClayTokens, type ClayFinish, 
 import { Segment } from "@/ui/Segment";
 import { useTokens } from "@/tokens/useTokens";
 import { cn } from "@/ui/cn";
+import { DEFAULT_PRESET } from "@/tokens/engine";
+import { hexToRgb } from "@/tokens/color";
+import type { Dials } from "@/tokens/engine";
 import { CLAY } from "./data.generated";
+
+/** 화면 필터(hue-rotate)가 쓰는 HSL 색상각 */
+function hslHue(hex: string) {
+  const { r, g, b } = hexToRgb(hex);
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+  if (d === 0) return 0;
+  const h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return (h * 60 + 360) % 360;
+}
+/** 기준 그림은 개인 색으로 그렸다. 지금 다이얼의 주색과 개인 주색의 색상각 차이만큼 돌린다 */
+function iconHueShift(dials: Dials, finish: ClayFinish) {
+  const ref = buildClayTokens({ ...dials, ...DEFAULT_PRESET.dials } as Dials, "personal", finish).palette.primary.base;
+  const now = buildClayTokens(dials, "custom", finish).palette.primary.base;
+  return Math.round(((hslHue(now) - hslHue(ref) + 540) % 360) - 180);
+}
 
 export const ICON_SECTIONS = [
   { slug: "grid", label: "아이콘 그리드" },
@@ -35,6 +53,8 @@ type LintCell = { pass: boolean; errors: number; warns: number; violations: read
 /** GPT 기준 그림을 투명 배경으로 딴 정지 그림. 올리면 CSS 로 움직이고, 누르면 말랑하게 눌려요. */
 function IconImage({ icon, finish, hover, big }: { icon: Icon; finish: ClayFinish; hover: boolean; big?: boolean }) {
   const size = big ? "size-60" : "size-24";
+  const { dials } = useTokens();
+  const shift = useMemo(() => iconHueShift(dials, finish), [dials, finish]);
   if (!icon.ref[finish].personal)
     return (
       <span className={cn("grid place-items-center text-center text-[12px] text-secondary", size)}>
@@ -45,7 +65,7 @@ function IconImage({ icon, finish, hover, big }: { icon: Icon; finish: ClayFinis
     );
   return (
     <span className="clay-press inline-block">
-      <img src={`${BASE}clay/still/${finish}/personal/${icon.id}.webp`} alt={`${icon.name} 아이콘`} width={big ? 240 : 96} height={big ? 240 : 96} loading="lazy" data-motion={icon.motion} data-live={hover ? "on" : "off"} className={cn("clay-ico block select-none object-contain", size)} draggable={false} />
+      <img src={`${BASE}clay/still/${finish}/personal/${icon.id}.webp`} alt={`${icon.name} 아이콘`} width={big ? 240 : 96} height={big ? 240 : 96} loading="lazy" data-motion={icon.motion} data-live={hover ? "on" : "off"} style={shift ? { filter: `hue-rotate(${shift}deg)` } : undefined} className={cn("clay-ico block select-none object-contain", size)} draggable={false} />
     </span>
   );
 }
@@ -172,7 +192,7 @@ function Grid({ preset, finish, group }: { preset: string; finish: ClayFinish; g
   return (
     <div>
       <p className="m-0 mt-4 text-[12px] text-secondary">
-        기준 그림이 개인 색 하나뿐이라 개인 프리셋만 보여 줘요.
+        기준 그림은 개인 색으로 그렸고, 브랜드 색을 바꾸면 주색 부분이 그 색상각으로 돌아가요.
       </p>
       <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 min-[964px]:grid-cols-4">
         {icons.map((i) => (
