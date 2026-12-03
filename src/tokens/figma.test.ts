@@ -55,3 +55,16 @@ describe("Figma 변수 연결", () => {
     expect(() => new AsyncFn("figma", figmaPullScript())).not.toThrow();
   });
 });
+
+describe("Figma 컴포넌트 스크립트", () => {
+  it("문법이 맞고, 쓰는 변수가 모두 명세에 있다", async () => {
+    const { figmaComponentsScript } = await import("./figma.ts");
+    const code = figmaComponentsScript();
+    const AsyncFn = Object.getPrototypeOf(async () => {}).constructor;
+    expect(() => new AsyncFn("figma", code)).not.toThrow();
+    const names = new Set(toFigmaSpec(CASES[0]).collections.flatMap((c) => c.vars.map((v) => v.name)));
+    const used = [...code.matchAll(/(?:V|paint)\("([^"]+)"\)|(?:radius|text)\([^)]*?"((?:[a-z-]+\/)[a-z0-9-]+)"/g)].map((m) => m[1] ?? m[2]);
+    const literal = [...code.matchAll(/"((?:surface|text|line|accent|status|trend|series|space|radius|font-size|number|color)\/[a-z0-9-]+)"/g)].map((m) => m[1]);
+    for (const n of new Set([...used, ...literal])) expect(names.has(n), n).toBe(true);
+  });
+});

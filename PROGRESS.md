@@ -19,6 +19,8 @@
 - 코드: `src/tokens/figma.ts`(다이얼 → 변수 명세, 넣기·읽기 스크립트, 읽은 값 → 다이얼), 왕복 테스트 `figma.test.ts`.
 - 명령: `pnpm figma push "?preset=blue"` → `build/figma/push.js` 를 Figma MCP `use_figma` 로 실행. `pnpm figma pull` → `pull.js` 실행 결과를 json 으로 저장 → `pnpm figma read <json> "?기준"` 이 다이얼 주소를 준다.
 - 컬렉션: 「하네스 원시」(52개), 「하네스 시맨틱」(27개, 밝게). 무료 플랜은 모드가 하나뿐이라 어둡게는 「하네스 시맨틱 어둡게」 컬렉션으로 따로 들어간다.
+- 컴포넌트: `pnpm figma components` → `build/figma/components.js`(버튼 8변형, 배지, 입력칸, 카드, 목록 줄, 위젯 틀, 모두 변수에 묶임). 위젯 화면: `scripts/figma-capture-widgets.mjs`(generate_figma_design 캡처 ID 를 분야 수만큼 받고 헤드리스로 찍음, 변수와는 안 묶임).
+- 12-03 Figma 파일 정리: 「하네스」 페이지 위쪽 토큰 견본(5:30)·컴포넌트 섹션(9:2), 아래 위젯 캡처 다섯(7:2 금융, 8:2 우리 앱, 10:2 일상, 11:2 일, 12:2 쇼핑).
 - 12-03 실측: Figma 계정 brainchild.idea@gmail.com(무료, View 좌석)의 임시 파일 `yWqDj42jDQEAOiI2QLlLba` 에 79개 넣음, 견본 판(노드 5:30) 변수 연결. Figma 에서 radius/2=6, accent/default=#e4572e 로 바꾸고 읽으니 그 두 값만 다이얼에 잡힘. View 좌석은 MCP 읽기가 한 달 20번이라 아껴 쓴다.
 
 ## 클레이 아이콘

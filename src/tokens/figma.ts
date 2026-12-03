@@ -209,3 +209,117 @@ for (const c of cols) for (const id of c.variableIds) {
   if (variable) values[variable.name] = await read(variable, 0);
 }
 return { collections: cols.map((c) => c.name), count: Object.keys(values).length, values };`;
+
+/**
+ * 공통 컴포넌트(버튼 4종 × 2크기, 배지, 카드, 입력칸, 목록 줄, 위젯 틀)를 하네스 변수에 묶은 Figma 컴포넌트로 만든다.
+ * 색, 모서리, 간격, 글자 크기가 모두 변수라서 다이얼을 바꿔 변수만 다시 넣으면 컴포넌트도 따라 바뀐다.
+ * 이미 있으면 지우고 다시 만든다(이름 「하네스 컴포넌트」 섹션).
+ */
+export const figmaComponentsScript = (controlHeight = 48) => `const H = ${controlHeight};
+const cols = await figma.variables.getLocalVariableCollectionsAsync();
+const ids = new Set(cols.filter((c) => c.name === ${JSON.stringify(FIGMA_PRIMITIVE)} || c.name === ${JSON.stringify(FIGMA_SEMANTIC)}).map((c) => c.id));
+const vars = (await figma.variables.getLocalVariablesAsync()).filter((v) => ids.has(v.variableCollectionId));
+const V = (n) => { const v = vars.find((x) => x.name === n); if (!v) throw new Error("변수 없음: " + n); return v; };
+const paint = (n) => figma.variables.setBoundVariableForPaint({ type: "SOLID", color: { r: 0, g: 0, b: 0 } }, "color", V(n));
+const fonts = await figma.listAvailableFontsAsync();
+const has = (f, s) => fonts.some((x) => x.fontName.family === f && x.fontName.style === s);
+const FAM = ["Pretendard", "Noto Sans KR", "Inter"].find((f) => has(f, "Bold") && has(f, "Regular") && (has(f, "SemiBold") || has(f, "Semi Bold") || has(f, "Medium")));
+const SEMI = has(FAM, "SemiBold") ? "SemiBold" : has(FAM, "Semi Bold") ? "Semi Bold" : "Medium";
+for (const s of ["Regular", SEMI, "Bold"]) await figma.loadFontAsync({ family: FAM, style: s });
+const radius = (n, name) => { for (const k of ["topLeftRadius", "topRightRadius", "bottomLeftRadius", "bottomRightRadius"]) n.setBoundVariable(k, V(name)); };
+const pad = (n, x, y) => { if (x) { n.setBoundVariable("paddingLeft", V(x)); n.setBoundVariable("paddingRight", V(x)); } if (y) { n.setBoundVariable("paddingTop", V(y)); n.setBoundVariable("paddingBottom", V(y)); } };
+const text = (s, style, size, color) => { const t = figma.createText(); t.fontName = { family: FAM, style }; t.characters = s; t.setBoundVariable("fontSize", V(size)); t.fills = [paint(color)]; return t; };
+const label = (comp, node, name, value) => { const key = comp.addComponentProperty(name, "TEXT", value); node.componentPropertyReferences = { characters: key }; };
+
+for (const old of figma.currentPage.query('SECTION[name="하네스 컴포넌트"]').toArray()) old.remove();
+const right = figma.currentPage.children.reduce((e, n) => Math.max(e, n.x + n.width), 0);
+const section = figma.createSection();
+section.name = "하네스 컴포넌트";
+section.x = right + 120; section.y = 0;
+section.fills = [paint("surface/canvas")];
+const made = [];
+const place = (node, x, y) => { section.appendChild(node); node.x = x; node.y = y; made.push(node.id); };
+
+// 버튼: 4종 × 2크기
+const buttons = [];
+for (const size of ["md", "lg"]) for (const variant of ["primary", "secondary", "weak", "danger"]) {
+  const c = figma.createComponent();
+  c.name = "variant=" + variant + ", size=" + size;
+  c.layoutMode = "HORIZONTAL"; c.primaryAxisAlignItems = "CENTER"; c.counterAxisAlignItems = "CENTER";
+  c.resize(120, size === "lg" ? H + 8 : H);
+  c.primaryAxisSizingMode = "AUTO"; c.counterAxisSizingMode = "FIXED";
+  c.setBoundVariable("itemSpacing", V("space/2")); pad(c, "space/5");
+  radius(c, "radius/2");
+  const fg = variant === "primary" ? "accent/on" : variant === "weak" ? "accent/text" : variant === "danger" ? "status/negative" : "text/default";
+  c.fills = variant === "primary" ? [paint("accent/default")] : variant === "weak" ? [paint("accent/soft")] : [];
+  if (variant === "secondary" || variant === "danger") { c.strokes = [paint(variant === "danger" ? "status/negative" : "line/strong")]; c.strokeWeight = 1; }
+  const t = text("보내기", SEMI, size === "lg" ? "font-size/lg" : "font-size/base", fg);
+  c.appendChild(t); label(c, t, "라벨", "보내기");
+  buttons.push(c);
+}
+const buttonSet = figma.combineAsVariants(buttons, section);
+buttonSet.name = "Button";
+buttonSet.layoutMode = "HORIZONTAL"; buttonSet.layoutWrap = "WRAP"; buttonSet.itemSpacing = 16; buttonSet.counterAxisSpacing = 16;
+buttonSet.paddingLeft = buttonSet.paddingRight = buttonSet.paddingTop = buttonSet.paddingBottom = 24;
+buttonSet.resize(640, 100); buttonSet.primaryAxisSizingMode = "FIXED"; buttonSet.counterAxisSizingMode = "AUTO";
+buttonSet.x = 40; buttonSet.y = 80; made.push(buttonSet.id);
+
+// 배지
+const badge = figma.createComponent(); badge.name = "Badge";
+badge.layoutMode = "HORIZONTAL"; badge.primaryAxisSizingMode = "AUTO"; badge.counterAxisSizingMode = "AUTO";
+badge.paddingLeft = badge.paddingRight = 10; badge.paddingTop = badge.paddingBottom = 4; badge.cornerRadius = 999;
+badge.fills = [paint("accent/soft")];
+const bt = text("실시간", SEMI, "font-size/xs", "accent/text"); badge.appendChild(bt); label(badge, bt, "라벨", "실시간");
+place(badge, 720, 104);
+
+// 입력칸
+const field = figma.createComponent(); field.name = "TextField";
+field.layoutMode = "HORIZONTAL"; field.counterAxisAlignItems = "CENTER"; field.primaryAxisSizingMode = "FIXED"; field.counterAxisSizingMode = "FIXED";
+field.resize(320, H); pad(field, "space/4"); radius(field, "radius/2");
+field.fills = [paint("surface/raised")]; field.strokes = [paint("line/strong")]; field.strokeWeight = 1;
+const ft = text("받는 분 이름", "Regular", "font-size/base", "text/subtle"); field.appendChild(ft); label(field, ft, "안내 문구", "받는 분 이름");
+place(field, 720, 160);
+
+// 카드
+const card = figma.createComponent(); card.name = "Card";
+card.layoutMode = "VERTICAL"; card.resize(320, 100); card.primaryAxisSizingMode = "AUTO"; card.counterAxisSizingMode = "FIXED";
+card.setBoundVariable("itemSpacing", V("space/2")); pad(card, "space/4", "space/4"); radius(card, "radius/4");
+card.fills = [paint("surface/raised")]; card.strokes = [paint("line/default")]; card.strokeWeight = 1;
+const ct = text("이번 달 쓴 돈", "Regular", "font-size/sm", "text/muted"); card.appendChild(ct); label(card, ct, "제목", "이번 달 쓴 돈");
+const cv = text("903,700원", "Bold", "number/md", "text/default"); card.appendChild(cv); label(card, cv, "값", "903,700원");
+place(card, 40, 360);
+
+// 목록 줄
+const row = figma.createComponent(); row.name = "ListRow";
+row.layoutMode = "HORIZONTAL"; row.counterAxisAlignItems = "CENTER";
+row.resize(360, 64); row.primaryAxisSizingMode = "FIXED"; row.counterAxisSizingMode = "AUTO"; row.setBoundVariable("itemSpacing", V("space/3")); pad(row, "space/3", "space/3"); radius(row, "radius/2"); row.fills = [];
+const lead = figma.createFrame(); lead.name = "lead"; lead.resize(40, 40); lead.cornerRadius = 999; lead.fills = [paint("accent/soft")];
+lead.layoutMode = "HORIZONTAL"; lead.primaryAxisAlignItems = "CENTER"; lead.counterAxisAlignItems = "CENTER";
+lead.primaryAxisSizingMode = "FIXED"; lead.counterAxisSizingMode = "FIXED"; lead.resize(40, 40);
+lead.appendChild(text("지", "Bold", "font-size/base", "accent/text")); row.appendChild(lead);
+const body = figma.createFrame(); body.name = "body"; body.layoutMode = "VERTICAL"; body.fills = []; body.itemSpacing = 4; row.appendChild(body);
+body.layoutSizingHorizontal = "FILL"; body.layoutSizingVertical = "HUG";
+const rt = text("지유", SEMI, "font-size/base", "text/default"); body.appendChild(rt); label(row, rt, "제목", "지유");
+const rs = text("최근 3번 보냄", "Regular", "font-size/sm", "text/muted"); body.appendChild(rs); label(row, rs, "설명", "최근 3번 보냄");
+const rtr = text("50,000원", SEMI, "font-size/base", "text/default"); row.appendChild(rtr); label(row, rtr, "오른쪽", "50,000원");
+place(row, 400, 360);
+
+// 위젯 틀(머리 붙은 카드)
+const tile = figma.createComponent(); tile.name = "Widget";
+tile.layoutMode = "VERTICAL"; tile.primaryAxisSizingMode = "FIXED"; tile.counterAxisSizingMode = "FIXED"; tile.resize(360, 240);
+tile.paddingLeft = tile.paddingRight = tile.paddingTop = tile.paddingBottom = 6; tile.cornerRadius = 18;
+tile.fills = [paint("surface/sunken")]; tile.strokes = [paint("line/default")]; tile.strokeWeight = 1;
+const head = figma.createFrame(); head.name = "head"; head.layoutMode = "HORIZONTAL"; head.counterAxisAlignItems = "CENTER"; head.fills = [];
+head.paddingLeft = 10; head.paddingRight = 8; head.itemSpacing = 10; tile.appendChild(head); head.layoutSizingHorizontal = "FILL"; head.resize(head.width, 52); head.layoutSizingVertical = "FIXED";
+const ht = text("체크카드", SEMI, "font-size/base", "text/default"); head.appendChild(ht); label(tile, ht, "제목", "체크카드");
+const hm = text("끝자리 4821", "Regular", "font-size/sm", "text/muted"); head.appendChild(hm); label(tile, hm, "부제", "끝자리 4821");
+const well = figma.createFrame(); well.name = "well"; well.layoutMode = "VERTICAL"; well.cornerRadius = 14; well.fills = [paint("surface/raised")];
+well.strokes = [paint("line/default")]; well.strokeWeight = 1; well.paddingLeft = well.paddingRight = 16; well.paddingTop = well.paddingBottom = 14;
+tile.appendChild(well); well.layoutSizingHorizontal = "FILL"; well.layoutSizingVertical = "FILL";
+place(tile, 800, 360);
+
+const title = figma.createText(); title.fontName = { family: FAM, style: "Bold" }; title.characters = "하네스 컴포넌트"; title.fontSize = 24; title.fills = [paint("text/default")];
+place(title, 40, 24);
+section.resizeWithoutConstraints(1220, 680);
+await section.screenshot({ scale: 1 });
+return { sectionId: section.id, font: FAM, createdNodeIds: made, components: ["Button(8)", "Badge", "TextField", "Card", "ListRow", "Widget"] };`;

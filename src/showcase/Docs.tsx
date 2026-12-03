@@ -326,6 +326,13 @@ export function ThemeToggle() {
               { kind: "code", body: 'pnpm figma pull\n# build/figma/pull.js 를 use_figma 로 실행하고 결과를 pulled.json 으로 저장\npnpm figma read pulled.json "?preset=blue"' },
             ],
           },
+          {
+            title: "컴포넌트와 위젯 넣기",
+            blocks: [
+              { kind: "text", body: <>컴포넌트 스크립트도 {mono("use_figma")} 로 돌려요. 위젯 화면은 캡처 ID를 분야 수만큼 받은 뒤 헤드리스 브라우저로 찍어 보내요.</> },
+              { kind: "code", body: "pnpm figma components\n# build/figma/components.js 를 use_figma 로 실행\nnode scripts/figma-capture-widgets.mjs <promptId> <캡처ID...>" },
+            ],
+          },
         ],
       },
       { kind: "sub", title: "Figma에 생기는 것" },
@@ -335,6 +342,8 @@ export function ThemeToggle() {
           ["하네스 원시", "색 단계, 간격, 모서리, 글자 크기, 글꼴, 모션 시간이에요. 값만 있고 고르는 목록에는 안 나와요"],
           ["하네스 시맨틱", "바탕, 글자, 선, 브랜드 색, 등락색, 차트 색이에요. 원시 색을 가리키고, 쓰는 자리(채우기, 글자, 선)에서만 골라져요"],
           ["개발 모드 이름", "변수마다 var(--accent-default) 같은 CSS 이름이 붙어서 개발 모드에서 바로 보여요"],
+          ["하네스 컴포넌트", "버튼(4종, 2크기), 배지, 입력칸, 카드, 목록 줄, 위젯 틀이에요. 색과 모서리, 간격, 글자 크기가 모두 변수에 묶여서 다이얼을 바꿔 다시 넣으면 같이 바뀌어요"],
+          ["위젯 화면", "위젯 39개를 분야별로 캡처해 고칠 수 있는 레이어로 넣어요. 생김새를 참고하는 판이라 변수와는 묶이지 않아요"],
         ],
       },
       { kind: "text", body: "Figma 무료 플랜은 컬렉션 하나에 모드를 하나만 둘 수 있어요. 그래서 어두운 테마 값은 「하네스 시맨틱 어둡게」 컬렉션에 따로 들어가요. 유료 플랜에서는 한 컬렉션 안에 밝게와 어둡게 두 모드로 들어가요." },
