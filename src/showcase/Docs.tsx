@@ -115,11 +115,12 @@ const CHAPTERS: Chapter[] = [
     id: "use",
     label: "위젯 쓰기",
     blocks: [
-      { kind: "text", body: <>위젯은 {mono("@/widgets")} 에서 가져와요. {mono(".shelf-grid")} 안의 {mono(".bento")} 에 넣으면 크기에 맞춰 자리를 잡아요.</> },
+      { kind: "text", body: <>위젯 패널의 설치 명령으로 받으면 {mono("src/widgets/<분야>/")} 에 들어와요. {mono(".shelf-grid")} 안의 {mono(".bento")} 에 넣으면 크기에 맞춰 자리를 잡아요.</> },
       {
         kind: "code",
         file: "src/dashboard.tsx",
-        body: `import { SpendingWidget, WatchlistWidget } from "@/widgets";
+        body: `import { SpendingWidget } from "@/widgets/finance/spending";
+import { WatchlistWidget } from "@/widgets/finance/watchlist";
 
 export const Home = () => (
   <main className="shelf-grid">

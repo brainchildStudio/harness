@@ -77,8 +77,9 @@ function TokenList({ entry }: { entry: Entry }) {
 }
 
 /** 쓰는 법 탭의 예시 코드 */
-const usageOf = (name: string) =>
-  [`import { ${name} } from "@/widgets";`, "", "export const Home = () => (", '  <main className="shelf-grid">', '    <div className="bento">', `      <${name} />`, "    </div>", "  </main>", ");"].join("\n");
+// 설치 명령으로 받으면 위젯은 src/widgets/<분야>/<파일>.tsx 에 들어와요. 사용법도 그 경로로 보여 줘요.
+const usageOf = (name: string, file?: string) =>
+  [`import { ${name} } from "@/widgets/${file ?? ""}";`, "", "export const Home = () => (", '  <main className="shelf-grid">', '    <div className="bento">', `      <${name} />`, "    </div>", "  </main>", ");"].join("\n");
 
 /** 위젯 상세 시트. 다이얼과 같은 자리에 붙고, 닫으면 다이얼이 돌아와요 */
 export function WidgetPanel({ at, entry, onClose }: { at: DialMode | "sheet"; entry: Entry; onClose: () => void }) {
@@ -96,7 +97,7 @@ export function WidgetPanel({ at, entry, onClose }: { at: DialMode | "sheet"; en
 
   const category = [...widgetCategories, ...componentCategories].find((c) => c.slug === entry.category && (!c.domain || c.domain === entry.domain))?.name ?? "";
   const name = source?.match(/export function (\w+)/)?.[1] ?? "Widget";
-  const usage = usageOf(name);
+  const usage = usageOf(name, entry.file);
   const items: { value: View; label: string }[] = [...(entry.file ? [{ value: "usage" as const, label: "사용법" }, { value: "source" as const, label: "소스" }] : []), { value: "tokens", label: "토큰" }, ...(entry.file ? [{ value: "rules" as const, label: "규칙" }, { value: "ai" as const, label: "AI" }] : [])];
   const code = view === "source" ? (source ?? "") : usage;
   const path = view === "source" ? `src/widgets/${entry.file}.tsx` : "src/dashboard.tsx";

@@ -183,7 +183,9 @@ stylesCss.each((n) => {
       else if (size) themeLines.push(`  --text-hx-${size[1]}${size[2] ?? ""}: ${d.value};`);
     });
   } else if (n.type === "atrule" && /^(utility|property|keyframes)$/.test(n.name)) extras.push(n.toString());
-  else if (n.type === "rule" && /^\.(ring-sel|widget-beam)/.test(n.selector)) extras.push(n.toString());
+  else if (n.type === "rule" && /^\.(ring-sel|widget-beam|shelf-grid|bento)\b/.test(n.selector)) extras.push(n.toString());
+  // 위젯 격자: 좁은 폭에서 열과 여백을 줄이는 @container 도 같이 보내요
+  else if (n.type === "atrule" && n.name === "container" && /\.bento\b/.test(n.toString())) extras.push(n.toString());
 });
 if (!themeLines.length) fail("src/styles.css 에서 @theme inline 을 못 찾았어요");
 const HARNESS_CSS = [
