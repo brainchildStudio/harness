@@ -86,7 +86,7 @@ export const APPS = [
     "files": 115,
     "zeroSeconds": 64,
     "build": "npm run build 통과, npm run check 통과 (웹 배포는 하지 않음)",
-    "tests": "npm test 704건 통과 (main 과 같은 704건)",
+    "tests": "npm test 704건 통과 (바꾸기 전과 같은 704건)",
     "exceptions": "공유 카드 캔버스 색 118, 주제 구분색 4, 개발자용 오류 문구 1",
     "excluded": "src/vendor, src/locales/en.js, 테스트 파일, site/",
     "rules": [

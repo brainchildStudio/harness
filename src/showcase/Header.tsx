@@ -1,14 +1,14 @@
-// 틀은 brainchild-space/src/shell/Shell.tsx (상단 바 grid, 탭 알약, 동그란 아이콘 버튼, 좁은 폭의 두 번째 줄 탭)
-import { ArrowRedo20Regular, ArrowUndo20Regular, Link20Regular, TextEditStyle20Regular, WeatherMoon20Regular, WeatherSunny20Regular } from "@fluentui/react-icons";
+// 상단 바: 로고, 탭 알약, 동그란 아이콘 버튼. 좁은 폭에서는 탭이 두 번째 줄로 내려가요
 import { cn } from "@/ui/cn";
 import { copy } from "@/copy";
 import { activePreset } from "@/tokens/engine";
 import { setDialOpen, useDialView } from "./dialView";
 import { useTokens } from "@/tokens/useTokens";
+import { ArrowRedo20Regular, ArrowUndo20Regular, Link20Regular, TextEditStyle20Regular, WeatherMoon20Regular, WeatherSunny20Regular } from "@fluentui/react-icons";
 
 export type Tab = "widgets" | "components" | "tokens" | "harness" | "icons" | "docs";
-const TABS: Tab[] = ["widgets", "components", "tokens", "icons", "harness", "docs"];
-// 브레인차일드 얼굴 마크(얼굴 키움, 선만 남긴 brainchild-face.svg). 원본: Works_team/brainchild-space/public/brand/mark-3f5ef2bca20e.svg (팀 스페이스 상단 로고)
+export const TABS: Tab[] = ["widgets", "components", "tokens", "icons", "harness", "docs"];
+// 브레인차일드 얼굴 마크. 선만 남기고 얼굴을 키운 모양이에요
 export function Logo({ size = 22 }: { size?: number }) {
   // 얼굴 선만 마스크로 쓰고 칸과 선 색은 셸 토큰에서 받아요. 어두운 바는 검은 칸에 흰 얼굴, 밝은 바는 흰 칸에 어두운 얼굴
   return (
@@ -23,7 +23,7 @@ const ROUND = "relative inline-flex size-10 hit-44 shrink-0 cursor-pointer items
 const navItem = (on: boolean) =>
   cn("inline-flex h-10 hit-44 shrink-0 cursor-pointer items-center rounded-full border-0 text-[14px] whitespace-nowrap transition-colors", on ? "bg-[var(--surface-shell-active)] px-4 font-medium text-[var(--text-on-shell-active)]" : "bg-transparent px-3 text-[var(--text-on-shell-muted)] hover:text-[var(--text-on-shell)]");
 
-/** 토큰 칩(brainchild-space/src/components/TokenChip.tsx 의 겉모습): 색 점 + 프리셋 이름 + 회색 hex. 누르면 다이얼 열고 닫기. 휴대폰 폭에서는 색 점만 */
+/** 토큰 칩: 색 점, 프리셋 이름, 회색 hex. 누르면 다이얼 열고 닫기. 휴대폰 폭에서는 색 점만 */
 function DialChip() {
   const { dials, tokens } = useTokens();
   const { open } = useDialView();
@@ -48,9 +48,9 @@ function DialChip() {
 function MainNav({ tab, onTab, className }: { tab: Tab; onTab: (t: Tab) => void; className?: string }) {
   return (
     <nav aria-label="화면" className={cn("flex items-center gap-1", className)}>
-      {TABS.map((t) => (
-        <button key={t} type="button" onClick={() => t !== tab && onTab(t)} aria-current={t === tab ? "page" : undefined} className={navItem(t === tab)}>
-          {copy.tabs[t]}
+      {TABS.map((id) => (
+        <button key={id} type="button" aria-current={id === tab ? "page" : undefined} onClick={() => id !== tab && onTab(id)} className={navItem(id === tab)}>
+          {copy.tabs[id]}
         </button>
       ))}
     </nav>

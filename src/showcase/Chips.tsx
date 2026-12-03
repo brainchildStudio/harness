@@ -4,7 +4,9 @@ import { cn } from "@/ui/cn";
 export type SideItem = { slug: string; label: string; count: number };
 
 /** 캔버스 위 분류 칩. 개수는 지금 탭의 것이고, 좁으면 줄을 바꿔 쌓여요. */
-export function Chips({ items, value, onChange }: { items: SideItem[]; value: string; onChange: (slug: string) => void }) {
+type ChipsProps = { value: string; items: SideItem[]; onChange: (next: string) => void };
+
+export function Chips({ items, value, onChange }: ChipsProps) {
   return (
     <nav aria-label="분류" className="flex flex-wrap gap-2">
       {items.map((it) => {
@@ -20,7 +22,7 @@ export function Chips({ items, value, onChange }: { items: SideItem[]; value: st
               on ? "text-accent-text ring-accent-soft" : "text-secondary ring-line hover:bg-accent-soft",
             )}
           >
-            {on ? <motion.span layoutId="chip-pill" className="absolute inset-0 rounded-full bg-accent-soft" transition={{ type: "spring", stiffness: 500, damping: 40 }} /> : null}
+            {on ? <motion.span layoutId="chip-pill" className="absolute inset-0 rounded-full bg-accent-soft" transition={{ type: "spring", stiffness: 470, damping: 40 }} /> : null}
             <span className="relative whitespace-nowrap">{it.label}</span>
             <em className={cn("relative text-[12px] not-italic tabular", on ? "text-accent-text" : "text-tertiary")}>{it.count}</em>
           </button>

@@ -1,4 +1,4 @@
-// 틀은 brainchild-space/src/components/ChatPanel.tsx (패널 머리, 모드 메뉴, 사이드바·플로팅·전체 페이지·시트)
+// 옆에 붙는 시트 틀: 머리, 보기 방식 메뉴, 사이드바·플로팅·전체 페이지·아래 시트
 import { Checkmark20Regular, Dismiss20Regular, FullScreenMaximize20Regular, PanelRight20Regular, PictureInPicture20Regular } from "@fluentui/react-icons";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { buildTokens } from "@/tokens/engine";
@@ -67,19 +67,23 @@ function ModeMenu({ mode }: { mode: DialMode }) {
 
 
 /** 시트 옆에 붙는 두 번째 시트의 틀. 다이얼과 위젯 상세가 같은 자리와 같은 모드를 써요 */
-export function SideSheet({ at, id, label, title, sub, actions, footer, onClose, children }: { at: DialMode | "sheet"; id: string; label: string; title: string; sub?: ReactNode; actions?: ReactNode; footer?: ReactNode; onClose: () => void; children: ReactNode }) {
+export function SideSheet({ at, id, label, title, sub, actions, footer, wide, onClose, children }: { at: DialMode | "sheet"; id: string; wide?: boolean; label: string; title: string; sub?: ReactNode; actions?: ReactNode; footer?: ReactNode; onClose: () => void; children: ReactNode }) {
   const { dials } = useTokens();
   const view = useDialView();
   const full = at === "full";
+  const measure = wide ? "max-w-[840px]" : "max-w-[560px]";
   const floating = at === "floating";
   // 플로팅만 어두운 톤. 라이트에서도 다크 토큰을 이 상자 안에만 건다
   const darkVars = floating ? (buildTokens({ ...dials, theme: "dark" }).vars as CSSProperties) : undefined;
 
   useEffect(() => {
     // 다른 창(모드 메뉴)이 Esc 를 먼저 썼으면 그 창만 닫혀요
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && !e.defaultPrevented && onClose();
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    const onEsc = (ev: KeyboardEvent) => {
+      if (ev.defaultPrevented) return;
+      if (ev.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onEsc);
+    return () => window.removeEventListener("keydown", onEsc);
   }, [onClose]);
 
   return (
@@ -94,8 +98,9 @@ export function SideSheet({ at, id, label, title, sub, actions, footer, onClose,
         className={cn(
           "sc-sheet relative flex flex-col overflow-hidden text-[var(--text-default)]",
           at === "sheet" && "fixed inset-x-0 z-40 !rounded-b-none shadow-[var(--elev-pop)] animate-in duration-200 fade-in slide-in-from-bottom-6",
-          floating && "fixed bottom-4 right-4 z-40 h-[min(690px,calc(100dvh-5.5rem))] w-[440px] max-w-[calc(100vw-2rem)] shadow-[var(--elev-pop)] animate-in duration-200 fade-in slide-in-from-bottom-4",
-          at === "sidebar" && "w-[380px] shrink-0 animate-in fade-in slide-in-from-right-4",
+          floating && "fixed bottom-4 right-4 z-40 h-[min(690px,calc(100dvh-5.5rem))] max-w-[calc(100vw-2rem)] shadow-[var(--elev-pop)] animate-in duration-200 fade-in slide-in-from-bottom-4",
+          floating && (wide ? "w-[560px]" : "w-[440px]"),
+          at === "sidebar" && (wide ? "w-[clamp(420px,36vw,640px)]" : "w-[380px]") + " shrink-0 animate-in fade-in slide-in-from-right-4",
           full && "min-w-0 flex-1",
         )}
       >
@@ -112,12 +117,12 @@ export function SideSheet({ at, id, label, title, sub, actions, footer, onClose,
         </header>
 
         <div className={cn("min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-6", full && "px-6")}>
-          <div className={cn("mx-auto w-full", full && "max-w-[560px]")}>{children}</div>
+          <div className={cn("mx-auto w-full", full && measure)}>{children}</div>
         </div>
 
         {footer ? (
           <footer className={cn("relative shrink-0 px-4 pb-4 pt-2 before:pointer-events-none before:absolute before:inset-x-0 before:-top-6 before:h-6 before:bg-gradient-to-t before:from-[var(--surface-raised)] before:to-transparent", full && "px-6")}>
-            <div className={cn("mx-auto w-full", full && "max-w-[560px]")}>{footer}</div>
+            <div className={cn("mx-auto w-full", full && measure)}>{footer}</div>
           </footer>
         ) : null}
       </section>

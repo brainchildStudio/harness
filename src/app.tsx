@@ -1,59 +1,69 @@
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import { componentCategories, components, count, widgetCategories, widgets, type Entry } from "@/catalog";
-import { copy } from "@/copy";
-import { DialPanel } from "@/showcase/DialPanel";
-import { ExportDialog } from "@/showcase/ExportDialog";
-import { Bento, Shelf } from "@/showcase/Gallery";
-import { Harness, HARNESS_SECTIONS } from "@/harness/Harness";
-import { Header, type Tab } from "@/showcase/Header";
-import { ICON_SECTIONS, Icons } from "@/icons/Icons";
-import { PolishPanel } from "@/showcase/PolishPanel";
-import { WidgetPanel } from "@/showcase/WidgetPanel";
-import { CAT_W, CategoryNav, useCatFold } from "@/showcase/CategoryNav";
-import { Chips, type SideItem } from "@/showcase/Chips";
-import { Docs } from "@/showcase/Docs";
-import { Hero } from "@/showcase/Hero";
-import { TOKEN_SECTIONS, TokenBoards } from "@/showcase/TokenBoards";
-import { cn } from "@/ui/cn";
-import { Toasts } from "@/showcase/Toasts";
-import { Tile } from "@/ui";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { Apps20Regular, Color20Regular, ShieldCheckmark20Regular, Tag20Regular } from "@fluentui/react-icons";
+import { componentCategories, components, domains, widgetCategories, widgets, type Entry } from "@/catalog";
+import { copy } from "@/copy";
 import { HARNESS } from "@/harness/data.generated";
-import { useDialAt } from "@/showcase/dialView";
+import { Harness, HARNESS_SECTIONS } from "@/harness/Harness";
+import { ICON_SECTIONS, Icons } from "@/icons/Icons";
 import { useTokens } from "@/tokens/useTokens";
+import { Tile } from "@/ui";
+import { cn } from "@/ui/cn";
+import { CAT_W, CategoryNav, catKey, useCatFold, type NavDomain } from "@/showcase/CategoryNav";
+import { Chips, type SideItem } from "@/showcase/Chips";
+import { DialPanel } from "@/showcase/DialPanel";
+import { Docs } from "@/showcase/Docs";
+import { ExportDialog } from "@/showcase/ExportDialog";
+import { Board } from "@/showcase/Gallery";
+import { Header, TABS, type Tab } from "@/showcase/Header";
+import { Hero } from "@/showcase/Hero";
+import { PolishPanel } from "@/showcase/PolishPanel";
+import { TOKEN_SECTIONS, TokenBoards } from "@/showcase/TokenBoards";
+import { Toasts } from "@/showcase/Toasts";
+import { WidgetPanel } from "@/showcase/WidgetPanel";
+import { useDialAt } from "@/showcase/dialView";
 
-const EASE = [0.16, 1, 0.3, 1] as const;
+const FADE_IN = { initial: { opacity: 0, y: 6 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.4, ease: [0.16, 1, 0.3, 1] as const } };
 
-const INTRO: Record<Tab, { title: string; body: string }> = {
-  widgets: { title: "위젯", body: "금융 위젯이 모두 같은 토큰에서 색, 모서리, 숫자 크기를 받아요. 다이얼을 돌리면 이 화면이 바로 달라져요." },
-  components: { title: "공통 컴포넌트", body: "버튼, 리스트 행, 입력창, 금액, 탭, 배지, 카드, 하단 CTA예요. 색과 크기를 직접 정하지 않고 컴포넌트 토큰만 읽어요." },
-  harness: { title: "하네스", body: "디자인 규칙을 사람이 아니라 시스템이 지키게 해요. 규칙 하나를 사람과 AI와 검사기가 같이 읽고, 규칙을 어긴 화면은 바로 되돌아와요." },
-  icons: { title: "아이콘", body: "토큰이 지키는 클레이 3D 아이콘이에요. GPT 가 그린 기준 그림을 Blender 도형 조합으로 옮기고, 색은 역할로만 적어서 프리셋을 바꾸면 같은 아이콘이 새 색으로 나와요." },
-  docs: { title: "문서", body: "설치부터 위젯 만들기, 다이얼과 토큰, 규칙과 검사까지 이 하네스를 쓰는 방법을 모았어요." },
-  tokens: { title: "토큰", body: "원시, 시맨틱, 컴포넌트 세 층으로 쌓은 토큰을 한눈에 봐요. 글자 색은 대비를 자동으로 맞춰요." },
+const INTRO: Record<Tab, [string, string]> = {
+  widgets: ["위젯", "분야마다 위젯이 모두 같은 토큰에서 색, 모서리, 숫자 크기를 받아요. 다이얼을 돌리면 이 화면이 바로 달라져요."],
+  components: ["공통 컴포넌트", "버튼, 리스트 행, 입력창, 금액, 탭, 배지, 카드, 하단 CTA예요. 색과 크기를 직접 정하지 않고 컴포넌트 토큰만 읽어요."],
+  harness: ["하네스", "디자인 규칙을 사람이 아니라 시스템이 지키게 해요. 규칙 하나를 사람과 AI와 검사기가 같이 읽고, 규칙을 어긴 화면은 바로 되돌아와요."],
+  icons: ["아이콘", "토큰이 지키는 클레이 3D 아이콘이에요. GPT 가 그린 기준 그림을 Blender 도형 조합으로 옮기고, 색은 역할로만 적어서 프리셋을 바꾸면 같은 아이콘이 새 색으로 나와요."],
+  docs: ["문서", "설치부터 위젯 만들기, 다이얼과 토큰, 규칙과 검사까지 이 하네스를 쓰는 방법을 모았어요."],
+  tokens: ["토큰", "원시, 시맨틱, 컴포넌트 세 층으로 쌓은 토큰을 한눈에 봐요. 글자 색은 대비를 자동으로 맞춰요."],
 };
 
-const readUrl = () => {
+type View = { tab: Tab; cat: string };
+
+/** 주소의 tab 과 cat. 위젯 보기 값은 all, 분야, 분야/분류 중 하나예요 */
+function viewFromUrl(): View {
   const q = new URLSearchParams(window.location.search);
-  const tab = q.get("tab");
-  return { tab: (tab === "components" || tab === "tokens" || tab === "harness" || tab === "icons" || tab === "docs" ? tab : "widgets") as Tab, cat: q.get("cat") ?? "all" };
-};
+  const tab = TABS.find((t) => t === q.get("tab")) ?? "widgets";
+  let cat = q.get("cat") ?? "all";
+  if (tab === "widgets" && cat !== "all" && !domains.some((d) => d.slug === cat || widgetCategories.some((c) => catKey(c.domain ?? "", c.slug) === cat))) {
+    // 분야 없이 분류만 적힌 옛 링크
+    const old = widgetCategories.find((c) => c.slug === cat);
+    cat = old ? catKey(old.domain ?? "", old.slug) : "all";
+  }
+  return { tab, cat };
+}
 
-/** 위젯과 컴포넌트 탭 위의 요약 카드 한 장. 네 칸은 앱에 이미 있는 값이에요 */
-function Summary({ label, total, cats, fixes }: { label: string; total: number; cats: number; fixes: number }) {
-  const cells = [
-    { Icon: Apps20Regular, name: label, value: total, unit: "개", note: "같은 토큰에서 색을 받아요" },
-    { Icon: Tag20Regular, name: "분류", value: cats, unit: "개", note: "분류별로 나눠 봐요" },
-    { Icon: ShieldCheckmark20Regular, name: "하네스 규칙", value: HARNESS.rules.length, unit: "개", note: "사람과 AI와 검사기가 같이 읽어요" },
-    { Icon: Color20Regular, name: "대비 자동 보정", value: fixes, unit: "건", note: "글자와 바탕 대비 4.5:1 기준" },
+const countIn = (list: Entry[], category: string, domain?: string) => list.filter((e) => e.category === category && (!domain || e.domain === domain)).length;
+
+function SummaryCards({ label, total, groups, fixes }: { label: string; total: number; groups: [string, number]; fixes: number }) {
+  const cards = [
+    { Icon: Apps20Regular, title: label, n: total, unit: "개", note: "같은 토큰에서 색을 받아요" },
+    { Icon: Tag20Regular, title: groups[0], n: groups[1], unit: "개", note: `${groups[0]}별로 나눠 봐요` },
+    { Icon: ShieldCheckmark20Regular, title: "하네스 규칙", n: HARNESS.rules.length, unit: "개", note: "사람과 AI와 검사기가 같이 읽어요" },
+    { Icon: Color20Regular, title: "대비 자동 보정", n: fixes, unit: "건", note: "글자와 바탕 대비 4.5:1 기준" },
   ];
   return (
     <section aria-label="요약" className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
-      {cells.map(({ Icon, name, value, unit, note }) => (
-        <Tile key={name} icon={<Icon />} title={name}>
+      {cards.map(({ Icon, title, n, unit, note }) => (
+        <Tile key={title} icon={<Icon />} title={title}>
           <div className="flex items-baseline gap-1">
-            <span className="text-[28px] font-bold tabular text-heading">{value}</span>
+            <span className="text-[28px] font-bold tabular text-heading">{n}</span>
             <span className="text-[14px] text-secondary">{unit}</span>
           </div>
           <p className="m-0 mt-1 text-[12px] text-tertiary">{note}</p>
@@ -63,150 +73,195 @@ function Summary({ label, total, cats, fixes }: { label: string; total: number; 
   );
 }
 
-export function App() {
-  const [picked, setPicked] = useState<Entry | null>(null);
-  const [polishing, setPolishing] = useState(false);
-  const at = useDialAt(picked !== null || polishing);
-  const scroller = useRef<HTMLDivElement>(null);
-  const { tokens } = useTokens();
-  const [{ tab, cat }, setView] = useState(readUrl);
-  const [exporting, setExporting] = useState(false);
+/** 스크롤 중인 영역에만 스크롤바가 보이게 표시를 달았다 떼요 */
+function useScrollingMark() {
+  useEffect(() => {
+    const pending = new Map<Element, number>();
+    const mark = (ev: Event) => {
+      const el = ev.target === document ? document.documentElement : ev.target;
+      if (!(el instanceof Element)) return;
+      el.setAttribute("data-scrolling", "");
+      window.clearTimeout(pending.get(el));
+      pending.set(el, window.setTimeout(() => el.removeAttribute("data-scrolling"), 900));
+    };
+    window.addEventListener("scroll", mark, { capture: true, passive: true });
+    return () => window.removeEventListener("scroll", mark, { capture: true });
+  }, []);
+}
 
-  // 탭과 분류도 주소에 담아 링크로 그대로 열려요 (다이얼 키는 건드리지 않아요)
+export function App() {
+  const [view, setView] = useState(viewFromUrl);
+  const { tab, cat } = view;
+  const [opened, setOpened] = useState<Entry | null>(null);
+  const [polish, setPolish] = useState(false);
+  const [exporting, setExporting] = useState(false);
+  const at = useDialAt(opened !== null || polish);
+  const sheet = useRef<HTMLDivElement>(null);
+  const { tokens } = useTokens();
+  const folded = useCatFold();
+  useScrollingMark();
+
+  // 탭과 보기 값을 주소에 담아 링크로 그대로 열려요. 다이얼 키는 건드리지 않아요
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     if (tab === "widgets") q.delete("tab");
     else q.set("tab", tab);
     if (cat === "all") q.delete("cat");
     else q.set("cat", cat);
-    const s = q.toString();
-    window.history.replaceState(null, "", `${window.location.pathname}${s ? `?${s}` : ""}${window.location.hash}`);
+    const qs = q.toString();
+    window.history.replaceState(null, "", `${window.location.pathname}${qs ? `?${qs}` : ""}${window.location.hash}`);
   }, [tab, cat]);
 
-  useEffect(() => {
-    const timers = new WeakMap<Element, number>();
-    const onScroll = (e: Event) => {
-      const el = e.target === document ? document.documentElement : e.target;
-      if (!(el instanceof Element)) return;
-      el.setAttribute("data-scrolling", "");
-      window.clearTimeout(timers.get(el));
-      timers.set(el, window.setTimeout(() => el.removeAttribute("data-scrolling"), 900));
-    };
-    window.addEventListener("scroll", onScroll, { capture: true, passive: true });
-    return () => window.removeEventListener("scroll", onScroll, { capture: true });
+  const navDomains: NavDomain[] = useMemo(
+    () =>
+      domains.map((d) => ({
+        slug: d.slug,
+        name: d.name,
+        count: widgets.filter((e) => e.domain === d.slug).length,
+        categories: widgetCategories.filter((c) => c.domain === d.slug).map((c) => ({ slug: c.slug, name: c.name, count: countIn(widgets, c.slug, d.slug) })),
+      })),
+    [],
+  );
+
+  // 위젯 외 탭의 칩 목록
+  const chips: SideItem[] = useMemo(() => {
+    const flat = (n: number, rows: readonly { slug: string; label: string }[]) => [{ slug: "all", label: "전체", count: n }, ...rows.map((r) => ({ ...r, count: 1 }))];
+    if (tab === "harness") return flat(HARNESS_SECTIONS.length, HARNESS_SECTIONS);
+    if (tab === "icons") return flat(ICON_SECTIONS.length, ICON_SECTIONS);
+    if (tab === "tokens") return flat(5, TOKEN_SECTIONS);
+    if (tab === "components") return [{ slug: "all", label: "전체", count: components.length }, ...componentCategories.map((c) => ({ slug: c.slug, label: c.name, count: countIn(components, c.slug) }))];
+    return [];
+  }, [tab]);
+
+  const choose = useCallback((next: Partial<View>) => {
+    setView((v) => ({ ...v, cat: "all", ...next }));
+    sheet.current?.scrollTo({ top: 0 });
   }, []);
 
-  const list = tab === "widgets" ? widgets : components;
-  const cats = tab === "widgets" ? widgetCategories : componentCategories;
+  const inspect = (e: Entry) => {
+    setPolish(false);
+    setOpened(e);
+  };
+  const side = (where: NonNullable<typeof at>) =>
+    opened ? <WidgetPanel key={opened.id} at={where} entry={opened} onClose={() => setOpened(null)} /> : polish ? <PolishPanel at={where} onClose={() => setPolish(false)} /> : <DialPanel at={where} onExport={() => setExporting(true)} />;
 
-  const catFolded = useCatFold();
-  const items: SideItem[] = useMemo(() => {
-    if (tab === "docs") return [];
-    if (tab === "harness") return [{ slug: "all", label: "전체", count: HARNESS_SECTIONS.length }, ...HARNESS_SECTIONS.map((s) => ({ slug: s.slug, label: s.label, count: 1 }))];
-    if (tab === "icons") return [{ slug: "all", label: "전체", count: ICON_SECTIONS.length }, ...ICON_SECTIONS.map((s) => ({ slug: s.slug, label: s.label, count: 1 }))];
-    if (tab === "tokens") return [{ slug: "all", label: "전체", count: 5 }, ...TOKEN_SECTIONS.map((s) => ({ slug: s.slug, label: s.label, count: 1 }))];
-    return [{ slug: "all", label: "전체", count: count(list, "all") }, ...cats.map((c) => ({ slug: c.slug, label: c.name, count: count(list, c.slug) }))];
-  }, [tab, list, cats]);
+  const [domainSlug, categorySlug] = cat.split("/");
+  const domainName = domains.find((d) => d.slug === domainSlug)?.name ?? "";
 
-  const go = (next: Partial<{ tab: Tab; cat: string }>) => {
-    setView((v) => ({ ...v, cat: "all", ...next }));
-    scroller.current?.scrollTo({ top: 0 });
+  const widgetsView = () => {
+    if (cat === "all") {
+      return (
+        <div className="flex flex-col gap-12">
+          {domains.map((d) => {
+            const own = widgets.filter((e) => e.domain === d.slug);
+            return own.length ? (
+              <section key={d.slug} aria-label={d.name}>
+                <h2 className="m-0 mb-4 flex items-baseline gap-3 text-[18px] font-semibold text-heading">
+                  {d.name}
+                  <span className="text-[12px] font-normal tabular text-tertiary">{own.length}</span>
+                </h2>
+                <Board entries={own} onInspect={inspect} />
+              </section>
+            ) : null;
+          })}
+        </div>
+      );
+    }
+    const list = widgets.filter((e) => e.domain === domainSlug && (!categorySlug || e.category === categorySlug));
+    const catName = widgetCategories.find((c) => c.domain === domainSlug && c.slug === categorySlug)?.name;
+    return (
+      <section aria-label={catName ?? domainName}>
+        <h2 className="m-0 mb-4 flex items-baseline gap-3 text-[18px] font-semibold text-heading">
+          {catName ? `${domainName} · ${catName}` : domainName}
+          <span className="text-[12px] font-normal tabular text-tertiary">{list.length}</span>
+        </h2>
+        <Board entries={list} onInspect={inspect} />
+      </section>
+    );
   };
 
-  const shown = cat === "all" ? list : list.filter((e) => e.category === cat);
-  const catName = cats.find((c) => c.slug === cat)?.name ?? "";
-  const intro = INTRO[tab];
-
-  // 위젯이나 문구 다듬기를 열면 다이얼 자리에 붙고, 닫으면 다이얼이 돌아와요
-  const pick = (e: Entry) => {
-    setPolishing(false);
-    setPicked(e);
+  const body = () => {
+    if (tab === "docs") return <Docs scroller={sheet} />;
+    if (tab === "harness") return <Harness section={cat} />;
+    if (tab === "icons") return <Icons section={cat} />;
+    if (tab === "tokens") return <TokenBoards section={cat} />;
+    if (tab === "widgets") return widgetsView();
+    const list = cat === "all" ? components : components.filter((e) => e.category === cat);
+    return <Board entries={list} onInspect={inspect} />;
   };
-  const panel = (where: NonNullable<typeof at>) =>
-    picked ? <WidgetPanel key={picked.id} at={where} entry={picked} onClose={() => setPicked(null)} /> : polishing ? <PolishPanel at={where} onClose={() => setPolishing(false)} /> : <DialPanel at={where} onExport={() => setExporting(true)} />;
 
-  // 위젯 탭: 전체 보기는 대표 위젯 한 판과 분류별 선반이고, 분류를 고르면 그 선반 하나예요
-  const widgetBody =
-    cat === "all" ? (
-      <>
-        <Hero entries={list} categories={cats.map((c) => c.slug)} onInspect={pick} />
-        {cats.filter((c) => count(list, c.slug) > 0).map((c) => (
-          <Shelf key={c.slug} name={c.name} entries={list.filter((e) => e.category === c.slug)} onInspect={pick} />
-        ))}
-      </>
-    ) : (
-      <Shelf name={catName} entries={shown} onInspect={pick} />
+  // 좁은 화면에서 왼쪽 메뉴를 대신하는 칩 줄. 분야를 먼저 고르면 그 분류가 이어서 나와요
+  const chosenDomain = navDomains.find((d) => d.slug === domainSlug);
+  const narrowChips =
+    tab === "widgets" ? (
+      <div className="flex flex-col gap-2 lg:hidden">
+        <Chips items={[{ slug: "all", label: "전체", count: widgets.length }, ...navDomains.map((d) => ({ slug: d.slug, label: d.name, count: d.count }))]} value={domainSlug} onChange={(s) => setView((v) => ({ ...v, cat: s }))} />
+        {chosenDomain ? <Chips items={[{ slug: chosenDomain.slug, label: "모두", count: chosenDomain.count }, ...chosenDomain.categories.map((c) => ({ slug: catKey(chosenDomain.slug, c.slug), label: c.name, count: c.count }))]} value={cat} onChange={(s) => setView((v) => ({ ...v, cat: s }))} /> : null}
+      </div>
+    ) : tab === "docs" ? null : (
+      <Chips items={chips} value={cat} onChange={(s) => setView((v) => ({ ...v, cat: s }))} />
     );
 
-  const head = (
+  const [title, lead] = INTRO[tab];
+  const intro =
+    tab === "widgets" && cat === "all" ? (
+      <Hero />
+    ) : (
+      <>
+        <h1 className="m-0 text-[22px] font-bold tracking-tight text-heading">{title}</h1>
+        <p className="mt-1 max-w-[640px] text-[14px] leading-relaxed text-secondary">{lead}</p>
+      </>
+    );
+  const summary =
+    (tab === "widgets" && cat === "all") || tab === "components" ? (
+      <SummaryCards label={tab === "widgets" ? "위젯" : "컴포넌트"} total={tab === "widgets" ? widgets.length : components.length} groups={tab === "widgets" ? ["분야", domains.length] : ["분류", componentCategories.length]} fixes={tokens.fixes.length} />
+    ) : null;
+
+  const page = (
     <>
-      <motion.div key={tab} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease: EASE }}>
-        <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
-          <div className="min-w-0">
-            <h1 className="m-0 text-[22px] font-bold tracking-tight text-heading">{intro.title}</h1>
-            <p className="mt-1 max-w-[640px] text-[14px] leading-relaxed text-secondary">{intro.body}</p>
-          </div>
-        </div>
-        {tab === "widgets" || tab === "components" ? <Summary label={tab === "widgets" ? "위젯" : "컴포넌트"} total={list.length} cats={cats.length} fixes={tokens.fixes.length} /> : null}
+      <motion.div key={`${tab}-${tab === "widgets" && cat === "all"}`} {...FADE_IN}>
+        {intro}
+        {summary}
+      </motion.div>
+      <motion.div key={`${tab}/${cat}`} className="mt-6 flex flex-col gap-6" {...FADE_IN}>
+        {narrowChips}
+        {body()}
+        <footer className="mt-10 text-[14px] text-tertiary">{copy.tagline}</footer>
       </motion.div>
     </>
-  );
-  const canvas = (
-    <motion.div key={`${tab}/${cat}`} className="mt-6" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease: EASE }}>
-      {tab === "docs" ? null : (
-        // 넓은 화면의 위젯 탭은 왼쪽 목록이 이 일을 해요
-        <div className={cn(tab === "widgets" && "lg:hidden")}>
-          <Chips items={items} value={cat} onChange={(c) => setView((v) => ({ ...v, cat: c }))} />
-        </div>
-      )}
-
-      {tab === "docs" ? <Docs scroller={scroller} /> : tab === "harness" ? <Harness section={cat} /> : tab === "icons" ? <Icons section={cat} /> : tab === "tokens" ? <TokenBoards section={cat} /> : tab === "widgets" ? widgetBody : cat === "all" ? <Bento entries={shown} onInspect={pick} /> : <Shelf name={catName} entries={shown} onInspect={pick} />}
-
-      <footer className="mt-16 text-[14px] text-tertiary">{copy.tagline}</footer>
-    </motion.div>
   );
 
   return (
     <div className="flex h-dvh flex-col overflow-hidden bg-[var(--surface-shell)]">
       <Header
         tab={tab}
-        onTab={(t) => go({ tab: t })}
-        polishOpen={polishing}
+        onTab={(t) => choose({ tab: t })}
+        polishOpen={polish}
         onPolish={() => {
-          setPicked(null);
-          setPolishing((v) => !v);
+          setOpened(null);
+          setPolish((on) => !on);
         }}
       />
 
-      {/* 상단 바는 고정, 스크롤은 안쪽 시트에서만. 다이얼은 옆에 붙는 두 번째 시트예요(팀 스페이스 채팅 패널과 같은 틀) */}
+      {/* 상단 바는 고정이고 스크롤은 안쪽 시트에서만 해요. 다이얼과 위젯 상세는 옆에 붙는 두 번째 시트예요 */}
       <div className="flex min-h-0 flex-1 flex-col px-2 pb-2 pt-2 md:px-4 md:pb-4 md:pt-3">
         <div className="flex min-h-0 flex-1 gap-2">
           <main className={cn("sc-sheet min-h-0 min-w-0 flex-1 overflow-hidden", at === "full" && "hidden")}>
-            <div ref={scroller} className="h-full overflow-y-auto overscroll-contain p-4 md:p-6">
+            <div ref={sheet} className="h-full overflow-y-auto overscroll-contain p-4 md:p-6">
               {tab === "widgets" ? (
-                // 넓은 화면은 왼쪽에 분류 목록이 붙어 스크롤해도 따라와요
-                <div
-                  className="lg:grid lg:grid-cols-[var(--cat-w)_minmax(0,1fr)] lg:gap-8 lg:transition-[grid-template-columns] lg:duration-300 lg:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
-                  style={{ "--cat-w": `${catFolded ? CAT_W.folded : CAT_W.open}px` } as CSSProperties}
-                >
-                  <CategoryNav items={items} value={cat} onChange={(c) => setView((v) => ({ ...v, cat: c }))} className="hidden lg:sticky lg:top-0 lg:block lg:max-h-[calc(100dvh-11rem)] lg:self-start lg:overflow-y-auto" />
-                  <div className="min-w-0">
-                    {head}
-                    {canvas}
-                  </div>
+                <div className="lg:grid lg:grid-cols-[var(--nav-w)_minmax(0,1fr)] lg:gap-8 lg:transition-[grid-template-columns] lg:duration-300 motion-reduce:transition-none" style={{ "--nav-w": `${folded ? CAT_W.folded : CAT_W.open}px` } as CSSProperties}>
+                  <CategoryNav total={widgets.length} domains={navDomains} value={cat} onChange={(k) => setView((v) => ({ ...v, cat: k }))} className="hidden lg:sticky lg:top-0 lg:block lg:max-h-[calc(100dvh-11rem)] lg:self-start lg:overflow-y-auto" />
+                  <div className="min-w-0">{page}</div>
                 </div>
               ) : (
-                <>
-                  {head}
-                  {canvas}
-                </>
+                page
               )}
             </div>
           </main>
-          {at === "sidebar" || at === "full" ? panel(at) : null}
+          {at === "sidebar" || at === "full" ? side(at) : null}
         </div>
       </div>
-      {at === "floating" || at === "sheet" ? panel(at) : null}
+      {at === "floating" || at === "sheet" ? side(at) : null}
 
       <AnimatePresence>{exporting ? <ExportDialog onClose={() => setExporting(false)} /> : null}</AnimatePresence>
       <Toasts />

@@ -20,7 +20,7 @@ const LANE_BAND: Record<string, { col: string; tone: string }> = {
   "개인 편집": { col: "5 / 6", tone: "bg-accent-soft text-accent-text ring-accent" },
   팀: { col: "7 / 10", tone: "bg-raised text-heading ring-line-strong" },
 };
-const LANE_NOTE: Record<string, string> = { "공통 원천": "한 곳에서 내보내요", "개인 편집": "나 혼자", 팀: "챕터 전체가 함께" };
+const LANE_NOTE: Record<string, string> = { "공통 원천": "한 곳에서 내보내요", "개인 편집": "나 혼자", 팀: "팀 전체가 함께" };
 
 function Arrow({ vertical }: { vertical?: boolean }) {
   return (
@@ -237,8 +237,8 @@ function CommentPreview() {
 
 // ---------- 점수 추이 ----------
 
-type Point = { label: string; subject: string; score: number; demo?: boolean };
-const POINTS: Point[] = [...INFRA.trend.map((p) => ({ label: p.label, subject: p.subject, score: p.score })), { label: "시연 PR", subject: "규칙을 어긴 화면 한 개를 더한 PR", score: L.repoScore.head, demo: true }];
+type Point = { label: string; stage: string; score: number; demo?: boolean };
+const POINTS: Point[] = [...INFRA.trend.map((p) => ({ label: p.label, stage: p.stage, score: p.score })), { label: "시연 PR", stage: "규칙을 어긴 화면 한 개를 더한 PR", score: L.repoScore.head, demo: true }];
 
 function Trend() {
   const [i, setI] = useState(POINTS.length - 1);
@@ -246,7 +246,7 @@ function Trend() {
   return (
     <div>
       <p className="m-0 min-h-11 content-center text-sm text-heading" aria-live="polite">
-        <span className="font-mono text-xs text-accent-text">{cur.label}</span> {cur.subject} · <strong className="tabular">{cur.score}점</strong>
+        <span className="font-mono text-xs text-accent-text">{cur.label}</span> {cur.stage} · <strong className="tabular">{cur.score}점</strong>
       </p>
       <div role="group" aria-label="커밋별 점수" className="mt-3 flex h-40 items-end gap-1">
         {POINTS.map((p, k) => (

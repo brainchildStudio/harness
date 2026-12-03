@@ -1,18 +1,19 @@
-import { motion } from "motion/react";
-import { cn } from "@/ui/cn";
 import { useState, type CSSProperties, type ReactNode } from "react";
+// 공통 조각
+import { cn } from "@/ui/cn";
 import { InspectBadge } from "./inspect";
+import { type GlowEffectProps, GlowEffect } from "./glow-effect";
 import { useMotion } from "./tokens";
-import { GlowEffect, type GlowEffectProps } from "./glow-effect";
+import { motion } from "motion/react";
 
 /** 격자에서 차지하는 칸. 작게 1x1, 중간 2x1, 크게 2x2, 아주 크게 4x2 */
 export type WidgetSize = "xlarge" | "large" | "medium" | "small";
 
-export const SPAN: Record<WidgetSize, string> = {
-  small: "col-span-1 row-span-1",
-  medium: "col-span-2 row-span-1",
-  large: "col-span-2 row-span-2",
+export const SPAN: Readonly<Record<WidgetSize, string>> = {
   xlarge: "col-span-2 sm:col-span-4 row-span-2",
+  large: "col-span-2 row-span-2",
+  medium: "col-span-2 row-span-1",
+  small: "col-span-1 row-span-1",
 };
 
 /** 테두리를 따라 도는 빛의 옵션 */
@@ -52,7 +53,7 @@ const CORNER = cn(
 
 /** 위젯 한 칸. 등장, 올림, 눌림, 빛을 맡고 값은 모션 토큰을 따른다. */
 export function Widget(props: WidgetProps) {
-  const { size, index = 0, glow, glowActive, pressable = false, onPress, surfaceClassName, className, label, beam, children } = props;
+  const { size, children, label, beam, glow, glowActive, index = 0, pressable = false, onPress, surfaceClassName, className } = props;
   const m = useMotion();
   const [hovered, setHovered] = useState(false);
   // 시차는 처음 들어올 때만. 한 번 자리 잡은 뒤의 올림과 눌림은 바로 반응해야 한다
@@ -65,9 +66,9 @@ export function Widget(props: WidgetProps) {
       className={cn("relative isolate min-h-0 min-w-0", SPAN[size], pressable && "cursor-pointer", className)}
       initial={m.off ? false : { filter: "blur(6px)", opacity: 0, scale: 0.97, y: 18 }}
       animate={{
-        opacity: 1,
         y: 0,
         scale: 1,
+        opacity: 1,
         filter: "blur(0px)",
         // 남아 있는 filter 는 위젯을 따로 합성해 가장자리가 흐려져요
         transitionEnd: { filter: "none" },
@@ -109,7 +110,7 @@ export function WidgetHeader({ title, subtitle, icon, extra, tint = "var(--accen
   return (
     <div className="flex gap-2 items-start">
       {icon ? (
-        <span className="grid size-7 shrink-0 place-items-center rounded-full text-[16px] text-white dark:text-canvas" style={{ background: chipColor(tint) }}>
+        <span className="size-7 shrink-0 grid place-items-center rounded-full text-[16px] text-white dark:text-canvas" style={{ background: chipColor(tint) }}>
           {icon}
         </span>
       ) : null}

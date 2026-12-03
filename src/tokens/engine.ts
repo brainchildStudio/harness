@@ -202,7 +202,7 @@ export function buildSemantic(dials: Dials, accent: string[], neutral: string[])
 
   // 셸: tint/white 는 canvas 와 같은 값(지금 모습 그대로). ink 는 거의 검정, 다크 테마는 canvas 보다 한 단계 더 어둡게
   const shellDark = dark || dials.paper === "ink";
-  // 어두운 셸 값은 팀 스페이스 상단 바 실측 그대로(중성색 온도와 상관없이 무채색)
+  // 어두운 셸 값은 상단 바 실측값 그대로(중성색 온도와 상관없이 무채색)
   const shellSurface = shellDark
     ? { shell: "#000000", shellRaised: "#101010", shellActive: "#171717" }
     : { shell: surface.canvas, shellRaised: surface.raised, shellActive: surface.inverse };
@@ -560,7 +560,7 @@ export function dialsToQuery(d: Dials): string {
   return q.toString();
 }
 
-const clampNum = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+const clampNum = (value: number, min: number, max: number) => Math.max(min, Math.min(value, max));
 
 // 알 수 없는 값은 버리고 기본값으로. 부분 입력도 받는다.
 export function parseDials(input: URLSearchParams | Record<string, unknown> | null | undefined, base: Dials = DEFAULT_DIALS): Dials {

@@ -1,12 +1,14 @@
 import { ArrowDown20Regular, ArrowLeft20Regular, ArrowRight20Regular, Checkmark16Filled, Pause20Filled, Play20Filled } from "@fluentui/react-icons";
-import { useEffect, useState } from "react";
+// 공통 조각
 import { cn } from "@/ui/cn";
 import { useTokens } from "@/tokens/useTokens";
 import { HARNESS } from "./data.generated";
+import { useState, useEffect } from "react";
 
 const FOUND = Number(/규칙 위반 (\d+)건/.exec(HARNESS.hook.violating.stderr)?.[1] ?? 0);
 
-type Node = { id: number; title: string; file: string; note: string };
+type Node = { id: number; file: string; title: string; note: string };
+// 흐름의 단계 카드
 const NODES: Node[] = [
   { id: 1, title: "규칙 원천", file: "rules/rules.ts", note: `규칙 ${HARNESS.rules.length}개. 이유, 좋은 예, 나쁜 예를 한 곳에 적어요` },
   { id: 2, title: "읽는 글", file: "llms.txt · DESIGN.md · ds-screen", note: "같은 원천에서 만들어서 사람과 AI 가 같은 말을 읽어요" },
@@ -40,11 +42,11 @@ export function AiFlow() {
 
   useEffect(() => {
     if (!playing) return;
-    const t = window.setTimeout(() => {
+    const timer = window.setTimeout(() => {
       if (i >= RUN.length - 1) setPlaying(false);
       else setI(i + 1);
     }, 1400);
-    return () => window.clearTimeout(t);
+    return () => window.clearTimeout(timer);
   }, [playing, i]);
 
   const cur = i >= 0 ? RUN[i] : null;

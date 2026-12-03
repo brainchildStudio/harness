@@ -1,4 +1,4 @@
-// 출처: brainchild-space/src/lib/chat.ts (패널 보기: 열림, 모드, 전체 페이지 전 모드, localStorage 저장, useMedia)
+// 옆 패널 보기 상태: 열림, 모드, 전체 페이지 전 모드. localStorage 에 저장하고 useMedia 를 함께 둬요
 import { useSyncExternalStore } from "react";
 
 export type DialMode = "sidebar" | "floating" | "full";

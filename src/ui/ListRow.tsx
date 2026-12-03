@@ -1,5 +1,5 @@
-import { ChevronRight20Regular } from "@fluentui/react-icons";
 import type { ReactNode } from "react";
+import { ChevronRight20Regular } from "@fluentui/react-icons";
 
 export type ListRowProps = {
   lead?: ReactNode;

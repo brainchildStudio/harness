@@ -1,6 +1,6 @@
-import { ArrowDown12Filled, ArrowUp12Filled } from "@fluentui/react-icons";
-import { AnimatedNumber } from "@/motion/animated-number";
 import { PCT2 } from "@/format";
+import { ArrowUp12Filled, ArrowDown12Filled } from "@fluentui/react-icons";
+import { AnimatedNumber } from "@/motion/animated-number";
 
 /** 금액: 자릿수가 굴러가는 탭 숫자. 크기 세 단계는 숫자 크기 다이얼을 따른다. */
 export function Amount({ value, size = "md", unit = "원" }: { value: number; size?: "sm" | "md" | "lg"; unit?: string }) {

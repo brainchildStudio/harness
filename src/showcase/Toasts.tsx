@@ -10,10 +10,10 @@ export function Toasts() {
           <motion.div
             key={t.id}
             layout
-            initial={{ opacity: 0, y: 12, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 8 }}
-            transition={{ type: "spring", stiffness: 420, damping: 32 }}
+            initial={{ y: 12, scale: 0.96, opacity: 0 }}
+            animate={{ y: 0, scale: 1, opacity: 1 }}
+            exit={{ y: 8, opacity: 0 }}
+            transition={{ type: "spring", damping: 30, stiffness: 420 }}
             className="rounded-full bg-[var(--surface-inverse)] px-4 py-3 text-[14px] font-medium text-[var(--text-inverse)] shadow-[var(--elev-pop)]"
           >
             {t.text}

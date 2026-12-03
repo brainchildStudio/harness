@@ -1,14 +1,17 @@
-import { Dismiss20Regular } from "@fluentui/react-icons";
-import { motion } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { copy } from "@/copy";
 import { EXPORTS, exportText, type ExportKind } from "@/tokens/export";
 import { useTokens } from "@/tokens/useTokens";
 import { Button, Tabs } from "@/ui";
+// 움직임
+import { motion } from "motion/react";
+// 아이콘
+import { Dismiss20Regular } from "@fluentui/react-icons";
 
 /** 내보내기: tokens.css, 디자인 토큰 JSON, DESIGN.md 를 미리 보고 복사하거나 받아요. */
-export function ExportDialog({ onClose }: { onClose: () => void }) {
-  const { dials, toast } = useTokens();
+export function ExportDialog(props: { onClose(): void }) {
+  const { onClose } = props;
+  const { toast, dials } = useTokens();
   const [kind, setKind] = useState<ExportKind>("css");
   const text = useMemo(() => exportText(kind, dials), [kind, dials]);
   const meta = EXPORTS.find((e) => e.kind === kind)!;
@@ -17,10 +20,12 @@ export function ExportDialog({ onClose }: { onClose: () => void }) {
   useEffect(() => {
     const prev = document.activeElement as HTMLElement | null;
     ref.current?.focus();
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
+    const closeOnEsc = (ev: KeyboardEvent) => {
+      if (ev.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", closeOnEsc);
     return () => {
-      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("keydown", closeOnEsc);
       prev?.focus();
     };
   }, [onClose]);
@@ -43,17 +48,17 @@ export function ExportDialog({ onClose }: { onClose: () => void }) {
   };
 
   return (
-    <motion.div className="fixed inset-0 z-[1000] grid place-items-center bg-black/45 p-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+    <motion.div className="fixed inset-0 z-[1000] grid place-items-center bg-black/45 p-4" animate={{ opacity: 1 }} initial={{ opacity: 0 }} transition={{ duration: 0.18 }} exit={{ opacity: 0 }} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <motion.div
         ref={ref}
         role="dialog"
         aria-modal="true"
         aria-label="내보내기"
         tabIndex={-1}
-        initial={{ opacity: 0, y: 16, scale: 0.98 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 8 }}
-        transition={{ type: "spring", stiffness: 380, damping: 32 }}
+        initial={{ y: 16, scale: 0.98, opacity: 0 }}
+        animate={{ y: 0, scale: 1, opacity: 1 }}
+        exit={{ y: 8, opacity: 0 }}
+        transition={{ type: "spring", damping: 32, stiffness: 360 }}
         className="sc-panel flex max-h-[90vh] w-full max-w-[720px] flex-col gap-3 p-5 outline-none"
         style={{ background: "var(--surface-raised)" }}
       >

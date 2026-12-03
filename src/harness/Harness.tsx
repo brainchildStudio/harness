@@ -46,7 +46,7 @@ export function Harness({ section }: { section: string }) {
         </Board>
       ) : null}
       {show("apps") ? (
-        <Board title="실제 앱 적용" note="이미 출시한 두 앱에 같은 검사기를 앱 설정만 바꿔 돌렸어요. 막대는 처음 위반 수이고, 색으로 자동 수정, 직접 고침, 예외를 나눴어요. 예외는 이유를 주석으로 적고 따로 세요.">
+        <Board title="실제 앱 적용" note="이미 출시한 두 앱에 같은 검사기를 앱 설정만 바꿔 돌렸어요. 위반은 자동 수정, 직접 수정, 예외로 나뉘어요. 대부분은 하드코딩된 색을 토큰으로 자동으로 옮긴 것이고, 예외는 이유를 주석으로 적고 따로 세요.">
           <AppResults />
         </Board>
       ) : null}
@@ -56,7 +56,7 @@ export function Harness({ section }: { section: string }) {
         </Board>
       ) : null}
       {show("infra") ? (
-        <Board title="팀 인프라" note="혼자 쓰던 하네스를 디자인 챕터 전체가 쓰는 층으로 넓혔어요. 규칙 원천에서 MCP 와 PR 검사까지 같은 규칙을 읽어요.">
+        <Board title="팀 인프라" note="혼자 쓰던 하네스를 팀 전체가 쓰는 층으로 넓혔어요. 규칙 원천에서 MCP 와 PR 검사까지 같은 규칙을 읽어요.">
           <TeamInfra />
         </Board>
       ) : null}

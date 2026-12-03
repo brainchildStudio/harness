@@ -1,14 +1,18 @@
-import { ArrowSwap20Regular, Food20Regular, Money20Regular, VehicleCar20Regular } from "@fluentui/react-icons";
-import { useState } from "react";
 import { Widget } from "@/motion/widget";
 import { Amount, Badge, BottomCTA, Button, Card, Delta, ListRow, Tabs, TextField } from "@/ui";
 import { krw } from "@/format";
+// 아이콘
+import { Food20Regular, ArrowSwap20Regular, VehicleCar20Regular, Money20Regular } from "@fluentui/react-icons";
+// 상태
+import { useState } from "react";
+
+type DemoProps = { index?: number };
 
 const title = "text-[14px] font-semibold text-heading";
 const hint = "text-[12px] text-tertiary";
 
 /** 버튼 세 종류: 강조, 보조, 약한 */
-export function ButtonDemo({ index }: { index?: number }) {
+export function ButtonDemo({ index }: DemoProps) {
   return (
     <Widget size="medium" index={index} label="버튼">
       <div className={title}>버튼</div>
@@ -29,7 +33,7 @@ export function ButtonDemo({ index }: { index?: number }) {
 }
 
 /** 금액: 자릿수가 굴러가는 숫자와 등락률 */
-export function AmountDemo({ index }: { index?: number }) {
+export function AmountDemo({ index }: DemoProps) {
   const [i, setI] = useState(0);
   const values = [1_284_500, 1_312_900, 1_276_000, 1_398_250];
   const deltas = [0.0231, 0.0221, -0.0064, 0.0956];
@@ -62,7 +66,7 @@ const TX = [
 ];
 
 /** 리스트 행: 아이콘, 제목, 보조 줄, 오른쪽 금액 */
-export function ListDemo({ index }: { index?: number }) {
+export function ListDemo({ index }: DemoProps) {
   const [on, setOn] = useState(0);
   return (
     <Widget size="large" index={index} label="리스트 행">
@@ -91,7 +95,7 @@ export function ListDemo({ index }: { index?: number }) {
 }
 
 /** 입력: 금액을 치면 숫자가 읽기 좋게 바뀌고, 한도를 넘으면 오류가 나요 */
-export function FieldDemo({ index }: { index?: number }) {
+export function FieldDemo({ index }: DemoProps) {
   const LIMIT = 3_284_500;
   const [raw, setRaw] = useState("1500000");
   const n = Number(raw || 0);
@@ -117,7 +121,7 @@ export function FieldDemo({ index }: { index?: number }) {
 }
 
 /** 탭: 밑줄 탭과 알약 탭 */
-export function TabsDemo({ index }: { index?: number }) {
+export function TabsDemo({ index }: DemoProps) {
   const [a, setA] = useState("all");
   const [b, setB] = useState("1m");
   return (
@@ -154,7 +158,7 @@ export function TabsDemo({ index }: { index?: number }) {
 }
 
 /** 배지: 상태와 등락을 짧게 알려요 */
-export function BadgeDemo({ index }: { index?: number }) {
+export function BadgeDemo({ index }: DemoProps) {
   return (
     <Widget size="medium" index={index} label="배지">
       <div className={title}>배지</div>
@@ -177,7 +181,7 @@ export function BadgeDemo({ index }: { index?: number }) {
 }
 
 /** 카드: 선으로 나눈 카드와 브랜드 색을 옅게 깐 카드 */
-export function CardDemo({ index }: { index?: number }) {
+export function CardDemo({ index }: DemoProps) {
   return (
     <Widget size="medium" index={index} label="카드">
       <div className={title}>카드</div>
@@ -196,7 +200,7 @@ export function CardDemo({ index }: { index?: number }) {
 }
 
 /** 하단 CTA: 화면 아래에 붙는 행동 줄 */
-export function CtaDemo({ index }: { index?: number }) {
+export function CtaDemo({ index }: DemoProps) {
   return (
     <Widget size="large" index={index} label="하단 버튼">
       <div className={title}>하단 CTA</div>

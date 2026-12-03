@@ -3,7 +3,7 @@
 export type Oklch = { l: number; c: number; h: number };
 export type Rgb = { r: number; g: number; b: number }; // 0..1 (sRGB 감마 적용 후)
 
-const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 
 const linearToSrgb = (v: number) => (v <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - 0.055);
 const srgbToLinear = (v: number) => (v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
@@ -38,9 +38,9 @@ export function maxChroma(l: number, h: number, cap = 0.4): number {
   let lo = 0;
   let hi = cap;
   for (let i = 0; i < 24; i++) {
-    const mid = (lo + hi) / 2;
-    if (inGamut({ l, c: mid, h })) lo = mid;
-    else hi = mid;
+    const half = (hi + lo) / 2;
+    if (inGamut({ l, c: half, h })) lo = half;
+    else hi = half;
   }
   return lo;
 }

@@ -92,7 +92,7 @@ function Live() {
           <span className={cn("absolute inset-y-0 left-0 rounded-full transition-all duration-mid", violations ? "bg-status-negative" : "bg-status-positive")} style={{ width: `${pct}%` }} />
           <span className="absolute -top-1 h-4 w-[2px] bg-heading" style={{ left: `${(AA_TEXT / GAUGE_MAX) * 100}%` }} />
         </div>
-        <div className="mt-2 flex justify-between text-xs text-secondary tabular">
+        <div className="flex mt-2 justify-between text-xs text-secondary tabular">
           <span>지금 {ratioText(shownRatio)}</span>
           <span>기준 {ratioText(AA_TEXT)}</span>
         </div>

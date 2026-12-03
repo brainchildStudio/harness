@@ -26,16 +26,22 @@ export function AppResults() {
               <p className="m-0 text-xs text-secondary">{a.stack}</p>
             </header>
 
-            <p className="m-0 mt-3 flex items-baseline gap-2 text-heading">
-              <span className="num-sm tabular text-tertiary line-through decoration-1">{a.before.toLocaleString()}</span>
-              <span aria-hidden className="text-sm text-tertiary">
-                →
-              </span>
-              <AnimatedNumber value={a.after} className="num-md" />
-              <span className="text-sm font-semibold text-secondary">건</span>
-            </p>
-            <p className="m-0 mt-1 text-xs text-secondary">
-              파일 {a.files}개 검사 · 고치는 데 {elapsed(a.zeroSeconds)}
+            <ul aria-label="위반 처리 결과" className="m-0 mt-3 grid list-none grid-cols-3 gap-2 p-0">
+              {PARTS.map((p) => (
+                <li key={p.key} className="rounded-xl p-3 ring-1 ring-inset ring-line">
+                  <div className="flex items-center gap-2 text-xs text-secondary">
+                    <span aria-hidden className={cn("size-2 rounded-full", p.bar)} />
+                    {p.label}
+                  </div>
+                  <div className="mt-1 flex items-baseline gap-1 text-heading">
+                    <AnimatedNumber value={a[p.key]} className="num-sm" />
+                    <span className="text-xs text-secondary">건</span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <p className="m-0 mt-2 text-xs text-secondary tabular">
+              처음 위반 {a.before.toLocaleString()}건을 모두 처리했고 지금 남은 위반은 {a.after}건이에요. 파일 {a.files}개 검사 · 고치는 데 {elapsed(a.zeroSeconds)}
             </p>
 
             <ul className="m-0 mt-4 list-none p-0">
@@ -49,18 +55,7 @@ export function AppResults() {
                       <span key={p.key} className={cn("h-full", p.bar)} style={{ width: `${(r[p.key] / max) * 100}%` }} />
                     ))}
                   </div>
-                  <span className="text-right text-xs font-semibold text-heading tabular">{r.before.toLocaleString()}</span>
-                </li>
-              ))}
-            </ul>
-
-            <ul className="m-0 mt-3 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 text-xs text-secondary">
-              {PARTS.map((p) => (
-                <li key={p.key} className="flex items-center gap-2">
-                  <span aria-hidden className={cn("size-2 rounded-full", p.bar)} />
-                  <span>
-                    {p.label} <span className="font-semibold text-heading tabular">{a[p.key].toLocaleString()}</span>건
-                  </span>
+                  <span className="text-right text-xs font-semibold text-heading tabular" title="처음 위반 수">{r.before.toLocaleString()}</span>
                 </li>
               ))}
             </ul>

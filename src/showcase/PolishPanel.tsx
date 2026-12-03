@@ -1,6 +1,6 @@
 // 위젯 상세와 같은 자리에 붙는 시트. 다이얼 옆에서 문구를 말투별 세 안으로 다듬어 보여 줘요(목업)
-import { Checkmark16Regular, Copy16Regular } from "@fluentui/react-icons";
-import { useId, useState } from "react";
+import { useState, useId } from "react";
+import { Copy16Regular, Checkmark16Regular } from "@fluentui/react-icons";
 import { Button } from "@/ui";
 import { cn } from "@/ui/cn";
 import type { DialMode } from "./dialView";
