@@ -1,97 +1,90 @@
-import { CalendarLtr20Filled } from "@fluentui/react-icons";
-import { motion } from "motion/react";
-import { type KeyboardEvent, type PointerEvent, useState } from "react";
-import { AnimatedNumber } from "@/motion/animated-number";
-import { Widget, WidgetHeader } from "@/motion/widget";
-import { cn } from "@/ui/cn";
+import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { AnimatedNumber, useMotion, usePresets, useTicker, Widget, WidgetHeader } from "./_kit";
+import { CalendarDay20Filled } from "@fluentui/react-icons";
+import type { Props } from "./_props";
+import { AnimatePresence, motion } from "motion/react";
 
-/** 11월 1일(일)부터 오늘 12월 2일(수)까지 하루 카드 사용액(원). 가짜 값이에요. */
-const SPEND = [
-  0, 42_000, 18_000, 96_000, 34_000, 128_000, 212_000,
-  64_000, 0, 27_000, 51_000, 140_000, 88_000, 176_000,
-  0, 36_000, 22_000, 0, 74_000, 305_000, 96_000,
-  58_000, 412_000, 31_000, 19_000, 66_000, 142_000, 188_000,
-  0, 47_000, 23_000, 61_000,
-];
-/** 일요일부터 시작하는 5주. 마지막 세 칸은 아직 오지 않은 날이에요. */
-const CELLS = 35;
-const COLS = 7;
-const ROWS = 5;
-const FIRST = new Date(2026, 10, 1);
-const TODAY = SPEND.length - 1;
-const TOTAL = SPEND.reduce((s, v) => s + v, 0);
-const NO_SPEND = SPEND.filter((v) => v === 0).length;
-const MAX = Math.max(...SPEND);
+const TODAY = 18;
+const FIRST = 3;
+const DAYS = 30;
+const SEED = [12, 34, 8, 56, 22, 70, 18, 9, 41, 63, 15, 27, 88, 6, 30, 52, 19, 24];
+const BASE = Array.from({ length: DAYS }, (_, i) => (i + 1 < TODAY ? SEED[i % SEED.length] * 1_000 : 0));
+const MAXV = 90_000;
 
-const dayLabel = (i: number) => new Date(FIRST.getFullYear(), FIRST.getMonth(), FIRST.getDate() + i).toLocaleDateString("ko-KR", { month: "long", day: "numeric", weekday: "short" });
-/** 방울 지름(px). 면적이 금액에 비례하도록 제곱근으로 잡아요. */
-const bubble = (v: number) => 4 + 12 * Math.sqrt(v / MAX);
-
-/** 소비 · 1x1. 날짜마다 방울 하나, 많이 쓴 날일수록 커요. 훑거나 방향키로 옮기면 그날 금액이 나와요. */
-export function SpendCalendarWidget({ index }: { index?: number }) {
+/** 지출 · 1x1. 날짜마다 방울 하나, 많이 쓴 날일수록 커요. 오늘 방울은 결제가 들어올 때마다 부풀어요. 훑거나 화살표로 날을 골라요. */
+export function SpendCalendarWidget({ index }: Props) {
+  const m = useMotion();
+  const presets = usePresets();
+  const ref = useRef<HTMLDivElement>(null);
+  const grid = useRef<HTMLDivElement>(null);
+  const [today, setToday] = useState(23_400);
   const [sel, setSel] = useState<number | null>(null);
-  const value = sel === null ? TOTAL : SPEND[sel];
-  const caption = sel === null ? "최근 한 달" : sel === TODAY ? "오늘까지" : SPEND[sel] === 0 ? "안 쓴 날" : dayLabel(sel);
+
+  useTicker(() => setToday((v) => v + 1_500 + Math.round(Math.random() * 8) * 1_000), 2000, { ref });
+
+  const val = (d: number) => (d === TODAY ? today : d > TODAY ? 0 : BASE[d - 1]);
+  const day = sel ?? TODAY;
 
   const pick = (e: PointerEvent<HTMLDivElement>) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    const col = Math.min(COLS - 1, Math.max(0, Math.floor(((e.clientX - r.left) / r.width) * COLS)));
-    const row = Math.min(ROWS - 1, Math.max(0, Math.floor(((e.clientY - r.top) / r.height) * ROWS)));
-    const i = row * COLS + col;
-    setSel(i <= TODAY ? i : TODAY);
+    const box = grid.current!.getBoundingClientRect();
+    const col = Math.min(6, Math.max(0, Math.floor(((e.clientX - box.left) / box.width) * 7)));
+    const row = Math.min(4, Math.max(0, Math.floor(((e.clientY - box.top) / box.height) * 5)));
+    const d = row * 7 + col - FIRST + 1;
+    if (d >= 1 && d <= TODAY) setSel(d);
   };
-  const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
-    const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : e.key === "ArrowDown" ? COLS : e.key === "ArrowUp" ? -COLS : 0;
-    if (e.key === "Escape") setSel(null);
+  const key = (e: KeyboardEvent) => {
+    const MOVE: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
+    const step = MOVE[e.key] ?? 0;
     if (!step) return;
     e.preventDefault();
-    setSel((s) => Math.min(TODAY, Math.max(0, (s ?? TODAY) + step)));
+    setSel(Math.min(TODAY, Math.max(1, day + step)));
   };
 
   return (
-    <Widget size="small" index={index} label="하루 소비 달력">
-      <WidgetHeader icon={<CalendarLtr20Filled />} tint="series-3" title="하루 소비" subtitle={`안 쓴 날 ${NO_SPEND}일`} />
-
-      <div className="mt-2 flex items-baseline justify-between gap-1 whitespace-nowrap">
-        <span className="flex items-baseline gap-px">
-          <AnimatedNumber value={value} format={{ maximumFractionDigits: 0 }} className="text-lg font-semibold text-heading" />
-          <span className="text-xs font-semibold text-secondary">원</span>
-        </span>
-        <span className={cn("min-w-0 truncate text-xs", sel !== null && SPEND[sel] === 0 ? "font-semibold text-series-2-text" : "text-tertiary")}>{caption}</span>
-      </div>
-
-      <div
-        role="slider"
-        tabIndex={0}
-        aria-label="날짜별 소비"
-        aria-valuemin={0}
-        aria-valuemax={TODAY}
-        aria-valuenow={sel ?? TODAY}
-        aria-valuetext={sel === null ? `최근 한 달 ${TOTAL.toLocaleString("ko-KR")}원` : `${dayLabel(sel)} ${SPEND[sel].toLocaleString("ko-KR")}원`}
-        onPointerDown={pick}
-        onPointerMove={(e) => e.buttons > 0 || e.pointerType === "mouse" ? pick(e) : undefined}
-        onPointerLeave={(e) => e.pointerType === "mouse" && setSel(null)}
-        onBlur={() => setSel(null)}
-        onKeyDown={onKey}
-        className="mt-1 grid min-h-11 flex-1 cursor-crosshair touch-none grid-cols-7 grid-rows-5 rounded-lg outline-none"
-      >
-        {Array.from({ length: CELLS }, (_, i) => {
-          const v = SPEND[i];
-          const future = v === undefined;
-          const on = sel === i;
-          return (
-            <div key={i} className="grid place-items-center">
-              <motion.span
-                aria-hidden
-                className={cn("block rounded-full", future ? "bg-line" : v === 0 ? "bg-transparent ring-1 ring-series-2 ring-inset" : "bg-series-3", on && "ring-2 ring-sel")}
-                style={{ width: future ? 4 : v === 0 ? 8 : bubble(v), height: future ? 4 : v === 0 ? 8 : bubble(v) }}
-                initial={{ scale: 0 }}
-                animate={{ scale: on ? 1.25 : 1 }}
-                transition={{ type: "spring", stiffness: 420, damping: 22, delay: on || sel !== null ? 0 : 0.3 + (Math.floor(i / COLS) + (i % COLS)) * 0.03 }}
-              />
-            </div>
-          );
-        })}
+    <Widget size="small" index={index} label="하루 소비">
+      <div ref={ref} className="flex min-h-0 flex-1 flex-col">
+        <WidgetHeader icon={<CalendarDay20Filled />} tint="var(--series-3)" title="하루 소비" subtitle={
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span key={day} {...presets.presence} className="block tabular">
+                {day}일{day === TODAY ? " 오늘" : ""}
+              </motion.span>
+            </AnimatePresence>
+          } extra={<AnimatedNumber value={val(day)} format={{ maximumFractionDigits: 0 }} className="text-xs font-semibold text-heading" />} />
+        <div
+          ref={grid}
+          role="slider"
+          tabIndex={0}
+          aria-label="날짜별 소비 고르기"
+          aria-valuemin={1}
+          aria-valuemax={TODAY}
+          aria-valuenow={day}
+          aria-valuetext={`${day}일 ${val(day).toLocaleString("ko-KR")}원`}
+          onPointerDown={pick}
+          onPointerMove={(e) => e.buttons || e.pointerType === "mouse" ? pick(e) : undefined}
+          onPointerLeave={() => setSel(null)}
+          onKeyDown={key}
+          onBlur={() => setSel(null)}
+          className="mt-2 grid flex-1 cursor-crosshair grid-cols-7 grid-rows-5 touch-none rounded-[var(--radius)] outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        >
+          {Array.from({ length: 35 }, (_, c) => {
+            const d = c - FIRST + 1;
+            if (d < 1 || d > DAYS) return <span key={c} />;
+            const v = val(d);
+            const size = d > TODAY ? 3 : 4 + Math.sqrt(v / MAXV) * 14;
+            return (
+              <span key={c} className="grid place-items-center">
+                <motion.span
+                  {...presets.enter(Math.floor(c / 7))}
+                  animate={{ width: size, height: size, opacity: d > TODAY ? 0.35 : 1 }}
+                  transition={m.spring.settle}
+                  className="rounded-full"
+                  style={{ background: d === day ? "var(--accent-default)" : d === TODAY ? "var(--series-3)" : "var(--series-2)", outline: d === TODAY ? "2px solid var(--series-3)" : undefined, outlineOffset: 2 }}
+                />
+              </span>
+            );
+          })}
+        </div>
+        <span className="sr-only">오늘 금액은 결제가 들어올 때마다 늘어요</span>
       </div>
     </Widget>
   );

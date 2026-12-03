@@ -1,67 +1,94 @@
-import { ArrowSwap20Filled } from "@fluentui/react-icons";
-import { motion } from "motion/react";
-import { useEffect, useState } from "react";
-import { AnimatedNumber } from "@/motion/animated-number";
-import { Widget, WidgetHeader } from "@/motion/widget";
-import { Segment } from "@/ui/Segment";
+import { useRef, useState } from "react";
+import { AnimatedNumber, jitter, useLiveSeries, useMotion, usePresets, Widget, WidgetHeader } from "./_kit";
 import { cn } from "@/ui/cn";
+import { linePath } from "./_spark";
+import { Money20Filled, Add16Filled, Subtract16Filled } from "@fluentui/react-icons";
+import type { Props } from "./_props";
+import { motion } from "motion/react";
 
-const AMOUNTS = { "50만": 500_000, "100만": 1_000_000, "500만": 5_000_000 } as const;
-type Amount = keyof typeof AMOUNTS;
-const LABELS = Object.keys(AMOUNTS) as Amount[];
-
-/** 경로별 환율 가산율과 고정 수수료(원). 가짜 값이에요. */
+/** 보내는 길 셋. 수수료는 원, 환전 비용(cut)은 천분율이에요. 가짜 값이에요. */
 const ROUTES = [
-  { id: "app", label: "이 앱", spread: 0.001, fee: 0 },
-  { id: "bank", label: "은행 창구", spread: 0.0175, fee: 5_000 },
-  { id: "shop", label: "환전소", spread: 0.035, fee: 0 },
+  { name: "창구 송금", fee: 25_000, cut: 18 },
+  { name: "앱 송금", fee: 5_000, cut: 7 },
+  { name: "해외 지갑", fee: 0, cut: 4 },
 ] as const;
+const STEP = 500_000;
 
-/** 송금 · 2x1. 같은 금액을 세 경로로 보내면 받는 돈이 얼마나 다른지 막대로 견줘요. */
-export function FxTransferWidget({ index }: { index?: number }) {
-  const [amount, setAmount] = useState<Amount>("100만");
-  const [rate, setRate] = useState(1388.1);
+/** 금융 · 2x1. 원달러 환율이 계속 흔들리고, 같은 금액을 세 길로 보냈을 때 받는 돈의 막대가 따라 움직여요. */
+export function FxTransferWidget({ index }: Props) {
+  const m = useMotion();
+  const presets = usePresets();
+  const ref = useRef<HTMLDivElement>(null);
+  const [krwAmt, setKrw] = useState(2_000_000);
+  const rates = useLiveSeries(() => Array.from({ length: 20 }, (_, i) => 1_372 + Math.sin(i * 0.9) * 2.2), (s) => [...s.slice(1), jitter(s.at(-1)!, 0.0016)], 1100, { ref });
+  const rate = rates.at(-1)!;
+  const prev = rates.at(-2)!;
+  const { d, last } = linePath(rates, 96, 28);
 
-  useEffect(() => {
-    const t = window.setInterval(() => setRate((r) => Math.round((r + (Math.random() - 0.5) * 1.6) * 100) / 100), 2400);
-    return () => window.clearInterval(t);
-  }, []);
-
-  const krw = AMOUNTS[amount];
-  const got = ROUTES.map((r) => ({ ...r, usd: (krw - r.fee) / (rate * (1 + r.spread)) }));
-  const best = Math.max(...got.map((g) => g.usd));
+  const got = ROUTES.map((r) => ((krwAmt - r.fee) / rate) * (1 - r.cut / 1000));
+  const best = Math.max(...got);
+  const low = Math.min(...got);
 
   return (
-    <Widget size="medium" index={index} label="해외송금 비교">
-      <WidgetHeader
-        icon={<ArrowSwap20Filled />}
-        tint="series-2"
-        title="해외송금"
-        subtitle="원에서 달러로"
-        extra={<Segment label="보내는 금액" options={LABELS} value={amount} onChange={setAmount} />}
-      />
-
-      <div className="mt-2 flex items-baseline justify-between gap-2">
-        <AnimatedNumber value={got[0].usd} prefix="$" format={{ minimumFractionDigits: 2, maximumFractionDigits: 2 }} className="num-sm text-heading" />
-        <span className="text-xs text-tertiary tabular">1달러 = {rate.toLocaleString("ko-KR", { minimumFractionDigits: 2 })}원</span>
-      </div>
-
-      <div className="mt-auto flex flex-col gap-1">
-        {got.map((g, i) => (
-          <div key={g.id} className="flex h-5 items-center gap-2">
-            <span className={cn("w-16 shrink-0 truncate text-xs", i === 0 ? "font-semibold text-heading" : "text-tertiary")}>{g.label}</span>
-            <div className="h-2 min-w-0 flex-1 rounded-full bg-line">
-              <motion.div
-                className={cn("h-full rounded-full", i === 0 ? "bg-accent" : "bg-line-strong")}
-                animate={{ width: `${(g.usd / best) * 100}%` }}
-                transition={{ type: "spring", stiffness: 200, damping: 26 }}
-              />
-            </div>
-            <span className={cn("w-16 shrink-0 text-right text-xs tabular", i === 0 ? "font-semibold text-heading" : "text-tertiary")}>
-              {i === 0 ? `$${g.usd.toFixed(2)}` : `-$${(best - g.usd).toFixed(2)}`}
+    <Widget size="medium" index={index} label="해외송금">
+      <div ref={ref} className="flex min-h-0 flex-1 flex-col">
+        <WidgetHeader
+          icon={<Money20Filled />}
+          tint="var(--series-2)"
+          title="해외송금"
+          subtitle="원에서 달러로"
+          extra={
+            <span className="flex items-center gap-1">
+              <motion.button type="button" aria-label="보낼 금액 줄이기" onClick={() => setKrw((v) => Math.max(STEP, v - STEP))} {...presets.press} className="hit-44 relative grid size-7 cursor-pointer place-items-center rounded-full text-secondary ring-1 ring-line ring-inset">
+                <Subtract16Filled />
+              </motion.button>
+              <motion.button type="button" aria-label="보낼 금액 늘리기" onClick={() => setKrw((v) => Math.min(10_000_000, v + STEP))} {...presets.press} className="hit-44 relative grid size-7 cursor-pointer place-items-center rounded-full text-accent-text ring-1 ring-line ring-inset">
+                <Add16Filled />
+              </motion.button>
             </span>
+          }
+        />
+
+        <div className="mt-1 flex items-end gap-3 pt-1">
+          <div className="min-w-0 flex-1">
+            <div className="text-xs text-tertiary">1달러</div>
+            <div className="flex items-baseline gap-px">
+              <AnimatedNumber value={rate} format={{ minimumFractionDigits: 2, maximumFractionDigits: 2 }} className={cn("text-lg font-semibold", rate >= prev ? "text-trend-up-text" : "text-trend-down-text")} willChange />
+              <span className="text-xs font-semibold text-secondary">원</span>
+            </div>
           </div>
-        ))}
+          <svg viewBox="0 0 96 28" className="h-7 w-24 shrink-0 overflow-visible" aria-hidden>
+            <motion.path d={d} fill="none" stroke="var(--series-2)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...presets.draw(0)} />
+            <circle cx={last[0]} cy={last[1]} r="3" fill="var(--series-2)" className={m.off ? undefined : "animate-pulse"} />
+          </svg>
+          <div className="text-right">
+            <div className="text-xs text-tertiary">보낼 돈</div>
+            <AnimatedNumber value={krwAmt / 10_000} format={{ maximumFractionDigits: 0 }} suffix="만원" className="text-sm font-semibold text-heading" />
+          </div>
+        </div>
+
+        <ul className="mt-auto flex list-none flex-col gap-1 p-0 m-0">
+          {ROUTES.map((r, i) => {
+            const isBest = got[i] === best;
+            return (
+              <motion.li key={r.name} {...presets.enter(i)} className="flex h-5 items-center gap-2">
+                <span className="w-16 shrink-0 truncate text-xs text-secondary">{r.name}</span>
+                <span className="relative h-2 min-w-0 flex-1 rounded-full bg-sunken">
+                  <motion.span
+                    className="absolute inset-y-0 left-0 rounded-full"
+                    style={{ background: isBest ? "var(--accent-default)" : "var(--series-2)" }}
+                    animate={{ width: `${40 + ((got[i] - low) / (best - low || 1)) * 60}%` }}
+                    transition={m.spring.settle}
+                  />
+                </span>
+                <span className={cn("w-16 shrink-0 text-right text-xs font-semibold tabular", isBest ? "text-accent-text" : "text-secondary")}>
+                  <AnimatedNumber value={got[i]} format={{ maximumFractionDigits: 0, currency: "USD", style: "currency" }} />
+                </span>
+              </motion.li>
+            );
+          })}
+        </ul>
+        <span className="sr-only">환율은 계속 바뀌어요</span>
       </div>
     </Widget>
   );

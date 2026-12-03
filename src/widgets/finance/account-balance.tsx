@@ -1,69 +1,88 @@
-import { Money20Filled, Eye20Filled, EyeOff20Filled } from "@fluentui/react-icons";
-import { motion } from "motion/react";
-import { useState } from "react";
-import { AnimatedNumber } from "@/motion/animated-number";
-import { Widget, WidgetHeader } from "@/motion/widget";
+import { useRef, useState } from "react";
+import { AnimatedNumber, useMotion, usePresets, useTicker, Widget, WidgetHeader } from "./_kit";
+import { cn } from "@/ui/cn";
 import { krw } from "@/format";
+import { linePath } from "./_spark";
+import { Wallet20Filled, Eye16Regular, EyeOff16Regular } from "@fluentui/react-icons";
+import type { Props } from "./_props";
+import { AnimatePresence, motion } from "motion/react";
 
-const BALANCE = 3_284_500;
-/** 월급일까지 남은 날. 눈금 하나가 하루예요. */
-const DAYS_LEFT = 28;
-const DAYS = 30;
+const EVENTS = [
+  { label: "새벽 커피", amt: -4_800 },
+  { label: "용돈 입금", amt: 50_000 },
+  { label: "지하철", amt: -1_550 },
+  { label: "점심 우동", amt: -9_000 },
+  { label: "중고 판매", amt: 32_000 },
+  { label: "편의점", amt: -6_300 },
+];
+const DAYS_LEFT = 12;
 
-/** 자산 · 1x1. 잔액을 하루에 쓸 수 있는 돈으로 나누고, 남은 날을 눈금 줄로 보여 줘요. */
-export function AccountBalanceWidget({ index }: { index?: number }) {
+/** 자산 · 1x1. 잔액이 입출금이 생길 때마다 굴러가고, 바닥의 선이 한 칸씩 이어져요. 눌러서 가릴 수 있어요. */
+export function AccountBalanceWidget({ index }: Props) {
+  const m = useMotion();
+  const presets = usePresets();
+  const ref = useRef<HTMLDivElement>(null);
   const [hidden, setHidden] = useState(false);
-  const perDay = Math.floor(BALANCE / DAYS_LEFT / 100) * 100;
+  const [bal, setBal] = useState(1_284_500);
+  const [hist, setHist] = useState(() => [1_240_000, 1_262_000, 1_255_000, 1_270_000, 1_281_000, 1_284_500]);
+  const [ev, setEv] = useState<{ n: number; label: string; amt: number } | null>(null);
+  const n = useRef(0);
+
+  useTicker(
+    () => {
+      const e = EVENTS[n.current % EVENTS.length];
+      setBal((b) => {
+        const next = b + e.amt;
+        setHist((h) => [...h.slice(-11), next]);
+        return next;
+      });
+      setEv({ n: n.current++, ...e });
+    },
+    3200,
+    { ref },
+  );
+
+  const perDay = Math.floor(bal / DAYS_LEFT / 100) * 100;
+  const { d, last } = linePath(hist, 140, 36, 4);
 
   return (
-    <Widget size="small" index={index} label="생활비 통장">
-      <WidgetHeader
-        icon={<Money20Filled />}
-        tint="series-1"
-        title="생활비 통장"
-        subtitle="끝자리 1002"
-        extra={
-          <button
-            type="button"
-            aria-pressed={hidden}
-            aria-label={hidden ? "잔액 보이기" : "잔액 가리기"}
-            onClick={() => setHidden((h) => !h)}
-            className="hit-44 relative -mr-1 grid size-8 shrink-0 cursor-pointer place-items-center rounded-full text-base text-secondary"
-          >
-            {hidden ? <EyeOff20Filled /> : <Eye20Filled />}
-          </button>
-        }
-      />
-
-      <div className="mt-auto">
-        <div className="text-xs text-tertiary">쓸 수 있는 돈</div>
-        <div className="mt-1 flex items-baseline gap-1 whitespace-nowrap">
-          {hidden ? (
-            <span className="num-sm text-heading" aria-label="가려진 잔액">
-              ••••••
-            </span>
-          ) : (
-            <AnimatedNumber value={BALANCE} format={{ maximumFractionDigits: 0 }} className="num-sm text-heading" />
-          )}
-          <span className="text-sm font-semibold text-secondary">원</span>
+    <Widget size="small" index={index} label="통장 잔액">
+      <div ref={ref} className="flex min-h-0 flex-1 flex-col">
+        <WidgetHeader
+          icon={<Wallet20Filled />}
+          tint="var(--accent-default)"
+          title="생활비 통장"
+          subtitle={`월급까지 ${DAYS_LEFT}일`}
+          extra={
+            <motion.button type="button" aria-label={hidden ? "잔액 보이기" : "잔액 가리기"} aria-pressed={hidden} onClick={() => setHidden((v) => !v)} {...presets.press} className="hit-44 relative grid size-7 cursor-pointer place-items-center rounded-full text-secondary">
+              {hidden ? <EyeOff16Regular /> : <Eye16Regular />}
+            </motion.button>
+          }
+        />
+        <div className="mt-2 flex items-baseline gap-px">
+          {hidden ? <span className="num-sm text-heading tabular">••••••</span> : <AnimatedNumber value={bal} format={{ maximumFractionDigits: 0 }} className="num-sm text-heading" willChange />}
+          <span className="text-xs font-semibold text-secondary">원</span>
         </div>
-        <div className="mt-1 text-xs text-secondary tabular">{hidden ? "하루 ••••원" : `하루 ${krw(perDay)}`}</div>
+        <div className="text-xs text-secondary tabular">하루 {hidden ? "••••" : krw(perDay)}</div>
 
-        <div className="mt-3 flex h-4 gap-px" role="img" aria-label={`월급일까지 ${DAYS_LEFT}일 남음`}>
-          {Array.from({ length: DAYS }, (_, i) => (
-            <motion.span
-              key={i}
-              className="h-full flex-1 origin-bottom rounded-full"
-              style={{ background: i < DAYS - DAYS_LEFT ? "var(--line-strong)" : "var(--accent-default)" }}
-              initial={{ scaleY: 0.2, opacity: 0 }}
-              animate={{ scaleY: 1, opacity: 1 }}
-              transition={{ delay: 0.35 + i * 0.012, type: "spring", stiffness: 380, damping: 24 }}
-            />
-          ))}
-        </div>
-        <div className="mt-1 flex justify-between text-xs text-tertiary">
-          <span>오늘</span>
-          <span>월급일 {DAYS_LEFT}일 뒤</span>
+        <svg viewBox="0 0 140 36" className="mt-2 w-full overflow-visible" aria-hidden>
+          <motion.path d={d} fill="none" stroke="var(--accent-default)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...presets.draw(0)} />
+          <circle cx={last[0]} cy={last[1]} r="3" fill="var(--accent-default)" className={m.off ? undefined : "animate-pulse"} />
+        </svg>
+
+        <div className="mt-auto h-5 overflow-hidden">
+          <AnimatePresence mode="wait" initial={false}>
+            {ev ? (
+              <motion.div key={ev.n} {...presets.presence} className="flex items-center justify-between gap-2 text-xs">
+                <span className="truncate text-secondary">{ev.label}</span>
+                <span className={cn("shrink-0 font-semibold tabular", ev.amt > 0 ? "text-trend-up-text" : "text-trend-down-text")}>{hidden ? "•••" : `${ev.amt > 0 ? "+" : "-"}${Math.abs(ev.amt).toLocaleString("ko-KR")}`}</span>
+              </motion.div>
+            ) : (
+              <motion.div key="wait" {...presets.presence} className="text-xs text-tertiary">
+                입출금을 기다려요
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </div>
     </Widget>
