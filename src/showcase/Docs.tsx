@@ -46,8 +46,23 @@ const COLUMNS = ["이름", "형식", "기본값", "설명"];
 
 const CHAPTERS: Chapter[] = [
   {
+    id: "get",
+    label: "하네스 받기",
+    blocks: [
+      { kind: "text", body: <>내 React 프로젝트에 같은 규칙과 검사기를 붙이는 묶음이에요. 규칙 문서, 편집 직후 검사 훅, 화면 스킬, 설치 없이 도는 검사기가 들어 있어요. <a href="/harness-starter.zip" download className="font-semibold text-accent-text underline underline-offset-2">하네스 스타터 받기</a></> },
+      {
+        kind: "steps",
+        steps: [
+          { title: "풀기", blocks: [{ kind: "text", body: "프로젝트 루트에서 풀어요. 같은 이름의 파일만 덮어써요." }, { kind: "code", body: "unzip harness-starter.zip\ncp -R harness-starter/. . && rm -r harness-starter" }] },
+          { title: "설정 합치기", blocks: [{ kind: "text", body: <>{mono(".claude/settings.snippet.json")} 의 훅을 {mono(".claude/settings.json")} 에 합치고, {mono("CLAUDE.md.snippet")} 을 {mono("CLAUDE.md")} 맨 아래에 붙여요.</> }] },
+          { title: "첫 검사", blocks: [{ kind: "text", body: <>위반이 나오면 잘 붙은 거예요. 자동으로 고칠 수 있는 것은 {mono("--fix")} 로 고쳐요.</> }, { kind: "code", body: "node .harness/ds-lint.mjs src\nnode .harness/ds-lint.mjs --fix src" }] },
+        ],
+      },
+    ],
+  },
+  {
     id: "start",
-    label: "시작하기",
+    label: "이 레포 실행",
     blocks: [
       { kind: "text", body: "이 하네스는 위젯과 공통 컴포넌트를 한 토큰 엔진에 묶은 예시 레포예요. 받은 파일은 그대로 고쳐 써요." },
       {
