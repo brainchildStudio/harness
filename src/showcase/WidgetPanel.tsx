@@ -115,6 +115,8 @@ export function WidgetPanel({ at, entry, onClose }: { at: DialMode | "sheet"; en
 
         <p className="m-0 text-[14px] leading-relaxed text-[var(--text-muted)]">{entry.description}</p>
 
+        {entry.file && entry.domain ? <Install command={`npx shadcn@latest add ${location.origin}/r/${entry.domain}-${entry.id}.json`} /> : null}
+
         <div className="overflow-hidden rounded-xl ring-1 ring-inset ring-widget-ring">
           <div className="border-b border-line px-2">
             <Tabs items={items} value={view} onChange={setView} label="위젯 상세" />
@@ -129,5 +131,19 @@ export function WidgetPanel({ at, entry, onClose }: { at: DialMode | "sheet"; en
         </div>
       </div>
     </SideSheet>
+  );
+}
+
+/** 위젯 받기. 명령 한 줄로 위젯과 쓰는 공용 코드, 토큰, 패키지가 함께 들어와요. */
+function Install({ command }: { command: string }) {
+  return (
+    <div className="flex flex-col gap-2">
+      <p className="m-0 text-[14px] font-semibold text-heading">내 프로젝트로 받기</p>
+      <div className="flex items-center gap-2 rounded-xl py-1 pl-4 pr-1 ring-1 ring-inset ring-widget-ring">
+        <code className="min-w-0 flex-1 truncate font-mono text-[12px] text-[var(--text-muted)]">{command}</code>
+        <CopyButton text={command} />
+      </div>
+      <p className="m-0 text-[12px] text-[var(--text-subtle)]">shadcn 을 쓰는 React 프로젝트에서 돌려요. 모션 도구와 토큰, 필요한 패키지가 같이 들어와요.</p>
+    </div>
   );
 }
