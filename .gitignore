@@ -34,3 +34,6 @@ tests/visual/baseline/darwin/
 build/
 *.blend1
 tmp/
+
+# 하네스 스타터 묶음(빌드 산출물, pnpm starter:build)
+public/harness-starter.zip

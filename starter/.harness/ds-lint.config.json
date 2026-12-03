@@ -1,0 +1,9 @@
+{
+  "include": ["src"],
+  "ignore": ["**/node_modules/**", "**/dist/**", "**/*.test.ts", "**/*.test.tsx", "**/*.generated.ts"],
+  "hookIgnore": [],
+  "compHeights": {},
+  "maxColorDistance": 0.14,
+  "tokensCss": [".harness/tokens.css"],
+  "tokenTheme": "light"
+}
