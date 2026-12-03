@@ -1,6 +1,7 @@
 // 위젯 격자를 분야별로 Figma 에 캡처해요. 브라우저 창은 띄우지 않고 헤드리스로 해요.
 // 먼저 Figma MCP generate_figma_design 을 분야 수만큼 불러 캡처 ID 를 받고, 개발 서버를 켠 뒤:
 //   node scripts/figma-capture-widgets.mjs <promptId> <캡처ID 분야 순서대로...> ["?preset=blue"]
+// 컴포넌트 탭은 쿼리에 tab=components 를 넣고, 묶음이 길어 CAP_H=20000 으로 세로를 늘려요.
 // 끝나면 같은 도구에 captureId 를 넘겨 completed 를 확인해요.
 import { chromium } from "playwright-core";
 
@@ -14,7 +15,7 @@ if (!prompt || !ids.length) {
 const base = process.env.SHOT_BASE ?? "http://localhost:5188/";
 const b = await chromium.launch({ headless: true });
 // 위젯은 화면 근처에서만 그려지니, 세로를 길게 잡아 전부 살아 있게 해요
-const p = await b.newPage({ viewport: { width: 1440, height: 9000 } });
+const p = await b.newPage({ viewport: { width: 1440, height: Number(process.env.CAP_H ?? 9000) } });
 await p.goto(`${base}${query}&motion=off`, { waitUntil: "networkidle" });
 await p.waitForTimeout(4000);
 const grids = await p.evaluate(() => {

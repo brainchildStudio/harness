@@ -323,3 +323,239 @@ place(title, 40, 24);
 section.resizeWithoutConstraints(1220, 680);
 await section.screenshot({ scale: 1 });
 return { sectionId: section.id, font: FAM, createdNodeIds: made, components: ["Button(8)", "Badge", "TextField", "Card", "ListRow", "Widget"] };`;
+
+/**
+ * 컴포넌트 탭의 자주 쓰는 것 19종을 하네스 변수에 묶은 Figma 컴포넌트로 더한다(「하네스 컴포넌트 · 추가」 섹션).
+ * 버튼은 첫 묶음(「하네스 컴포넌트」)의 Button 인스턴스를 쓰므로 그 섹션이 먼저 있어야 한다.
+ * 이미 있으면 이 섹션만 지우고 다시 만든다. 첫 묶음과 그 인스턴스는 건드리지 않는다.
+ */
+export const figmaComponentsExtraScript = (controlHeight = 48) => `const H = ${controlHeight};
+const cols = await figma.variables.getLocalVariableCollectionsAsync();
+const ids = new Set(cols.filter((c) => c.name === ${JSON.stringify(FIGMA_PRIMITIVE)} || c.name === ${JSON.stringify(FIGMA_SEMANTIC)}).map((c) => c.id));
+const vars = (await figma.variables.getLocalVariablesAsync()).filter((v) => ids.has(v.variableCollectionId));
+const V = (n) => { const v = vars.find((x) => x.name === n); if (!v) throw new Error("변수 없음: " + n); return v; };
+const paint = (n, opacity) => { const p = figma.variables.setBoundVariableForPaint({ type: "SOLID", color: { r: 0, g: 0, b: 0 } }, "color", V(n)); return opacity == null ? p : { ...p, opacity }; };
+const fonts = await figma.listAvailableFontsAsync();
+const has = (f, s) => fonts.some((x) => x.fontName.family === f && x.fontName.style === s);
+const FAM = ["Pretendard", "Noto Sans KR", "Inter"].find((f) => has(f, "Bold") && has(f, "Regular") && (has(f, "SemiBold") || has(f, "Semi Bold") || has(f, "Medium")));
+const SEMI = has(FAM, "SemiBold") ? "SemiBold" : has(FAM, "Semi Bold") ? "Semi Bold" : "Medium";
+for (const s of ["Regular", SEMI, "Bold"]) await figma.loadFontAsync({ family: FAM, style: s });
+const radius = (n, name) => { for (const k of ["topLeftRadius", "topRightRadius", "bottomLeftRadius", "bottomRightRadius"]) n.setBoundVariable(k, V(name)); };
+const pad = (n, x, y) => { if (x) { n.setBoundVariable("paddingLeft", V(x)); n.setBoundVariable("paddingRight", V(x)); } if (y) { n.setBoundVariable("paddingTop", V(y)); n.setBoundVariable("paddingBottom", V(y)); } };
+const gap = (n, v) => n.setBoundVariable("itemSpacing", V(v));
+const text = (s, style, size, color) => { const t = figma.createText(); t.fontName = { family: FAM, style }; t.characters = s; t.setBoundVariable("fontSize", V(size)); t.fills = [paint(color)]; return t; };
+const label = (comp, node, name, value) => { const key = comp.addComponentProperty(name, "TEXT", value); node.componentPropertyReferences = { characters: key }; };
+const row = (name) => { const f = figma.createAutoLayout("HORIZONTAL"); f.name = name; f.fills = []; f.counterAxisAlignItems = "CENTER"; return f; };
+const col = (name) => { const f = figma.createAutoLayout("VERTICAL"); f.name = name; f.fills = []; return f; };
+const wrap = (parent, t) => { parent.appendChild(t); t.layoutSizingHorizontal = "FILL"; t.textAutoResize = "HEIGHT"; return t; };
+const ICON = { check: "M 3.5 8.5 L 6.5 11.5 L 12.5 4.5", x: "M 4.5 4.5 L 11.5 11.5 M 11.5 4.5 L 4.5 11.5", down: "M 4 6 L 8 10 L 12 6", left: "M 10 4 L 6 8 L 10 12", right: "M 6 4 L 10 8 L 6 12", search: "M 7 2.5 C 9.5 2.5 11.5 4.5 11.5 7 C 11.5 9.5 9.5 11.5 7 11.5 C 4.5 11.5 2.5 9.5 2.5 7 C 2.5 4.5 4.5 2.5 7 2.5 Z M 10.5 10.5 L 13.5 13.5" };
+const icon = (kind, color, size = 16) => {
+  const box = figma.createFrame(); box.name = "icon/" + kind; box.resize(16, 16); box.fills = []; box.clipsContent = false;
+  const v = figma.createVector(); v.vectorPaths = [{ windingRule: "NONE", data: ICON[kind] }]; v.fills = []; v.strokes = [paint(color)]; v.strokeWeight = 1.75; v.strokeCap = "ROUND"; v.strokeJoin = "ROUND";
+  box.appendChild(v); v.x = Math.min(...[...ICON[kind].matchAll(/([0-9.]+) ([0-9.]+)/g)].map((m) => +m[1])); v.y = Math.min(...[...ICON[kind].matchAll(/([0-9.]+) ([0-9.]+)/g)].map((m) => +m[2]));
+  if (size !== 16) box.rescale(size / 16);
+  return box;
+};
+const dot = (d, color) => { const e = figma.createEllipse(); e.resize(d, d); e.fills = [paint(color)]; return e; };
+const comp = (name, dir = "HORIZONTAL") => { const c = figma.createComponent(); c.name = name; c.layoutMode = dir; c.primaryAxisSizingMode = "AUTO"; c.counterAxisSizingMode = "AUTO"; c.fills = []; if (dir === "HORIZONTAL") c.counterAxisAlignItems = "CENTER"; return c; };
+const variants = (list, name, parent) => {
+  const set = figma.combineAsVariants(list, parent); set.name = name;
+  set.layoutMode = "HORIZONTAL"; set.primaryAxisSizingMode = "AUTO"; set.counterAxisSizingMode = "AUTO"; set.counterAxisAlignItems = "MIN";
+  set.itemSpacing = 16; set.paddingLeft = set.paddingRight = set.paddingTop = set.paddingBottom = 16; set.fills = [];
+  return set;
+};
+const bset = figma.currentPage.query('COMPONENT_SET[name="Button"]').first();
+if (!bset) throw new Error("Button 컴포넌트가 없어요. pnpm figma components 를 먼저 넣어요");
+const button = (variant, size, s) => {
+  const main = bset.children.find((c) => c.name === "variant=" + variant + ", size=" + size);
+  const i = main.createInstance(); const key = Object.keys(i.componentProperties).find((k) => k.startsWith("라벨"));
+  i.setProperties({ [key]: s }); return i;
+};
+
+for (const old of figma.currentPage.query('SECTION[name="하네스 컴포넌트 · 추가"]').toArray()) old.remove();
+const base = figma.currentPage.query('SECTION[name="하네스 컴포넌트"]').first();
+const right = figma.currentPage.children.filter((n) => n.type === "SECTION" && n.name === "하네스 컴포넌트" || n.name.startsWith("하네스 토큰") || n.name.startsWith("예시 위젯")).reduce((e, n) => Math.max(e, n.x + n.width), 0);
+const section = figma.createSection(); section.name = "하네스 컴포넌트 · 추가";
+section.x = right + 120; section.y = 0; section.fills = [paint("surface/canvas")];
+const board = figma.createAutoLayout("HORIZONTAL"); board.name = "board"; board.fills = [];
+board.layoutWrap = "WRAP"; board.itemSpacing = 40; board.counterAxisSpacing = 48;
+board.paddingLeft = board.paddingRight = 40; board.paddingTop = 88; board.paddingBottom = 40;
+section.appendChild(board); board.x = 0; board.y = 0; board.resize(1480, 100); board.primaryAxisSizingMode = "FIXED"; board.counterAxisSizingMode = "AUTO";
+const made = [];
+const put = (n) => { board.appendChild(n); made.push(n.id); return n; };
+
+// 스위치
+put(variants([true, false].map((on) => {
+  const c = figma.createComponent(); c.name = "on=" + on; c.resize(44, 26); c.cornerRadius = 999;
+  c.fills = [paint(on ? "accent/default" : "line/strong")];
+  const k = dot(20, "surface/raised"); c.appendChild(k); k.x = on ? 21 : 3; k.y = 3; return c;
+}), "Switch", board));
+
+// 체크박스
+put(variants([true, false].map((on) => {
+  const c = comp("checked=" + on); gap(c, "space/2");
+  const box = figma.createFrame(); box.name = "box"; box.resize(20, 20); radius(box, "radius/1");
+  box.layoutMode = "HORIZONTAL"; box.primaryAxisAlignItems = "CENTER"; box.counterAxisAlignItems = "CENTER"; box.primaryAxisSizingMode = "FIXED"; box.counterAxisSizingMode = "FIXED";
+  if (on) { box.fills = [paint("accent/default")]; box.appendChild(icon("check", "accent/on")); } else { box.fills = [paint("surface/raised")]; box.strokes = [paint("line/strong")]; box.strokeWeight = 1.5; }
+  c.appendChild(box); const t = text("서비스 이용약관", "Regular", "font-size/base", "text/default"); c.appendChild(t); label(c, t, "라벨", "서비스 이용약관"); return c;
+}), "Checkbox", board));
+
+// 라디오
+put(variants([true, false].map((on) => {
+  const c = comp("selected=" + on); gap(c, "space/2");
+  const ring = figma.createFrame(); ring.name = "ring"; ring.resize(20, 20); ring.cornerRadius = 999; ring.fills = [paint("surface/raised")];
+  ring.strokes = [paint(on ? "accent/default" : "line/strong")]; ring.strokeWeight = on ? 6 : 1.5; ring.strokeAlign = "INSIDE";
+  c.appendChild(ring); const t = text("내가 부담", "Regular", "font-size/base", "text/default"); c.appendChild(t); label(c, t, "라벨", "내가 부담"); return c;
+}), "Radio", board));
+
+// 칩(토글)
+put(variants([true, false].map((on) => {
+  const c = comp("selected=" + on); pad(c, "space/4", "space/2"); c.cornerRadius = 999; c.fills = [paint(on ? "accent/default" : "surface/sunken")];
+  const t = text("수", SEMI, "font-size/sm", on ? "accent/on" : "text/default"); c.appendChild(t); label(c, t, "라벨", "수"); return c;
+}), "Chip", board));
+
+// 세그먼트
+{
+  const c = comp("Segment"); c.fills = [paint("surface/sunken")]; radius(c, "radius/2"); c.paddingLeft = c.paddingRight = c.paddingTop = c.paddingBottom = 3; c.itemSpacing = 2;
+  ["금액", "건수", "비율"].forEach((s, i) => {
+    const it = row("item " + (i + 1)); pad(it, "space/3", "space/1"); radius(it, "radius/1"); if (i === 0) it.fills = [paint("surface/raised")];
+    c.appendChild(it); const t = text(s, i === 0 ? SEMI : "Regular", "font-size/sm", i === 0 ? "text/default" : "text/muted"); it.appendChild(t); label(c, t, "항목 " + (i + 1), s);
+  });
+  put(c);
+}
+
+// 슬라이더
+{
+  const c = figma.createComponent(); c.name = "Slider"; c.resize(320, 24); c.fills = [];
+  const track = figma.createRectangle(); track.resize(320, 6); track.cornerRadius = 3; track.fills = [paint("line/default")]; c.appendChild(track); track.y = 9;
+  const fill = figma.createRectangle(); fill.resize(176, 6); fill.cornerRadius = 3; fill.fills = [paint("accent/default")]; c.appendChild(fill); fill.y = 9;
+  const k = dot(22, "accent/default"); k.strokes = [paint("surface/raised")]; k.strokeWeight = 3; c.appendChild(k); k.x = 165; k.y = 1;
+  put(c);
+}
+
+// 셀렉트와 검색창
+const fieldBox = (name, lead, s, trail) => {
+  const c = comp(name); c.primaryAxisSizingMode = "FIXED"; c.counterAxisSizingMode = "FIXED"; c.resize(320, H); pad(c, "space/4"); gap(c, "space/2"); radius(c, "radius/2");
+  c.fills = [paint("surface/raised")]; c.strokes = [paint("line/strong")]; c.strokeWeight = 1;
+  if (lead) c.appendChild(icon(lead, "text/subtle"));
+  const t = text(s, "Regular", "font-size/base", lead ? "text/subtle" : "text/default"); c.appendChild(t); t.layoutSizingHorizontal = "FILL"; label(c, t, lead ? "안내 문구" : "값", s);
+  if (trail) c.appendChild(icon(trail, "text/muted"));
+  return put(c);
+};
+fieldBox("Select", null, "생활비 통장", "down");
+fieldBox("SearchField", "search", "거래 내역 검색", null);
+
+// 알림 배너: 톤 넷
+const TONE = { info: "accent/default", positive: "status/positive", warning: "status/warning", negative: "status/negative" };
+const NOTE = { info: ["새 기능", "카드 한도를 앱에서 바로 바꿀 수 있어요"], positive: ["자동이체를 등록했어요", "매달 25일에 보내요"], warning: ["비밀번호 변경 후 90일이 지났어요", "안전을 위해 바꿔 주세요"], negative: ["송금을 보내지 못했어요", "받는 계좌 정보를 다시 확인해 주세요"] };
+const notice = put(variants(Object.keys(TONE).map((tone) => {
+  const c = comp("tone=" + tone); c.primaryAxisSizingMode = "FIXED"; c.resize(360, 60); c.counterAxisAlignItems = "MIN"; pad(c, "space/3", "space/3"); gap(c, "space/3"); radius(c, "radius/3");
+  // 톤은 점 색으로만 낸다. 상태 색을 바탕이나 테두리에 묶으면 렌더가 회색·검정으로 나왔다(12-04)
+  c.fills = [paint("surface/raised")]; c.strokes = [paint(tone === "info" ? "accent/default" : "line/default")]; c.strokeWeight = 1;
+  const d = dot(18, TONE[tone]); c.appendChild(d);
+  const body = col("body"); body.itemSpacing = 2; c.appendChild(body); body.layoutSizingHorizontal = "FILL";
+  const t = wrap(body, text(NOTE[tone][0], SEMI, "font-size/base", "text/default")); label(c, t, "제목", NOTE[tone][0]);
+  const s = wrap(body, text(NOTE[tone][1], "Regular", "font-size/sm", "text/muted")); label(c, s, "설명", NOTE[tone][1]);
+  c.appendChild(icon("x", "text/subtle")); return c;
+}), "Notice", board));
+notice.layoutMode = "VERTICAL";
+
+// 토스트
+{
+  const c = comp("Toast"); pad(c, "space/4", "space/3"); gap(c, "space/2"); c.cornerRadius = 999; c.fills = [paint("surface/inverse")];
+  c.appendChild(icon("check", "text/inverse")); const t = text("저장했어요", SEMI, "font-size/sm", "text/inverse"); c.appendChild(t); label(c, t, "문구", "저장했어요"); put(c);
+}
+
+// 툴팁
+{
+  const c = comp("Tooltip", "VERTICAL"); c.counterAxisAlignItems = "CENTER";
+  const b = row("bubble"); pad(b, "space/3", "space/2"); radius(b, "radius/2"); b.fills = [paint("surface/inverse")];
+  const t = text("수수료 0.1%", "Regular", "font-size/sm", "text/inverse"); b.appendChild(t); c.appendChild(b); label(c, t, "문구", "수수료 0.1%");
+  const tip = figma.createPolygon(); tip.pointCount = 3; tip.rotation = 180; tip.resize(12, 7); tip.fills = [paint("surface/inverse")]; c.appendChild(tip); put(c);
+}
+
+// 진행 막대
+{
+  const c = comp("Progress", "VERTICAL"); c.primaryAxisSizingMode = "AUTO"; c.counterAxisSizingMode = "FIXED"; c.resize(320, 40); gap(c, "space/2");
+  const head = row("head"); c.appendChild(head); head.layoutSizingHorizontal = "FILL"; head.primaryAxisAlignItems = "SPACE_BETWEEN";
+  const a = text("여행사진_모음.zip", "Regular", "font-size/sm", "text/default"); head.appendChild(a); label(c, a, "이름", "여행사진_모음.zip");
+  const b = text("32%", SEMI, "font-size/sm", "text/default"); head.appendChild(b); label(c, b, "값", "32%");
+  const track = figma.createFrame(); track.name = "track"; track.resize(320, 8); track.cornerRadius = 4; track.fills = [paint("line/default")]; c.appendChild(track); track.layoutSizingHorizontal = "FILL";
+  const fill = figma.createRectangle(); fill.name = "fill"; fill.resize(102, 8); fill.cornerRadius = 4; fill.fills = [paint("accent/default")]; track.appendChild(fill); fill.constraints = { horizontal: "MIN", vertical: "MIN" };
+  put(c);
+}
+
+// 단계 표시
+put(variants(["done", "current", "todo"].map((state, i) => {
+  const c = comp("state=" + state, "VERTICAL"); c.counterAxisAlignItems = "CENTER"; gap(c, "space/1");
+  const m = figma.createFrame(); m.name = "mark"; m.resize(24, 24); m.cornerRadius = 999; m.layoutMode = "HORIZONTAL"; m.primaryAxisAlignItems = "CENTER"; m.counterAxisAlignItems = "CENTER"; m.primaryAxisSizingMode = "FIXED"; m.counterAxisSizingMode = "FIXED";
+  if (state === "done") { m.fills = [paint("accent/default")]; m.appendChild(icon("check", "accent/on")); }
+  else { m.fills = [paint("surface/raised")]; m.strokes = [paint(state === "current" ? "accent/default" : "line/strong")]; m.strokeWeight = 1.5; m.appendChild(text(String(i + 1), SEMI, "font-size/xs", state === "current" ? "accent/text" : "text/muted")); }
+  c.appendChild(m); const s = ["계좌", "한도", "확인"][i]; const t = text(s, state === "todo" ? "Regular" : SEMI, "font-size/sm", state === "todo" ? "text/muted" : "text/default"); c.appendChild(t); label(c, t, "라벨", s); return c;
+}), "Step", board));
+
+// 아바타
+{
+  const c = comp("Avatar"); c.primaryAxisAlignItems = "CENTER"; c.primaryAxisSizingMode = "FIXED"; c.counterAxisSizingMode = "FIXED"; c.resize(40, 40); c.cornerRadius = 999; c.fills = [paint("accent/soft")];
+  const t = text("서아", SEMI, "font-size/sm", "accent/text"); c.appendChild(t); label(c, t, "이름", "서아"); put(c);
+}
+
+// 페이지네이션
+{
+  const c = comp("Pagination"); c.itemSpacing = 4; c.appendChild(icon("left", "text/muted"));
+  [1, 2, 3, 4, 5].forEach((n) => {
+    const it = row("page " + n); it.primaryAxisAlignItems = "CENTER"; it.primaryAxisSizingMode = "FIXED"; it.counterAxisSizingMode = "FIXED"; it.resize(32, 32); radius(it, "radius/1");
+    if (n === 2) it.fills = [paint("accent/default")];
+    it.appendChild(text(String(n), n === 2 ? SEMI : "Regular", "font-size/sm", n === 2 ? "accent/on" : "text/muted")); c.appendChild(it);
+  });
+  c.appendChild(icon("right", "text/muted")); put(c);
+}
+
+// 하단 탭바
+{
+  const c = comp("TabBar"); c.primaryAxisSizingMode = "FIXED"; c.resize(360, 64); pad(c, "space/2", "space/2"); c.fills = [paint("surface/raised")]; c.strokes = [paint("line/default")]; c.strokeTopWeight = 1; c.strokeBottomWeight = c.strokeLeftWeight = c.strokeRightWeight = 0;
+  ["홈", "혜택", "송금", "전체"].forEach((s, i) => {
+    const it = col("tab " + (i + 1)); it.counterAxisAlignItems = "CENTER"; it.itemSpacing = 4; c.appendChild(it); it.layoutSizingHorizontal = "FILL";
+    const ic = figma.createRectangle(); ic.name = "icon"; ic.resize(20, 20); ic.cornerRadius = 6; ic.fills = [paint(i === 0 ? "accent/default" : "line/strong")]; it.appendChild(ic);
+    const t = text(s, i === 0 ? SEMI : "Regular", "font-size/xs", i === 0 ? "accent/text" : "text/subtle"); it.appendChild(t); label(c, t, "탭 " + (i + 1), s);
+  });
+  put(c);
+}
+
+// 다이얼로그
+{
+  const c = comp("Dialog", "VERTICAL"); c.counterAxisSizingMode = "FIXED"; c.resize(340, 100); pad(c, "space/5", "space/5"); gap(c, "space/4"); radius(c, "radius/4");
+  c.fills = [paint("surface/raised")]; c.strokes = [paint("line/default")]; c.strokeWeight = 1;
+  c.effects = [{ type: "DROP_SHADOW", color: { r: 0, g: 0, b: 0, a: 0.12 }, offset: { x: 0, y: 12 }, radius: 32, spread: 0, visible: true, blendMode: "NORMAL" }];
+  const t = wrap(c, text("자동이체를 해지할까요?", "Bold", "font-size/lg", "text/default")); label(c, t, "제목", "자동이체를 해지할까요?");
+  const b = wrap(c, text("해지하면 다음 달부터 보내지 않아요. 언제든 다시 등록할 수 있어요.", "Regular", "font-size/base", "text/muted")); label(c, b, "본문", "해지하면 다음 달부터 보내지 않아요. 언제든 다시 등록할 수 있어요.");
+  const acts = row("actions"); gap(acts, "space/2"); c.appendChild(acts); acts.layoutSizingHorizontal = "FILL";
+  for (const [v, s] of [["secondary", "취소"], ["primary", "해지"]]) { const i = button(v, "md", s); acts.appendChild(i); i.layoutSizingHorizontal = "FILL"; }
+  put(c);
+}
+
+// 빈 화면
+{
+  const c = comp("EmptyState", "VERTICAL"); c.counterAxisSizingMode = "FIXED"; c.resize(320, 100); c.counterAxisAlignItems = "CENTER"; pad(c, "space/5", "space/6"); gap(c, "space/3");
+  const m = figma.createFrame(); m.name = "mark"; m.resize(56, 56); m.cornerRadius = 999; m.fills = [paint("accent/soft")]; m.layoutMode = "HORIZONTAL"; m.primaryAxisAlignItems = "CENTER"; m.counterAxisAlignItems = "CENTER"; m.primaryAxisSizingMode = "FIXED"; m.counterAxisSizingMode = "FIXED";
+  m.appendChild(icon("search", "accent/text", 24)); c.appendChild(m);
+  const t = text("찾는 거래가 없어요", SEMI, "font-size/lg", "text/default"); c.appendChild(t); label(c, t, "제목", "찾는 거래가 없어요");
+  const b = wrap(c, text("기간이나 검색어를 바꿔 보세요", "Regular", "font-size/sm", "text/muted")); b.textAlignHorizontal = "CENTER"; label(c, b, "설명", "기간이나 검색어를 바꿔 보세요");
+  c.appendChild(button("secondary", "md", "다시 시도")); put(c);
+}
+
+// 하단 CTA
+{
+  const c = comp("BottomCTA", "VERTICAL"); c.counterAxisSizingMode = "FIXED"; c.resize(360, 100); c.counterAxisAlignItems = "CENTER"; pad(c, "space/4", "space/4"); gap(c, "space/2"); c.fills = [paint("surface/canvas")];
+  c.strokes = [paint("line/default")]; c.strokeTopWeight = 1; c.strokeBottomWeight = c.strokeLeftWeight = c.strokeRightWeight = 0;
+  const t = text("송금한 뒤에는 취소할 수 없어요", "Regular", "font-size/sm", "text/muted"); c.appendChild(t); label(c, t, "안내", "송금한 뒤에는 취소할 수 없어요");
+  const i = button("primary", "lg", "500,000원 보내기"); c.appendChild(i); i.layoutSizingHorizontal = "FILL"; put(c);
+}
+
+const title = figma.createText(); title.fontName = { family: FAM, style: "Bold" }; title.characters = "하네스 컴포넌트 · 추가"; title.fontSize = 24; title.fills = [paint("text/default")];
+section.appendChild(title); title.x = 40; title.y = 32; made.push(title.id);
+section.resizeWithoutConstraints(board.width, board.height);
+// 아래는 위젯 캡처 줄이라 겹치지 않게 위로 올린다
+section.y = -Math.ceil(section.height) - 120;
+await section.screenshot({ scale: 0.6 });
+return { sectionId: section.id, font: FAM, createdNodeIds: made, count: made.length - 1 };`;
