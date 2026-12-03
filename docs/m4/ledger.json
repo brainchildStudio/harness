@@ -33,7 +33,7 @@
       "committedAt": "2026-12-02 18:23:18",
       "zeroSeconds": 64,
       "build": "npm run build 통과, npm run check 통과 (웹 배포는 하지 않음)",
-      "tests": "npm test 704건 통과 (main 과 같은 704건)",
+      "tests": "npm test 704건 통과 (바꾸기 전과 같은 704건)",
       "perRule": {
         "color/token-only": { "auto": 1453, "manual": 0, "exception": 122 },
         "space/scale": { "auto": 119, "manual": 0, "exception": 0 },

@@ -72,16 +72,32 @@ const scoreAt = (read: (f: string) => string, files: string[]) => {
   const s = summarize(all);
   return { score: designScore(s.errors, s.warnings), errors: s.errors, warnings: s.warnings };
 };
+// 커밋 제목은 화면에 내보내지 않고, 사람이 읽을 단계 이름으로 묶어요
+const STAGES: [RegExp, string][] = [
+  [/초기 세팅|gitignore|템플릿|계획/, "시작"],
+  [/토큰/, "토큰 엔진"],
+  [/ds-lint|규칙 원천/, "검사기"],
+  [/Claude Code|훅/, "훅 연결"],
+  [/M4|실제 앱/, "실제 앱 적용"],
+  [/팀 인프라/, "팀 인프라"],
+  [/하네스 탭/, "하네스 탭"],
+  [/MCP/, "MCP 서버"],
+  [/PR 디자인|시각 회귀|design-check/, "PR 검사"],
+  [/클레이|아이콘/, "아이콘"],
+  [/위젯|카탈로그/, "위젯 늘리기"],
+  [/쇼케이스|보여 주기|진열장|갤러리|팀 스페이스/, "진열장"],
+];
+const stageOf = (subject: string) => STAGES.find(([re]) => re.test(subject))?.[1] ?? "정리";
 const trend = commits
   .map(([hash, date, subject]) => {
     const files = git("ls-tree", "-r", "--name-only", hash, "--", "src").split("\n").filter((f) => f && extname(f) && inScope(f, cfg));
     if (files.length === 0) return null;
-    return { label: hash, date, subject, files: files.length, ...scoreAt((f) => git("show", `${hash}:${f}`), files) };
+    return { label: hash, date, stage: stageOf(subject), files: files.length, ...scoreAt((f) => git("show", `${hash}:${f}`), files) };
   })
   .filter((p): p is NonNullable<typeof p> => p !== null);
 const nowFiles = git("ls-files", "src").split("\n").filter((f) => f && inScope(f, cfg));
 const now = scoreAt((f) => readFileSync(f, "utf8"), nowFiles);
-trend.push({ label: "지금", date: "", subject: "작업 폴더", files: nowFiles.length, ...now });
+trend.push({ label: "지금", date: "", stage: "현재", files: nowFiles.length, ...now });
 
 const data = {
   stats: { rules: RULES.length, components, tokens: Object.keys(buildTokens(DEFAULT_DIALS).vars).length, tools: tools.length },

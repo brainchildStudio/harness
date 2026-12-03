@@ -2,8 +2,8 @@
 export const INFRA = {
   "stats": {
     "rules": 11,
-    "components": 10,
-    "tokens": 138,
+    "components": 12,
+    "tokens": 148,
     "tools": 7
   },
   "tools": [
@@ -385,7 +385,7 @@ export const INFRA = {
     {
       "label": "e0035e7",
       "date": "2026-12-02",
-      "subject": "chore: 프로젝트 초기 세팅",
+      "stage": "시작",
       "files": 4,
       "score": 73,
       "errors": 3,
@@ -394,7 +394,7 @@ export const INFRA = {
     {
       "label": "ae20e4a",
       "date": "2026-12-02",
-      "subject": "chore: gitignore 에 env·omc·DS_Store 추가",
+      "stage": "시작",
       "files": 4,
       "score": 73,
       "errors": 3,
@@ -403,7 +403,7 @@ export const INFRA = {
     {
       "label": "94feb38",
       "date": "2026-12-02",
-      "subject": "docs: AI 디자인 하네스 계획 (살아 있는 토큰 포함)",
+      "stage": "시작",
       "files": 4,
       "score": 73,
       "errors": 3,
@@ -412,7 +412,7 @@ export const INFRA = {
     {
       "label": "c57c591",
       "date": "2026-12-02",
-      "subject": "feat: 금융용 토큰 엔진과 테스트",
+      "stage": "토큰 엔진",
       "files": 4,
       "score": 73,
       "errors": 3,
@@ -421,7 +421,7 @@ export const INFRA = {
     {
       "label": "12db97b",
       "date": "2026-12-02",
-      "subject": "chore: Vite 템플릿 파일 정리",
+      "stage": "시작",
       "files": 1,
       "score": 100,
       "errors": 0,
@@ -430,7 +430,7 @@ export const INFRA = {
     {
       "label": "c0a2068",
       "date": "2026-12-02",
-      "subject": "feat: 토큰 저장소와 내보내기(css, DTCG json, DESIGN.md)",
+      "stage": "토큰 엔진",
       "files": 1,
       "score": 100,
       "errors": 0,
@@ -439,107 +439,287 @@ export const INFRA = {
     {
       "label": "5de245c",
       "date": "2026-12-02",
-      "subject": "feat: 위젯 틀과 antd 테마를 토큰에 연결하는 기반",
-      "files": 6,
-      "score": 40,
-      "errors": 12,
-      "warnings": 0
+      "stage": "토큰 엔진",
+      "files": 31,
+      "score": 0,
+      "errors": 36,
+      "warnings": 2
     },
     {
       "label": "5325aab",
       "date": "2026-12-02",
-      "subject": "feat: 토큰만 읽는 공통 컴포넌트 여덟 개",
-      "files": 18,
-      "score": 27,
-      "errors": 13,
-      "warnings": 4
+      "stage": "토큰 엔진",
+      "files": 43,
+      "score": 0,
+      "errors": 37,
+      "warnings": 6
     },
     {
       "label": "052a750",
       "date": "2026-12-02",
-      "subject": "feat: 금융 위젯 아홉 개와 카탈로그",
-      "files": 30,
+      "stage": "위젯 늘리기",
+      "files": 55,
       "score": 0,
-      "errors": 38,
-      "warnings": 36
+      "errors": 62,
+      "warnings": 38
     },
     {
       "label": "6e7b1f9",
       "date": "2026-12-02",
-      "subject": "feat: 보여 주기 틀(다이얼 패널, 사이드바, 갤러리, 내보내기, 토큰 보기)과 캡처",
-      "files": 42,
+      "stage": "토큰 엔진",
+      "files": 67,
       "score": 0,
-      "errors": 63,
-      "warnings": 53
+      "errors": 87,
+      "warnings": 55
     },
     {
       "label": "653b251",
       "date": "2026-12-02",
-      "subject": "chore: 세션 상태 파일(.omc) 추적 해제",
-      "files": 42,
+      "stage": "정리",
+      "files": 67,
       "score": 0,
-      "errors": 63,
-      "warnings": 53
+      "errors": 87,
+      "warnings": 55
     },
     {
       "label": "6ffaa75",
       "date": "2026-12-02",
-      "subject": "feat: ds-lint 검사기와 규칙 원천(rules), llms.txt, DESIGN.md 생성, 시연 화면 세 판",
-      "files": 42,
+      "stage": "검사기",
+      "files": 67,
       "score": 0,
-      "errors": 63,
-      "warnings": 53
+      "errors": 87,
+      "warnings": 55
     },
     {
       "label": "04ca979",
       "date": "2026-12-02",
-      "subject": "fix: 위젯 여덟 개를 새 시각 언어로 다시 그리고 M0 위반 113건을 0건으로",
-      "files": 43,
-      "score": 100,
-      "errors": 0,
-      "warnings": 0
+      "stage": "위젯 늘리기",
+      "files": 68,
+      "score": 0,
+      "errors": 24,
+      "warnings": 2
     },
     {
       "label": "7929a7d",
       "date": "2026-12-02",
-      "subject": "feat: Claude Code 연결(PostToolUse 훅, ds-screen 스킬, 레포 CLAUDE.md)과 훅 측정",
-      "files": 43,
-      "score": 100,
-      "errors": 0,
-      "warnings": 0
+      "stage": "훅 연결",
+      "files": 68,
+      "score": 0,
+      "errors": 24,
+      "warnings": 2
     },
     {
       "label": "17f516a",
       "date": "2026-12-02",
-      "subject": "feat: 하네스 탭(전후 비교 핀, 실시간 대비, 점수판, AI 흐름)과 ds-lint 제외 패턴 버그 수정",
-      "files": 48,
-      "score": 100,
-      "errors": 0,
-      "warnings": 0
+      "stage": "검사기",
+      "files": 73,
+      "score": 0,
+      "errors": 24,
+      "warnings": 2
     },
     {
       "label": "1f8542f",
       "date": "2026-12-02",
-      "subject": "fix: 컴포넌트 탭 빈 칸 메우기, 납부 버튼 44px 고정, M2 캡처 추가",
-      "files": 48,
-      "score": 100,
-      "errors": 0,
-      "warnings": 0
+      "stage": "정리",
+      "files": 73,
+      "score": 0,
+      "errors": 24,
+      "warnings": 2
     },
     {
       "label": "23459db",
       "date": "2026-12-02",
-      "subject": "docs: 계획에 M4~M6(실제 적용 수치, AI 인프라 층, Figma 연결) 추가",
-      "files": 48,
+      "stage": "시작",
+      "files": 73,
+      "score": 0,
+      "errors": 24,
+      "warnings": 2
+    },
+    {
+      "label": "017fc1c",
+      "date": "2026-12-02",
+      "stage": "실제 앱 적용",
+      "files": 74,
+      "score": 0,
+      "errors": 24,
+      "warnings": 2
+    },
+    {
+      "label": "0379a8b",
+      "date": "2026-12-02",
+      "stage": "MCP 서버",
+      "files": 74,
+      "score": 0,
+      "errors": 24,
+      "warnings": 2
+    },
+    {
+      "label": "6ecf2aa",
+      "date": "2026-12-02",
+      "stage": "PR 검사",
+      "files": 74,
+      "score": 0,
+      "errors": 24,
+      "warnings": 2
+    },
+    {
+      "label": "7d6c275",
+      "date": "2026-12-02",
+      "stage": "팀 인프라",
+      "files": 75,
+      "score": 0,
+      "errors": 24,
+      "warnings": 2
+    },
+    {
+      "label": "ae75c0e",
+      "date": "2026-12-02",
+      "stage": "토큰 엔진",
+      "files": 74,
+      "score": 0,
+      "errors": 24,
+      "warnings": 2
+    },
+    {
+      "label": "2fcf02b",
+      "date": "2026-12-02",
+      "stage": "PR 검사",
+      "files": 75,
+      "score": 0,
+      "errors": 24,
+      "warnings": 2
+    },
+    {
+      "label": "a4ca0e7",
+      "date": "2026-12-02",
+      "stage": "PR 검사",
+      "files": 75,
+      "score": 0,
+      "errors": 24,
+      "warnings": 2
+    },
+    {
+      "label": "a978811",
+      "date": "2026-12-02",
+      "stage": "아이콘",
+      "files": 75,
+      "score": 0,
+      "errors": 24,
+      "warnings": 2
+    },
+    {
+      "label": "96103e7",
+      "date": "2026-12-02",
+      "stage": "아이콘",
+      "files": 76,
+      "score": 0,
+      "errors": 24,
+      "warnings": 2
+    },
+    {
+      "label": "fe00e58",
+      "date": "2026-12-02",
+      "stage": "아이콘",
+      "files": 76,
+      "score": 0,
+      "errors": 24,
+      "warnings": 2
+    },
+    {
+      "label": "0e4dff7",
+      "date": "2026-12-02",
+      "stage": "위젯 늘리기",
+      "files": 98,
+      "score": 0,
+      "errors": 24,
+      "warnings": 2
+    },
+    {
+      "label": "af6af28",
+      "date": "2026-12-03",
+      "stage": "위젯 늘리기",
+      "files": 99,
+      "score": 0,
+      "errors": 24,
+      "warnings": 2
+    },
+    {
+      "label": "f99bb7f",
+      "date": "2026-12-03",
+      "stage": "위젯 늘리기",
+      "files": 104,
+      "score": 0,
+      "errors": 24,
+      "warnings": 2
+    },
+    {
+      "label": "de83c9d",
+      "date": "2026-12-03",
+      "stage": "정리",
+      "files": 105,
+      "score": 0,
+      "errors": 24,
+      "warnings": 2
+    },
+    {
+      "label": "719ffac",
+      "date": "2026-12-03",
+      "stage": "위젯 늘리기",
+      "files": 105,
+      "score": 0,
+      "errors": 24,
+      "warnings": 2
+    },
+    {
+      "label": "5da2623",
+      "date": "2026-12-03",
+      "stage": "위젯 늘리기",
+      "files": 103,
+      "score": 0,
+      "errors": 24,
+      "warnings": 2
+    },
+    {
+      "label": "7978abd",
+      "date": "2026-12-03",
+      "stage": "정리",
+      "files": 110,
+      "score": 0,
+      "errors": 24,
+      "warnings": 2
+    },
+    {
+      "label": "4d3092b",
+      "date": "2026-12-03",
+      "stage": "위젯 늘리기",
+      "files": 72,
       "score": 100,
       "errors": 0,
       "warnings": 0
     },
     {
-      "label": "017fc1c",
-      "date": "2026-12-02",
-      "subject": "feat: M4 실제 앱 적용(앱별 설정, 합쇼체 규칙, 측정·캡처 도구)과 하네스 탭 「실제 앱 적용」",
-      "files": 49,
+      "label": "38b4da9",
+      "date": "2026-12-03",
+      "stage": "진열장",
+      "files": 72,
+      "score": 100,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "label": "c39963c",
+      "date": "2026-12-03",
+      "stage": "정리",
+      "files": 77,
+      "score": 100,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "label": "36bb0e1",
+      "date": "2026-12-03",
+      "stage": "위젯 늘리기",
+      "files": 78,
       "score": 100,
       "errors": 0,
       "warnings": 0
@@ -547,8 +727,8 @@ export const INFRA = {
     {
       "label": "지금",
       "date": "",
-      "subject": "작업 폴더",
-      "files": 49,
+      "stage": "현재",
+      "files": 78,
       "score": 100,
       "errors": 0,
       "warnings": 0

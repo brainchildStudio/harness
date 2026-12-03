@@ -1,12 +1,13 @@
-import { Checkmark16Filled, ChevronRight20Regular } from "@fluentui/react-icons";
-import { AnimatePresence, motion } from "motion/react";
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
-import { AnimatedNumber } from "@/motion/animated-number";
+import { useRef, useState, useLayoutEffect, useMemo } from "react";
+import { ChevronRight20Regular, Checkmark16Filled } from "@fluentui/react-icons";
+// 공통 조각
 import { cn } from "@/ui/cn";
 import { TransferConfirmAfter } from "../../fixtures/transfer-confirm.after";
 import { TransferConfirmBefore } from "../../fixtures/transfer-confirm.before";
 import { TransferConfirmFinal } from "../../fixtures/transfer-confirm.final";
 import { HARNESS } from "./data.generated";
+import { motion, AnimatePresence } from "motion/react";
+import { AnimatedNumber } from "@/motion/animated-number";
 
 type Viol = { line: number; col: number; rule: string; severity: string; message: string; how: string; fixable: boolean; element: number };
 type Meta = { tag: string; text: string };
@@ -60,7 +61,7 @@ function RuleChips({ list }: { list: readonly Viol[] }) {
   );
 }
 
-type Box = { x: number; y: number; w: number; h: number };
+type Box = { x: number; y: number; h: number; w: number };
 
 /** 시연 화면 위에 위반 핀을 붙인다. 호스트 태그만 쓴 화면이라 k 번째 요소가 k 번째 JSX 여는 태그예요. */
 function Stage({ step, groups, hover, setHover }: { step: Step; groups: Group[]; hover: number | null; setHover: (g: number | null) => void }) {
@@ -125,7 +126,7 @@ function Stage({ step, groups, hover, setHover }: { step: Step; groups: Group[];
     <div ref={outerRef} className="rounded-[var(--card-radius)] bg-canvas p-2 ring-1 ring-line sm:p-4">
       <div ref={wrapRef} className="relative mx-auto" style={{ width: fit.w * fit.scale, height: fit.h ? fit.h * fit.scale : undefined }}>
         <AnimatePresence mode="wait" initial={false}>
-          <motion.div key={step} ref={fixRef} className="w-fit origin-top-left" style={{ scale: fit.scale }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}>
+          <motion.div key={step} ref={fixRef} className="w-fit origin-top-left" style={{ scale: fit.scale }} animate={{ opacity: 1 }} initial={{ opacity: 0 }} transition={{ duration: 0.2 }} exit={{ opacity: 0 }}>
             <Comp />
           </motion.div>
         </AnimatePresence>
@@ -179,9 +180,11 @@ function GroupRow({ g, n, done, on, setHover, i }: { g: Group; n: number; done: 
 
 export function BeforeAfter() {
   const [step, setStep] = useState<Step>("before");
-  const [hover, setHover] = useState<number | null>(null);
   const list = step === "before" ? BEFORE : AFTER;
   const groups = useMemo(() => groupOf(list, META[step]), [list, step]);
+  // 마우스를 올린 묶음 번호
+  const [hover, setHover] = useState<number | null>(() => null);
+  // 고르는 단계와 묶음은 아래에서 함께 써요
   const autoFixed = BEFORE.length - AFTER.length;
 
   const headline =
@@ -195,7 +198,7 @@ export function BeforeAfter() {
     <div>
       <div role="radiogroup" aria-label="고치는 단계" className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1 sm:gap-2">
         {STEPS.map((s, i) => {
-          const on = s.key === step;
+          const on = step === s.key;
           return (
             <div key={s.key} className="contents">
               {i > 0 ? <ChevronRight20Regular aria-hidden className="text-tertiary" /> : null}
