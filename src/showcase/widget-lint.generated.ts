@@ -10,6 +10,14 @@ export const WIDGET_LINT = {
       "how": "가장 가까운 토큰으로 바꿔요. 쓰임(글자, 바탕, 선)에 맞는 토큰만 후보로 삼고, 너무 멀면 고치지 않고 알려만 줘요."
     },
     {
+      "id": "token/exists",
+      "group": "색",
+      "title": "없는 토큰 이름 금지",
+      "severity": "error",
+      "fix": "suggest",
+      "how": "이름이 가장 가까운 토큰을 알려 줘요. 쓰임(글자, 바탕, 선)이 맞는지는 사람이나 AI 가 정해서 자동 수정은 하지 않아요."
+    },
+    {
       "id": "type/scale",
       "group": "글자",
       "title": "글자 크기는 타입 단계만",

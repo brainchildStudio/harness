@@ -55,7 +55,7 @@ function SummaryCards({ label, total, groups, fixes }: { label: string; total: n
   const cards = [
     { Icon: Apps20Regular, title: label, n: total, unit: "개", note: "같은 토큰에서 색을 받아요" },
     { Icon: Tag20Regular, title: groups[0], n: groups[1], unit: "개", note: `${groups[0]}별로 나눠 봐요` },
-    { Icon: ShieldCheckmark20Regular, title: "하네스 규칙", n: HARNESS.rules.length, unit: "개", note: "사람과 AI와 검사기가 같이 읽어요" },
+    { Icon: ShieldCheckmark20Regular, title: "하네스 규칙", n: HARNESS.rules.length, unit: "개", note: "해요체와 합쇼체는 앱이 하나만 켜요" },
     { Icon: Color20Regular, title: "대비 자동 보정", n: fixes, unit: "건", note: "글자와 바탕 대비 4.5:1 기준" },
   ];
   return (

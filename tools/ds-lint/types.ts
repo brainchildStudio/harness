@@ -39,6 +39,8 @@ export interface LintConfig {
   tokensCss?: string[];
   /** 토큰 한 벌이 어느 테마인지 (한 테마짜리 앱). 기본 light */
   tokenTheme?: "light" | "dark";
+  /** token/exists 가 통과시킬 도구 변수 이름. 끝에 * 를 붙이면 앞부분 일치(예: "--radix-*"). --tw-* 는 기본 포함 */
+  tokenAllow?: string[];
   /** 색 역할별 토큰 이름 정규식 (글자, 바탕, 선). 안 맞는 토큰은 「아무 쓰임」 후보로만 써요 */
   colorRoles?: { text?: string; bg?: string; line?: string };
   /** 알파 색을 rgb(var(--이름-rgb) / 알파) 로 옮길 때 붙는 이름 꼬리, 예: "-rgb" */

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { HARNESS } from "./data.generated";
 import { AiFlow } from "./AiFlow";
 import { AppResults } from "./AppResults";
 import { BeforeAfter } from "./BeforeAfter";
@@ -41,7 +42,7 @@ export function Harness({ section }: { section: string }) {
         </Board>
       ) : null}
       {show("board") ? (
-        <Board title="점수판" note="위젯 코드 전체를 규칙 열 개로 검사한 결과예요. M0 때 처음 잰 값에서 지금까지, 고친 기록을 함께 남겼어요.">
+        <Board title="점수판" note={`위젯 코드 전체를 규칙 ${HARNESS.rules.length}개로 검사한 결과예요. M0 때 처음 잰 값에서 지금까지, 고친 기록을 함께 남겼어요.`}>
           <Scoreboard />
         </Board>
       ) : null}

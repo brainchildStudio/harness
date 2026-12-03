@@ -5,6 +5,7 @@ import { RULE_BY_ID } from "../../rules/rules.ts";
 import { scanCss } from "./css.ts";
 import { EM_DASH, emDashEdit } from "./detect.ts";
 import { useProfile } from "./palette.ts";
+import { tokenExistsFindings } from "./token-exists.ts";
 import { profileFor } from "./profile.ts";
 import { isSuppressed } from "./suppress.ts";
 import { scanTs, type RawHit } from "./ts.ts";
@@ -68,6 +69,8 @@ export function lintSource(file: string, text: string, cfg: LintConfig = DEFAULT
     raw.push(...r.hits);
     sup = r.sup;
   } else sup = scanCommentsOnly(text);
+
+  if (/^\.(ts|tsx|js|jsx|mjs|css)$/.test(ext)) raw.push(...tokenExistsFindings(file, text, cfg));
 
   // 긴 줄표는 어떤 파일이든 글자 그대로 찾는다
   for (let i = text.indexOf(EM_DASH); i >= 0; i = text.indexOf(EM_DASH, i + 1)) {

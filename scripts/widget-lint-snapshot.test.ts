@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { RULES } from "../rules/rules.ts";
 import { loadConfig } from "../tools/ds-lint/lint.ts";
 import { buildSnapshot, catalogWidgets, lintWidget, uiImports } from "./widget-lint-snapshot.ts";
 
@@ -23,7 +24,7 @@ describe("widget-lint-snapshot", () => {
 
   it("카탈로그 위젯 전부를 담아요", () => {
     const snap = buildSnapshot(process.cwd());
-    expect(snap.rules).toHaveLength(11);
+    expect(snap.rules).toHaveLength(RULES.length);
     expect(Object.keys(snap.widgets).length).toBeGreaterThanOrEqual(9);
     expect(snap.widgets.spending.path).toBe("src/widgets/finance/spending.tsx");
   });

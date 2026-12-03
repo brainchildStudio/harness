@@ -24,6 +24,25 @@ export const HARNESS = {
       "autoFixable": 3
     },
     {
+      "id": "token/exists",
+      "title": "없는 토큰 이름 금지",
+      "summary": "`var(--이름)` 의 이름은 토큰 CSS 에 있는 것만 써요. 폴백을 붙인 `var(--x, #fff)` 도 같아요. 같은 파일이나 그 파일이 가져오는 CSS 에서 직접 정의한 지역 변수는 괜찮아요.",
+      "why": "없는 변수는 오류 없이 빈 값이 돼요. 시연에서 `var(--accent)` 를 쓴 송금 버튼이 바탕과 같은 색이 되어 화면에서 사라졌어요. 눈으로는 오타인지 알 수 없어서 검사기가 이름을 대조해요.",
+      "severity": "error",
+      "fix": "suggest",
+      "how": "이름이 가장 가까운 토큰을 알려 줘요. 쓰임(글자, 바탕, 선)이 맞는지는 사람이나 AI 가 정해서 자동 수정은 하지 않아요.",
+      "good": "background: var(--accent-default)  /  style={{ \"--row\": \"48px\" }} 를 정의한 파일에서 var(--row)",
+      "bad": "background: var(--accent)  /  color: var(--muted, #888)",
+      "baseline": 0,
+      "now": 0,
+      "widgetBaseline": 0,
+      "widgetNow": 0,
+      "widgetFailBaseline": 0,
+      "widgetFailNow": 0,
+      "sample": null,
+      "autoFixable": 0
+    },
+    {
       "id": "type/scale",
       "title": "글자 크기는 타입 단계만",
       "summary": "글자 크기는 타입 단계(12, 14, 16, 18, 22, 28, 36)와 큰 숫자 단계(24, 30, 34)만 써요. 9px 미만은 어떤 경우에도 쓰지 않아요.",
@@ -37,7 +56,7 @@ export const HARNESS = {
       "now": 0,
       "widgetBaseline": 17,
       "widgetNow": 0,
-      "widgetFailBaseline": 9,
+      "widgetFailBaseline": 8,
       "widgetFailNow": 0,
       "sample": {
         "snippet": "text-[14.5px]",
@@ -59,7 +78,7 @@ export const HARNESS = {
       "now": 0,
       "widgetBaseline": 32,
       "widgetNow": 0,
-      "widgetFailBaseline": 9,
+      "widgetFailBaseline": 8,
       "widgetFailNow": 0,
       "sample": {
         "snippet": "px-3.5",
@@ -172,6 +191,25 @@ export const HARNESS = {
       "autoFixable": 0
     },
     {
+      "id": "copy/hapsyo",
+      "title": "설명 문장은 합쇼체 (합쇼체 앱 전용)",
+      "summary": "합쇼체로 쓰는 앱은 안내와 설명 문장을 「~합니다」「~입니다」로 끝내요. 「~해요」「~예요」를 섞지 않아요. 버튼과 라벨은 명사형 그대로예요.",
+      "why": "앱마다 말투가 달라요. 합쇼체로 정한 앱은 한 문장만 해요체여도 화면이 두 사람이 쓴 것처럼 보여요. `copyTone: \"hapsyo\"` 로 켜고, 이때 `copy/haeyo` 는 꺼져요.",
+      "severity": "warn",
+      "fix": "manual",
+      "how": "문장 끝만 바꾸는 일이 아니라 문장을 다시 읽어야 해서 자동 수정은 하지 않아요. 고칠 후보 끝맺음을 알려 줘요.",
+      "good": "수수료는 1,000원이 듭니다",
+      "bad": "수수료는 1,000원이 들어요",
+      "baseline": 0,
+      "now": 0,
+      "widgetBaseline": 0,
+      "widgetNow": 0,
+      "widgetFailBaseline": 0,
+      "widgetFailNow": 0,
+      "sample": null,
+      "autoFixable": 0
+    },
+    {
       "id": "copy/no-emdash",
       "title": "긴 줄표 금지",
       "summary": "긴 줄표(U+2014)를 화면 문구, 코드, 주석, 커밋 어디에도 쓰지 않아요. 쉼표, 하이픈, 괄호로 바꿔요.",
@@ -211,17 +249,77 @@ export const HARNESS = {
     }
   ],
   "board": {
-    "srcFiles": 48,
+    "srcFiles": 108,
     "baselineFiles": 42,
     "baselineTotal": 116,
     "nowTotal": 0,
-    "widgetFiles": 9,
+    "widgetFiles": 39,
     "widgetBaselineTotal": 57,
     "widgetNowTotal": 0,
     "widgets": [
       {
+        "name": "apps/flight-board",
+        "baseline": 0,
+        "now": 0
+      },
+      {
+        "name": "apps/kana-quiz",
+        "baseline": 0,
+        "now": 0
+      },
+      {
+        "name": "apps/neighborhood-prices",
+        "baseline": 0,
+        "now": 0
+      },
+      {
+        "name": "apps/run-metronome",
+        "baseline": 0,
+        "now": 0
+      },
+      {
+        "name": "apps/star-card",
+        "baseline": 0,
+        "now": 0
+      },
+      {
+        "name": "daily/music",
+        "baseline": 0,
+        "now": 0
+      },
+      {
+        "name": "daily/sleep",
+        "baseline": 0,
+        "now": 0
+      },
+      {
+        "name": "daily/smart-home",
+        "baseline": 0,
+        "now": 0
+      },
+      {
+        "name": "daily/steps",
+        "baseline": 0,
+        "now": 0
+      },
+      {
+        "name": "daily/weather",
+        "baseline": 0,
+        "now": 0
+      },
+      {
         "name": "finance/account-balance",
         "baseline": 8,
+        "now": 0
+      },
+      {
+        "name": "finance/card-perks",
+        "baseline": 0,
+        "now": 0
+      },
+      {
+        "name": "finance/cash-flow",
+        "baseline": 0,
         "now": 0
       },
       {
@@ -230,13 +328,38 @@ export const HARNESS = {
         "now": 0
       },
       {
+        "name": "finance/dividend-calendar",
+        "baseline": 0,
+        "now": 0
+      },
+      {
+        "name": "finance/fraud-alert",
+        "baseline": 0,
+        "now": 0
+      },
+      {
+        "name": "finance/frequent-send",
+        "baseline": 0,
+        "now": 0
+      },
+      {
         "name": "finance/fx-transfer",
         "baseline": 6,
         "now": 0
       },
       {
-        "name": "finance/property-value",
-        "baseline": 6,
+        "name": "finance/loan-repay",
+        "baseline": 0,
+        "now": 0
+      },
+      {
+        "name": "finance/pension-growth",
+        "baseline": 0,
+        "now": 0
+      },
+      {
+        "name": "finance/portfolio-rebalance",
+        "baseline": 0,
         "now": 0
       },
       {
@@ -255,6 +378,21 @@ export const HARNESS = {
         "now": 0
       },
       {
+        "name": "finance/split-bill",
+        "baseline": 0,
+        "now": 0
+      },
+      {
+        "name": "finance/subscriptions",
+        "baseline": 0,
+        "now": 0
+      },
+      {
+        "name": "finance/tax-refund",
+        "baseline": 0,
+        "now": 0
+      },
+      {
         "name": "finance/upcoming-bills",
         "baseline": 9,
         "now": 0
@@ -263,14 +401,66 @@ export const HARNESS = {
         "name": "finance/watchlist",
         "baseline": 4,
         "now": 0
+      },
+      {
+        "name": "shop/cart",
+        "baseline": 0,
+        "now": 0
+      },
+      {
+        "name": "shop/delivery",
+        "baseline": 0,
+        "now": 0
+      },
+      {
+        "name": "shop/live",
+        "baseline": 0,
+        "now": 0
+      },
+      {
+        "name": "shop/perk",
+        "baseline": 0,
+        "now": 0
+      },
+      {
+        "name": "shop/price",
+        "baseline": 0,
+        "now": 0
+      },
+      {
+        "name": "work/deploy-pipeline",
+        "baseline": 0,
+        "now": 0
+      },
+      {
+        "name": "work/inquiry-queue",
+        "baseline": 0,
+        "now": 0
+      },
+      {
+        "name": "work/live-metrics",
+        "baseline": 0,
+        "now": 0
+      },
+      {
+        "name": "work/service-status",
+        "baseline": 0,
+        "now": 0
+      },
+      {
+        "name": "work/task-board",
+        "baseline": 0,
+        "now": 0
       }
     ],
     "matrix": {
       "baseline": [
         [
-          3,
-          2,
-          3,
+          0,
+          0,
+          0,
+          0,
+          0,
           0,
           0,
           0,
@@ -280,6 +470,175 @@ export const HARNESS = {
           0
         ],
         [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          2,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
           0,
           2,
           4,
@@ -289,9 +648,53 @@ export const HARNESS = {
           0,
           0,
           0,
+          0,
           0
         ],
         [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
           0,
           1,
           5,
@@ -301,12 +704,43 @@ export const HARNESS = {
           0,
           0,
           0,
+          0,
           0
         ],
         [
           0,
-          1,
-          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
           0,
           0,
           0,
@@ -317,29 +751,6 @@ export const HARNESS = {
         ],
         [
           4,
-          2,
-          3,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          1,
-          2,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
           0,
           2,
           3,
@@ -349,9 +760,81 @@ export const HARNESS = {
           0,
           0,
           0,
+          0,
           0
         ],
         [
+          0,
+          0,
+          1,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
           0,
           4,
           5,
@@ -361,12 +844,155 @@ export const HARNESS = {
           0,
           0,
           0,
+          0,
           0
         ],
         [
           0,
+          0,
           2,
           2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
           0,
           0,
           0,
@@ -387,16 +1013,6 @@ export const HARNESS = {
           0,
           0,
           0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
           0,
           0,
           0
@@ -404,16 +1020,6 @@ export const HARNESS = {
         [
           0,
           0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
           0,
           0,
           0,
@@ -435,16 +1041,6 @@ export const HARNESS = {
           0,
           0,
           0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
           0,
           0,
           0
@@ -459,6 +1055,22 @@ export const HARNESS = {
           0,
           0,
           0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
           0
         ],
         [
@@ -471,9 +1083,461 @@ export const HARNESS = {
           0,
           0,
           0,
+          0,
+          0,
           0
         ],
         [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
           0,
           0,
           0,
@@ -492,7 +1556,9 @@ export const HARNESS = {
       "errors": 0,
       "warnings": 0,
       "fixable": 0,
-      "byRule": {}
+      "byRule": {},
+      "suppressed": 0,
+      "suppressedByRule": {}
     }
   },
   "fixture": {
@@ -1258,12 +2324,12 @@ export const HARNESS = {
     "violating": {
       "code": 2,
       "stderr": "ds-lint: src/_hook_probe.tsx 에 규칙 위반 6건이 있어요 (자동 수정 3건).\n- src/_hook_probe.tsx:2 contrast/aa 글자 #999999 와 바탕 var(--surface-raised) 의 대비가 2.85:1 이에요 (밝은 모드, 기준 4.5:1) -> 글자를 #757575 쯤으로 바꾸거나 토큰(--text-muted 등)을 써요\n- src/_hook_probe.tsx:2 touch/min-44 누르는 요소 <button> 의 높이가 32px 예요 (44px 미만) -> 높이를 `min-h-11` 로 올리거나, 보이는 크기는 두고 `hit-44` 로 누르는 영역만 넓혀요\n- src/_hook_probe.tsx:2 type/scale 글자 크기 13px 는 타입 단계(12, 14, 16, 18, 22, 24, 28, 30, 34, 36)에 없어요 -> 14px(var(--text-sm)) 로 바꿔요 [자동 수정]\n- src/_hook_probe.tsx:2 color/token-only 색 값 #999999 을 코드에 직접 썼어요 -> 가장 가까운 토큰 var(--text-subtle)(#6c6c6c)도 색이 많이 달라요. 토큰에 없는 색이면 토큰부터 만들고, 있으면 쓰임에 맞는 토큰을 골라요.\n- src/_hook_probe.tsx:2 space/scale 간격 13px 는 4의 배수가 아니에요 -> 12px 로 바꿔요 [자동 수정]\n- src/_hook_probe.tsx:3 copy/button-noun 버튼 문구 「확인하기」가 「~하기」 꼴이에요 -> 「확인」으로 바꿔요 [자동 수정]\n자동 수정은 `pnpm ds-lint --fix src/_hook_probe.tsx` 로 해요. 나머지는 안내대로 고치고, 위반이 0건이 될 때까지 다시 확인해요.",
-      "input": "{\"tool_name\":\"Write\",\"tool_input\":{\"file_path\":\"$CLAUDE_PROJECT_DIR/src/_hook_probe.tsx\"},\"cwd\":\"$CLAUDE_PROJECT_DIR\"}"
+      "input": "{\"tool_name\":\"Write\",\"tool_input\":{\"file_path\":\"/Users/jiyu/Works_jiyu/lab/ai-design-harness/src/_hook_probe.tsx\"},\"cwd\":\"/Users/jiyu/Works_jiyu/lab/ai-design-harness\"}"
     },
     "clean": {
       "code": 0,
       "stderr": "",
-      "input": "{\"tool_name\":\"Write\",\"tool_input\":{\"file_path\":\"$CLAUDE_PROJECT_DIR/src/_hook_probe.tsx\"},\"cwd\":\"$CLAUDE_PROJECT_DIR\"}"
+      "input": "{\"tool_name\":\"Write\",\"tool_input\":{\"file_path\":\"/Users/jiyu/Works_jiyu/lab/ai-design-harness/src/_hook_probe.tsx\"},\"cwd\":\"/Users/jiyu/Works_jiyu/lab/ai-design-harness\"}"
     }
   }
 } as const;
