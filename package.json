@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "prebuild": "pnpm starter:build",
+    "prebuild": "pnpm starter:build && pnpm registry:build",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "test": "vitest run",
@@ -20,7 +20,8 @@
     "clay-lint": "node tools/clay/cli.ts lint",
     "clay:snapshot": "node scripts/clay-snapshot.ts",
     "motion-audit": "node scripts/motion-audit.mjs",
-    "starter:build": "node scripts/build-starter.mjs"
+    "starter:build": "node scripts/build-starter.mjs",
+    "registry:build": "node scripts/build-registry.mjs"
   },
   "dependencies": {
     "@fluentui/react-icons": "2.0.341",
