@@ -194,7 +194,7 @@ const STEPS = [
   },
   {
     who: "Claude 가 Blender 로 옮김",
-    title: "도형 조합 재현",
+    title: "도형 조합 재현 (실험 중)",
     lines: ["기준 그림을 보고 구, 캡슐, 둥근 상자, 원기둥, 토러스를 조합한 정의(JSON)로 옮겨요.", "재질, 조명, 카메라는 3D 토큰이 정하고, 색은 역할로만 적어요.", "결은 클레이, 소프트 글로시, 글래스 셋이에요. 같은 정의에 토큰만 바꿔 세 결이 나와요.", "기준 그림과 렌더를 나란히 놓고 실루엣 IoU 와 색 거리를 재서, 미달이면 정의를 고쳐 다시 렌더해요."],
     by: "스크립트로 옮긴 것",
     from: "붐치, 호치, 솔치 때 Blender 파이썬에 쓰던 재질, 3점 조명, 부피 유지 바운스 키프레임을 같은 방식으로 담았어요.",
@@ -202,7 +202,7 @@ const STEPS = [
   {
     who: "사람이 고름, 판단",
     title: "품질 판단",
-    lines: ["어떤 기준 그림을 쓸지 고르고, 비교판에서 어긋난 곳을 짚어요.", "작게 줄였을 때 읽히는지, 움직임이 귀여운지, 대표작에 실을 만한지 마지막으로 봐요.", "clay-lint 는 규칙만 보고, 취향은 사람이 정해요."],
+    lines: ["어떤 기준 그림을 쓸지 고르고, 비교판에서 어긋난 곳을 짚어요.", "작게 줄였을 때 읽히는지, 움직임이 귀여운지, 대표작에 실을 만한지 마지막으로 봐요.", "clay-lint 는 규칙만 보고, 취향은 사람이 정해요.", "도형 조합은 결이 기준 그림만 못해 정지 그림은 기준 그림을 쓰기로 했어요."],
     by: "사람이 남겨 둔 것",
     from: "손맛이 좋은지 나쁜지는 규칙으로 못 재서 끝까지 사람 눈이 맡아요.",
   },
@@ -284,6 +284,9 @@ function LintBoard() {
   const cells = CLAY.icons.flatMap((i) => Object.values(i.lint).flatMap((byPreset) => Object.values(byPreset).map((l) => ({ id: i.id, l: l as unknown as LintCell }))));
   const pass = cells.filter((c) => c.l.pass).length;
   const compare = CLAY.compare as readonly { icon: string; preset: string; finish: string; iteration: number; iou: number; colorDist: number; pass: boolean }[];
+  const latest = [...new Map(compare.filter((c) => c.preset === "personal" && c.finish === "clay").map((c) => [c.icon, c])).values()];
+  const nameOf = (id: string) => CLAY.icons.find((i) => i.id === id)?.name ?? id;
+  const misses = latest.filter((c) => !c.pass).map((c) => `${nameOf(c.icon)}(${c.iou})`).join(", ");
   return (
     <div className="mt-4 space-y-4">
       <div className="rounded-[var(--card-radius)] bg-raised p-4 ring-1 ring-line">
@@ -307,35 +310,34 @@ function LintBoard() {
         <p className="m-0 mt-1 text-[12px] text-secondary">
           기준은 실루엣 IoU {CLAY.threshold.iou} 이상, 색 거리 {CLAY.threshold.colorDist} 이하예요.
         </p>
-        {compare.length ? (
-          <table className="mt-3 w-full text-left text-[14px]">
-            <thead>
-              <tr className="text-[12px] text-secondary">
-                <th className="py-1 font-semibold">아이콘</th>
-                <th className="font-semibold">결</th>
-                <th className="font-semibold">프리셋</th>
-                <th className="font-semibold">판</th>
-                <th className="font-semibold">IoU</th>
-                <th className="font-semibold">색 거리</th>
-                <th className="font-semibold">결과</th>
-              </tr>
-            </thead>
-            <tbody>
-              {compare.map((c) => (
-                <tr key={`${c.finish}-${c.preset}-${c.icon}-${c.iteration}`} className="tabular">
-                  <td className="py-1">{c.icon}</td>
-                  <td>{c.finish}</td>
-                  <td>{c.preset}</td>
-                  <td>{c.iteration}</td>
-                  <td>{c.iou}</td>
-                  <td>{c.colorDist}</td>
-                  <td>{c.pass ? "통과" : "미달"}</td>
+        {latest.length ? (
+          <>
+            <table className="mt-3 w-full text-left text-[14px]">
+              <thead>
+                <tr className="text-[12px] text-secondary">
+                  <th className="py-1 font-semibold">아이콘</th>
+                  <th className="font-semibold">판</th>
+                  <th className="font-semibold">IoU</th>
+                  <th className="font-semibold">색 거리</th>
+                  <th className="font-semibold">결과</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {latest.map((c) => (
+                  <tr key={c.icon} className="tabular">
+                    <td className="py-1">{nameOf(c.icon)}</td>
+                    <td>{c.iteration}</td>
+                    <td>{c.iou}</td>
+                    <td>{c.colorDist}</td>
+                    <td>{c.pass ? "통과" : "미달"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="m-0 mt-3 text-[12px] text-secondary tabular">개인 클레이 {latest.length}개의 마지막 판이에요. {misses ? `미달은 ${misses}예요.` : "모두 통과했어요."}</p>
+          </>
         ) : (
-          <p className="m-0 mt-3 text-[14px] text-secondary">Blender 재현 전이라 아직 기록이 없어요. 재현이 시작되면 판마다 점수가 쌓여요.</p>
+          <p className="m-0 mt-3 text-[14px] text-secondary">아직 비교 기록이 없어요.</p>
         )}
       </div>
     </div>

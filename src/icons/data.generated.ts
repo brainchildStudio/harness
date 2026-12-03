@@ -113,7 +113,7 @@ export const CLAY = {
             "tint": "#ffffff"
           },
           "ambient": 0.5,
-          "exposure": 0,
+          "exposure": -0.4,
           "shadow": {
             "softness": 0.6,
             "strength": 0.28
@@ -397,7 +397,7 @@ export const CLAY = {
             "tint": "#ffffff"
           },
           "ambient": 0.5,
-          "exposure": 0,
+          "exposure": -0.4,
           "shadow": {
             "softness": 0.6,
             "strength": 0.28
@@ -616,14 +616,955 @@ export const CLAY = {
       }
     }
   },
-  "compare": [],
+  "compare": [
+    {
+      "icon": "coin",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.731,
+      "colorDist": 0.042,
+      "pass": false,
+      "note": "",
+      "iteration": 1
+    },
+    {
+      "icon": "coin",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.913,
+      "colorDist": 0.03,
+      "pass": true,
+      "note": "Cycles 그림자 바닥",
+      "iteration": 2
+    },
+    {
+      "icon": "bell",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.811,
+      "colorDist": 0.031,
+      "pass": false,
+      "note": "",
+      "iteration": 1
+    },
+    {
+      "icon": "card",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.829,
+      "colorDist": 0.052,
+      "pass": false,
+      "note": "",
+      "iteration": 1
+    },
+    {
+      "icon": "chart",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.779,
+      "colorDist": 0.053,
+      "pass": false,
+      "note": "",
+      "iteration": 1
+    },
+    {
+      "icon": "gift",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.852,
+      "colorDist": 0.033,
+      "pass": true,
+      "note": "",
+      "iteration": 1
+    },
+    {
+      "icon": "home",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.51,
+      "colorDist": 0.051,
+      "pass": false,
+      "note": "",
+      "iteration": 1
+    },
+    {
+      "icon": "lock",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.795,
+      "colorDist": 0.046,
+      "pass": false,
+      "note": "",
+      "iteration": 1
+    },
+    {
+      "icon": "piggy",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.828,
+      "colorDist": 0.033,
+      "pass": false,
+      "note": "",
+      "iteration": 1
+    },
+    {
+      "icon": "receipt",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.433,
+      "colorDist": 0.032,
+      "pass": false,
+      "note": "",
+      "iteration": 1
+    },
+    {
+      "icon": "send",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.952,
+      "colorDist": 0.044,
+      "pass": true,
+      "note": "",
+      "iteration": 1
+    },
+    {
+      "icon": "shield",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.832,
+      "colorDist": 0.051,
+      "pass": false,
+      "note": "",
+      "iteration": 1
+    },
+    {
+      "icon": "wallet",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.772,
+      "colorDist": 0.058,
+      "pass": false,
+      "note": "",
+      "iteration": 1
+    },
+    {
+      "icon": "bell",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.811,
+      "colorDist": 0.031,
+      "pass": false,
+      "note": "기준선 재측정",
+      "iteration": 2
+    },
+    {
+      "icon": "card",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.829,
+      "colorDist": 0.052,
+      "pass": false,
+      "note": "기준선 재측정",
+      "iteration": 2
+    },
+    {
+      "icon": "chart",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.779,
+      "colorDist": 0.053,
+      "pass": false,
+      "note": "기준선 재측정",
+      "iteration": 2
+    },
+    {
+      "icon": "coin",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.913,
+      "colorDist": 0.03,
+      "pass": true,
+      "note": "기준선 재측정",
+      "iteration": 3
+    },
+    {
+      "icon": "gift",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.852,
+      "colorDist": 0.033,
+      "pass": true,
+      "note": "기준선 재측정",
+      "iteration": 2
+    },
+    {
+      "icon": "home",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.51,
+      "colorDist": 0.051,
+      "pass": false,
+      "note": "기준선 재측정",
+      "iteration": 2
+    },
+    {
+      "icon": "lock",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.795,
+      "colorDist": 0.046,
+      "pass": false,
+      "note": "기준선 재측정",
+      "iteration": 2
+    },
+    {
+      "icon": "piggy",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.828,
+      "colorDist": 0.033,
+      "pass": false,
+      "note": "기준선 재측정",
+      "iteration": 2
+    },
+    {
+      "icon": "receipt",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.433,
+      "colorDist": 0.032,
+      "pass": false,
+      "note": "기준선 재측정",
+      "iteration": 2
+    },
+    {
+      "icon": "send",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.952,
+      "colorDist": 0.044,
+      "pass": true,
+      "note": "기준선 재측정",
+      "iteration": 2
+    },
+    {
+      "icon": "shield",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.832,
+      "colorDist": 0.051,
+      "pass": false,
+      "note": "기준선 재측정",
+      "iteration": 2
+    },
+    {
+      "icon": "wallet",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.772,
+      "colorDist": 0.058,
+      "pass": false,
+      "note": "기준선 재측정",
+      "iteration": 2
+    },
+    {
+      "icon": "bell",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.832,
+      "colorDist": 0.034,
+      "pass": false,
+      "note": "기준선: 기준 그림 배경 판정 215→238(밝은 몸통이 배경으로 새던 것)",
+      "iteration": 3
+    },
+    {
+      "icon": "card",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.812,
+      "colorDist": 0.051,
+      "pass": false,
+      "note": "기준선: 기준 그림 배경 판정 215→238(밝은 몸통이 배경으로 새던 것)",
+      "iteration": 3
+    },
+    {
+      "icon": "chart",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.784,
+      "colorDist": 0.053,
+      "pass": false,
+      "note": "기준선: 기준 그림 배경 판정 215→238(밝은 몸통이 배경으로 새던 것)",
+      "iteration": 3
+    },
+    {
+      "icon": "coin",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.888,
+      "colorDist": 0.029,
+      "pass": true,
+      "note": "기준선: 기준 그림 배경 판정 215→238(밝은 몸통이 배경으로 새던 것)",
+      "iteration": 4
+    },
+    {
+      "icon": "gift",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.867,
+      "colorDist": 0.035,
+      "pass": true,
+      "note": "기준선: 기준 그림 배경 판정 215→238(밝은 몸통이 배경으로 새던 것)",
+      "iteration": 3
+    },
+    {
+      "icon": "home",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.707,
+      "colorDist": 0.054,
+      "pass": false,
+      "note": "기준선: 기준 그림 배경 판정 215→238(밝은 몸통이 배경으로 새던 것)",
+      "iteration": 3
+    },
+    {
+      "icon": "lock",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.793,
+      "colorDist": 0.046,
+      "pass": false,
+      "note": "기준선: 기준 그림 배경 판정 215→238(밝은 몸통이 배경으로 새던 것)",
+      "iteration": 3
+    },
+    {
+      "icon": "piggy",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.816,
+      "colorDist": 0.032,
+      "pass": false,
+      "note": "기준선: 기준 그림 배경 판정 215→238(밝은 몸통이 배경으로 새던 것)",
+      "iteration": 3
+    },
+    {
+      "icon": "receipt",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.887,
+      "colorDist": 0.015,
+      "pass": true,
+      "note": "기준선: 기준 그림 배경 판정 215→238(밝은 몸통이 배경으로 새던 것)",
+      "iteration": 3
+    },
+    {
+      "icon": "send",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.925,
+      "colorDist": 0.045,
+      "pass": true,
+      "note": "기준선: 기준 그림 배경 판정 215→238(밝은 몸통이 배경으로 새던 것)",
+      "iteration": 3
+    },
+    {
+      "icon": "shield",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.826,
+      "colorDist": 0.05,
+      "pass": false,
+      "note": "기준선: 기준 그림 배경 판정 215→238(밝은 몸통이 배경으로 새던 것)",
+      "iteration": 3
+    },
+    {
+      "icon": "wallet",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.754,
+      "colorDist": 0.055,
+      "pass": false,
+      "note": "기준선: 기준 그림 배경 판정 215→238(밝은 몸통이 배경으로 새던 것)",
+      "iteration": 3
+    },
+    {
+      "icon": "bell",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.832,
+      "colorDist": 0.034,
+      "pass": false,
+      "note": "기준선: 안쪽 구멍 채움 추가",
+      "iteration": 4
+    },
+    {
+      "icon": "card",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.812,
+      "colorDist": 0.051,
+      "pass": false,
+      "note": "기준선: 안쪽 구멍 채움 추가",
+      "iteration": 4
+    },
+    {
+      "icon": "chart",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.784,
+      "colorDist": 0.053,
+      "pass": false,
+      "note": "기준선: 안쪽 구멍 채움 추가",
+      "iteration": 4
+    },
+    {
+      "icon": "coin",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.888,
+      "colorDist": 0.029,
+      "pass": true,
+      "note": "기준선: 안쪽 구멍 채움 추가",
+      "iteration": 5
+    },
+    {
+      "icon": "gift",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.868,
+      "colorDist": 0.035,
+      "pass": true,
+      "note": "기준선: 안쪽 구멍 채움 추가",
+      "iteration": 4
+    },
+    {
+      "icon": "home",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.707,
+      "colorDist": 0.054,
+      "pass": false,
+      "note": "기준선: 안쪽 구멍 채움 추가",
+      "iteration": 4
+    },
+    {
+      "icon": "lock",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.89,
+      "colorDist": 0.046,
+      "pass": true,
+      "note": "기준선: 안쪽 구멍 채움 추가",
+      "iteration": 4
+    },
+    {
+      "icon": "piggy",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.816,
+      "colorDist": 0.032,
+      "pass": false,
+      "note": "기준선: 안쪽 구멍 채움 추가",
+      "iteration": 4
+    },
+    {
+      "icon": "receipt",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.887,
+      "colorDist": 0.015,
+      "pass": true,
+      "note": "기준선: 안쪽 구멍 채움 추가",
+      "iteration": 4
+    },
+    {
+      "icon": "send",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.925,
+      "colorDist": 0.045,
+      "pass": true,
+      "note": "기준선: 안쪽 구멍 채움 추가",
+      "iteration": 4
+    },
+    {
+      "icon": "shield",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.826,
+      "colorDist": 0.05,
+      "pass": false,
+      "note": "기준선: 안쪽 구멍 채움 추가",
+      "iteration": 4
+    },
+    {
+      "icon": "wallet",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.754,
+      "colorDist": 0.055,
+      "pass": false,
+      "note": "기준선: 안쪽 구멍 채움 추가",
+      "iteration": 4
+    },
+    {
+      "icon": "bell",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.826,
+      "colorDist": 0.036,
+      "pass": false,
+      "note": "1차 정정",
+      "iteration": 5
+    },
+    {
+      "icon": "card",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.849,
+      "colorDist": 0.052,
+      "pass": false,
+      "note": "1차 정정",
+      "iteration": 5
+    },
+    {
+      "icon": "chart",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.769,
+      "colorDist": 0.052,
+      "pass": false,
+      "note": "1차 정정",
+      "iteration": 5
+    },
+    {
+      "icon": "home",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.731,
+      "colorDist": 0.052,
+      "pass": false,
+      "note": "1차 정정",
+      "iteration": 5
+    },
+    {
+      "icon": "piggy",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.8,
+      "colorDist": 0.032,
+      "pass": false,
+      "note": "1차 정정",
+      "iteration": 5
+    },
+    {
+      "icon": "shield",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.756,
+      "colorDist": 0.052,
+      "pass": false,
+      "note": "1차 정정",
+      "iteration": 5
+    },
+    {
+      "icon": "wallet",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.79,
+      "colorDist": 0.056,
+      "pass": false,
+      "note": "1차 정정",
+      "iteration": 5
+    },
+    {
+      "icon": "bell",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.864,
+      "colorDist": 0.031,
+      "pass": true,
+      "note": "2차 정정",
+      "iteration": 6
+    },
+    {
+      "icon": "chart",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.822,
+      "colorDist": 0.053,
+      "pass": false,
+      "note": "2차 정정",
+      "iteration": 6
+    },
+    {
+      "icon": "home",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.741,
+      "colorDist": 0.035,
+      "pass": false,
+      "note": "2차 정정",
+      "iteration": 6
+    },
+    {
+      "icon": "piggy",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.824,
+      "colorDist": 0.03,
+      "pass": false,
+      "note": "2차 정정",
+      "iteration": 6
+    },
+    {
+      "icon": "shield",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.737,
+      "colorDist": 0.038,
+      "pass": false,
+      "note": "2차 정정",
+      "iteration": 6
+    },
+    {
+      "icon": "wallet",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.877,
+      "colorDist": 0.056,
+      "pass": true,
+      "note": "2차 정정",
+      "iteration": 6
+    },
+    {
+      "icon": "card",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.862,
+      "colorDist": 0.058,
+      "pass": true,
+      "note": "3차 정정",
+      "iteration": 6
+    },
+    {
+      "icon": "chart",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.852,
+      "colorDist": 0.053,
+      "pass": true,
+      "note": "3차 정정",
+      "iteration": 7
+    },
+    {
+      "icon": "home",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.807,
+      "colorDist": 0.055,
+      "pass": false,
+      "note": "3차 정정",
+      "iteration": 7
+    },
+    {
+      "icon": "piggy",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.827,
+      "colorDist": 0.03,
+      "pass": false,
+      "note": "3차 정정",
+      "iteration": 7
+    },
+    {
+      "icon": "shield",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.781,
+      "colorDist": 0.052,
+      "pass": false,
+      "note": "3차 정정",
+      "iteration": 7
+    },
+    {
+      "icon": "home",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.852,
+      "colorDist": 0.055,
+      "pass": true,
+      "note": "4차 정정",
+      "iteration": 8
+    },
+    {
+      "icon": "piggy",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.839,
+      "colorDist": 0.03,
+      "pass": false,
+      "note": "4차 정정",
+      "iteration": 8
+    },
+    {
+      "icon": "shield",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.806,
+      "colorDist": 0.052,
+      "pass": false,
+      "note": "4차 정정",
+      "iteration": 8
+    },
+    {
+      "icon": "coin",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.888,
+      "colorDist": 0.029,
+      "pass": true,
+      "note": "최종 확인",
+      "iteration": 6
+    },
+    {
+      "icon": "gift",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.868,
+      "colorDist": 0.035,
+      "pass": true,
+      "note": "최종 확인",
+      "iteration": 5
+    },
+    {
+      "icon": "send",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.925,
+      "colorDist": 0.045,
+      "pass": true,
+      "note": "최종 확인",
+      "iteration": 5
+    },
+    {
+      "icon": "lock",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.89,
+      "colorDist": 0.046,
+      "pass": true,
+      "note": "최종 확인",
+      "iteration": 5
+    },
+    {
+      "icon": "receipt",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.887,
+      "colorDist": 0.015,
+      "pass": true,
+      "note": "최종 확인",
+      "iteration": 5
+    },
+    {
+      "icon": "home",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.866,
+      "colorDist": 0.037,
+      "pass": true,
+      "note": "눈 기준 1차",
+      "iteration": 9
+    },
+    {
+      "icon": "piggy",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.866,
+      "colorDist": 0.048,
+      "pass": true,
+      "note": "눈 기준 1차",
+      "iteration": 9
+    },
+    {
+      "icon": "shield",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.806,
+      "colorDist": 0.033,
+      "pass": false,
+      "note": "눈 기준 1차",
+      "iteration": 9
+    },
+    {
+      "icon": "receipt",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.891,
+      "colorDist": 0.032,
+      "pass": true,
+      "note": "눈 기준 1차",
+      "iteration": 6
+    },
+    {
+      "icon": "home",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.849,
+      "colorDist": 0.037,
+      "pass": false,
+      "note": "눈 기준 2차",
+      "iteration": 10
+    },
+    {
+      "icon": "shield",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.823,
+      "colorDist": 0.033,
+      "pass": false,
+      "note": "눈 기준 2차",
+      "iteration": 10
+    },
+    {
+      "icon": "home",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.827,
+      "colorDist": 0.037,
+      "pass": false,
+      "note": "눈 기준 3차",
+      "iteration": 11
+    },
+    {
+      "icon": "home",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.849,
+      "colorDist": 0.037,
+      "pass": false,
+      "note": "눈 기준 4차(되돌림)",
+      "iteration": 12
+    },
+    {
+      "icon": "bell",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.864,
+      "colorDist": 0.035,
+      "pass": true,
+      "note": "노출 -0.4 확인",
+      "iteration": 7
+    },
+    {
+      "icon": "card",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.862,
+      "colorDist": 0.049,
+      "pass": true,
+      "note": "노출 -0.4 확인",
+      "iteration": 7
+    },
+    {
+      "icon": "chart",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.852,
+      "colorDist": 0.044,
+      "pass": true,
+      "note": "노출 -0.4 확인",
+      "iteration": 8
+    },
+    {
+      "icon": "coin",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.888,
+      "colorDist": 0.023,
+      "pass": true,
+      "note": "노출 -0.4 확인",
+      "iteration": 7
+    },
+    {
+      "icon": "gift",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.868,
+      "colorDist": 0.026,
+      "pass": true,
+      "note": "노출 -0.4 확인",
+      "iteration": 6
+    },
+    {
+      "icon": "lock",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.89,
+      "colorDist": 0.032,
+      "pass": true,
+      "note": "노출 -0.4 확인",
+      "iteration": 6
+    },
+    {
+      "icon": "piggy",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.866,
+      "colorDist": 0.048,
+      "pass": true,
+      "note": "노출 -0.4 확인",
+      "iteration": 10
+    },
+    {
+      "icon": "receipt",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.891,
+      "colorDist": 0.032,
+      "pass": true,
+      "note": "노출 -0.4 확인",
+      "iteration": 7
+    },
+    {
+      "icon": "send",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.925,
+      "colorDist": 0.039,
+      "pass": true,
+      "note": "노출 -0.4 확인",
+      "iteration": 6
+    },
+    {
+      "icon": "shield",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.823,
+      "colorDist": 0.033,
+      "pass": false,
+      "note": "노출 -0.4 확인",
+      "iteration": 11
+    },
+    {
+      "icon": "wallet",
+      "preset": "personal",
+      "finish": "clay",
+      "iou": 0.877,
+      "colorDist": 0.044,
+      "pass": true,
+      "note": "노출 -0.4 확인",
+      "iteration": 7
+    }
+  ],
   "icons": [
     {
       "id": "bell",
       "name": "알림 종",
       "group": "finance",
       "motion": "wiggle",
-      "parts": 4,
+      "parts": 5,
       "accent": false,
       "roles": [
         "secondary",
@@ -633,26 +1574,28 @@ export const CLAY = {
         "sphere",
         "torus"
       ],
-      "code": "{\n \"id\": \"bell\",\n \"name\": \"알림 종\",\n \"motion\": \"wiggle\",\n \"parts\": [\n  { \"shape\": \"sphere\", \"pos\": [ 0, 0, 1.15 ], \"size\": [ 0.85, 0.85, 0.95 ], \"color\": \"secondary\"\n  },\n  { \"shape\": \"torus\", \"pos\": [ 0, 0, 0.45 ], \"size\": [ 0.78, 0.14 ], \"color\": \"secondary\", \"tone\": \"deep\"\n  },\n  { \"shape\": \"sphere\", \"pos\": [ 0, 0, 0.12 ], \"size\": [ 0.25, 0.25, 0.25 ], \"color\": \"neutral\"\n  },\n  { \"shape\": \"sphere\", \"pos\": [ 0, 0, 2.15 ], \"size\": [ 0.16, 0.16, 0.16 ], \"color\": \"secondary\", \"tone\": \"deep\"\n  }\n ]\n}",
+      "code": "{\n \"id\": \"bell\",\n \"name\": \"알림 종\",\n \"motion\": \"wiggle\",\n \"parts\": [\n  { \"shape\": \"sphere\", \"pos\": [ 0, 0, 1.4 ], \"size\": [ 0.66, 0.66, 0.9 ], \"color\": \"secondary\"\n  },\n  { \"shape\": \"sphere\", \"pos\": [ 0, 0, 1 ], \"size\": [ 0.85, 0.85, 0.45 ], \"color\": \"secondary\"\n  },\n  { \"shape\": \"torus\", \"pos\": [ 0, 0, 0.75 ], \"size\": [ 0.8, 0.17 ], \"color\": \"secondary\", \"tone\": \"deep\"\n  },\n  { \"shape\": \"sphere\", \"pos\": [ 0, 0, 0.3 ], \"size\": [ 0.3, 0.3, 0.3 ], \"color\": \"neutral\"\n  },\n  { \"shape\": \"sphere\", \"pos\": [ 0, 0, 2.25 ], \"size\": [ 0.2, 0.2, 0.2 ], \"color\": \"secondary\", \"tone\": \"deep\"\n  }\n ]\n}",
       "ref": {
         "clay": {
           "personal": true,
           "blue": true
         },
         "gloss": {
-          "personal": false,
-          "blue": false
+          "personal": true,
+          "blue": true
         },
         "glass": {
-          "personal": false,
+          "personal": true,
           "blue": false
         }
       },
       "rendered": {
         "clay": {
           "personal": {
-            "still": false,
-            "motions": []
+            "still": true,
+            "motions": [
+              "wiggle"
+            ]
           },
           "blue": {
             "still": false,
@@ -683,17 +1626,41 @@ export const CLAY = {
       "lint": {
         "clay": {
           "personal": {
-            "pass": true,
-            "errors": 0,
+            "pass": false,
+            "errors": 1,
             "warns": 0,
-            "violations": [],
+            "violations": [
+              {
+                "ruleId": "icon/file-size",
+                "severity": "error",
+                "message": "webp 가 320KB 예요 (180KB 이하)",
+                "how": "크기를 256px 로 줄이거나 프레임 수, 품질 값을 낮춰요."
+              }
+            ],
             "metrics": {
-              "parts": 4
+              "parts": 5,
+              "coverage32": 0.29,
+              "solidity": 0.91,
+              "components": 1,
+              "colors": "#f499db:0.54 #000000:0.11 #db8ac5:0.11 #c56aac:0.18",
+              "frames": 36,
+              "fps": 24,
+              "seconds": 1.5,
+              "seam": 0.22,
+              "stepP75": 0.81,
+              "stillBytes": 182561,
+              "webpBytes": 320464,
+              "webmBytes": 24045
             },
             "checked": [
               "icon/palette-role",
               "icon/shape",
-              "icon/part-count"
+              "icon/part-count",
+              "icon/palette-render",
+              "icon/silhouette",
+              "icon/file-size",
+              "icon/loop-seam",
+              "icon/frames"
             ]
           },
           "blue": {
@@ -702,7 +1669,7 @@ export const CLAY = {
             "warns": 0,
             "violations": [],
             "metrics": {
-              "parts": 4
+              "parts": 5
             },
             "checked": [
               "icon/palette-role",
@@ -718,7 +1685,7 @@ export const CLAY = {
             "warns": 0,
             "violations": [],
             "metrics": {
-              "parts": 4
+              "parts": 5
             },
             "checked": [
               "icon/palette-role",
@@ -732,7 +1699,7 @@ export const CLAY = {
             "warns": 0,
             "violations": [],
             "metrics": {
-              "parts": 4
+              "parts": 5
             },
             "checked": [
               "icon/palette-role",
@@ -748,7 +1715,7 @@ export const CLAY = {
             "warns": 0,
             "violations": [],
             "metrics": {
-              "parts": 4
+              "parts": 5
             },
             "checked": [
               "icon/palette-role",
@@ -762,7 +1729,7 @@ export const CLAY = {
             "warns": 0,
             "violations": [],
             "metrics": {
-              "parts": 4
+              "parts": 5
             },
             "checked": [
               "icon/palette-role",
@@ -787,26 +1754,28 @@ export const CLAY = {
       "shapes": [
         "roundbox"
       ],
-      "code": "{\n \"id\": \"card\",\n \"name\": \"카드\",\n \"motion\": \"wiggle\",\n \"parts\": [\n  { \"shape\": \"roundbox\", \"pos\": [ 0, 0, 0 ], \"size\": [ 2.2, 0.34, 1.4 ], \"rot\": [ 0, 8, 6 ], \"color\": \"primary\"\n  },\n  { \"shape\": \"roundbox\", \"pos\": [ 0.03, -0.2, 0.34 ], \"size\": [ 2.22, 0.1, 0.36 ], \"rot\": [ 0, 8, 6 ], \"color\": \"primary\", \"tone\": \"deep\"\n  },\n  { \"shape\": \"roundbox\", \"pos\": [ -0.7, -0.2, -0.32 ], \"size\": [ 0.44, 0.08, 0.3 ], \"rot\": [ 0, 8, 6 ], \"color\": \"white\"\n  }\n ]\n}",
+      "code": "{\n \"id\": \"card\",\n \"name\": \"카드\",\n \"motion\": \"wiggle\",\n \"parts\": [\n  { \"shape\": \"roundbox\", \"pos\": [ 0, 0, 0 ], \"size\": [ 2.2, 0.4, 1.62 ], \"rot\": [ 0, -7, 8 ], \"color\": \"primary\"\n  },\n  { \"shape\": \"roundbox\", \"pos\": [ 0.03, -0.24, 0.4 ], \"size\": [ 2.22, 0.1, 0.4 ], \"rot\": [ 0, -7, 8 ], \"color\": \"primary\", \"tone\": \"deep\"\n  },\n  { \"shape\": \"roundbox\", \"pos\": [ -0.7, -0.24, -0.38 ], \"size\": [ 0.44, 0.08, 0.3 ], \"rot\": [ 0, -7, 8 ], \"color\": \"white\"\n  }\n ]\n}",
       "ref": {
         "clay": {
           "personal": true,
           "blue": true
         },
         "gloss": {
-          "personal": false,
-          "blue": false
+          "personal": true,
+          "blue": true
         },
         "glass": {
-          "personal": false,
+          "personal": true,
           "blue": false
         }
       },
       "rendered": {
         "clay": {
           "personal": {
-            "still": false,
-            "motions": []
+            "still": true,
+            "motions": [
+              "wiggle"
+            ]
           },
           "blue": {
             "still": false,
@@ -837,17 +1806,41 @@ export const CLAY = {
       "lint": {
         "clay": {
           "personal": {
-            "pass": true,
-            "errors": 0,
+            "pass": false,
+            "errors": 1,
             "warns": 0,
-            "violations": [],
+            "violations": [
+              {
+                "ruleId": "icon/file-size",
+                "severity": "error",
+                "message": "webp 가 275KB 예요 (180KB 이하)",
+                "how": "크기를 256px 로 줄이거나 프레임 수, 품질 값을 낮춰요."
+              }
+            ],
             "metrics": {
-              "parts": 3
+              "parts": 3,
+              "coverage32": 0.25,
+              "solidity": 0.94,
+              "components": 1,
+              "colors": "#5ec58a:0.64 #2da168:0.29",
+              "frames": 36,
+              "fps": 24,
+              "seconds": 1.5,
+              "seam": 0.76,
+              "stepP75": 0.81,
+              "stillBytes": 165846,
+              "webpBytes": 275414,
+              "webmBytes": 17659
             },
             "checked": [
               "icon/palette-role",
               "icon/shape",
-              "icon/part-count"
+              "icon/part-count",
+              "icon/palette-render",
+              "icon/silhouette",
+              "icon/file-size",
+              "icon/loop-seam",
+              "icon/frames"
             ]
           },
           "blue": {
@@ -942,26 +1935,28 @@ export const CLAY = {
       "shapes": [
         "roundbox"
       ],
-      "code": "{\n \"id\": \"chart\",\n \"name\": \"차트 막대\",\n \"motion\": \"bounce\",\n \"parts\": [\n  { \"shape\": \"roundbox\", \"pos\": [ 0, 0, 0.14 ], \"size\": [ 2.3, 1, 0.28 ], \"color\": \"neutral\"\n  },\n  { \"shape\": \"roundbox\", \"pos\": [ -0.72, 0, 0.68 ], \"size\": [ 0.5, 0.6, 0.8 ], \"color\": \"primary\"\n  },\n  { \"shape\": \"roundbox\", \"pos\": [ 0, 0, 0.93 ], \"size\": [ 0.5, 0.6, 1.3 ], \"color\": \"primary\"\n  },\n  { \"shape\": \"roundbox\", \"pos\": [ 0.72, 0, 1.18 ], \"size\": [ 0.5, 0.6, 1.8 ], \"color\": \"secondary\"\n  }\n ]\n}",
+      "code": "{\n \"id\": \"chart\",\n \"name\": \"차트 막대\",\n \"motion\": \"bounce\",\n \"parts\": [\n  { \"shape\": \"roundbox\", \"pos\": [ 0, 0, 0.15 ], \"size\": [ 2.5, 1.2, 0.3 ], \"color\": \"neutral\"\n  },\n  { \"shape\": \"roundbox\", \"pos\": [ -0.74, 0, 0.675 ], \"size\": [ 0.7, 0.85, 0.9 ], \"color\": \"primary\"\n  },\n  { \"shape\": \"roundbox\", \"pos\": [ 0, 0, 1 ], \"size\": [ 0.7, 0.85, 1.55 ], \"color\": \"primary\"\n  },\n  { \"shape\": \"roundbox\", \"pos\": [ 0.74, 0, 1.3 ], \"size\": [ 0.7, 0.85, 2.2 ], \"color\": \"secondary\"\n  }\n ]\n}",
       "ref": {
         "clay": {
           "personal": true,
           "blue": true
         },
         "gloss": {
-          "personal": false,
-          "blue": false
+          "personal": true,
+          "blue": true
         },
         "glass": {
-          "personal": false,
+          "personal": true,
           "blue": false
         }
       },
       "rendered": {
         "clay": {
           "personal": {
-            "still": false,
-            "motions": []
+            "still": true,
+            "motions": [
+              "bounce"
+            ]
           },
           "blue": {
             "still": false,
@@ -992,17 +1987,41 @@ export const CLAY = {
       "lint": {
         "clay": {
           "personal": {
-            "pass": true,
-            "errors": 0,
+            "pass": false,
+            "errors": 1,
             "warns": 0,
-            "violations": [],
+            "violations": [
+              {
+                "ruleId": "icon/file-size",
+                "severity": "error",
+                "message": "webp 가 356KB 예요 (180KB 이하)",
+                "how": "크기를 256px 로 줄이거나 프레임 수, 품질 값을 낮춰요."
+              }
+            ],
             "metrics": {
-              "parts": 4
+              "parts": 4,
+              "coverage32": 0.28,
+              "solidity": 0.77,
+              "components": 1,
+              "colors": "#d7d7d6:0.24 #62c88d:0.3 #eb92d2:0.25 #b7b9b8:0.06",
+              "frames": 36,
+              "fps": 24,
+              "seconds": 1.5,
+              "seam": 0.4,
+              "stepP75": 2.05,
+              "stillBytes": 197020,
+              "webpBytes": 355526,
+              "webmBytes": 37651
             },
             "checked": [
               "icon/palette-role",
               "icon/shape",
-              "icon/part-count"
+              "icon/part-count",
+              "icon/palette-render",
+              "icon/silhouette",
+              "icon/file-size",
+              "icon/loop-seam",
+              "icon/frames"
             ]
           },
           "blue": {
@@ -1115,8 +2134,10 @@ export const CLAY = {
       "rendered": {
         "clay": {
           "personal": {
-            "still": false,
-            "motions": []
+            "still": true,
+            "motions": [
+              "bounce"
+            ]
           },
           "blue": {
             "still": false,
@@ -1152,12 +2173,29 @@ export const CLAY = {
             "warns": 0,
             "violations": [],
             "metrics": {
-              "parts": 6
+              "parts": 6,
+              "coverage32": 0.39,
+              "solidity": 0.95,
+              "components": 1,
+              "colors": "#fdfefe:0.37 #eb92d4:0.54",
+              "frames": 36,
+              "fps": 24,
+              "seconds": 1.5,
+              "seam": 1.03,
+              "stepP75": 2.09,
+              "stillBytes": 203733,
+              "webpBytes": 100314,
+              "webmBytes": 17518
             },
             "checked": [
               "icon/palette-role",
               "icon/shape",
-              "icon/part-count"
+              "icon/part-count",
+              "icon/palette-render",
+              "icon/silhouette",
+              "icon/file-size",
+              "icon/loop-seam",
+              "icon/frames"
             ]
           },
           "blue": {
@@ -1259,19 +2297,21 @@ export const CLAY = {
           "blue": true
         },
         "gloss": {
-          "personal": false,
-          "blue": false
+          "personal": true,
+          "blue": true
         },
         "glass": {
-          "personal": false,
+          "personal": true,
           "blue": false
         }
       },
       "rendered": {
         "clay": {
           "personal": {
-            "still": false,
-            "motions": []
+            "still": true,
+            "motions": [
+              "bounce"
+            ]
           },
           "blue": {
             "still": false,
@@ -1302,17 +2342,41 @@ export const CLAY = {
       "lint": {
         "clay": {
           "personal": {
-            "pass": true,
-            "errors": 0,
+            "pass": false,
+            "errors": 1,
             "warns": 0,
-            "violations": [],
+            "violations": [
+              {
+                "ruleId": "icon/file-size",
+                "severity": "error",
+                "message": "webp 가 360KB 예요 (180KB 이하)",
+                "how": "크기를 256px 로 줄이거나 프레임 수, 품질 값을 낮춰요."
+              }
+            ],
             "metrics": {
-              "parts": 6
+              "parts": 6,
+              "coverage32": 0.4,
+              "solidity": 0.9,
+              "components": 1,
+              "colors": "#fcfefe:0.22 #62c78d:0.42 #2da469:0.23 #d5e7db:0.04",
+              "frames": 36,
+              "fps": 24,
+              "seconds": 1.5,
+              "seam": 0.62,
+              "stepP75": 3.67,
+              "stillBytes": 205741,
+              "webpBytes": 360102,
+              "webmBytes": 38182
             },
             "checked": [
               "icon/palette-role",
               "icon/shape",
-              "icon/part-count"
+              "icon/part-count",
+              "icon/palette-render",
+              "icon/silhouette",
+              "icon/file-size",
+              "icon/loop-seam",
+              "icon/frames"
             ]
           },
           "blue": {
@@ -1409,26 +2473,28 @@ export const CLAY = {
         "roundbox",
         "cylinder"
       ],
-      "code": "{\n \"id\": \"home\",\n \"name\": \"집\",\n \"motion\": \"bounce\",\n \"parts\": [\n  { \"shape\": \"roundbox\", \"pos\": [ 0, 0, 0.55 ], \"size\": [ 1.7, 1.4, 1.1 ], \"color\": \"white\"\n  },\n  { \"shape\": \"roundbox\", \"pos\": [ -0.5, 0, 1.5 ], \"size\": [ 1.15, 1.7, 0.28 ], \"rot\": [ 0, -32, 0 ], \"color\": \"secondary\"\n  },\n  { \"shape\": \"roundbox\", \"pos\": [ 0.5, 0, 1.5 ], \"size\": [ 1.15, 1.7, 0.28 ], \"rot\": [ 0, 32, 0 ], \"color\": \"secondary\"\n  },\n  { \"shape\": \"roundbox\", \"pos\": [ 0.2, -0.72, 0.37 ], \"size\": [ 0.4, 0.1, 0.7 ], \"color\": \"primary\"\n  },\n  { \"shape\": \"cylinder\", \"pos\": [ -0.45, -0.72, 0.7 ], \"size\": [ 0.2, 0.08 ], \"rot\": [ 90, 0, 0 ], \"color\": \"neutral\"\n  }\n ]\n}",
+      "code": "{\n \"id\": \"home\",\n \"name\": \"집\",\n \"motion\": \"bounce\",\n \"parts\": [\n  { \"shape\": \"roundbox\", \"pos\": [ 0, 0, 0.65 ], \"size\": [ 1.85, 1.5, 1.3 ], \"bevel\": 0.1, \"color\": \"white\"\n  },\n  { \"shape\": \"roundbox\", \"pos\": [ -0.5, 0, 1.5 ], \"size\": [ 1.45, 1.9, 0.5 ], \"rot\": [ 0, -40, 0 ], \"bevel\": 0.35, \"color\": \"secondary\"\n  },\n  { \"shape\": \"roundbox\", \"pos\": [ 0.5, 0, 1.5 ], \"size\": [ 1.45, 1.9, 0.5 ], \"rot\": [ 0, 40, 0 ], \"bevel\": 0.35, \"color\": \"secondary\"\n  },\n  { \"shape\": \"roundbox\", \"pos\": [ 0.2, -0.77, 0.4 ], \"size\": [ 0.55, 0.12, 0.8 ], \"color\": \"primary\"\n  },\n  { \"shape\": \"cylinder\", \"pos\": [ -0.5, -0.77, 0.75 ], \"size\": [ 0.18, 0.08 ], \"rot\": [ 90, 0, 0 ], \"color\": \"neutral\"\n  }\n ]\n}",
       "ref": {
         "clay": {
           "personal": true,
           "blue": true
         },
         "gloss": {
-          "personal": false,
-          "blue": false
+          "personal": true,
+          "blue": true
         },
         "glass": {
-          "personal": false,
+          "personal": true,
           "blue": false
         }
       },
       "rendered": {
         "clay": {
           "personal": {
-            "still": false,
-            "motions": []
+            "still": true,
+            "motions": [
+              "bounce"
+            ]
           },
           "blue": {
             "still": false,
@@ -1459,17 +2525,41 @@ export const CLAY = {
       "lint": {
         "clay": {
           "personal": {
-            "pass": true,
-            "errors": 0,
+            "pass": false,
+            "errors": 1,
             "warns": 0,
-            "violations": [],
+            "violations": [
+              {
+                "ruleId": "icon/file-size",
+                "severity": "error",
+                "message": "webp 가 409KB 예요 (180KB 이하)",
+                "how": "크기를 256px 로 줄이거나 프레임 수, 품질 값을 낮춰요."
+              }
+            ],
             "metrics": {
-              "parts": 5
+              "parts": 5,
+              "coverage32": 0.36,
+              "solidity": 0.84,
+              "components": 1,
+              "colors": "#faf9fa:0.31 #fbb3e7:0.2 #62c78d:0.09 #ec93d3:0.17 #d4d4d4:0.11",
+              "frames": 36,
+              "fps": 24,
+              "seconds": 1.5,
+              "seam": 0.65,
+              "stepP75": 3.64,
+              "stillBytes": 211468,
+              "webpBytes": 409332,
+              "webmBytes": 49259
             },
             "checked": [
               "icon/palette-role",
               "icon/shape",
-              "icon/part-count"
+              "icon/part-count",
+              "icon/palette-render",
+              "icon/silhouette",
+              "icon/file-size",
+              "icon/loop-seam",
+              "icon/frames"
             ]
           },
           "blue": {
@@ -1573,19 +2663,21 @@ export const CLAY = {
           "blue": true
         },
         "gloss": {
-          "personal": false,
-          "blue": false
+          "personal": true,
+          "blue": true
         },
         "glass": {
-          "personal": false,
+          "personal": true,
           "blue": false
         }
       },
       "rendered": {
         "clay": {
           "personal": {
-            "still": false,
-            "motions": []
+            "still": true,
+            "motions": [
+              "wiggle"
+            ]
           },
           "blue": {
             "still": false,
@@ -1616,17 +2708,41 @@ export const CLAY = {
       "lint": {
         "clay": {
           "personal": {
-            "pass": true,
-            "errors": 0,
+            "pass": false,
+            "errors": 1,
             "warns": 0,
-            "violations": [],
+            "violations": [
+              {
+                "ruleId": "icon/file-size",
+                "severity": "error",
+                "message": "webp 가 329KB 예요 (180KB 이하)",
+                "how": "크기를 256px 로 줄이거나 프레임 수, 품질 값을 낮춰요."
+              }
+            ],
             "metrics": {
-              "parts": 3
+              "parts": 3,
+              "coverage32": 0.31,
+              "solidity": 0.94,
+              "components": 1,
+              "colors": "#e38dcc:0.51 #000000:0.12 #d9d6d7:0.25 #e7a7d5:0.05",
+              "frames": 36,
+              "fps": 24,
+              "seconds": 1.5,
+              "seam": 0.29,
+              "stepP75": 0.9,
+              "stillBytes": 186344,
+              "webpBytes": 328872,
+              "webmBytes": 29558
             },
             "checked": [
               "icon/palette-role",
               "icon/shape",
-              "icon/part-count"
+              "icon/part-count",
+              "icon/palette-render",
+              "icon/silhouette",
+              "icon/file-size",
+              "icon/loop-seam",
+              "icon/frames"
             ]
           },
           "blue": {
@@ -1719,12 +2835,11 @@ export const CLAY = {
       ],
       "shapes": [
         "sphere",
-        "cylinder",
-        "roundbox",
         "capsule",
-        "torus"
+        "torus",
+        "cylinder"
       ],
-      "code": "{\n \"id\": \"piggy\",\n \"name\": \"돼지 저금통\",\n \"motion\": \"bounce\",\n \"parts\": [\n  { \"shape\": \"sphere\", \"pos\": [ 0, 0, 1.05 ], \"size\": [ 1.1, 0.95, 0.95 ], \"color\": \"secondary\"\n  },\n  { \"shape\": \"cylinder\", \"pos\": [ -1.08, 0, 0.98 ], \"size\": [ 0.34, 0.4 ], \"rot\": [ 0, 90, 0 ], \"color\": \"secondary\", \"tone\": \"deep\"\n  },\n  { \"shape\": \"roundbox\", \"pos\": [ -0.45, 0.62, 1.88 ], \"size\": [ 0.34, 0.12, 0.4 ], \"rot\": [ -25, 0, 20 ], \"color\": \"secondary\"\n  },\n  { \"shape\": \"roundbox\", \"pos\": [ -0.45, -0.62, 1.88 ], \"size\": [ 0.34, 0.12, 0.4 ], \"rot\": [ 25, 0, -20 ], \"color\": \"secondary\"\n  },\n  { \"shape\": \"capsule\", \"pos\": [ -0.55, 0.42, 0.25 ], \"size\": [ 0.2, 0.6 ], \"color\": \"secondary\"\n  },\n  { \"shape\": \"capsule\", \"pos\": [ -0.55, -0.42, 0.25 ], \"size\": [ 0.2, 0.6 ], \"color\": \"secondary\"\n  },\n  { \"shape\": \"capsule\", \"pos\": [ 0.55, 0.42, 0.25 ], \"size\": [ 0.2, 0.6 ], \"color\": \"secondary\"\n  },\n  { \"shape\": \"capsule\", \"pos\": [ 0.55, -0.42, 0.25 ], \"size\": [ 0.2, 0.6 ], \"color\": \"secondary\"\n  },\n  { \"shape\": \"torus\", \"pos\": [ 1.15, 0, 1.3 ], \"size\": [ 0.17, 0.07 ], \"rot\": [ 0, 90, 0 ], \"color\": \"secondary\"\n  },\n  { \"shape\": \"cylinder\", \"pos\": [ 0.1, 0, 2 ], \"size\": [ 0.38, 0.14 ], \"rot\": [ 90, 0, 0 ], \"color\": \"neutral\"\n  }\n ]\n}",
+      "code": "{\n \"id\": \"piggy\",\n \"name\": \"돼지 저금통\",\n \"motion\": \"bounce\",\n \"parts\": [\n  { \"shape\": \"sphere\", \"pos\": [ -0.1, 0, 1.05 ], \"size\": [ 1, 1, 1 ], \"color\": \"secondary\"\n  },\n  { \"shape\": \"capsule\", \"pos\": [ -1.05, 0, 0.95 ], \"size\": [ 0.42, 0.55 ], \"rot\": [ 0, 90, 0 ], \"color\": \"secondary\", \"tone\": \"deep\"\n  },\n  { \"shape\": \"sphere\", \"pos\": [ -0.7, 0.65, 1.85 ], \"size\": [ 0.34, 0.17, 0.4 ], \"rot\": [ -35, 0, 25 ], \"color\": \"secondary\"\n  },\n  { \"shape\": \"sphere\", \"pos\": [ -0.7, -0.65, 1.85 ], \"size\": [ 0.34, 0.17, 0.4 ], \"rot\": [ 35, 0, -25 ], \"color\": \"secondary\"\n  },\n  { \"shape\": \"capsule\", \"pos\": [ -0.75, 0.45, 0.28 ], \"size\": [ 0.28, 0.5 ], \"color\": \"secondary\"\n  },\n  { \"shape\": \"capsule\", \"pos\": [ -0.75, -0.45, 0.28 ], \"size\": [ 0.28, 0.5 ], \"color\": \"secondary\"\n  },\n  { \"shape\": \"capsule\", \"pos\": [ 0.4, 0.45, 0.28 ], \"size\": [ 0.26, 0.5 ], \"color\": \"secondary\"\n  },\n  { \"shape\": \"capsule\", \"pos\": [ 0.4, -0.45, 0.28 ], \"size\": [ 0.26, 0.5 ], \"color\": \"secondary\"\n  },\n  { \"shape\": \"torus\", \"pos\": [ 1.05, 0, 1.4 ], \"size\": [ 0.17, 0.07 ], \"rot\": [ 0, 90, 0 ], \"color\": \"secondary\"\n  },\n  { \"shape\": \"cylinder\", \"pos\": [ 0, 0, 1.9 ], \"size\": [ 0.38, 0.14 ], \"rot\": [ 90, 0, 0 ], \"color\": \"neutral\"\n  }\n ]\n}",
       "ref": {
         "clay": {
           "personal": true,
@@ -1742,8 +2857,10 @@ export const CLAY = {
       "rendered": {
         "clay": {
           "personal": {
-            "still": false,
-            "motions": []
+            "still": true,
+            "motions": [
+              "bounce"
+            ]
           },
           "blue": {
             "still": false,
@@ -1774,17 +2891,41 @@ export const CLAY = {
       "lint": {
         "clay": {
           "personal": {
-            "pass": true,
-            "errors": 0,
+            "pass": false,
+            "errors": 1,
             "warns": 0,
-            "violations": [],
+            "violations": [
+              {
+                "ruleId": "icon/file-size",
+                "severity": "error",
+                "message": "webp 가 345KB 예요 (180KB 이하)",
+                "how": "크기를 256px 로 줄이거나 프레임 수, 품질 값을 낮춰요."
+              }
+            ],
             "metrics": {
-              "parts": 10
+              "parts": 10,
+              "coverage32": 0.35,
+              "solidity": 0.85,
+              "components": 1,
+              "colors": "#f498dc:0.6 #da89c4:0.22 #000000:0.04 #d9cbd2:0.06 #c567ab:0.06",
+              "frames": 36,
+              "fps": 24,
+              "seconds": 1.5,
+              "seam": 0.49,
+              "stepP75": 2.22,
+              "stillBytes": 206933,
+              "webpBytes": 345162,
+              "webmBytes": 38906
             },
             "checked": [
               "icon/palette-role",
               "icon/shape",
-              "icon/part-count"
+              "icon/part-count",
+              "icon/palette-render",
+              "icon/silhouette",
+              "icon/file-size",
+              "icon/loop-seam",
+              "icon/frames"
             ]
           },
           "blue": {
@@ -1869,7 +3010,7 @@ export const CLAY = {
       "name": "영수증",
       "group": "finance",
       "motion": "breathe",
-      "parts": 8,
+      "parts": 9,
       "accent": false,
       "roles": [
         "white",
@@ -1881,26 +3022,28 @@ export const CLAY = {
         "sphere",
         "capsule"
       ],
-      "code": "{\n \"id\": \"receipt\",\n \"name\": \"영수증\",\n \"motion\": \"breathe\",\n \"parts\": [\n  { \"shape\": \"roundbox\", \"pos\": [ 0, 0, 1.05 ], \"size\": [ 1.4, 0.28, 2 ], \"color\": \"white\"\n  },\n  { \"shape\": \"sphere\", \"pos\": [ -0.45, 0, 0.1 ], \"size\": [ 0.26, 0.14, 0.2 ], \"color\": \"white\"\n  },\n  { \"shape\": \"sphere\", \"pos\": [ 0, 0, 0.1 ], \"size\": [ 0.26, 0.14, 0.2 ], \"color\": \"white\"\n  },\n  { \"shape\": \"sphere\", \"pos\": [ 0.45, 0, 0.1 ], \"size\": [ 0.26, 0.14, 0.2 ], \"color\": \"white\"\n  },\n  { \"shape\": \"capsule\", \"pos\": [ 0, -0.18, 1.65 ], \"size\": [ 0.08, 0.95 ], \"rot\": [ 0, 90, 0 ], \"color\": \"neutral\"\n  },\n  { \"shape\": \"capsule\", \"pos\": [ -0.05, -0.18, 1.3 ], \"size\": [ 0.08, 0.85 ], \"rot\": [ 0, 90, 0 ], \"color\": \"neutral\"\n  },\n  { \"shape\": \"capsule\", \"pos\": [ 0, -0.18, 0.95 ], \"size\": [ 0.08, 0.95 ], \"rot\": [ 0, 90, 0 ], \"color\": \"neutral\"\n  },\n  { \"shape\": \"capsule\", \"pos\": [ -0.25, -0.18, 0.55 ], \"size\": [ 0.1, 0.5 ], \"rot\": [ 0, 90, 0 ], \"color\": \"primary\"\n  }\n ]\n}",
+      "code": "{\n \"id\": \"receipt\",\n \"name\": \"영수증\",\n \"motion\": \"breathe\",\n \"parts\": [\n  { \"shape\": \"roundbox\", \"pos\": [ 0, 0, 1.05 ], \"size\": [ 1.4, 0.5, 2 ], \"color\": \"white\"\n  },\n  { \"shape\": \"sphere\", \"pos\": [ -0.52, 0, 0.1 ], \"size\": [ 0.24, 0.25, 0.22 ], \"color\": \"white\"\n  },\n  { \"shape\": \"sphere\", \"pos\": [ -0.17, 0, 0.1 ], \"size\": [ 0.24, 0.25, 0.22 ], \"color\": \"white\"\n  },\n  { \"shape\": \"sphere\", \"pos\": [ 0.17, 0, 0.1 ], \"size\": [ 0.24, 0.25, 0.22 ], \"color\": \"white\"\n  },\n  { \"shape\": \"sphere\", \"pos\": [ 0.52, 0, 0.1 ], \"size\": [ 0.24, 0.25, 0.22 ], \"color\": \"white\"\n  },\n  { \"shape\": \"capsule\", \"pos\": [ 0, -0.3, 1.65 ], \"size\": [ 0.1, 0.95 ], \"rot\": [ 0, 90, 0 ], \"color\": \"neutral\", \"tone\": \"deep\"\n  },\n  { \"shape\": \"capsule\", \"pos\": [ -0.05, -0.3, 1.3 ], \"size\": [ 0.1, 0.85 ], \"rot\": [ 0, 90, 0 ], \"color\": \"neutral\", \"tone\": \"deep\"\n  },\n  { \"shape\": \"capsule\", \"pos\": [ 0, -0.3, 0.95 ], \"size\": [ 0.1, 0.95 ], \"rot\": [ 0, 90, 0 ], \"color\": \"neutral\", \"tone\": \"deep\"\n  },\n  { \"shape\": \"capsule\", \"pos\": [ -0.25, -0.3, 0.55 ], \"size\": [ 0.12, 0.5 ], \"rot\": [ 0, 90, 0 ], \"color\": \"primary\"\n  }\n ]\n}",
       "ref": {
         "clay": {
           "personal": true,
           "blue": true
         },
         "gloss": {
-          "personal": false,
-          "blue": false
+          "personal": true,
+          "blue": true
         },
         "glass": {
-          "personal": false,
+          "personal": true,
           "blue": false
         }
       },
       "rendered": {
         "clay": {
           "personal": {
-            "still": false,
-            "motions": []
+            "still": true,
+            "motions": [
+              "breathe"
+            ]
           },
           "blue": {
             "still": false,
@@ -1931,17 +3074,41 @@ export const CLAY = {
       "lint": {
         "clay": {
           "personal": {
-            "pass": true,
-            "errors": 0,
+            "pass": false,
+            "errors": 1,
             "warns": 0,
-            "violations": [],
+            "violations": [
+              {
+                "ruleId": "icon/file-size",
+                "severity": "error",
+                "message": "webp 가 259KB 예요 (180KB 이하)",
+                "how": "크기를 256px 로 줄이거나 프레임 수, 품질 값을 낮춰요."
+              }
+            ],
             "metrics": {
-              "parts": 8
+              "parts": 9,
+              "coverage32": 0.3,
+              "solidity": 0.96,
+              "components": 1,
+              "colors": "#fcfcfc:0.68 #e7e8e7:0.22 #c8c8c7:0.06",
+              "frames": 36,
+              "fps": 24,
+              "seconds": 1.5,
+              "seam": 0.18,
+              "stepP75": 0.71,
+              "stillBytes": 165485,
+              "webpBytes": 259074,
+              "webmBytes": 16999
             },
             "checked": [
               "icon/palette-role",
               "icon/shape",
-              "icon/part-count"
+              "icon/part-count",
+              "icon/palette-render",
+              "icon/silhouette",
+              "icon/file-size",
+              "icon/loop-seam",
+              "icon/frames"
             ]
           },
           "blue": {
@@ -1950,7 +3117,7 @@ export const CLAY = {
             "warns": 0,
             "violations": [],
             "metrics": {
-              "parts": 8
+              "parts": 9
             },
             "checked": [
               "icon/palette-role",
@@ -1966,7 +3133,7 @@ export const CLAY = {
             "warns": 0,
             "violations": [],
             "metrics": {
-              "parts": 8
+              "parts": 9
             },
             "checked": [
               "icon/palette-role",
@@ -1980,7 +3147,7 @@ export const CLAY = {
             "warns": 0,
             "violations": [],
             "metrics": {
-              "parts": 8
+              "parts": 9
             },
             "checked": [
               "icon/palette-role",
@@ -1996,7 +3163,7 @@ export const CLAY = {
             "warns": 0,
             "violations": [],
             "metrics": {
-              "parts": 8
+              "parts": 9
             },
             "checked": [
               "icon/palette-role",
@@ -2010,7 +3177,7 @@ export const CLAY = {
             "warns": 0,
             "violations": [],
             "metrics": {
-              "parts": 8
+              "parts": 9
             },
             "checked": [
               "icon/palette-role",
@@ -2043,19 +3210,21 @@ export const CLAY = {
           "blue": true
         },
         "gloss": {
-          "personal": false,
-          "blue": false
+          "personal": true,
+          "blue": true
         },
         "glass": {
-          "personal": false,
+          "personal": true,
           "blue": false
         }
       },
       "rendered": {
         "clay": {
           "personal": {
-            "still": false,
-            "motions": []
+            "still": true,
+            "motions": [
+              "pop"
+            ]
           },
           "blue": {
             "still": false,
@@ -2086,17 +3255,41 @@ export const CLAY = {
       "lint": {
         "clay": {
           "personal": {
-            "pass": true,
-            "errors": 0,
+            "pass": false,
+            "errors": 1,
             "warns": 0,
-            "violations": [],
+            "violations": [
+              {
+                "ruleId": "icon/file-size",
+                "severity": "error",
+                "message": "webp 가 272KB 예요 (180KB 이하)",
+                "how": "크기를 256px 로 줄이거나 프레임 수, 품질 값을 낮춰요."
+              }
+            ],
             "metrics": {
-              "parts": 4
+              "parts": 4,
+              "coverage32": 0.39,
+              "solidity": 0.94,
+              "components": 1,
+              "colors": "#65d394:0.6 #fdfefe:0.17 #59bd84:0.16",
+              "frames": 36,
+              "fps": 24,
+              "seconds": 1.5,
+              "seam": 0.33,
+              "stepP75": 5.15,
+              "stillBytes": 205284,
+              "webpBytes": 271560,
+              "webmBytes": 18773
             },
             "checked": [
               "icon/palette-role",
               "icon/shape",
-              "icon/part-count"
+              "icon/part-count",
+              "icon/palette-render",
+              "icon/silhouette",
+              "icon/file-size",
+              "icon/loop-seam",
+              "icon/frames"
             ]
           },
           "blue": {
@@ -2189,10 +3382,9 @@ export const CLAY = {
       ],
       "shapes": [
         "roundbox",
-        "sphere",
         "capsule"
       ],
-      "code": "{\n \"id\": \"shield\",\n \"name\": \"방패와 체크\",\n \"motion\": \"pop\",\n \"parts\": [\n  { \"shape\": \"roundbox\", \"pos\": [ 0, 0, 1.15 ], \"size\": [ 1.7, 0.5, 1.5 ], \"color\": \"primary\", \"tone\": \"deep\"\n  },\n  { \"shape\": \"sphere\", \"pos\": [ 0, 0, 0.62 ], \"size\": [ 0.88, 0.28, 0.9 ], \"color\": \"primary\", \"tone\": \"deep\"\n  },\n  { \"shape\": \"roundbox\", \"pos\": [ 0, -0.2, 1.2 ], \"size\": [ 1.34, 0.2, 1.2 ], \"color\": \"primary\"\n  },\n  { \"shape\": \"sphere\", \"pos\": [ 0, -0.2, 0.7 ], \"size\": [ 0.67, 0.1, 0.62 ], \"color\": \"primary\"\n  },\n  { \"shape\": \"capsule\", \"pos\": [ -0.28, -0.4, 1 ], \"size\": [ 0.14, 0.5 ], \"rot\": [ 0, 45, 0 ], \"color\": \"white\"\n  },\n  { \"shape\": \"capsule\", \"pos\": [ 0.22, -0.4, 1.18 ], \"size\": [ 0.14, 0.9 ], \"rot\": [ 0, -45, 0 ], \"color\": \"white\"\n  }\n ]\n}",
+      "code": "{\n \"id\": \"shield\",\n \"name\": \"방패와 체크\",\n \"motion\": \"pop\",\n \"parts\": [\n  { \"shape\": \"roundbox\", \"pos\": [ 0, 0, 1.6 ], \"size\": [ 1.45, 0.7, 1 ], \"bevel\": 0.9, \"color\": \"primary\", \"tone\": \"deep\"\n  },\n  { \"shape\": \"roundbox\", \"pos\": [ 0, 0, 1 ], \"size\": [ 1.02, 0.7, 1.02 ], \"rot\": [ 0, 45, 0 ], \"bevel\": 0.9, \"color\": \"primary\", \"tone\": \"deep\"\n  },\n  { \"shape\": \"roundbox\", \"pos\": [ 0, -0.3, 1.62 ], \"size\": [ 1.05, 0.3, 0.75 ], \"bevel\": 0.9, \"color\": \"primary\"\n  },\n  { \"shape\": \"roundbox\", \"pos\": [ 0, -0.3, 1.1 ], \"size\": [ 0.7, 0.3, 0.7 ], \"rot\": [ 0, 45, 0 ], \"bevel\": 0.8, \"color\": \"primary\"\n  },\n  { \"shape\": \"capsule\", \"pos\": [ -0.24, -0.5, 1.3 ], \"size\": [ 0.13, 0.4 ], \"rot\": [ 0, -45, 0 ], \"color\": \"white\"\n  },\n  { \"shape\": \"capsule\", \"pos\": [ 0.1, -0.5, 1.46 ], \"size\": [ 0.13, 0.72 ], \"rot\": [ 0, 45, 0 ], \"color\": \"white\"\n  }\n ]\n}",
       "ref": {
         "clay": {
           "personal": true,
@@ -2210,8 +3402,10 @@ export const CLAY = {
       "rendered": {
         "clay": {
           "personal": {
-            "still": false,
-            "motions": []
+            "still": true,
+            "motions": [
+              "pop"
+            ]
           },
           "blue": {
             "still": false,
@@ -2242,17 +3436,41 @@ export const CLAY = {
       "lint": {
         "clay": {
           "personal": {
-            "pass": true,
-            "errors": 0,
+            "pass": false,
+            "errors": 1,
             "warns": 0,
-            "violations": [],
+            "violations": [
+              {
+                "ruleId": "icon/file-size",
+                "severity": "error",
+                "message": "webp 가 274KB 예요 (180KB 이하)",
+                "how": "크기를 256px 로 줄이거나 프레임 수, 품질 값을 낮춰요."
+              }
+            ],
             "metrics": {
-              "parts": 6
+              "parts": 6,
+              "coverage32": 0.33,
+              "solidity": 0.96,
+              "components": 1,
+              "colors": "#5dc58a:0.5 #fdfefe:0.12 #369764:0.28 #56a879:0.05",
+              "frames": 36,
+              "fps": 24,
+              "seconds": 1.5,
+              "seam": 0.26,
+              "stepP75": 4.84,
+              "stillBytes": 207590,
+              "webpBytes": 273870,
+              "webmBytes": 16106
             },
             "checked": [
               "icon/palette-role",
               "icon/shape",
-              "icon/part-count"
+              "icon/part-count",
+              "icon/palette-render",
+              "icon/silhouette",
+              "icon/file-size",
+              "icon/loop-seam",
+              "icon/frames"
             ]
           },
           "blue": {
@@ -2347,7 +3565,7 @@ export const CLAY = {
         "roundbox",
         "sphere"
       ],
-      "code": "{\n \"id\": \"wallet\",\n \"name\": \"지갑\",\n \"motion\": \"wiggle\",\n \"parts\": [\n  { \"shape\": \"roundbox\", \"pos\": [ -0.05, 0.12, 1.62 ], \"size\": [ 1.7, 0.5, 0.4 ], \"color\": \"primary\", \"tone\": \"soft\"\n  },\n  { \"shape\": \"roundbox\", \"pos\": [ 0, 0, 0.8 ], \"size\": [ 2, 0.9, 1.6 ], \"color\": \"primary\"\n  },\n  { \"shape\": \"roundbox\", \"pos\": [ 0.8, -0.5, 0.78 ], \"size\": [ 0.95, 0.3, 0.7 ], \"color\": \"primary\", \"tone\": \"deep\"\n  },\n  { \"shape\": \"sphere\", \"pos\": [ 0.78, -0.66, 0.78 ], \"size\": [ 0.17, 0.1, 0.17 ], \"color\": \"white\"\n  }\n ]\n}",
+      "code": "{\n \"id\": \"wallet\",\n \"name\": \"지갑\",\n \"motion\": \"wiggle\",\n \"parts\": [\n  { \"shape\": \"roundbox\", \"pos\": [ 0.1, 0.2, 1.85 ], \"size\": [ 1.9, 0.6, 0.55 ], \"color\": \"primary\", \"tone\": \"soft\"\n  },\n  { \"shape\": \"roundbox\", \"pos\": [ 0, 0, 0.85 ], \"size\": [ 2, 1, 1.7 ], \"color\": \"primary\"\n  },\n  { \"shape\": \"roundbox\", \"pos\": [ 0.68, -0.55, 0.9 ], \"size\": [ 0.95, 0.34, 0.95 ], \"color\": \"primary\", \"tone\": \"deep\"\n  },\n  { \"shape\": \"sphere\", \"pos\": [ 0.66, -0.74, 0.9 ], \"size\": [ 0.18, 0.1, 0.18 ], \"color\": \"white\"\n  }\n ]\n}",
       "ref": {
         "clay": {
           "personal": true,
@@ -2365,8 +3583,10 @@ export const CLAY = {
       "rendered": {
         "clay": {
           "personal": {
-            "still": false,
-            "motions": []
+            "still": true,
+            "motions": [
+              "wiggle"
+            ]
           },
           "blue": {
             "still": false,
@@ -2397,17 +3617,41 @@ export const CLAY = {
       "lint": {
         "clay": {
           "personal": {
-            "pass": true,
-            "errors": 0,
+            "pass": false,
+            "errors": 1,
             "warns": 0,
-            "violations": [],
+            "violations": [
+              {
+                "ruleId": "icon/file-size",
+                "severity": "error",
+                "message": "webp 가 281KB 예요 (180KB 이하)",
+                "how": "크기를 256px 로 줄이거나 프레임 수, 품질 값을 낮춰요."
+              }
+            ],
             "metrics": {
-              "parts": 4
+              "parts": 4,
+              "coverage32": 0.36,
+              "solidity": 0.94,
+              "components": 1,
+              "colors": "#67d698:0.56 #2d9d65:0.15 #5bba83:0.09 #c7fdda:0.1",
+              "frames": 36,
+              "fps": 24,
+              "seconds": 1.5,
+              "seam": 0.21,
+              "stepP75": 0.73,
+              "stillBytes": 191264,
+              "webpBytes": 280838,
+              "webmBytes": 20408
             },
             "checked": [
               "icon/palette-role",
               "icon/shape",
-              "icon/part-count"
+              "icon/part-count",
+              "icon/palette-render",
+              "icon/silhouette",
+              "icon/file-size",
+              "icon/loop-seam",
+              "icon/frames"
             ]
           },
           "blue": {
@@ -2507,11 +3751,11 @@ export const CLAY = {
           "blue": false
         },
         "gloss": {
-          "personal": false,
+          "personal": true,
           "blue": false
         },
         "glass": {
-          "personal": false,
+          "personal": true,
           "blue": false
         }
       },
@@ -2660,11 +3904,11 @@ export const CLAY = {
           "blue": false
         },
         "gloss": {
-          "personal": false,
+          "personal": true,
           "blue": false
         },
         "glass": {
-          "personal": false,
+          "personal": true,
           "blue": false
         }
       },
@@ -2801,23 +4045,23 @@ export const CLAY = {
       "parts": 1,
       "accent": false,
       "roles": [
-        "secondary"
+        "primary"
       ],
       "shapes": [
         "glyph"
       ],
-      "code": "{\n \"id\": \"giyeok\",\n \"name\": \"ㄱ\",\n \"motion\": \"wiggle\",\n \"parts\": [\n  { \"shape\": \"glyph\", \"text\": \"ㄱ\", \"font\": \"Pretendard\", \"weight\": 900, \"round\": 0.35, \"pos\": [ 0, 0, 1 ], \"size\": [ 2, 0.5 ], \"color\": \"secondary\"\n  }\n ],\n \"group\": \"hangul\"\n}",
+      "code": "{\n \"id\": \"giyeok\",\n \"name\": \"ㄱ\",\n \"motion\": \"wiggle\",\n \"parts\": [\n  { \"shape\": \"glyph\", \"text\": \"ㄱ\", \"font\": \"Pretendard\", \"weight\": 900, \"round\": 0.35, \"pos\": [ 0, 0, 1 ], \"size\": [ 2, 0.5 ], \"color\": \"primary\"\n  }\n ],\n \"group\": \"hangul\"\n}",
       "ref": {
         "clay": {
           "personal": true,
           "blue": false
         },
         "gloss": {
-          "personal": false,
+          "personal": true,
           "blue": false
         },
         "glass": {
-          "personal": false,
+          "personal": true,
           "blue": false
         }
       },
@@ -2954,23 +4198,23 @@ export const CLAY = {
       "parts": 1,
       "accent": false,
       "roles": [
-        "secondary"
+        "primary"
       ],
       "shapes": [
         "glyph"
       ],
-      "code": "{\n \"id\": \"don\",\n \"name\": \"돈\",\n \"motion\": \"breathe\",\n \"parts\": [\n  { \"shape\": \"glyph\", \"text\": \"돈\", \"font\": \"Pretendard\", \"weight\": 900, \"round\": 0.35, \"pos\": [ 0, 0, 1 ], \"size\": [ 2, 0.5 ], \"color\": \"secondary\", \"tone\": \"deep\"\n  }\n ],\n \"group\": \"hangul\"\n}",
+      "code": "{\n \"id\": \"don\",\n \"name\": \"돈\",\n \"motion\": \"breathe\",\n \"parts\": [\n  { \"shape\": \"glyph\", \"text\": \"돈\", \"font\": \"Pretendard\", \"weight\": 900, \"round\": 0.35, \"pos\": [ 0, 0, 1 ], \"size\": [ 2, 0.5 ], \"color\": \"primary\", \"tone\": \"deep\"\n  }\n ],\n \"group\": \"hangul\"\n}",
       "ref": {
         "clay": {
           "personal": true,
           "blue": false
         },
         "gloss": {
-          "personal": false,
+          "personal": true,
           "blue": false
         },
         "glass": {
-          "personal": false,
+          "personal": true,
           "blue": false
         }
       },
