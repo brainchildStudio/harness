@@ -85,7 +85,7 @@ export function RunMetronomeWidget({ index = 0 }: { index?: number }) {
 
         <div>
           <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-8 w-full" aria-hidden>
-            <motion.path d={line(series)} fill="none" className="stroke-series-1" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" {...p.draw(1)} />
+            <motion.path d={line(series)} fill="none" className="stroke-series-1" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" {...p.sweep(1)} />
           </svg>
           <div className="mt-1 flex items-baseline gap-1 whitespace-nowrap text-xs text-tertiary">
             페이스

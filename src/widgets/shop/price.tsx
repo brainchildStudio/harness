@@ -89,7 +89,7 @@ export function PriceWatchWidget(props: { index?: number }) {
               </defs>
               <path d={area} fill="url(#price-fade)" />
               <line x1="0" x2={W} y1={alertY} y2={alertY} stroke="var(--status-warning)" strokeWidth="1.5" strokeDasharray="5 4" vectorEffect="non-scaling-stroke" />
-              <motion.path d={line} fill="none" stroke="var(--series-1)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" {...presets.draw(1)} />
+              <motion.path d={line} fill="none" stroke="var(--series-1)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" {...presets.sweep(1)} />
             </svg>
             <span className="absolute size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-series-1 ring-4 ring-widget-surface" style={{ left: `${(lx / W) * 100}%`, top: `${(ly / H) * 100}%` }} aria-hidden />
             <span className="absolute right-0 text-xs text-tertiary" style={{ top: `calc(${(alertY / H) * 100}% - 18px)` }} aria-hidden>

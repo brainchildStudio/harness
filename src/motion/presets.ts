@@ -16,6 +16,8 @@ export interface MotionPresets {
   enter: (index?: number) => { initial: TargetAndTransition | false; animate: TargetAndTransition; transition: Transition };
   /** SVG path 를 그려 나간다: <motion.path {...p.draw(i)} /> */
   draw: (index?: number) => { initial: TargetAndTransition | false; animate: TargetAndTransition; transition: Transition };
+  /** 늘어나는 SVG(preserveAspectRatio="none" + non-scaling-stroke) 선을 왼쪽부터 드러낸다. draw 는 점선 길이가 화면 좌표와 어긋나 선이 끊겨 보여서 이걸 쓴다 */
+  sweep: (index?: number) => { initial: TargetAndTransition | false; animate: TargetAndTransition; transition: Transition };
   /** AnimatePresence 안에서 나타나고 사라지는 항목 */
   presence: { initial: TargetAndTransition | false; animate: TargetAndTransition; exit: TargetAndTransition; transition: Transition };
   /** 목록 재정렬: <motion.li {...p.reorder} /> 의 key 가 같은 채로 순서만 바뀌면 자리를 옮겨 간다 */
@@ -39,6 +41,11 @@ export function usePresets(): MotionPresets {
         animate: "shown",
       },
       enter: (i = 0) => ({ initial: off ? false : { opacity: 0, y: 8 }, animate: { opacity: 1, y: 0 }, transition: item(i) }),
+      sweep: (i = 0) => ({
+        initial: off ? false : { clipPath: "inset(-10% 100% -10% -10%)", opacity: 0 },
+        animate: { clipPath: "inset(-10% -10% -10% -10%)", opacity: 1 },
+        transition: { duration: m.d3 * 2, ease: m.ease, delay: m.stagger * i, opacity: { duration: m.d1 } },
+      }),
       draw: (i = 0) => ({
         initial: off ? false : { pathLength: 0, opacity: 0 },
         animate: { pathLength: 1, opacity: 1 },

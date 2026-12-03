@@ -105,7 +105,7 @@ export function NeighborhoodPricesWidget({ index = 0 }: { index?: number }) {
         </div>
 
         <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-16 w-full shrink-0" role="img" aria-label={`${h.name} 최근 거래가 흐름`}>
-          <motion.path key={h.name} d={path(series)} fill="none" className={up ? "stroke-trend-up" : "stroke-trend-down"} strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" {...p.draw(0)} />
+          <motion.path key={h.name} d={path(series)} fill="none" className={up ? "stroke-trend-up" : "stroke-trend-down"} strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" {...p.sweep(0)} />
         </svg>
       </div>
     </Widget>

@@ -76,7 +76,7 @@ export function LiveMetricsWidget({ index }: WorkProps) {
           <div className="relative min-w-0 flex-1" aria-hidden>
             <svg viewBox="0 0 100 40" preserveAspectRatio="none" className="size-full overflow-visible">
               <path d={area} className="fill-accent-soft" opacity={0.7} />
-              <motion.path key={period} d={line} fill="none" className="stroke-accent" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" {...p.draw(1)} />
+              <motion.path key={period} d={line} fill="none" className="stroke-accent" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" {...p.sweep(1)} />
             </svg>
             <motion.span className="absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent ring-2 ring-widget-ring" animate={{ left: `${last[0]}%`, top: `${(last[1] / 40) * 100}%` }} transition={{ type: "spring", stiffness: 200, damping: 24 }} />
           </div>

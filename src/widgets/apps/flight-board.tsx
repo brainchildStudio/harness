@@ -96,7 +96,7 @@ export function FlightBoardWidget({ index = 0 }: { index?: number }) {
         <div className="flex items-center gap-2">
           <span className="text-xs font-semibold text-heading">ICN</span>
           <svg viewBox="0 0 200 20" preserveAspectRatio="none" className="h-5 min-w-0 flex-1" aria-hidden>
-            <motion.path d="M2 17 Q100 -12 198 17" fill="none" className="stroke-series-2" strokeWidth={2} strokeLinecap="round" vectorEffect="non-scaling-stroke" {...p.draw(1)} />
+            <motion.path d="M2 17 Q100 -12 198 17" fill="none" className="stroke-series-2" strokeWidth={2} strokeLinecap="round" vectorEffect="non-scaling-stroke" {...p.sweep(1)} />
           </svg>
           <span className="text-xs font-semibold text-heading">FUK</span>
           <AnimatePresence mode="wait" initial={false}>
