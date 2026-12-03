@@ -2,7 +2,7 @@ import { Add20Filled, Cart20Filled, Checkmark20Filled, Subtract20Filled, Vehicle
 import { motion, AnimatePresence } from "motion/react";
 import { WidgetHeader, Widget } from "@/motion/widget";
 import { useTicker } from "@/motion/live";
-import { AnimatedNumber, } from "@/motion/animated-number";
+import { AnimatedNumber } from "@/motion/animated-number";
 import { usePresets } from "@/motion/presets";
 import { krw } from "@/format";
 import { cn } from "@/ui/cn";

@@ -1,4 +1,4 @@
-// 원본 폴더와 src 의 겹침 검사. 공백을 정리한 단어 N개(기본 8) 이상이 연속으로 같은 구간을 찾아 파일별로 센다.
+// 원본 폴더와 src 의 겹침 검사(import·re-export 줄 제외). 공백을 정리한 단어 N개(기본 8) 이상이 연속으로 같은 구간을 찾아 파일별로 센다.
 // 사용: node scripts/kit-overlap.mjs <원본 src 폴더> [단어 수] [--show]
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -22,7 +22,9 @@ function walk(dir, out = []) {
   }
   return out;
 }
-const words = (text) => text.split(/\s+/).filter(Boolean);
+// import 줄은 누가 써도 같은 모양이라 세지 않는다(검사를 넘기려고 import 를 비틀 필요가 없게)
+const stripImports = (text) => text.replace(/^\s*import\s[\s\S]*?\bfrom\s*["'][^"']*["'];?/gm, "").replace(/^\s*import\s*["'][^"']*["'];?/gm, "").replace(/^\s*export\s*\{[^}]*\}\s*from\s*["'][^"']*["'];?/gm, "");
+const words = (text) => stripImports(text).split(/\s+/).filter(Boolean);
 
 // 원본의 N-단어 조각 -> 파일
 const seen = new Map();

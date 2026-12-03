@@ -2,7 +2,7 @@ import { AlertOn20Filled, Subtract20Filled, Add20Filled, Tag20Filled } from "@fl
 import { motion, AnimatePresence } from "motion/react";
 import { WidgetHeader, Widget } from "@/motion/widget";
 import { jitter, useLiveSeries } from "@/motion/live";
-import { AnimatedNumber, } from "@/motion/animated-number";
+import { AnimatedNumber } from "@/motion/animated-number";
 import { usePresets } from "@/motion/presets";
 import { krw } from "@/format";
 import { cn } from "@/ui/cn";

@@ -2,7 +2,7 @@ import { Heart20Filled, Video20Filled } from "@fluentui/react-icons";
 import { motion, AnimatePresence } from "motion/react";
 import { WidgetHeader, Widget } from "@/motion/widget";
 import { jitter, useTicker } from "@/motion/live";
-import { AnimatedNumber, } from "@/motion/animated-number";
+import { AnimatedNumber } from "@/motion/animated-number";
 import { usePresets } from "@/motion/presets";
 import { cn } from "@/ui/cn";
 import { useState, useRef } from "react";
