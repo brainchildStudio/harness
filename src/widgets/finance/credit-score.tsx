@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { AnimatedNumber, useMotion, usePresets, useTicker, Widget, WidgetHeader } from "./_kit";
+import { AnimatedNumber, useMotion, usePresets, useTicker, Widget, WidgetHeader } from "./_shared";
 import { cn } from "@/ui/cn";
 import { ShieldCheckmark20Filled } from "@fluentui/react-icons";
 import type { Props } from "./_props";

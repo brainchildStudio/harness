@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { AnimatedNumber, jitter, useLiveSeries, useMotion, usePresets, useTicker, Widget, WidgetHeader } from "./_kit";
+import { AnimatedNumber, jitter, useLiveSeries, useMotion, usePresets, useTicker, Widget, WidgetHeader } from "./_shared";
 import { Segment } from "@/ui/Segment";
 import { cn } from "@/ui/cn";
 import { PCT2 } from "@/format";

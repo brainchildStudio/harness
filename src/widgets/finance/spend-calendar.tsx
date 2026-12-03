@@ -1,5 +1,5 @@
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
-import { AnimatedNumber, useMotion, usePresets, useTicker, Widget, WidgetHeader } from "./_kit";
+import { AnimatedNumber, useMotion, usePresets, useTicker, Widget, WidgetHeader } from "./_shared";
 import { CalendarDay20Filled } from "@fluentui/react-icons";
 import type { Props } from "./_props";
 import { AnimatePresence, motion } from "motion/react";

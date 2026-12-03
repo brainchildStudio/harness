@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { AnimatedNumber, jitter, useLiveSeries, useMotion, usePresets, Widget, WidgetHeader } from "./_kit";
+import { AnimatedNumber, jitter, useLiveSeries, useMotion, usePresets, Widget, WidgetHeader } from "./_shared";
 import { cn } from "@/ui/cn";
 import { linePath } from "./_spark";
 import { Money20Filled, Add16Filled, Subtract16Filled } from "@fluentui/react-icons";

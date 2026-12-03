@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { AnimatedNumber, useMotion, usePresets, useTicker, Widget, WidgetHeader } from "./_kit";
+import { AnimatedNumber, useMotion, usePresets, useTicker, Widget, WidgetHeader } from "./_shared";
 import { Button } from "@/ui/Button";
 import { cn } from "@/ui/cn";
 import { krw } from "@/format";

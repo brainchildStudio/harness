@@ -91,19 +91,96 @@ export const WIDGET_LINT = {
     }
   ],
   "widgets": {
+    "flight-board": {
+      "path": "src/widgets/apps/flight-board.tsx",
+      "score": 100,
+      "errors": 0,
+      "warnings": 0,
+      "ui": [],
+      "motion": [
+        "AnimatedNumber",
+        "jitter",
+        "useTicker",
+        "usePresets",
+        "useMotion",
+        "Widget",
+        "WidgetHeader"
+      ],
+      "violations": []
+    },
+    "star-card": {
+      "path": "src/widgets/apps/star-card.tsx",
+      "score": 100,
+      "errors": 0,
+      "warnings": 0,
+      "ui": [],
+      "motion": [
+        "AnimatedNumber",
+        "useTicker",
+        "usePresets",
+        "useMotion",
+        "Widget",
+        "WidgetHeader"
+      ],
+      "violations": []
+    },
+    "run-metronome": {
+      "path": "src/widgets/apps/run-metronome.tsx",
+      "score": 100,
+      "errors": 0,
+      "warnings": 0,
+      "ui": [],
+      "motion": [
+        "AnimatedNumber",
+        "jitter",
+        "useLiveSeries",
+        "useTicker",
+        "usePresets",
+        "useMotion",
+        "Widget",
+        "WidgetHeader"
+      ],
+      "violations": []
+    },
+    "neighborhood-prices": {
+      "path": "src/widgets/apps/neighborhood-prices.tsx",
+      "score": 100,
+      "errors": 0,
+      "warnings": 0,
+      "ui": [],
+      "motion": [
+        "AnimatedNumber",
+        "jitter",
+        "useTicker",
+        "usePresets",
+        "Widget",
+        "WidgetHeader"
+      ],
+      "violations": []
+    },
+    "kana-quiz": {
+      "path": "src/widgets/apps/kana-quiz.tsx",
+      "score": 100,
+      "errors": 0,
+      "warnings": 0,
+      "ui": [],
+      "motion": [
+        "AnimatedNumber",
+        "useTicker",
+        "usePresets",
+        "useMotion",
+        "Widget",
+        "WidgetHeader"
+      ],
+      "violations": []
+    },
     "spending": {
       "path": "src/widgets/finance/spending.tsx",
       "score": 100,
       "errors": 0,
       "warnings": 0,
-      "ui": [
-        "Segment"
-      ],
-      "motion": [
-        "AnimatedNumber",
-        "Widget",
-        "WidgetHeader"
-      ],
+      "ui": [],
+      "motion": [],
       "violations": []
     },
     "watchlist": {
@@ -114,11 +191,7 @@ export const WIDGET_LINT = {
       "ui": [
         "Segment"
       ],
-      "motion": [
-        "AnimatedNumber",
-        "Widget",
-        "WidgetHeader"
-      ],
+      "motion": [],
       "violations": []
     },
     "fx": {
@@ -126,14 +199,8 @@ export const WIDGET_LINT = {
       "score": 100,
       "errors": 0,
       "warnings": 0,
-      "ui": [
-        "Segment"
-      ],
-      "motion": [
-        "AnimatedNumber",
-        "Widget",
-        "WidgetHeader"
-      ],
+      "ui": [],
+      "motion": [],
       "violations": []
     },
     "bills": {
@@ -141,12 +208,10 @@ export const WIDGET_LINT = {
       "score": 100,
       "errors": 0,
       "warnings": 0,
-      "ui": [],
-      "motion": [
-        "AnimatedNumber",
-        "Widget",
-        "WidgetHeader"
+      "ui": [
+        "Button"
       ],
+      "motion": [],
       "violations": []
     },
     "balance": {
@@ -155,11 +220,7 @@ export const WIDGET_LINT = {
       "errors": 0,
       "warnings": 0,
       "ui": [],
-      "motion": [
-        "AnimatedNumber",
-        "Widget",
-        "WidgetHeader"
-      ],
+      "motion": [],
       "violations": []
     },
     "credit": {
@@ -168,11 +229,7 @@ export const WIDGET_LINT = {
       "errors": 0,
       "warnings": 0,
       "ui": [],
-      "motion": [
-        "AnimatedNumber",
-        "Widget",
-        "WidgetHeader"
-      ],
+      "motion": [],
       "violations": []
     },
     "savings": {
@@ -180,12 +237,10 @@ export const WIDGET_LINT = {
       "score": 100,
       "errors": 0,
       "warnings": 0,
-      "ui": [],
-      "motion": [
-        "AnimatedNumber",
-        "Widget",
-        "WidgetHeader"
+      "ui": [
+        "Button"
       ],
+      "motion": [],
       "violations": []
     },
     "calendar": {
@@ -194,11 +249,7 @@ export const WIDGET_LINT = {
       "errors": 0,
       "warnings": 0,
       "ui": [],
-      "motion": [
-        "AnimatedNumber",
-        "Widget",
-        "WidgetHeader"
-      ],
+      "motion": [],
       "violations": []
     },
     "cash-flow": {
@@ -207,11 +258,7 @@ export const WIDGET_LINT = {
       "errors": 0,
       "warnings": 0,
       "ui": [],
-      "motion": [
-        "AnimatedNumber",
-        "Widget",
-        "WidgetHeader"
-      ],
+      "motion": [],
       "violations": []
     },
     "fraud-alert": {
@@ -220,11 +267,7 @@ export const WIDGET_LINT = {
       "errors": 0,
       "warnings": 0,
       "ui": [],
-      "motion": [
-        "AnimatedNumber",
-        "Widget",
-        "WidgetHeader"
-      ],
+      "motion": [],
       "violations": []
     },
     "frequent-send": {
@@ -343,6 +386,168 @@ export const WIDGET_LINT = {
         "AnimatedNumber",
         "Widget",
         "WidgetHeader"
+      ],
+      "violations": []
+    },
+    "cart": {
+      "path": "src/widgets/shop/cart.tsx",
+      "score": 100,
+      "errors": 0,
+      "warnings": 0,
+      "ui": [],
+      "motion": [
+        "WidgetHeader",
+        "Widget",
+        "useTicker",
+        "AnimatedNumber",
+        "usePresets"
+      ],
+      "violations": []
+    },
+    "price-watch": {
+      "path": "src/widgets/shop/price.tsx",
+      "score": 100,
+      "errors": 0,
+      "warnings": 0,
+      "ui": [],
+      "motion": [
+        "WidgetHeader",
+        "Widget",
+        "jitter",
+        "useLiveSeries",
+        "AnimatedNumber",
+        "usePresets"
+      ],
+      "violations": []
+    },
+    "delivery-track": {
+      "path": "src/widgets/shop/delivery.tsx",
+      "score": 100,
+      "errors": 0,
+      "warnings": 0,
+      "ui": [],
+      "motion": [
+        "WidgetHeader",
+        "Widget",
+        "useTicker",
+        "AnimatedNumber",
+        "usePresets"
+      ],
+      "violations": []
+    },
+    "perk-wallet": {
+      "path": "src/widgets/shop/perk.tsx",
+      "score": 100,
+      "errors": 0,
+      "warnings": 0,
+      "ui": [],
+      "motion": [
+        "WidgetHeader",
+        "Widget",
+        "useTicker",
+        "AnimatedNumber",
+        "usePresets"
+      ],
+      "violations": []
+    },
+    "live-shop": {
+      "path": "src/widgets/shop/live.tsx",
+      "score": 100,
+      "errors": 0,
+      "warnings": 0,
+      "ui": [],
+      "motion": [
+        "WidgetHeader",
+        "Widget",
+        "jitter",
+        "useTicker",
+        "AnimatedNumber",
+        "usePresets"
+      ],
+      "violations": []
+    },
+    "task-board": {
+      "path": "src/widgets/work/task-board.tsx",
+      "score": 100,
+      "errors": 0,
+      "warnings": 0,
+      "ui": [],
+      "motion": [
+        "WidgetHeader",
+        "Widget",
+        "usePresets",
+        "useTicker",
+        "AnimatedNumber"
+      ],
+      "violations": []
+    },
+    "live-metrics": {
+      "path": "src/widgets/work/live-metrics.tsx",
+      "score": 100,
+      "errors": 0,
+      "warnings": 0,
+      "ui": [
+        "Segment"
+      ],
+      "motion": [
+        "WidgetHeader",
+        "Widget",
+        "usePresets",
+        "jitter",
+        "useTicker",
+        "AnimatedNumber"
+      ],
+      "violations": []
+    },
+    "deploy-pipeline": {
+      "path": "src/widgets/work/deploy-pipeline.tsx",
+      "score": 100,
+      "errors": 0,
+      "warnings": 0,
+      "ui": [],
+      "motion": [
+        "WidgetHeader",
+        "Widget",
+        "useMotion",
+        "usePresets",
+        "useTicker",
+        "AnimatedNumber"
+      ],
+      "violations": []
+    },
+    "inquiry-queue": {
+      "path": "src/widgets/work/inquiry-queue.tsx",
+      "score": 100,
+      "errors": 0,
+      "warnings": 0,
+      "ui": [
+        "Badge",
+        "type BadgeTone"
+      ],
+      "motion": [
+        "WidgetHeader",
+        "Widget",
+        "useMotion",
+        "usePresets",
+        "useTicker",
+        "AnimatedNumber"
+      ],
+      "violations": []
+    },
+    "service-status": {
+      "path": "src/widgets/work/service-status.tsx",
+      "score": 100,
+      "errors": 0,
+      "warnings": 0,
+      "ui": [],
+      "motion": [
+        "WidgetHeader",
+        "Widget",
+        "useMotion",
+        "usePresets",
+        "jitter",
+        "useTicker",
+        "AnimatedNumber"
       ],
       "violations": []
     }

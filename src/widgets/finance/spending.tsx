@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { AnimatedNumber, useMotion, usePresets, useTicker, Widget, WidgetHeader } from "./_kit";
+import { AnimatedNumber, useMotion, usePresets, useTicker, Widget, WidgetHeader } from "./_shared";
 import { cn } from "@/ui/cn";
 import { krw } from "@/format";
 import { Wallet20Filled } from "@fluentui/react-icons";
