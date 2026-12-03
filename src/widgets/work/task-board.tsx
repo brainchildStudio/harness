@@ -69,7 +69,7 @@ export function TaskBoardWidget({ index }: WorkProps) {
           extra={
             <span className="flex items-baseline gap-px whitespace-nowrap">
               <AnimatedNumber value={done} className="text-lg font-semibold text-heading" />
-              <span className="text-xs font-semibold text-secondary">/{cards.length} 끝</span>
+              <span className="text-xs font-semibold text-secondary tabular">/{cards.length} 끝</span>
             </span>
           }
         />
