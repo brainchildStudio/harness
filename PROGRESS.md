@@ -1,6 +1,6 @@
 # 진행 상황
 
-다른 세션이나 Codex 가 이어받을 때 먼저 읽는 파일이다. 끝난 일은 지우고 지금 상태만 둔다. (마지막 갱신 2026-12-03)
+다른 세션이나 Codex 가 이어받을 때 먼저 읽는 파일이다. 끝난 일은 지우고 지금 상태만 둔다. (마지막 갱신 2026-12-04)
 계획 전체는 `PLAN.md`, 이 레포의 약속은 `CLAUDE.md` 에 있다.
 
 ## 지금 어디쯤
@@ -10,6 +10,7 @@
 - 받아 가는 것 셋: 토큰 내보내기, 하네스 스타터 zip(`scripts/build-starter.mjs`), 위젯별 설치 명령(shadcn 레지스트리, `scripts/build-registry.mjs`, `/r/<분야>-<id>.json`). 둘 다 `prebuild` 에서 만들어진다.
 
 - 컴포넌트 탭(12-03): 75개 데모(기본 11, 입력·선택 22, 피드백 11, 겹치는 층 9, 표시 11, 차트 11). 왼쪽 메뉴는 위젯 탭과 같은 `CategoryNav` 를 묶음(`componentGroups`) 단위로 재사용한다. 묶음마다 `src/catalog/components/<묶음>.ts`(데모는 `demo()` 로 늦게 불러옴), `src/ui/<묶음>.css`, `src/ui/group-<묶음>.ts`, `src/showcase/demos/<묶음>.tsx`. 번들 트리 흔들기를 위해 package.json 에 `sideEffects: ["**/*.css"]`. 차트는 라이브러리 없이 SVG(`src/ui/chart-kit.tsx`).
+- 모바일(12-04): 435px 아래 격자는 행이 내용만큼 늘어(`.bento` `minmax(var(--row), auto)`) 카드가 안 잘린다. 터치 기기(`pointer: coarse`)에서만 버튼·칩의 누르는 영역을 가로세로 44px 로 넓힌다(`src/styles.css`). 남은 흠: 붙은 버튼끼리 넓힌 영역이 겹침, 세그먼트처럼 overflow 로 잘리는 틀 안은 44px 미만.
 
 ## 다음 할 일
 
