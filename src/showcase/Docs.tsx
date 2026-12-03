@@ -305,6 +305,43 @@ export function ThemeToggle() {
     ],
   },
   {
+    id: "figma",
+    label: "Figma 연결",
+    blocks: [
+      { kind: "text", body: "다이얼에서 만든 토큰을 Figma 변수로 넣고, 디자이너가 Figma에서 바꾼 값을 다시 다이얼로 가져와요. 코드와 Figma가 같은 값을 쓰게 돼요. Figma 쪽 작업은 Figma MCP가 연결된 AI가 해요." },
+      {
+        kind: "steps",
+        steps: [
+          {
+            title: "Figma에 넣기",
+            blocks: [
+              { kind: "text", body: <>지금 다이얼 주소를 넘기면 넣기 스크립트가 만들어져요. AI가 이 스크립트를 Figma MCP의 {mono("use_figma")} 로 돌려요. 같은 이름의 변수는 새로 만들지 않고 고쳐 써요.</> },
+              { kind: "code", body: 'pnpm figma push "?preset=blue"\n# build/figma/push.js 를 use_figma 로 실행' },
+            ],
+          },
+          {
+            title: "Figma에서 가져오기",
+            blocks: [
+              { kind: "text", body: <>읽기 스크립트를 돌린 결과를 파일로 저장하고 {mono("read")} 에 넘기면, 바뀐 값만 골라 다이얼 주소로 알려 줘요. 그 주소를 열면 사이트가 Figma 값으로 바뀌어요.</> },
+              { kind: "code", body: 'pnpm figma pull\n# build/figma/pull.js 를 use_figma 로 실행하고 결과를 pulled.json 으로 저장\npnpm figma read pulled.json "?preset=blue"' },
+            ],
+          },
+        ],
+      },
+      { kind: "sub", title: "Figma에 생기는 것" },
+      {
+        kind: "terms",
+        rows: [
+          ["하네스 원시", "색 단계, 간격, 모서리, 글자 크기, 글꼴, 모션 시간이에요. 값만 있고 고르는 목록에는 안 나와요"],
+          ["하네스 시맨틱", "바탕, 글자, 선, 브랜드 색, 등락색, 차트 색이에요. 원시 색을 가리키고, 쓰는 자리(채우기, 글자, 선)에서만 골라져요"],
+          ["개발 모드 이름", "변수마다 var(--accent-default) 같은 CSS 이름이 붙어서 개발 모드에서 바로 보여요"],
+        ],
+      },
+      { kind: "text", body: "Figma 무료 플랜은 컬렉션 하나에 모드를 하나만 둘 수 있어요. 그래서 어두운 테마 값은 「하네스 시맨틱 어둡게」 컬렉션에 따로 들어가요. 유료 플랜에서는 한 컬렉션 안에 밝게와 어둡게 두 모드로 들어가요." },
+      { kind: "text", body: "바탕 종류, 등락색 방식, 테마처럼 Figma 변수에 없는 값은 가져올 때 지금 다이얼 그대로 둬요." },
+    ],
+  },
+  {
     id: "rules",
     label: "규칙과 검사",
     blocks: [

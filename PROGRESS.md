@@ -11,7 +11,7 @@
 
 ## 다음 할 일
 
-1. M6 마무리: 문서 탭에 「Figma 연결」 장 넣기, 공개 배포. 아래 Figma 연결 참고.
+1. M3 문서·마무리(사례 페이지, 포폴). M6 Figma 연결은 12-03 문서 탭 장까지 넣고 배포함.
 2. 시연 영상: 브랜치 `demo/video` 는 12-03 푸시함(스크립트만). 영상 `out/harness-demo.mp4` 는 워크트리 `../ai-design-harness-video` 에만 있다.
 
 ## Figma 연결 (M6)
