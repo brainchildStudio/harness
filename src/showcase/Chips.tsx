@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { cn } from "@/ui/kit/lib/utils";
+import { cn } from "@/ui/cn";
 
 export type SideItem = { slug: string; label: string; count: number };
 

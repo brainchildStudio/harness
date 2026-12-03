@@ -71,13 +71,13 @@
     background: var(--card-bg);
     color: var(--text-default);
   }
-  /* 머리 붙은 카드(Tile). 참고 키트 값 그대로: 바깥 패딩 6, 모서리 18, 머리 52(8 8 8 10, 간격 10), 웰 모서리 14, 웰 안쪽 14/16 */
+  /* 머리 붙은 카드(Tile): 바깥 패딩 6, 모서리 18, 머리 52(8 8 8 10, 간격 10), 웰 모서리 14, 웰 안쪽 14/16 */
   .h-tile {
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
     min-width: 0;
-    padding: 6px; /* ds-allow space/scale: 참고 키트 Card 패딩 값 그대로 */
+    padding: 6px; /* ds-allow space/scale: 카드 바깥 패딩 */
     border-radius: 18px;
     background: var(--surface-sunken);
     box-shadow: inset 0 0 0 1px var(--line-default), var(--elev-card);
@@ -86,9 +86,9 @@
   .h-tile-head {
     display: flex;
     align-items: center;
-    gap: 10px; /* ds-allow space/scale: 참고 키트 Card header 간격 그대로 */
+    gap: 10px; /* ds-allow space/scale: 머리 간격 */
     height: 52px;
-    padding: 8px 8px 8px 10px; /* ds-allow space/scale: 참고 키트 Card header 패딩 그대로 */
+    padding: 8px 8px 8px 10px; /* ds-allow space/scale: 머리 패딩 */
     box-sizing: border-box;
   }
   .h-tile-icon {
@@ -122,7 +122,7 @@
   }
   .h-tile-well {
     flex: 1;
-    padding: 14px 16px; /* ds-allow space/scale: 참고 키트 Well 안쪽 여백 그대로 */
+    padding: 14px 16px; /* ds-allow space/scale: 웰 안쪽 여백 */
     border-radius: 14px;
     background: var(--surface-raised);
     box-shadow: inset 0 0 0 1px var(--line-default);

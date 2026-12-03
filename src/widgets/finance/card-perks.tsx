@@ -4,7 +4,7 @@ import { useState } from "react";
 import { AnimatedNumber } from "@/motion/animated-number";
 import { Widget, WidgetHeader } from "@/motion/widget";
 import { krw } from "@/format";
-import { cn } from "@/ui/kit/lib/utils";
+import { cn } from "@/ui/cn";
 
 /** 이번 달 사용액 구간과 캐시백 비율. 가짜 값이에요. */
 const TIERS = [

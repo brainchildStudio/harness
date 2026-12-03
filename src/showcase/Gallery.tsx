@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import { type CSSProperties, useEffect, useMemo, useRef, useState } from "react";
 import type { Entry } from "@/catalog/types";
-import { cn } from "@/ui/kit/lib/utils";
+import { cn } from "@/ui/cn";
 import { LazyWidget } from "./LazyWidget";
 
 const EASE = [0.16, 1, 0.3, 1] as const;

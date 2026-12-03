@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { AnimatedNumber } from "@/motion/animated-number";
 import { Widget, WidgetHeader } from "@/motion/widget";
-import { cn } from "@/ui/kit/lib/utils";
+import { cn } from "@/ui/cn";
 
 const SCORE = 912;
 /** 등급 다섯 계단. 막대 높이는 계단 순서를 따라 올라가요. */

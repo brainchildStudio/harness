@@ -5,7 +5,7 @@ import { AnimatedNumber } from "@/motion/animated-number";
 import { Widget, WidgetHeader } from "@/motion/widget";
 import { krw } from "@/format";
 import { Segment } from "@/ui/Segment";
-import { cn } from "@/ui/kit/lib/utils";
+import { cn } from "@/ui/cn";
 
 /** 내가 먼저 낸 모임 비용(원)과 함께한 사람. 이름은 가짜예요. */
 const TOTAL = 186_000;

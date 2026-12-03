@@ -1,6 +1,6 @@
 // 틀은 brainchild-space/src/shell/Shell.tsx (상단 바 grid, 탭 알약, 동그란 아이콘 버튼, 좁은 폭의 두 번째 줄 탭)
 import { ArrowRedo20Regular, ArrowUndo20Regular, Link20Regular, TextEditStyle20Regular, WeatherMoon20Regular, WeatherSunny20Regular } from "@fluentui/react-icons";
-import { cn } from "@/ui/kit/lib/utils";
+import { cn } from "@/ui/cn";
 import { copy } from "@/copy";
 import { activePreset } from "@/tokens/engine";
 import { setDialOpen, useDialView } from "./dialView";

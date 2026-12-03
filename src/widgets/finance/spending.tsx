@@ -5,7 +5,7 @@ import { AnimatedNumber } from "@/motion/animated-number";
 import { Widget, WidgetHeader } from "@/motion/widget";
 import { PCT0, krw } from "@/format";
 import { Segment } from "@/ui/Segment";
-import { cn } from "@/ui/kit/lib/utils";
+import { cn } from "@/ui/cn";
 
 const SERIES = {
   food: { label: "식비", color: "var(--series-1)" },

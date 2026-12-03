@@ -1,7 +1,7 @@
-// 구조는 참고 키트의 문서 화면(왼쪽 목차, 번호 단계, 속성 표, 크기 도식)을 옮기고, 내용은 이 하네스에 맞게 새로 쓴 것
+// 문서 화면: 왼쪽 목차, 번호 단계, 속성 표, 크기 도식
 import { type ReactNode, type RefObject, useEffect, useState } from "react";
 import { HARNESS } from "@/harness/data.generated";
-import { cn } from "@/ui/kit/lib/utils";
+import { cn } from "@/ui/cn";
 import { CodeLines, CopyButton } from "./CodeBlock";
 
 const SECTIONS = [
@@ -273,7 +273,7 @@ export function Docs({ scroller }: { scroller: RefObject<HTMLDivElement | null> 
 
       <article className="min-w-0 max-w-[680px]">
         <Section id="start" title="시작하기">
-          <p className={P}>이 하네스는 금융과 쇼핑 위젯, 공통 컴포넌트를 한 토큰 엔진에 묶은 예시 레포예요. 받은 파일은 그대로 고쳐 써요.</p>
+          <p className={P}>이 하네스는 금융 위젯과 공통 컴포넌트를 한 토큰 엔진에 묶은 예시 레포예요. 받은 파일은 그대로 고쳐 써요.</p>
           <div className="mt-4 grid grid-cols-3 gap-2">
             {[
               { v: `${HARNESS.rules.length}개`, l: "디자인 규칙" },

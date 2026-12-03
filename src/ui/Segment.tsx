@@ -1,4 +1,4 @@
-import { cn } from "@/ui/kit/lib/utils";
+import { cn } from "@/ui/cn";
 
 /**
  * 작은 칸용 분절 선택. 눈에 보이는 높이는 28px 이지만 누르는 영역은 hit-44 로 44px 까지 넓힌다.

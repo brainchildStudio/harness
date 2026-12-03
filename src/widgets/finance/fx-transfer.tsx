@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { AnimatedNumber } from "@/motion/animated-number";
 import { Widget, WidgetHeader } from "@/motion/widget";
 import { Segment } from "@/ui/Segment";
-import { cn } from "@/ui/kit/lib/utils";
+import { cn } from "@/ui/cn";
 
 const AMOUNTS = { "50만": 500_000, "100만": 1_000_000, "500만": 5_000_000 } as const;
 type Amount = keyof typeof AMOUNTS;

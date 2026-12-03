@@ -5,7 +5,7 @@ import { AnimatedNumber } from "@/motion/animated-number";
 import { Widget, WidgetHeader } from "@/motion/widget";
 import { PCT2 } from "@/format";
 import { Segment } from "@/ui/Segment";
-import { cn } from "@/ui/kit/lib/utils";
+import { cn } from "@/ui/cn";
 
 type Stock = { name: string; prev: number; price: number; low: number; high: number };
 

@@ -1,4 +1,4 @@
-// 구조는 참고 키트의 위젯 상세(머리, 메타, 미리보기와 다시 재생, 설명, 사용법과 소스 탭, 경로와 복사)를 우리 토큰으로 옮긴 것
+// 위젯 상세: 머리, 메타, 미리보기와 다시 재생, 설명, 사용법과 소스 탭, 경로와 복사
 import { ArrowCounterclockwise16Regular, Tag16Regular } from "@fluentui/react-icons";
 import { motion } from "motion/react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";

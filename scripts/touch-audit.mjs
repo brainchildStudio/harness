@@ -1,4 +1,4 @@
-// 실제 화면에서 누르는 요소의 크기를 잰다. 정적 검사가 못 보는 키트 컴포넌트와 CSS 가 만드는 높이를 확인하는 용도.
+// 실제 화면에서 누르는 요소의 크기를 잰다. 정적 검사가 못 보는 컴포넌트와 CSS 가 만드는 높이를 확인하는 용도.
 // 사용: node scripts/touch-audit.mjs [주소] [너비]
 import { chromium } from "playwright-core";
 

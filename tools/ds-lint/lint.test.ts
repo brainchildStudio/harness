@@ -179,7 +179,7 @@ describe("제외 경로 패턴", () => {
   it("** 는 폴더가 몇 겹이어도 맞아요", () => {
     expect(matchesAny("src/harness/data.generated.ts", ["**/*.generated.ts"])).toBe(true);
     expect(matchesAny("a.generated.ts", ["**/*.generated.ts"])).toBe(true);
-    expect(matchesAny("src/ui/kit/ui/x.tsx", ["src/ui/kit/**"])).toBe(true);
-    expect(matchesAny("src/ui/x.tsx", ["src/ui/kit/**"])).toBe(false);
+    expect(matchesAny("src/tokens/ui/x.tsx", ["src/tokens/**"])).toBe(true);
+    expect(matchesAny("src/ui/x.tsx", ["src/tokens/**"])).toBe(false);
   });
 });

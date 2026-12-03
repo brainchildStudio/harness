@@ -4,7 +4,7 @@ import { useState } from "react";
 import { AnimatedNumber } from "@/motion/animated-number";
 import { Widget, WidgetHeader } from "@/motion/widget";
 import { krwShort } from "@/format";
-import { cn } from "@/ui/kit/lib/utils";
+import { cn } from "@/ui/cn";
 
 /** 앞으로 3주의 납부 일정. 남은 날 순서예요. 가짜 값이에요. */
 const BILLS = [

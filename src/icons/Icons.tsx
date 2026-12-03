@@ -3,7 +3,7 @@ import { PRESETS, activePreset, hueOf } from "@/tokens/engine";
 import { CLAY_ROLES, CLAY_TONES, FINISH_NAME, buildClayTokens, type ClayFinish, type ClayRole } from "@/tokens/clay";
 import { Segment } from "@/ui/Segment";
 import { useTokens } from "@/tokens/useTokens";
-import { cn } from "@/ui/kit/lib/utils";
+import { cn } from "@/ui/cn";
 import { CLAY } from "./data.generated";
 
 export const ICON_SECTIONS = [

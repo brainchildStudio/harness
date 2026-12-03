@@ -1,4 +1,4 @@
-import { AccountBalanceWidget, ConversionFunnelWidget, CreditScoreWidget, CustomerReviewsWidget, FlashSaleWidget, LiveOrdersMapWidget, LiveSalesWidget, LowStockWidget, OrderHeatmapWidget, PaymentApprovalsWidget, ReturnReasonsWidget, ShipCutoffWidget, TopProductsWidget, FxTransferWidget, PropertyValueWidget, SavingsGoalWidget, SpendCalendarWidget, SpendingWidget, UpcomingBillsWidget, WatchlistWidget, CardPerksWidget, CashFlowWidget, FraudAlertWidget, FrequentSendWidget, SplitBillWidget, SubscriptionsWidget } from "@/widgets";
+import { AccountBalanceWidget, CreditScoreWidget, FxTransferWidget, SavingsGoalWidget, SpendCalendarWidget, SpendingWidget, UpcomingBillsWidget, WatchlistWidget, CardPerksWidget, CashFlowWidget, FraudAlertWidget, FrequentSendWidget, SplitBillWidget, SubscriptionsWidget } from "@/widgets";
 import { AmountDemo, BadgeDemo, ButtonDemo, CardDemo, CtaDemo, FieldDemo, ListDemo, TabsDemo } from "@/showcase/component-demos";
 import type { Category, Entry } from "./types";
 
@@ -6,7 +6,7 @@ export type { Category, Entry } from "./types";
 
 const W = ["widget.surface", "widget.radius", "trend.up", "trend.down", "series.1"];
 
-/** 금융 위젯 아홉 개. 면적 합이 16칸이라 전체 보기가 4x4 사각형으로 딱 맞아요. */
+/** 금융 위젯 분류 */
 export const widgetCategories: Category[] = [
   { slug: "asset", name: "자산" },
   { slug: "transfer", name: "송금" },
@@ -14,7 +14,6 @@ export const widgetCategories: Category[] = [
   { slug: "card", name: "카드" },
   { slug: "spend", name: "소비" },
   { slug: "goal", name: "목표" },
-  { slug: "shop", name: "쇼핑" },
 ];
 
 export const widgets: Entry[] = [
@@ -24,7 +23,6 @@ export const widgets: Entry[] = [
   { id: "bills", file: "upcoming-bills", title: "납부 예정", description: "가장 가까운 납부일을 D-day 로 크게 보이고 나머지 일정을 줄 세워요", size: "medium", category: "spend", place: [1, 3], tokens: ["widget.surface", "accent.default", "series.3", "button.bg", "button.radius"], Component: UpcomingBillsWidget },
   { id: "balance", file: "account-balance", title: "통장 잔액", description: "월급일까지 남은 날을 눈금으로, 하루에 쓸 수 있는 돈을 숫자로 보여요. 눌러서 가릴 수 있어요", size: "small", category: "asset", place: [3, 3], tokens: ["widget.surface", "accent.default", "trend.up", "series.2"], Component: AccountBalanceWidget },
   { id: "credit", file: "credit-score", title: "신용점수", description: "점수가 등급 계단 위에 놓여요. 누르면 점수에 영향을 준 요인이 나와요", size: "small", category: "asset", place: [4, 3], tokens: ["widget.surface", "series.4", "status.positive", "status.warning"], Component: CreditScoreWidget },
-  { id: "property", file: "property-value", title: "집 시세", description: "차트를 훑으면 그 달의 시세를 읽을 수 있어요", size: "medium", category: "asset", place: [1, 4], tokens: ["widget.surface", "series.3", "trend.up", "trend.down"], Component: PropertyValueWidget },
   { id: "savings", file: "savings-goal", title: "여행 적금", description: "적금을 비행 길로 그렸어요. 입금하면 비행기가 앞으로 나가요", size: "small", category: "goal", place: [3, 4], tokens: ["widget.surface", "series.2", "button.bg", "accent.soft"], Component: SavingsGoalWidget },
   { id: "calendar", file: "spend-calendar", title: "하루 소비", description: "날짜마다 방울 하나, 많이 쓴 날일수록 커요. 훑으면 그날 금액이 나와요", size: "small", category: "spend", place: [4, 4], tokens: ["widget.surface", "series.2", "series.3"], Component: SpendCalendarWidget },
   { id: "cash-flow", file: "cash-flow", title: "현금 흐름", description: "이번 달 들어온 돈은 위로, 나간 돈은 아래로 한 축에 세워요. 달을 훑거나 누르면 순입금과 저축률이 굴러가요", size: "medium", category: "asset", tokens: ["widget.surface", "series.2", "series.3", "accent.soft", "status.negative"], Component: CashFlowWidget },
@@ -33,17 +31,6 @@ export const widgets: Entry[] = [
   { id: "split-bill", file: "split-bill", title: "나눠 내기", description: "모임 비용을 사람 수로 나눠요. 돈을 받은 사람을 하나씩 누르면 받은 돈이 차오르고 막대가 채워져요", size: "medium", category: "transfer", tokens: ["widget.surface", "accent.default", "accent.soft", "status.positive"], Component: SplitBillWidget },
   { id: "card-perks", file: "card-perks", title: "카드 실적", description: "이번 달 사용액을 혜택 구간 셋의 눈금에 놓아요. 결제를 더하면 눈금이 차고 남은 금액이 줄어요", size: "small", category: "card", tokens: ["widget.surface", "accent.default", "status.positive", "button.radius"], Component: CardPerksWidget },
   { id: "subscriptions", file: "subscriptions", title: "구독 정리", description: "매달 나가는 구독 목록이에요. 안 쓴 지 오래된 것에 표시가 붙고, 끄면 합계와 1년 절약액이 줄고 늘어요", size: "medium", category: "spend", tokens: ["widget.surface", "accent.default", "status.warning", "status.positive"], Component: SubscriptionsWidget },
-  { id: "live-sales", file: "ecommerce/live-sales", title: "실시간 매출", description: "주문이 들어올 때마다 오늘 매출 숫자가 굴러 올라가고 시간대 막대가 자라요", size: "small", category: "shop", tokens: ["accent.default","accent.on","widget.radius"], Component: LiveSalesWidget },
-  { id: "funnel", file: "ecommerce/conversion-funnel", title: "구매 전환", description: "방문부터 결제 완료까지 다섯 단계를 막대로 보여요. 단계에 올리면 그 단계 수가 위에 나와요", size: "medium", category: "shop", tokens: ["widget.surface","accent.default","line.default"], Component: ConversionFunnelWidget },
-  { id: "low-stock", file: "ecommerce/low-stock", title: "재고 부족", description: "품절이 가까운 상품 하나의 남은 수량이 줄어들고, 발주를 누르면 입고 예정으로 바뀌어요", size: "small", category: "shop", tokens: ["widget.surface","status.negative","status.warning","status.positive"], Component: LowStockWidget },
-  { id: "top-products", file: "ecommerce/top-products", title: "인기 상품", description: "매출 상위 다섯 상품이에요. 기간을 바꾸면 순위가 바뀌며 자리를 옮겨요", size: "large", category: "shop", tokens: ["widget.surface","series.1","series.2","status.positive","status.negative"], Component: TopProductsWidget },
-  { id: "flash-sale", file: "ecommerce/flash-sale", title: "타임특가", description: "남은 시간이 초 단위로 줄고 판매율 막대가 차올라요. 마지막 1시간에는 빛이 켜져요", size: "small", category: "shop", tokens: ["status.warning","status.negative","series.2"], Component: FlashSaleWidget },
-  { id: "order-heatmap", file: "ecommerce/order-heatmap", title: "주문 시간대", description: "요일과 두 시간 단위로 주문이 몰리는 때를 칸 색으로 보여요. 칸에 올리면 건수가 나와요", size: "medium", category: "shop", tokens: ["widget.surface","accent.default","line.default"], Component: OrderHeatmapWidget },
-  { id: "payments", file: "ecommerce/payment-approvals", title: "결제 승인율", description: "반원 게이지에 승인율과 목표선을 놓았어요. 누르면 결제 수단이 바뀌어요", size: "small", category: "shop", tokens: ["widget.surface","status.positive","status.warning"], Component: PaymentApprovalsWidget },
-  { id: "ship-cutoff", file: "ecommerce/ship-cutoff", title: "오늘 출고", description: "택배 수거 시각과 지금 시각을 한 띠에 놓고 포장할 남은 주문을 보여요", size: "medium", category: "shop", tokens: ["widget.surface","series.5","status.warning","status.positive"], Component: ShipCutoffWidget },
-  { id: "returns", file: "ecommerce/return-reasons", title: "반품 사유", description: "사유별 비율을 고리로 나눠 그려요. 누르면 다음 사유가 두꺼워져요", size: "small", category: "shop", tokens: ["widget.surface","series.1","series.2","series.3","status.negative"], Component: ReturnReasonsWidget },
-  { id: "live-orders", file: "ecommerce/live-orders-map", title: "실시간 주문", description: "주문이 들어오면 점 지도에 핀이 떨어지고 아래 목록이 갱신돼요", size: "large", category: "shop", tokens: ["widget.surface","accent.default","status.positive"], Component: LiveOrdersMapWidget },
-  { id: "reviews", file: "ecommerce/customer-reviews", title: "고객 리뷰", description: "별점 분포와 리뷰 카드 하나를 보여요. 막대를 누르면 별점으로 걸러져요", size: "large", category: "shop", tokens: ["widget.surface","status.warning","status.negative","status.positive"], Component: CustomerReviewsWidget },
 ];
 
 export const componentCategories: Category[] = [

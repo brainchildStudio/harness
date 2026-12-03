@@ -97,7 +97,8 @@ export const WIDGET_LINT = {
       "errors": 0,
       "warnings": 0,
       "ui": [
-        "Segment"
+        "Segment",
+        "cn"
       ],
       "motion": [
         "AnimatedNumber",
@@ -112,7 +113,8 @@ export const WIDGET_LINT = {
       "errors": 0,
       "warnings": 0,
       "ui": [
-        "Segment"
+        "Segment",
+        "cn"
       ],
       "motion": [
         "AnimatedNumber",
@@ -127,7 +129,8 @@ export const WIDGET_LINT = {
       "errors": 0,
       "warnings": 0,
       "ui": [
-        "Segment"
+        "Segment",
+        "cn"
       ],
       "motion": [
         "AnimatedNumber",
@@ -141,7 +144,9 @@ export const WIDGET_LINT = {
       "score": 100,
       "errors": 0,
       "warnings": 0,
-      "ui": [],
+      "ui": [
+        "cn"
+      ],
       "motion": [
         "AnimatedNumber",
         "Widget",
@@ -167,21 +172,8 @@ export const WIDGET_LINT = {
       "score": 100,
       "errors": 0,
       "warnings": 0,
-      "ui": [],
-      "motion": [
-        "AnimatedNumber",
-        "Widget",
-        "WidgetHeader"
-      ],
-      "violations": []
-    },
-    "property": {
-      "path": "src/widgets/finance/property-value.tsx",
-      "score": 100,
-      "errors": 0,
-      "warnings": 0,
       "ui": [
-        "Segment"
+        "cn"
       ],
       "motion": [
         "AnimatedNumber",
@@ -195,7 +187,9 @@ export const WIDGET_LINT = {
       "score": 100,
       "errors": 0,
       "warnings": 0,
-      "ui": [],
+      "ui": [
+        "cn"
+      ],
       "motion": [
         "AnimatedNumber",
         "Widget",
@@ -208,7 +202,9 @@ export const WIDGET_LINT = {
       "score": 100,
       "errors": 0,
       "warnings": 0,
-      "ui": [],
+      "ui": [
+        "cn"
+      ],
       "motion": [
         "AnimatedNumber",
         "Widget",
@@ -221,7 +217,9 @@ export const WIDGET_LINT = {
       "score": 100,
       "errors": 0,
       "warnings": 0,
-      "ui": [],
+      "ui": [
+        "cn"
+      ],
       "motion": [
         "AnimatedNumber",
         "Widget",
@@ -234,7 +232,9 @@ export const WIDGET_LINT = {
       "score": 100,
       "errors": 0,
       "warnings": 0,
-      "ui": [],
+      "ui": [
+        "cn"
+      ],
       "motion": [
         "AnimatedNumber",
         "Widget",
@@ -247,7 +247,9 @@ export const WIDGET_LINT = {
       "score": 100,
       "errors": 0,
       "warnings": 0,
-      "ui": [],
+      "ui": [
+        "cn"
+      ],
       "motion": [
         "AnimatedNumber",
         "Widget",
@@ -261,7 +263,8 @@ export const WIDGET_LINT = {
       "errors": 0,
       "warnings": 0,
       "ui": [
-        "Segment"
+        "Segment",
+        "cn"
       ],
       "motion": [
         "AnimatedNumber",
@@ -275,7 +278,9 @@ export const WIDGET_LINT = {
       "score": 100,
       "errors": 0,
       "warnings": 0,
-      "ui": [],
+      "ui": [
+        "cn"
+      ],
       "motion": [
         "AnimatedNumber",
         "Widget",
@@ -288,148 +293,9 @@ export const WIDGET_LINT = {
       "score": 100,
       "errors": 0,
       "warnings": 0,
-      "ui": [],
-      "motion": [
-        "AnimatedNumber",
-        "Widget",
-        "WidgetHeader"
+      "ui": [
+        "cn"
       ],
-      "violations": []
-    },
-    "live-sales": {
-      "path": "src/widgets/ecommerce/live-sales.tsx",
-      "score": 100,
-      "errors": 0,
-      "warnings": 0,
-      "ui": [],
-      "motion": [
-        "AnimatedNumber",
-        "Widget"
-      ],
-      "violations": []
-    },
-    "funnel": {
-      "path": "src/widgets/ecommerce/conversion-funnel.tsx",
-      "score": 100,
-      "errors": 0,
-      "warnings": 0,
-      "ui": [],
-      "motion": [
-        "AnimatedNumber",
-        "Widget",
-        "WidgetHeader"
-      ],
-      "violations": []
-    },
-    "low-stock": {
-      "path": "src/widgets/ecommerce/low-stock.tsx",
-      "score": 100,
-      "errors": 0,
-      "warnings": 0,
-      "ui": [],
-      "motion": [
-        "AnimatedNumber",
-        "Widget",
-        "WidgetHeader"
-      ],
-      "violations": []
-    },
-    "top-products": {
-      "path": "src/widgets/ecommerce/top-products.tsx",
-      "score": 100,
-      "errors": 0,
-      "warnings": 0,
-      "ui": [],
-      "motion": [
-        "AnimatedNumber",
-        "Widget",
-        "WidgetHeader"
-      ],
-      "violations": []
-    },
-    "flash-sale": {
-      "path": "src/widgets/ecommerce/flash-sale.tsx",
-      "score": 100,
-      "errors": 0,
-      "warnings": 0,
-      "ui": [],
-      "motion": [
-        "AnimatedNumber",
-        "Widget"
-      ],
-      "violations": []
-    },
-    "order-heatmap": {
-      "path": "src/widgets/ecommerce/order-heatmap.tsx",
-      "score": 100,
-      "errors": 0,
-      "warnings": 0,
-      "ui": [],
-      "motion": [
-        "AnimatedNumber",
-        "Widget",
-        "WidgetHeader"
-      ],
-      "violations": []
-    },
-    "payments": {
-      "path": "src/widgets/ecommerce/payment-approvals.tsx",
-      "score": 100,
-      "errors": 0,
-      "warnings": 0,
-      "ui": [],
-      "motion": [
-        "AnimatedNumber",
-        "Widget",
-        "WidgetHeader"
-      ],
-      "violations": []
-    },
-    "ship-cutoff": {
-      "path": "src/widgets/ecommerce/ship-cutoff.tsx",
-      "score": 100,
-      "errors": 0,
-      "warnings": 0,
-      "ui": [],
-      "motion": [
-        "AnimatedNumber",
-        "Widget",
-        "WidgetHeader"
-      ],
-      "violations": []
-    },
-    "returns": {
-      "path": "src/widgets/ecommerce/return-reasons.tsx",
-      "score": 100,
-      "errors": 0,
-      "warnings": 0,
-      "ui": [],
-      "motion": [
-        "AnimatedNumber",
-        "Widget",
-        "WidgetHeader"
-      ],
-      "violations": []
-    },
-    "live-orders": {
-      "path": "src/widgets/ecommerce/live-orders-map.tsx",
-      "score": 100,
-      "errors": 0,
-      "warnings": 0,
-      "ui": [],
-      "motion": [
-        "AnimatedNumber",
-        "Widget",
-        "WidgetHeader"
-      ],
-      "violations": []
-    },
-    "reviews": {
-      "path": "src/widgets/ecommerce/customer-reviews.tsx",
-      "score": 100,
-      "errors": 0,
-      "warnings": 0,
-      "ui": [],
       "motion": [
         "AnimatedNumber",
         "Widget",

@@ -1,7 +1,6 @@
 export { AccountBalanceWidget } from "./finance/account-balance";
 export { CreditScoreWidget } from "./finance/credit-score";
 export { FxTransferWidget } from "./finance/fx-transfer";
-export { PropertyValueWidget } from "./finance/property-value";
 export { SavingsGoalWidget } from "./finance/savings-goal";
 export { SpendCalendarWidget } from "./finance/spend-calendar";
 export { SpendingWidget } from "./finance/spending";
@@ -13,4 +12,3 @@ export { FraudAlertWidget } from "./finance/fraud-alert";
 export { FrequentSendWidget } from "./finance/frequent-send";
 export { SplitBillWidget } from "./finance/split-bill";
 export { SubscriptionsWidget } from "./finance/subscriptions";
-export * from "./ecommerce";

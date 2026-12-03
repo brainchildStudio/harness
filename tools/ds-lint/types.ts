@@ -30,8 +30,8 @@ export interface LintConfig {
   ignore: string[];
   /** 훅이 건너뛸 경로 (일부러 규칙을 어긴 파일) */
   hookIgnore: string[];
-  /** 외부 키트 컴포넌트의 눈에 보이는 높이(px). import 경로에 /kit/ 이 들어간 것만 */
-  kitHeights: Record<string, Record<string, number>>;
+  /** 컴포넌트의 눈에 보이는 높이(px). import 경로에 /ui/ 가 들어간 것만 */
+  compHeights: Record<string, Record<string, number>>;
   /** 이 거리(OKLab)를 넘으면 hex 를 토큰으로 자동 수정하지 않아요 */
   maxColorDistance: number;
   /** 아래는 앱마다 다른 기준(M4). 하나도 안 적으면 하네스 자기 토큰으로 검사해요. 경로는 검사 루트(--root) 기준 */
@@ -70,8 +70,8 @@ export interface LintConfig {
 
 export const DEFAULT_CONFIG: LintConfig = {
   include: ["src"],
-  ignore: ["**/node_modules/**", "src/ui/kit/**", "src/tokens/**", "**/*.test.ts", "**/*.test.tsx", "**/*.generated.ts"],
+  ignore: ["**/node_modules/**", "src/tokens/**", "**/*.test.ts", "**/*.test.tsx", "**/*.generated.ts"],
   hookIgnore: ["fixtures/**"],
-  kitHeights: {},
+  compHeights: {},
   maxColorDistance: 0.14,
 };

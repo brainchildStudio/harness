@@ -4,15 +4,15 @@ import { buildSnapshot, catalogWidgets, lintWidget, uiImports } from "./widget-l
 
 describe("widget-lint-snapshot", () => {
   it("카탈로그의 file 을 경로로 풀어요 (폴더가 없으면 finance)", () => {
-    const src = `export const widgets: Entry[] = [\n  { id: "a", file: "spending", title: "x" },\n  { id: "b", file: "ecommerce/low-stock", title: "y" },\n];\nexport const componentCategories = [];\n  { id: "c", file: "nope" }`;
+    const src = `export const widgets: Entry[] = [\n  { id: "a", file: "spending", title: "x" },\n  { id: "b", file: "extra/low-stock", title: "y" },\n];\nexport const componentCategories = [];\n  { id: "c", file: "nope" }`;
     expect(catalogWidgets(src)).toEqual([
       { id: "a", path: "src/widgets/finance/spending.tsx" },
-      { id: "b", path: "src/widgets/ecommerce/low-stock.tsx" },
+      { id: "b", path: "src/widgets/extra/low-stock.tsx" },
     ]);
   });
 
   it("@/ui 에서 가져온 컴포넌트만 뽑아요", () => {
-    expect(uiImports(`import { Button, Badge as B } from "@/ui";\nimport { Segment } from "@/ui/Segment";\nimport { cn } from "@/ui/kit/lib/utils";`)).toEqual(["Button", "Badge", "Segment"]);
+    expect(uiImports(`import { Button, Badge as B } from "@/ui";\nimport { Segment } from "@/ui/Segment";\nimport { cn } from "@/ui/cn";`)).toEqual(["Button", "Badge", "Segment"]);
   });
 
   it("위반이 있으면 점수가 깎이고 고치는 법이 따라와요", () => {

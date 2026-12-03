@@ -3,7 +3,7 @@ import { contrast } from "@/tokens/color";
 import { ACCENT_STEPS, NEUTRAL_STEPS, NUMBER_STEPS, SPACE_SCALE, TYPE_STEPS, buildTokens } from "@/tokens/engine";
 import { useTokens } from "@/tokens/useTokens";
 import { Button } from "@/ui";
-import { cn } from "@/ui/kit/lib/utils";
+import { cn } from "@/ui/cn";
 
 export const TOKEN_SECTIONS = [
   { slug: "color", label: "색" },
