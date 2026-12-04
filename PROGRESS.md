@@ -35,6 +35,7 @@
 ## 규칙
 
 - 12개(`rules/rules.ts`). 12-03 `token/exists`(토큰 CSS 에 없는 `var(--이름)`) 추가. 해요체와 합쇼체는 앱마다 하나만 켜므로 한 앱에 켜지는 것은 11개.
+- 12-04 검사기를 브라우저에서도 돌게 떼어 냄: 핵심은 `tools/ds-lint/core.ts`(node: 없음, 파서는 `host.ts` 로 꽂음), Node 는 `lint.ts`, 브라우저는 `browser.ts`(같은 `oxc-parser` 의 wasm 빌드). `.html` 은 `<style>`, `style=""`, `class=""`, 긴 줄표를 검사(`html.ts`). 헤드리스 크롬 대조는 `pnpm browser-lint`(위반 78 = 78).
 - 정당한 지역 변수는 `ds-lint.config.json` 의 `tokenAllow` 로 예외 처리한다.
 
 ## 확인 명령

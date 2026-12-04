@@ -1,6 +1,5 @@
 // token/exists: var(--이름) 의 이름이 토큰 CSS 에도, 그 파일이 가져오는 지역 정의에도 없으면 위반.
-import { existsSync, readFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
+import { host } from "./host.ts";
 import { P } from "./palette.ts";
 import type { Finding } from "./detect.ts";
 import type { LintConfig } from "./types.ts";
@@ -11,9 +10,9 @@ const TOOL_VARS = ["--tw-*"];
 const DEF = /(--[\w-]+)["'\]]?\s*:/g; // CSS 선언, 인라인 style 키, Tailwind [--x:1px]
 const AT_PROPERTY = /@property\s+(--[\w-]+)/g;
 const SET_PROP = /setProperty\(\s*["'`](--[\w-]+)/g;
-const CSS_IMPORT = /(?:@import\s+(?:url\()?|\bimport\s+(?:[\w*{}\s,]+\s+from\s+)?|\brequire\()\s*["'`](\.{1,2}\/[^"'`]+\.css)["'`]/g;
+export const CSS_IMPORT = /(?:@import\s+(?:url\()?|\bimport\s+(?:[\w*{}\s,]+\s+from\s+)?|\brequire\()\s*["'`](\.{1,2}\/[^"'`]+\.css)["'`]/g;
 
-const defsOf = (text: string) => {
+export const defsOf = (text: string) => {
   const names = new Set<string>();
   for (const m of text.matchAll(DEF)) names.add(m[1]);
   for (const m of text.matchAll(SET_PROP)) names.add(m[1]);
@@ -21,25 +20,14 @@ const defsOf = (text: string) => {
   return names;
 };
 
-/** 파일 하나와 거기서 상대 경로로 가져오는 CSS 가 정의한 이름 */
-function collect(abs: string, text: string | undefined, into: Set<string>, seen: Set<string>, depth = 0) {
-  if (seen.has(abs) || depth > 4) return;
-  seen.add(abs);
-  const src = text ?? (existsSync(abs) ? readFileSync(abs, "utf8") : "");
-  defsOf(src).forEach((n) => into.add(n));
-  for (const m of src.matchAll(CSS_IMPORT)) collect(resolve(dirname(abs), m[1]), undefined, into, seen, depth + 1);
-}
-
 const tokenCache = new WeakMap<LintConfig, Set<string>>();
 function tokenNames(cfg: LintConfig): Set<string> {
   const hit = tokenCache.get(cfg);
   if (hit) return hit;
   const names = new Set<string>();
-  const root = cfg.root ?? process.cwd();
-  if (cfg.tokensCss) {
-    const seen = new Set<string>();
-    for (const f of cfg.tokensCss) collect(resolve(root, f), undefined, names, seen);
-  } else {
+  if (cfg.tokenVars) Object.keys(cfg.tokenVars).forEach((n) => names.add(n));
+  else if (cfg.tokensCss && host.readTokenNames) host.readTokenNames(cfg).forEach((n) => names.add(n));
+  else {
     for (const theme of P.themes) Object.keys(P.vars[theme] ?? {}).forEach((n) => names.add(n));
   }
   tokenCache.set(cfg, names);
@@ -85,7 +73,7 @@ export function tokenExistsFindings(file: string, text: string, cfg: LintConfig)
   if (!text.includes("var(")) return [];
   const tokens = tokenNames(cfg);
   const known = new Set<string>(tokens);
-  collect(resolve(cfg.root ?? process.cwd(), file), text, known, new Set());
+  (host.readImportedNames?.(file, text, cfg) ?? defsOf(text)).forEach((n) => known.add(n));
   const allow = [...TOOL_VARS, ...(cfg.tokenAllow ?? [])];
   const out: Finding[] = [];
   const src = maskComments(text, file.endsWith(".css"));

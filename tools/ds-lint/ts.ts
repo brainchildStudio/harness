@@ -1,5 +1,5 @@
 // TS, TSX 정적 검사. oxc 파서로 구문 트리를 만들어 JSX 속성, 스타일 객체, 문자열을 훑는다.
-import { parseSync } from "oxc-parser";
+import { parseSource } from "./host.ts";
 import { RULE_BY_ID } from "../../rules/rules.ts";
 import { P, TW_COLOR_VAR, worstContrast, suggestOnBg, normHex, type Role } from "./palette.ts";
 import { buttonNounFinding, classFindings, colorFinding, colorLiterals, haeyoFindings, hapsyoFindings, sizeFinding, spaceFindingsInValue, spaceMessage, SPACE_PROP, hasHangul, type Finding } from "./detect.ts";
@@ -71,7 +71,7 @@ export function scanTs(file: string, text: string, cfg: LintConfig): { hits: Raw
   };
 
   const lang = /\.(tsx|jsx)$/.test(file) ? "tsx" : /\.(js|mjs|cjs)$/.test(file) ? "js" : "ts";
-  const res = parseSync(file, text, { lang });
+  const res = parseSource(file, text, lang);
   for (const c of res.comments) addComment(sup, c.value, lineOf(c.start), lineOf(c.end));
 
   const push = (f: Finding, base: number) => hits.push({ ...f, start: f.start + base, end: f.end + base });

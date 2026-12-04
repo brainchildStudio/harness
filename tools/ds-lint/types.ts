@@ -41,6 +41,8 @@ export interface LintConfig {
   tokenTheme?: "light" | "dark";
   /** token/exists 가 통과시킬 도구 변수 이름. 끝에 * 를 붙이면 앞부분 일치(예: "--radix-*"). --tw-* 는 기본 포함 */
   tokenAllow?: string[];
+  /** 토큰 CSS 의 :root 커스텀 속성을 값으로 직접 받는다(브라우저처럼 파일을 못 읽는 곳). 있으면 tokensCss 파일은 읽지 않아요 */
+  tokenVars?: Record<string, string>;
   /** 색 역할별 토큰 이름 정규식 (글자, 바탕, 선). 안 맞는 토큰은 「아무 쓰임」 후보로만 써요 */
   colorRoles?: { text?: string; bg?: string; line?: string };
   /** 알파 색을 rgb(var(--이름-rgb) / 알파) 로 옮길 때 붙는 이름 꼬리, 예: "-rgb" */

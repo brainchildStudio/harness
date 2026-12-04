@@ -1,0 +1,15 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>ds-lint 브라우저 확인</title>
+<script type="module">
+  import { lintSource, fixSource } from "/tools/ds-lint/browser.ts";
+  const files = import.meta.glob(["/fixtures/*.tsx", "/scripts/browser-lint/sample.html"], { query: "?raw", import: "default", eager: true });
+  window.__run = () =>
+    Object.entries(files).map(([path, text]) => {
+      const name = path.slice(1);
+      const vs = lintSource(name, text);
+      const fixed = fixSource(name, text);
+      return { name, violations: vs.map((v) => [v.line, v.col, v.ruleId, v.fix ? `${v.fix.start}:${v.fix.end}:${v.fix.text}` : ""]), fixedText: fixed.text, remaining: fixed.remaining.length };
+    });
+  window.__ready = true;
+</script>
