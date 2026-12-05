@@ -73,6 +73,13 @@ export function lintDefinition(def: unknown): IconViolation[] {
       if (typeof p.weight !== "number" || p.weight < GLYPH_WEIGHT.min || p.weight > GLYPH_WEIGHT.max) out.push(v("icon/shape", `${at} 의 weight 는 ${GLYPH_WEIGHT.min}~${GLYPH_WEIGHT.max} 숫자여야 해요`));
       if (typeof p.round !== "number" || p.round < 0 || p.round > 1) out.push(v("icon/shape", `${at} 의 round 는 0~1 숫자여야 해요`));
     }
+    if (p.shape === "puffy") {
+      const o = p.outline as unknown;
+      if (!Array.isArray(o) || o.length < 3 || o.some((q) => !Array.isArray(q) || q.length !== 2 || q.some((n) => typeof n !== "number")))
+        out.push(v("icon/shape", `${at} 의 outline 은 [x, z] 꼭짓점 3개 이상이어야 해요`));
+      if (p.pleat !== undefined && (typeof p.pleat !== "number" || p.pleat < 0 || p.pleat > 1)) out.push(v("icon/shape", `${at} 의 pleat 는 0~1 숫자여야 해요`));
+      if (p.gradient !== undefined && !CLAY_TONES.includes(p.gradient as never)) out.push(v("icon/shape", `${at} 의 gradient 는 soft, base, deep 중 하나여야 해요`));
+    }
   });
   // 글자 아이콘은 글자 하나가 전부라 부품 하나도 괜찮다
   const minParts = parts.every((p) => p.shape === "glyph") ? 1 : LIMITS.parts.min;

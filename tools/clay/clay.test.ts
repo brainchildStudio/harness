@@ -73,6 +73,24 @@ describe("한글 글자 아이콘(glyph)", () => {
   });
 });
 
+const PUFFY_DIR = new URL("./icons/puffy/", import.meta.url).pathname;
+const PUFFY = readdirSync(PUFFY_DIR).filter((f) => f.endsWith(".json")).map((f) => JSON.parse(readFileSync(join(PUFFY_DIR, f), "utf8")));
+const puffy = (over: Record<string, unknown> = {}) => ({ parts: [{ shape: "puffy", outline: [[1, -1], [1, 1], [-1, 1], [-1, -1]], size: [0.6, 0.7], pos: [0, 0, 0], color: "primary", ...over }, { shape: "sphere", pos: [0, -0.6, 0], size: [0.2, 0.1, 0.2], color: "white" }] });
+
+describe("부푼 외곽선 아이콘(puffy)", () => {
+  test("샘플 정의가 검사를 통과한다", () => {
+    expect(PUFFY.length).toBeGreaterThan(0);
+    for (const icon of PUFFY) expect(lintDefinition(icon), icon.id).toEqual([]);
+  });
+  test("외곽선 꼭짓점 수, 잔주름 범위, 그라데이션 톤을 잡는다", () => {
+    expect(lintDefinition(puffy())).toEqual([]);
+    expect(hasRule(lintDefinition(puffy({ outline: [[0, 0], [1, 1]] })), "icon/shape")).toBe(true);
+    expect(hasRule(lintDefinition(puffy({ outline: undefined })), "icon/shape")).toBe(true);
+    expect(hasRule(lintDefinition(puffy({ pleat: 2 })), "icon/shape")).toBe(true);
+    expect(hasRule(lintDefinition(puffy({ gradient: "neon" })), "icon/shape")).toBe(true);
+  });
+});
+
 describe("포인트 재질 표기", () => {
   test("material 은 accent 만 허용한다", () => {
     const ok = { parts: [{ shape: "sphere", pos: [0, 0, 0], size: [1, 1, 1], color: "primary", material: "accent" }, { shape: "sphere", pos: [1, 0, 0], size: [1, 1, 1], color: "white" }] };

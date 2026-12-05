@@ -10,7 +10,8 @@
 | `clay-tokens.json` | 위 토큰을 프리셋 x 결로 내보낸 것. 빌더가 읽는다. `pnpm clay tokens` |
 | `icons/*.json` | 아이콘 정의 12개. 도형 몇 개와 색 역할만 적는다. hex 금지 |
 | `icons/hangul/*.json` | 한글 글자 아이콘 4개(원, 한, ㄱ, 돈). `glyph` 도형 하나가 전부다 |
-| `dsl.ts` | 정의의 타입. 도형 6가지(`glyph` 포함), 움직임 4가지, `material: "accent"` |
+| `icons/puffy/*.json` | 부푼 외곽선 샘플 3개(종, 말풍선, 하트). 로더가 읽지 않는다 |
+| `dsl.ts` | 정의의 타입. 도형 7가지(`glyph`, `puffy` 포함), 움직임 4가지, `material: "accent"` |
 | `blender/clay_build.py` | Blender 빌더. 모델, 조명, 카메라, 정지 PNG, 움직임 프레임 |
 | `lint.ts`, `../../rules/icon-rules.ts` | clay-lint. `icon/*` 규칙 8개 |
 | `compare.ts` | 기준 그림과 렌더의 비교판(실루엣 IoU, 색 거리), 반복 기록 |
@@ -43,6 +44,12 @@
 글꼴은 고딕만 받고(`dsl.ts` 의 `GLYPH_FONTS`), 굵기 400~900, 둥글기 0~1 이다(clay-lint `icon/shape`).
 Blender 빌더는 텍스트 커브를 압출하고 모깎기한 뒤 메쉬로 바꾼다(`make_glyph`). 아직 돌려 보지 않았다.
 기준 그림은 `node scripts/clay-glyphs.mjs` 가 Pretendard Black 으로 쓴 흰 바탕 검은 글자 PNG(`refs/glyphs/`)를 GPT 에 `-i` 로 넣어 글자 획을 지킨다.
+
+## 부푼 외곽선 (puffy)
+
+`{ "shape": "puffy", "outline": [[x, z], ...], "size": [부푼 두께, 가장자리에서 꼭대기까지 거리], "pleat": 0.4, "gradient": "soft" }`.
+외곽선 꼭짓점을 모서리 깎기 다섯 번으로 둥글게 만들고, 얇은 판을 복셀로 다시 짠 뒤 가장자리 거리로 베개 단면을 만들어 앞뒤로 부풀린다(`make_puffy`).
+`pleat`(0~1)는 테두리 이음선 잔주름, `gradient` 는 아래(`tone`)에서 위·오른쪽으로 흐르는 꼭짓점 색 그라데이션의 끝 톤이다. 그라데이션 재질은 결(clay, gloss, glass)을 그대로 따른다.
 
 ## 실행
 

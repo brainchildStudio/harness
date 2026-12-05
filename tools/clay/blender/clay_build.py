@@ -2,9 +2,10 @@
 # 두 가지로 쓴다.
 #  1) Blender MCP: execute_blender_code 에서 exec(open(이 파일).read()) 한 뒤 build_icon(...), render_still(...) 호출
 #  2) 헤드리스: Blender -b --python clay_build.py -- --tokens t.json --preset personal --finish clay|gloss --icons a.json b.json --out dir [--anim bounce]
+# 도형: sphere, capsule, roundbox, cylinder, torus, glyph(한글 글자), puffy(외곽선을 베개처럼 부풀림, 꼭짓점 색 그라데이션).
 # 결(finish): clay 는 무광 클레이, gloss 는 매끈한 소프트 플라스틱, glass 는 반투명 유리(투과, 굴절 IOR 1.45, 테두리 무지개빛). 재질, 조명, 카메라, 모서리는 토큰(presets[프리셋][결])이 정하고 이 파일은 읽기만 한다.
 # 좌표: x 오른쪽, y 깊이(카메라 쪽이 -y), z 위. 크기 단위는 임의이고 빌더가 높이·너비 중 긴 쪽을 2.0 으로 맞춘다.
-import bpy, math, json, os, sys, time
+import bpy, bmesh, math, json, os, sys, time
 from mathutils import Vector
 
 TARGET = 2.0  # 아이콘이 차지하는 긴 변의 월드 크기
@@ -154,7 +155,109 @@ def _mat(p, mats):
     return mats[("accent",) + key] if p.get("material") == "accent" else mats[key]
 
 
-def make_part(p, mats, shape_tk):
+# ---------- 부푼 외곽선(puffy) ----------
+# 2D 외곽선 -> 모서리 깎기(chaikin)로 둥근 곡선 -> 얇은 판(복셀 리메시) -> 가장자리 거리로 베개 단면을 만들어 앞뒤로 부풀림
+# -> 테두리 띠에 이음선 잔주름(선택) -> 매끈하게. 풍선, 쿠션, 젤리 결 아이콘용.
+
+def _chaikin(pts, n):
+    for _ in range(n):
+        out = []
+        for i in range(len(pts)):
+            (x0, y0), (x1, y1) = pts[i], pts[(i + 1) % len(pts)]
+            out += [(0.75 * x0 + 0.25 * x1, 0.75 * y0 + 0.25 * y1), (0.25 * x0 + 0.75 * x1, 0.25 * y0 + 0.75 * y1)]
+        pts = out
+    return pts
+
+
+def _nearest_on_outline(px, pz, segs, cum):
+    best = (1e9, 0.0)
+    for (a, b), c0 in zip(segs, cum):
+        dx, dz = b[0] - a[0], b[1] - a[1]
+        L2 = dx * dx + dz * dz + 1e-12
+        t = max(0, min(1, ((px - a[0]) * dx + (pz - a[1]) * dz) / L2))
+        d = math.hypot(px - (a[0] + t * dx), pz - (a[1] + t * dz))
+        if d < best[0]:
+            best = (d, c0 + t * math.sqrt(L2))
+    return best
+
+
+def _modifier(ob, kind, **kw):
+    bpy.context.view_layer.objects.active = ob
+    md = ob.modifiers.new(kind.lower(), kind)
+    for k, v in kw.items():
+        setattr(md, k, v)
+    bpy.ops.object.modifier_apply(modifier=md.name)
+
+
+def make_puffy(p, mats, tokens):
+    depth, reach = p["size"]
+    pts = _chaikin([tuple(q) for q in p["outline"]], 5)
+    xs, zs = [q[0] for q in pts], [q[1] for q in pts]
+    L = max(max(xs) - min(xs), max(zs) - min(zs))
+    me = bpy.data.meshes.new("puffy")
+    bm = bmesh.new()
+    bm.faces.new([bm.verts.new((x, 0, z)) for x, z in pts])
+    bm.to_mesh(me)
+    bm.free()
+    ob = bpy.data.objects.new("puffy", me)
+    bpy.context.collection.objects.link(ob)
+    _modifier(ob, "SOLIDIFY", thickness=L * 0.008, offset=0)
+    _modifier(ob, "REMESH", mode="VOXEL", voxel_size=L * 0.01)
+    segs = [(pts[i], pts[(i + 1) % len(pts)]) for i in range(len(pts))]
+    cum, acc = [], 0.0
+    for a, b in segs:
+        cum.append(acc)
+        acc += math.hypot(b[0] - a[0], b[1] - a[1])
+    pleat = p.get("pleat", 0)
+    n_pleat, amp, band = max(8, round(acc / (L * 0.048))), L * 0.006 * pleat * 2.5, L * 0.08
+    for v in ob.data.vertices:
+        x, y, z = v.co
+        d, s = _nearest_on_outline(x, z, segs, cum)
+        k = min(d / reach, 1.0)
+        h = depth * math.sqrt(max(0.0, 1 - (1 - k) ** 2))
+        if pleat > 0 and d < band:
+            w = (1 - d / band) ** 1.5
+            h += amp * w * math.sin(2 * math.pi * n_pleat * s / acc)
+            h *= 1 - 0.18 * pleat * w
+        v.co.y = (1 if y > 0 else -1) * (L * 0.004 + h)
+    _modifier(ob, "SMOOTH", iterations=6, factor=0.6)
+    _modifier(ob, "SUBSURF", levels=1)
+    if p.get("gradient"):
+        _paint_gradient(ob, tokens["palette"][p["color"]][p.get("tone", "base")], tokens["palette"][p["color"]][p["gradient"]])
+        mat = _gradient_material(p, mats, tokens)
+    else:
+        mat = _mat(p, mats)
+    _finish(ob, mat, 0, 0, 0)
+    return ob
+
+
+def _paint_gradient(ob, c_low, c_high):
+    """아래(c_low) -> 위·오른쪽(c_high)으로 흐르는 꼭짓점 색. glb 로 내보내면 COLOR_0 이 된다"""
+    me = ob.data
+    col = me.color_attributes.new("Col", "FLOAT_COLOR", "POINT")
+    zs, xs = [v.co.z for v in me.vertices], [v.co.x for v in me.vertices]
+    z0, z1, x0, x1 = min(zs), max(zs), min(xs), max(xs)
+    lo, hi = hex_lin(c_low), hex_lin(c_high)
+    for i, v in enumerate(me.vertices):
+        t = 0.75 * (v.co.z - z0) / (z1 - z0 + 1e-9) + 0.25 * (v.co.x - x0) / (x1 - x0 + 1e-9)
+        t = t * t * (3 - 2 * t)
+        col.data[i].color = [lo[k] + (hi[k] - lo[k]) * t for k in range(3)] + [1]
+    me.color_attributes.active_color = col
+
+
+def _gradient_material(p, mats, tokens):
+    """역할 재질을 복제하고 바탕색을 꼭짓점 색으로 바꾼다. 재질 결(clay, gloss, glass)은 그대로 따른다"""
+    m = _mat(p, mats).copy()
+    m.name = f"grad-{p['color']}-{p.get('tone', 'base')}-{p['gradient']}"
+    nt = m.node_tree
+    b = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+    ca = nt.nodes.new("ShaderNodeVertexColor")
+    ca.layer_name = "Col"
+    nt.links.new(ca.outputs["Color"], b.inputs["Base Color"])
+    return m
+
+
+def make_part(p, mats, shape_tk, tokens=None):
     kind, size = p["shape"], p["size"]
     r = p.get("bevel", shape_tk["bevel"])
     sub = shape_tk["subdivision"]
@@ -180,6 +283,8 @@ def make_part(p, mats, shape_tk):
         _finish(ob, _mat(p, mats), w, 6 if kind == "capsule" else 4, 1)
     elif kind == "glyph":
         ob = make_glyph(p, mats)
+    elif kind == "puffy":
+        ob = make_puffy(p, mats, tokens)
     elif kind == "torus":
         bpy.ops.mesh.primitive_torus_add(major_radius=size[0], minor_radius=size[1], major_segments=72, minor_segments=32)
         ob = bpy.context.object
@@ -203,13 +308,13 @@ def build_icon(icon, tokens):
     scene.collection.objects.link(root)
     parts = []
     for p in icon["parts"]:
-        parts.append(make_part(p, mats, tokens["shape"]))
+        parts.append(make_part(p, mats, tokens["shape"], tokens))
         if p.get("mirrorX"):
             q = dict(p)
             q["pos"] = [-p["pos"][0], p["pos"][1], p["pos"][2]]
             rx, ry, rz = p.get("rot", [0, 0, 0])
             q["rot"] = [rx, -ry, -rz]
-            parts.append(make_part(q, mats, tokens["shape"]))
+            parts.append(make_part(q, mats, tokens["shape"], tokens))
     for ob in parts:
         ob.parent = root
     bpy.context.view_layer.update()

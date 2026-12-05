@@ -1,0 +1,11 @@
+{
+  "id": "puffy-chat",
+  "name": "말풍선(풍선)",
+  "motion": "bounce",
+  "parts": [
+    { "shape": "puffy", "outline": [[1.25, -0.85], [1.25, 0.85], [-1.25, 0.85], [-1.25, -0.85], [-0.95, -0.85], [-0.95, -1.35], [-0.45, -0.85]], "size": [0.62, 0.75], "pleat": 0.4, "pos": [0, 0, 0], "color": "primary", "tone": "deep", "gradient": "soft" },
+    { "shape": "sphere", "size": [0.17, 0.094, 0.17], "pos": [-0.48, -0.59, 0], "color": "white" },
+    { "shape": "sphere", "size": [0.17, 0.094, 0.17], "pos": [0, -0.59, 0], "color": "white" },
+    { "shape": "sphere", "size": [0.17, 0.094, 0.17], "pos": [0.48, -0.59, 0], "color": "white" }
+  ]
+}
