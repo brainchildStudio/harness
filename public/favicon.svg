@@ -1,12 +1,1 @@
-<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g clip-path="url(#clip0_1_9)">
-<path d="M200 0H0V200H200V0Z" fill="white"/>
-<path fill-rule="evenodd" clip-rule="evenodd" d="M107.95 133.11H92.06C90.99 133.11 90.12 133.98 90.12 135.05V150.84C90.12 151.91 90.99 152.78 92.06 152.78H107.95C109.02 152.78 109.89 151.91 109.89 150.84V135.05C109.89 133.98 109.01 133.11 107.95 133.11Z" fill="black"/>
-<path fill-rule="evenodd" clip-rule="evenodd" d="M92.36 119.39H107.35C108.37 119.39 109.18 118.56 109.18 117.56V49.06C109.18 48.04 108.35 47.23 107.35 47.23H92.36C91.34 47.23 90.53 48.06 90.53 49.06V117.56C90.53 118.57 91.34 119.39 92.36 119.39Z" fill="black"/>
-</g>
-<defs>
-<clipPath id="clip0_1_9">
-<rect width="200" height="200" fill="black"/>
-</clipPath>
-</defs>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="1" y="1" width="62" height="62" rx="14" fill="#141210"/><g transform="translate(32 32.4) scale(.58) translate(-48 -48)" stroke-linejoin="round" stroke-width="1" ><path d="M8 27L42 9.15V38H48V58H42V86.85L8 69Z" fill="#6a5bc8" stroke="#6a5bc8"/><path d="M54 9.15L88 27V69L54 86.85V58H48V38H54Z" fill="#c9beff" stroke="#c9beff"/></g></svg>

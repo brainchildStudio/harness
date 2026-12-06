@@ -12,6 +12,8 @@
 - 컴포넌트 탭(12-03): 75개 데모(기본 11, 입력·선택 22, 피드백 11, 겹치는 층 9, 표시 11, 차트 11). 왼쪽 메뉴는 위젯 탭과 같은 `CategoryNav` 를 묶음(`componentGroups`) 단위로 재사용한다. 묶음마다 `src/catalog/components/<묶음>.ts`(데모는 `demo()` 로 늦게 불러옴), `src/ui/<묶음>.css`, `src/ui/group-<묶음>.ts`, `src/showcase/demos/<묶음>.tsx`. 번들 트리 흔들기를 위해 package.json 에 `sideEffects: ["**/*.css"]`. 차트는 라이브러리 없이 SVG(`src/ui/chart-kit.tsx`).
 - 모바일(12-04): 435px 아래 격자는 행이 내용만큼 늘어(`.bento` `minmax(var(--row), auto)`) 카드가 안 잘린다. 터치 기기(`pointer: coarse`)에서만 버튼·칩의 누르는 영역을 가로세로 44px 로 넓힌다(`src/styles.css`). 남은 흠: 붙은 버튼끼리 넓힌 영역이 겹침, 세그먼트처럼 overflow 로 잘리는 틀 안은 44px 미만.
 
+- 브랜드 보라(12-06, 미커밋): 개인 프리셋 포인트를 초록 #1f7a4d 에서 보라 #5b44a8 로(`src/tokens/engine.ts`, 어두운 테마는 엔진이 대비 보정). 파비콘·apple-touch-icon·og.png 교체(`public/`, `index.html` og 태그). 클레이 아이콘은 초록 기준 그림이라 `Icons.tsx` 의 `ART_HUE` 로 기준 색상각을 고정(보조색이 올리브로 돌아가는 흠). `pnpm clay tokens` 로 clay-tokens.json 갱신.
+
 ## 다음 할 일
 
 1. M3 문서·마무리(사례 페이지, 포폴). M6 Figma 연결은 12-03 문서 탭 장까지 넣고 배포함.

@@ -16,9 +16,11 @@ function hslHue(hex: string) {
   const h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
   return (h * 60 + 360) % 360;
 }
-/** 기준 그림은 개인 색으로 그렸다. 지금 다이얼의 주색과 개인 주색의 색상각 차이만큼 돌린다 */
+/** 기준 그림의 주색 색상각(초록 시절 개인 색). 그림 파일이 이 색으로 그려져 있다 */
+const ART_HUE = 157;
+/** 기준 그림은 위 색으로 그렸다. 지금 다이얼의 주색과 기준 주색의 색상각 차이만큼 돌린다 */
 function iconHueShift(dials: Dials, finish: ClayFinish) {
-  const ref = buildClayTokens({ ...dials, ...DEFAULT_PRESET.dials } as Dials, "personal", finish).palette.primary.base;
+  const ref = buildClayTokens({ ...dials, ...DEFAULT_PRESET.dials, hue: ART_HUE, secondary: null } as Dials, "personal", finish).palette.primary.base;
   const now = buildClayTokens(dials, "custom", finish).palette.primary.base;
   return Math.round(((hslHue(now) - hslHue(ref) + 540) % 360) - 180);
 }

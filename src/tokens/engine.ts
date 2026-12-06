@@ -515,13 +515,13 @@ export type Preset = { slug: string; name: string; note: string; swatches: strin
 export const hueOf = (hex: string) => Math.round(hexToOklch(hex).h);
 
 export const PRESETS: Preset[] = [
-  // 개인: 흰 종이(바깥 셸은 어둡게), 먹 버튼, 초록 한 점, 각진 모서리. 포트폴리오 스튜디오의 기본값과 같은 결
+  // 개인: 흰 종이(바깥 셸은 어둡게), 먹 버튼, 보라 한 점, 각진 모서리. 포트폴리오 스튜디오의 기본값과 같은 결
   {
     slug: "personal",
     name: "개인",
-    note: "먹색 버튼, 초록 한 점",
-    swatches: ["#ffffff", "#0e0e0e", "#1f7a4d"],
-    dials: { hue: hueOf("#1f7a4d"), primary: "#0e0e0e", secondary: "#1f7a4d", neutral: "neutral", paper: "ink", pairing: "geist", radius: 4, scale: 100, density: "regular", motion: "calm", trend: "kr" },
+    note: "먹색 버튼, 보라 한 점",
+    swatches: ["#ffffff", "#0e0e0e", "#5b44a8"],
+    dials: { hue: hueOf("#5b44a8"), primary: "#0e0e0e", secondary: "#5b44a8", neutral: "neutral", paper: "ink", pairing: "geist", radius: 4, scale: 100, density: "regular", motion: "calm", trend: "kr" },
   },
   // 블루 핀테크: 선명한 파랑, 차분한 차가운 중성색, 큰 숫자, 둥근 카드
   {
