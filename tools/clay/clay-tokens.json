@@ -575,14 +575,14 @@
         "finish": "clay",
         "palette": {
           "primary": {
-            "soft": "#cfcafd",
-            "base": "#a296f1",
-            "deep": "#7969c7"
+            "soft": "#a7e0c4",
+            "base": "#44be8d",
+            "deep": "#009164"
           },
           "secondary": {
-            "soft": "#e9c2eb",
-            "base": "#cc87d2",
-            "deep": "#a25aa9"
+            "soft": "#9ae0e1",
+            "base": "#00bbc0",
+            "deep": "#008c8f"
           },
           "neutral": {
             "soft": "#d7dfe9",
@@ -669,14 +669,14 @@
         "finish": "gloss",
         "palette": {
           "primary": {
-            "soft": "#d5d1ff",
-            "base": "#a392ff",
-            "deep": "#7558da"
+            "soft": "#98edc5",
+            "base": "#00c288",
+            "deep": "#008a5f"
           },
           "secondary": {
-            "soft": "#f9c1fd",
-            "base": "#da78e3",
-            "deep": "#a842b2"
+            "soft": "#80ecef",
+            "base": "#00bbc0",
+            "deep": "#008589"
           },
           "neutral": {
             "soft": "#d7dfe9",
@@ -763,14 +763,14 @@
         "finish": "glass",
         "palette": {
           "primary": {
-            "soft": "#e6e5ff",
-            "base": "#bbb2ff",
-            "deep": "#8b7ae0"
+            "soft": "#cbf3de",
+            "base": "#6cd6a7",
+            "deep": "#00a673"
           },
           "secondary": {
-            "soft": "#f9ddfb",
-            "base": "#e4a3e9",
-            "deep": "#b869bf"
+            "soft": "#c2f3f4",
+            "base": "#43d5d9",
+            "deep": "#00a0a4"
           },
           "neutral": {
             "soft": "#d7dfe9",

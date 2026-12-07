@@ -42,7 +42,7 @@ export const SCALE_MAX = 130;
 
 // 프리셋 밑바탕. 브랜드 색 없이 램프만 쓰고 보정이 0건이라 테스트의 기준점이다.
 export const PRESET_BASE: Dials = {
-  hue: 262,
+  hue: 163,
   primary: null,
   secondary: null,
   neutral: "cool",
@@ -590,9 +590,9 @@ export const PRESETS: Preset[] = [
     slug: "glass",
     name: "유리",
     note: "어두운 유리, 빛나는 한 점",
-    swatches: ["#15171d", "#f2f3f6", "#9a85ff"],
+    swatches: ["#15171d", "#f2f3f6", "#62e8b0"],
     theme: "dark",
-    dials: { hue: hueOf("#9a85ff"), primary: "#9a85ff", secondary: null, neutral: "cool", paper: "tint", pairing: "geist", radius: 7, scale: 104, density: "regular", motion: "calm", finish: "glass", trend: "kr" },
+    dials: { hue: hueOf("#62e8b0"), primary: "#62e8b0", secondary: null, neutral: "cool", paper: "tint", pairing: "geist", radius: 7, scale: 104, density: "regular", motion: "calm", finish: "glass", trend: "kr" },
   },
 ];
 

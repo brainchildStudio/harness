@@ -9,7 +9,7 @@ import { ArrowRedo20Regular, ArrowUndo20Regular, Link20Regular, TextEditStyle20R
 
 export type Tab = "widgets" | "components" | "tokens" | "harness" | "icons" | "docs";
 export const TABS: Tab[] = ["widgets", "components", "tokens", "icons", "harness", "docs"];
-// 하네스 앱 아이콘(보라 육면체). 스튜디오 작업 목록·파비콘과 같은 그림이에요
+// 하네스 앱 아이콘(초록 육면체). 스튜디오 작업 목록·파비콘과 같은 그림이에요
 export function Logo({ size = 22 }: { size?: number }) {
   return <img src="/brand/harness-icon.webp" alt="" aria-hidden width={size} height={size} className="shrink-0 select-none" draggable={false} />;
 }

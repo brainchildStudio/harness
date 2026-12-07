@@ -3,7 +3,7 @@
  * 작업대 쉘. 킬른, 핀치 앱과 같은 값: 머리줄 40, 바깥 여백 8, 판 틈 8, 3단 232 / 가운데 / 348, 상태줄 26,
  * 판 반경 14, 컨트롤 반경 6. 면은 바탕 / 판 / 판 안 우물 세 단계.
  * 쉘 색은 하네스 다이얼과 무관하게 고정이고, 다이얼은 나중에 작품 프레임 안만 칠해요.
- * 포인트 보라는 주 버튼 한 곳에만 써요.
+ * 포인트 초록은 주 버튼 한 곳에만 써요.
  */
 html,
 body {
@@ -19,9 +19,9 @@ body {
   --wb-tx: #eef0f6;
   --wb-tx-2: #a9aec0;
   --wb-tx-3: #8d93a8;
-  --wb-accent: #9a85ff;
-  --wb-accent-hover: #ab99ff;
-  --wb-on-accent: #15112e;
+  --wb-accent: #62e8b0;
+  --wb-accent-hover: #86efc3;
+  --wb-on-accent: #04140c;
   --wb-head: 40px;
   --wb-bar: 26px;
   --wb-gap: 8px;
