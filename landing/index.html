@@ -1,0 +1,182 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harness | 디자인 규칙은 시스템이 지키고, AI는 그 안에서 화면을 만들어요</title>
+<meta name="description" content="규칙으로 검사하고, 다이얼로 스타일을 맞추고, 내 프로젝트에 설치해요. AI 디자인 하네스.">
+<link rel="preload" href="PlusJakartaSans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="fav-32.svg" type="image/svg+xml">
+<link rel="icon" href="fav-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://harness.brainchild.studio/">
+<meta name="theme-color" content="#0f1117">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://harness.brainchild.studio/">
+<meta property="og:title" content="Harness | AI 디자인 하네스">
+<meta property="og:description" content="디자인 규칙은 시스템이 지키고, AI는 그 안에서 화면을 만들어요.">
+<meta property="og:image" content="https://harness.brainchild.studio/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{if(localStorage.getItem("harness-lang")==="en")document.documentElement.lang="en"}catch(e){}</script>
+<style>
+@font-face{font-family:'Pretendard Variable';src:url(PretendardVariable.woff2) format('woff2-variations');font-weight:45 920;font-display:swap;unicode-range:U+1100-11FF,U+3130-318F,U+A960-A97F,U+AC00-D7A3,U+D7B0-D7FF}
+@font-face{font-family:"Plus Jakarta Sans";src:url(PlusJakartaSans.woff2) format('woff2-variations');font-weight:200 800;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--sans:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo',sans-serif;--disp:"Plus Jakarta Sans",var(--sans);--mono:ui-monospace,'SF Mono',Menlo,monospace;
+--cw:min(720px,100% - 32px);
+--bg:#0f1117;--card:#171a22;--card2:#1f232d;--bezel:#272b36;
+--ink:#f1f2f6;--ink2:#cfd2db;--mut:#a3a8b5;--faint:#8b90a0;
+--ln:#e8ebf514;--ln2:#e8ebf52b;
+--accent:#9a85ff;--accent-tx:#b3a3ff}
+@media(min-width:961px){:root{--cw:min(1160px,100% - 96px)}}
+html{color-scheme:dark;background:var(--bg);scroll-behavior:smooth}
+body{font-family:var(--sans);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;line-height:1.5;word-break:keep-all;background:var(--bg);color:var(--ink);overflow-x:clip}
+html[lang=en] body{letter-spacing:-.006em}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent-tx);outline-offset:3px;border-radius:6px}
+img{display:block;max-width:100%}ul,ol{list-style:none}
+h1,h2{font-family:var(--disp)}
+h1{font-size:clamp(36px,5.2vw,68px);line-height:1.1;letter-spacing:-.04em;font-weight:750;text-wrap:balance}
+html[lang=en] h1{font-weight:640;letter-spacing:-.03em;word-spacing:.08em}
+h2{font-size:clamp(24px,2.5vw,34px);line-height:1.22;letter-spacing:-.035em;font-weight:720;text-wrap:balance}
+html[lang=en] h2{font-weight:600;letter-spacing:-.03em}
+h3{font-size:16px;font-weight:680;letter-spacing:-.02em}
+.w{width:var(--cw);margin:0 auto}
+/* 내비 */
+.nav{position:fixed;z-index:60;top:14px;left:50%;transform:translateX(-50%);width:var(--cw);height:56px;display:flex;align-items:center;gap:32px}
+.nav::before{content:"";position:absolute;z-index:-1;top:-14px;bottom:-8px;left:50%;width:100vw;transform:translateX(-50%);background:rgba(15,17,23,.9);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);opacity:0;transition:opacity .25s ease-out;pointer-events:none}
+html.nav-stuck .nav::before{opacity:1}
+.logo{display:flex;align-items:center;gap:8px;font:700 18px/1 var(--disp);letter-spacing:-.03em}
+.logo img{width:24px;height:24px;border-radius:6px;flex:none}
+.nav ul{display:flex;gap:30px;margin:0 auto;font-size:14px;font-weight:500}
+.nav ul a{display:flex;align-items:center;min-height:44px;color:var(--mut);transition:color .15s}.nav ul a:hover{color:var(--ink)}
+.nr{display:flex;align-items:center;gap:14px}
+.lang{display:flex;padding:3px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--ln2)}
+.lang button{font:inherit;cursor:pointer;border:0;background:none;height:26px;min-width:34px;padding:0 9px;border-radius:99px;font-size:12px;font-weight:650;letter-spacing:.03em;color:var(--faint);transition:color .15s,background .15s}
+.lang button:hover{color:var(--ink2)}.lang button[aria-pressed=true]{color:var(--ink);background:#e8ebf51f}
+.hbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:99px;font-weight:650;font-size:16px;white-space:nowrap;transition:transform .15s,background .15s}
+.hbtn:hover{transform:translateY(-1px)}
+.hbtn.main{background:var(--ink);color:#12141a;box-shadow:0 10px 24px -12px #f1f2f659}.hbtn.main:hover{background:#fff}
+.hbtn.sub{background:var(--card2);color:var(--ink);box-shadow:inset 0 1px 0 #ffffff0f,0 0 0 1px #e8ebf526}
+.hbtn.sm{height:40px;padding:0 18px;font-size:14px}
+/* 히어로 */
+.hero{position:relative;padding:126px 0 0;text-align:center}
+.hpill{display:inline-flex;gap:8px;align-items:center;background:var(--card);border-radius:99px;padding:6px 14px 6px 10px;font-size:13px;font-weight:600;color:var(--ink2);box-shadow:0 0 0 1px #e8ebf526;margin-bottom:22px}
+.hpill i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px #9a85ff33}
+.hlead{max-width:600px;margin:20px auto 0;color:var(--mut);font-size:18px;line-height:1.65;text-wrap:balance}
+.hcta{display:flex;gap:10px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+.demo{margin:56px auto 0;max-width:1080px;text-align:left;background:var(--bezel);padding:6px;border-radius:20px;box-shadow:inset 0 1px 0 #ffffff1f,0 0 0 1px #e8ebf538,0 40px 80px -40px #000,0 0 120px -40px #9a85ff55}
+.demo img{border-radius:14px;width:100%;height:auto;background:#0c0f12}
+/* 구역 */
+section{position:relative}
+.sec{margin-top:112px}
+.eye{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--accent-tx);margin-bottom:12px}
+.eye b{display:grid;place-items:center;min-width:20px;height:20px;padding:0 7px;border-radius:99px;background:#9a85ff29;font-size:11.5px;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.lead{color:var(--mut);font-size:16px;line-height:1.7;margin-top:12px;text-wrap:pretty;max-width:520px}
+.facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.facts li{height:26px;display:flex;align-items:center;padding:0 10px;border-radius:99px;font-size:12.5px;font-weight:600;color:var(--ink2);background:var(--card2);box-shadow:0 0 0 1px var(--ln)}
+.panel{background:var(--card);border-radius:14px;box-shadow:inset 0 1px 0 #ffffff0a,0 0 0 1px var(--ln)}
+.row{display:grid;gap:28px;align-items:center}
+.row .vis{display:flex;justify-content:center;align-items:center;padding:20px;min-width:0}
+@media(min-width:961px){.row{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px}.row.flip .tx{order:2}.row .vis{padding:28px}}
+.cut{width:100%;background:var(--bezel);padding:5px;border-radius:12px;box-shadow:inset 0 1px 0 #ffffff14,0 0 0 1px var(--ln2),0 24px 40px -22px #000}
+.cut img{border-radius:8px;width:100%;height:auto;background:#0c0f12}
+.cut img.crop{aspect-ratio:1/1;object-fit:cover;object-position:100% 0}
+.code{width:100%;border-radius:10px;background:#0b0d12;box-shadow:inset 0 0 0 1px var(--ln);padding:22px 20px;font:500 14px/1.7 var(--mono);color:var(--ink2);overflow-x:auto;white-space:pre}
+.code b{color:var(--accent-tx);font-weight:600}.code i{font-style:normal;color:var(--faint)}
+.tlink{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-size:14px;font-weight:650;color:var(--accent-tx);text-decoration:underline;text-underline-offset:4px}
+/* 숫자 줄 */
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:80px}
+.nums li{padding:22px 22px 20px}
+.nums b{display:block;font:720 clamp(30px,3.4vw,44px)/1.1 var(--disp);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.nums span{display:block;margin-top:6px;font-size:14px;color:var(--mut)}
+@media(min-width:761px){.nums{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* 마감 */
+.end{margin-top:112px}
+.end .in{width:var(--cw);margin:0 auto;border-bottom:1px solid var(--ln2);display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 0 64px}
+.end h2{font-size:clamp(30px,4.4vw,52px);line-height:1.14}
+.end p{color:var(--mut);margin-top:14px;font-size:16px}
+.end .hcta{margin-top:28px}
+/* 바닥줄: 킬른·핀치 공통 */
+.page{width:var(--cw);margin:0 auto}
+footer{width:var(--cw);margin:40px auto 0;padding:24px 0 32px;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;font-size:13.5px;color:var(--faint)}
+footer .logo{font-size:16px;color:var(--ink)}
+footer .logo img{width:24px;height:24px}
+footer .fline{margin-right:auto}
+footer a:hover{color:var(--ink)}
+footer a.m{display:inline-flex;align-items:center;min-height:44px}
+footer .soc{display:flex;margin:-12px}
+footer .soc a{display:grid;place-items:center;width:44px;height:44px;transition:color .3s ease-out}
+@media(max-width:760px){
+.nav{top:10px;gap:12px}.nav ul{display:none}.nr{margin-left:auto;gap:10px}.lang button{height:30px;min-width:40px}.hbtn.sm{height:44px}
+.hero{padding-top:104px}.hlead{font-size:16px}.hpill{margin-bottom:18px}.demo{margin-top:40px}
+.sec,.end{margin-top:80px}.nums{margin-top:64px}
+footer .logo{flex-basis:100%}footer .fline{flex-basis:100%;margin:-4px 0 4px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:no-preference){.hero .rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*80ms)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+</style></head><body>
+<main id="top">
+<header class="hero"><nav class="nav" data-i18n-aria="nav.aria" aria-label="주요 메뉴"><a class="logo" href="#top"><img src="icon.webp" width="24" height="24" alt="">Harness</a>
+<ul><li><a href="#check" data-i18n="nav.check">검사</a></li><li><a href="#style" data-i18n="nav.style">스타일</a></li><li><a href="#browse" data-i18n="nav.browse">둘러보기</a></li><li><a href="#install" data-i18n="nav.install">설치</a></li></ul>
+<div class="nr"><div class="lang" role="group" data-i18n-aria="lang.aria" aria-label="언어"><button type="button" data-lang="en" lang="en" aria-pressed="false" aria-label="English">EN</button><button type="button" data-lang="ko" lang="ko" aria-pressed="true" aria-label="한국어">KO</button></div><a class="hbtn main sm" href="https://app.harness.brainchild.studio" data-i18n="cta.open">앱 열기</a></div></nav>
+<div class="w"><span class="hpill rise"><i></i><span data-i18n="pill">AI 디자인 하네스</span></span>
+<h1 class="rise" style="--i:1" data-i18n="h1">디자인 규칙은 시스템이 지키고,<br>AI는 그 안에서 화면을 만들어요</h1>
+<p class="hlead rise" style="--i:2" data-i18n="lead">규칙으로 검사하고, 다이얼로 스타일을 맞추고, 내 프로젝트에 그대로 설치해요.</p>
+<div class="hcta rise" style="--i:3"><a class="hbtn main" href="https://app.harness.brainchild.studio" data-i18n="cta.open">앱 열기</a><a class="hbtn sub" href="https://app.harness.brainchild.studio/install" data-i18n="cta.starter">스타터 받기</a></div>
+<div class="demo rise" style="--i:4"><img src="img/style.webp" width="1440" height="900" alt="Harness 앱 화면. 왼쪽 프리셋, 가운데 미리보기, 오른쪽 다이얼" data-i18n-alt="demo.alt"></div></div></header>
+
+<ul class="nums w" aria-label="규모">
+<li class="panel"><b>12</b><span data-i18n="n.rules">규칙</span></li>
+<li class="panel"><b>39</b><span data-i18n="n.widgets">위젯</span></li>
+<li class="panel"><b>75</b><span data-i18n="n.comps">컴포넌트</span></li>
+<li class="panel"><b>42 → 0</b><span data-i18n="n.issues">위반 건수 예시</span></li></ul>
+
+<section class="sec w row" id="check" aria-labelledby="check-h">
+<div class="tx"><p class="eye"><b>01</b><span data-i18n="c.k">규칙으로 검사</span></p><h2 id="check-h" data-i18n="c.h">AI가 만든 화면의 위반을 번호로 확인</h2><p class="lead" data-i18n="c.p">규칙 12개로 화면을 읽고 고칠 곳에 번호를 붙여요. 이유를 알려 주고, 안전한 곳은 한 번에 고쳐요.</p><ul class="facts"><li data-i18n="c.f1">규칙 12</li><li data-i18n="c.f2">ds-lint</li><li data-i18n="c.f3">자동 수정</li></ul></div>
+<div class="vis panel"><div class="cut"><img src="img/check.webp" width="1440" height="900" alt="" loading="lazy"></div></div></section>
+
+<section class="sec w row flip" id="style" aria-labelledby="style-h">
+<div class="tx"><p class="eye"><b>02</b><span data-i18n="s.k">다이얼로 스타일</span></p><h2 id="style-h" data-i18n="s.h">색, 모서리, 글자를 돌리면 전체가 함께 바뀜</h2><p class="lead" data-i18n="s.p">다이얼 하나가 토큰을 바꾸고, 위젯과 컴포넌트가 같은 값을 따라가요. 마음에 드는 값은 그대로 내보내요.</p><ul class="facts"><li data-i18n="s.f1">프리셋</li><li data-i18n="s.f2">토큰</li><li data-i18n="s.f3">Figma 변수</li></ul></div>
+<div class="vis panel"><div class="cut"><img class="crop" src="img/style.webp" width="1440" height="900" alt="" loading="lazy"></div></div></section>
+
+<section class="sec w row" id="browse" aria-labelledby="browse-h">
+<div class="tx"><p class="eye"><b>03</b><span data-i18n="b.k">둘러보기</span></p><h2 id="browse-h" data-i18n="b.h">위젯 39개와 컴포넌트 75개를 한곳에서</h2><p class="lead" data-i18n="b.p">하나씩 크게 보고, 390·768·1280 폭과 밝게·어둡게로 바꿔 가며 확인해요.</p><ul class="facts"><li data-i18n="b.f1">위젯 39</li><li data-i18n="b.f2">컴포넌트 75</li><li data-i18n="b.f3">390 · 768 · 1280</li></ul></div>
+<div class="vis panel"><div class="cut"><img src="img/browse.webp" width="1440" height="900" alt="" loading="lazy"></div></div></section>
+
+<section class="sec w row flip" id="install" aria-labelledby="install-h">
+<div class="tx"><p class="eye"><b>04</b><span data-i18n="i.k">내 프로젝트에 설치</span></p><h2 id="install-h" data-i18n="i.h">스타터 한 묶음으로 규칙과 검사기를 내 레포에</h2><p class="lead" data-i18n="i.p">규칙 문서, 토큰, 검사기가 들어 있어요. 풀어서 넣으면 AI 에이전트가 같은 규칙을 읽어요.</p><a class="hbtn main" style="margin-top:22px" href="https://app.harness.brainchild.studio/install" data-i18n="cta.starter">스타터 받기</a></div>
+<div class="vis panel"><div class="cut"><img src="img/install.webp" width="1440" height="900" alt="" loading="lazy"></div></div></section>
+
+<section class="end" aria-labelledby="end-h"><div class="in"><h2 id="end-h" data-i18n="e.h">앱에서 바로 돌려 보기</h2><p data-i18n="e.p">설치 없이 브라우저에서 열려요. 문서는 스튜디오에 있어요.</p><div class="hcta"><a class="hbtn main" href="https://app.harness.brainchild.studio" data-i18n="cta.open">앱 열기</a><a class="hbtn sub" href="https://brainchild-studio.vercel.app/docs/works/harness-overview" data-i18n="cta.docs">문서 보기</a></div></div></section>
+</main>
+<footer>
+<a class="logo" href="#top"><img src="icon.webp" width="24" height="24" alt="">Harness</a>
+<span class="fline" data-i18n="f.line">AI 디자인 하네스</span>
+<span>Made by BrainChild</span>
+<a class="m" href="mailto:hello@brainchild.works">hello@brainchild.works</a>
+<span class="soc"><a href="https://www.instagram.com/brainchild.works_official/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.threads.com/@brainchild.works_official" target="_blank" rel="noopener noreferrer" aria-label="Threads"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg></a></span>
+<span>© 2026 BrainChild · <a class="m" href="https://brainchild.works" target="_blank" rel="noopener noreferrer">Brainchild Works ↗</a></span>
+</footer>
+<script>
+(()=>{const D={"nav.aria":["주요 메뉴","Main menu"],"lang.aria":["언어","Language"],"nav.check":["검사","Check"],"nav.style":["스타일","Style"],"nav.browse":["둘러보기","Browse"],"nav.install":["설치","Install"],"cta.open":["앱 열기","Open app"],"cta.starter":["스타터 받기","Get the starter"],"cta.docs":["문서 보기","Read the docs"],
+"pill":["AI 디자인 하네스","AI design harness"],
+"h1":["디자인 규칙은 시스템이 지키고,<br>AI는 그 안에서 화면을 만들어요","The system keeps the design rules.<br>AI builds screens inside them"],
+"lead":["규칙으로 검사하고, 다이얼로 스타일을 맞추고, 내 프로젝트에 그대로 설치해요.","Check with rules, tune the style with dials, and install it in your own project."],
+"demo.alt":["Harness 앱 화면. 왼쪽 프리셋, 가운데 미리보기, 오른쪽 다이얼","The Harness app: presets on the left, a preview in the middle, dials on the right"],
+"n.rules":["규칙","Rules"],"n.widgets":["위젯","Widgets"],"n.comps":["컴포넌트","Components"],"n.issues":["위반 건수 예시","Issues, in the example"],
+"c.k":["규칙으로 검사","Check with rules"],"c.h":["AI가 만든 화면의 위반을 번호로 확인","See every violation in an AI-made screen, numbered"],"c.p":["규칙 12개로 화면을 읽고 고칠 곳에 번호를 붙여요. 이유를 알려 주고, 안전한 곳은 한 번에 고쳐요.","12 rules read the screen and number what to fix. Each one comes with a reason, and the safe ones are fixed in one click."],"c.f1":["규칙 12","12 rules"],"c.f2":["ds-lint","ds-lint"],"c.f3":["자동 수정","Auto fix"],
+"s.k":["다이얼로 스타일","Style with dials"],"s.h":["색, 모서리, 글자를 돌리면 전체가 함께 바뀜","Turn color, corners and type, and everything moves together"],"s.p":["다이얼 하나가 토큰을 바꾸고, 위젯과 컴포넌트가 같은 값을 따라가요. 마음에 드는 값은 그대로 내보내요.","One dial changes the tokens, and widgets and components follow the same values. Export the ones you like as they are."],"s.f1":["프리셋","Presets"],"s.f2":["토큰","Tokens"],"s.f3":["Figma 변수","Figma variables"],
+"b.k":["둘러보기","Browse"],"b.h":["위젯 39개와 컴포넌트 75개를 한곳에서","39 widgets and 75 components in one place"],"b.p":["하나씩 크게 보고, 390·768·1280 폭과 밝게·어둡게로 바꿔 가며 확인해요.","Look at each one large, and switch between 390, 768 and 1280 widths, light and dark."],"b.f1":["위젯 39","39 widgets"],"b.f2":["컴포넌트 75","75 components"],"b.f3":["390 · 768 · 1280","390 · 768 · 1280"],
+"i.k":["내 프로젝트에 설치","Install in your project"],"i.h":["스타터 한 묶음으로 규칙과 검사기를 내 레포에","Rules and the checker in your repo, in one starter"],"i.p":["규칙 문서, 토큰, 검사기가 들어 있어요. 풀어서 넣으면 AI 에이전트가 같은 규칙을 읽어요.","It holds the rule docs, the tokens and the checker. Unzip it into your repo and your AI agent reads the same rules."],
+"e.h":["앱에서 바로 돌려 보기","Try it in the app"],"e.p":["설치 없이 브라우저에서 열려요. 문서는 스튜디오에 있어요.","It opens in the browser with no install. The docs live in the studio."],
+"f.line":["AI 디자인 하네스","AI design harness"]};
+const root=document.documentElement;let lang=root.lang==='en'?'en':'ko';
+const t=k=>D[k][lang==='ko'?0:1];
+function apply(){root.lang=lang;document.title=lang==='ko'?'Harness | 디자인 규칙은 시스템이 지키고, AI는 그 안에서 화면을 만들어요':'Harness | The system keeps the design rules, AI builds inside them';
+document.querySelectorAll('[data-i18n]').forEach(el=>{el.innerHTML=t(el.dataset.i18n)});
+document.querySelectorAll('[data-i18n-aria]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.i18nAria)));
+document.querySelectorAll('[data-i18n-alt]').forEach(el=>el.setAttribute('alt',t(el.dataset.i18nAlt)));
+document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)))}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;try{localStorage.setItem('harness-lang',lang)}catch(e){}apply()}));
+apply();
+const f=()=>root.classList.toggle('nav-stuck',scrollY>24);addEventListener('scroll',f,{passive:true});f();
+})();</script></body></html>
