@@ -140,19 +140,25 @@ section{position:relative}
 .end .hcta{margin-top:28px}
 /* 바닥줄: 킬른·핀치 공통 */
 .page{width:var(--cw);margin:0 auto}
-footer{width:var(--cw);margin:40px auto 0;padding:24px 0 32px;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;font-size:13.5px;color:var(--faint)}
+footer{position:relative;z-index:1;width:var(--cw);margin:0 auto;padding:56px 0 32px;font-size:14px;color:var(--mut)}
+footer a{color:var(--mut);transition:color .15s}footer a:hover{color:var(--ink)}
+.fin{display:grid;grid-template-columns:1fr 1fr;gap:40px 24px}
+.fb{grid-column:1/-1}.fb p{margin-top:14px;font-size:14px;color:var(--ink2);text-wrap:balance}.fb .ffine{margin-top:4px;font-size:13px;color:var(--faint)}
 footer .logo{font-size:16px;color:var(--ink)}
 footer .logo img{width:26px;height:26px}
-footer .fline{margin-right:auto}
-footer a:hover{color:var(--ink)}
-footer a.m{display:inline-flex;align-items:center;min-height:44px}
-footer .soc{display:flex;margin:-12px}
+footer h3{font-size:13px;font-weight:650;color:var(--ink);margin-bottom:4px;letter-spacing:-.01em}
+footer li span{display:block;font-size:12px;color:var(--faint);margin-bottom:1px}
+footer li a{display:inline-flex;align-items:center;min-height:44px}
+.fbot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 24px;margin-top:48px;padding-top:20px;border-top:1px solid var(--ln);font-size:13px;color:var(--faint)}
+.fbot a.fteam{display:inline-flex;align-items:center;min-height:44px}
+.fend{color:var(--mut);font-weight:550}
+footer .soc{display:flex;gap:2px;margin-left:auto}
 footer .soc a{display:grid;place-items:center;width:44px;height:44px;transition:color .3s ease-out}
+@media(min-width:621px){footer{padding-top:72px}.fin{grid-template-columns:1.7fr 1fr 1fr 1.3fr;gap:40px 32px}.fb{grid-column:auto}.fbot{margin-top:72px}}
 @media(max-width:760px){
 .nav{top:10px;gap:12px}.nav ul{display:none}.nr{margin-left:auto;gap:10px}.lang button{height:30px;min-width:40px}.hbtn.sm{height:44px}
 .hero{padding-top:104px}.hlead{font-size:16px}.hpill{margin-bottom:18px}.demo{margin-top:40px}
 .sec,.end{margin-top:80px}.nums{margin-top:64px}
-footer .logo{flex-basis:100%}footer .fline{flex-basis:100%;margin:-4px 0 4px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 @media(prefers-reduced-motion:no-preference){.hero .rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*80ms)}}
@@ -167,7 +173,7 @@ footer .logo{flex-basis:100%}footer .fline{flex-basis:100%;margin:-4px 0 4px}
 <p class="hlead rise" style="--i:2" data-i18n="lead">규칙으로 검사하고, 다이얼로 스타일을 맞추고, 내 프로젝트에 그대로 설치해요.</p>
 <div class="hcta rise" style="--i:3"><a class="hbtn main" href="https://app.harness.brainchild.studio" target="_blank" rel="noopener" data-i18n="cta.open">앱 열기</a><a class="hbtn sub" href="https://app.harness.brainchild.studio/install" target="_blank" rel="noopener" data-i18n="cta.starter">스타터 받기</a></div>
 <div class="stage rise" id="stage" style="--i:4" role="img" data-i18n-aria="m.aria" aria-label="하네스 마크의 두 조각이 맞물려 완성되고, 뒤로 앱 화면이 펼쳐지는 모습">
-<div class="app" aria-hidden="true"><img src="img/check.webp" width="1440" height="900" alt=""></div>
+<div class="app" aria-hidden="true"><img src="img/style.webp" width="1440" height="900" alt=""></div>
 <div class="mk" id="mk" aria-hidden="true"><img class="pl" src="img/mark-L.webp" width="2074" height="2074" alt=""><img class="pr" src="img/mark-R.webp" width="2074" height="2074" alt=""><img class="pf" src="img/mark-full.webp" width="2074" height="2074" alt=""></div></div>
 <p class="hint" id="hint" aria-hidden="true" data-i18n="m.hint">아래로 내려서 조각 맞추기</p></div></header></div>
 
@@ -195,14 +201,12 @@ footer .logo{flex-basis:100%}footer .fline{flex-basis:100%;margin:-4px 0 4px}
 
 <section class="end" aria-labelledby="end-h"><div class="in"><h2 id="end-h" data-i18n="e.h">앱에서 바로 돌려 보기</h2><p data-i18n="e.p">설치 없이 브라우저에서 열려요. 문서는 스튜디오에 있어요.</p><div class="hcta"><a class="hbtn main" href="https://app.harness.brainchild.studio" target="_blank" rel="noopener" data-i18n="cta.open">앱 열기</a><a class="hbtn sub" href="https://brainchild-studio.vercel.app/docs/works/harness-overview" data-i18n="cta.docs">문서 보기</a></div></div></section>
 </main>
-<footer>
-<a class="logo" href="#top"><img src="mark.png" width="30" height="30" alt="">Harness</a>
-<span class="fline" data-i18n="f.line">AI 디자인 하네스</span>
-<span>Made by BrainChild</span>
-<a class="m" href="mailto:hello@brainchild.works">hello@brainchild.works</a>
-<span class="soc"><a href="https://www.instagram.com/brainchild.works_official/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.threads.com/@brainchild.works_official" target="_blank" rel="noopener noreferrer" aria-label="Threads"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg></a></span>
-<span>© 2026 BrainChild · <a class="m" href="https://brainchild.works" target="_blank" rel="noopener noreferrer">Brainchild Works ↗</a></span>
-</footer>
+<footer><div class="fin">
+<div class="fb"><a class="logo" href="#top"><img src="mark.png" width="26" height="26" alt="">Harness</a><p data-i18n="f.tag">디자인 규칙은 시스템이 지키고, AI는 그 안에서 화면을 만들어요</p><p class="ffine" data-i18n="f.fine">설치 없이 브라우저에서 열려요.</p></div>
+<nav aria-label="둘러보기" data-i18n-aria="f.sec"><h3 data-i18n="f.sec">이 페이지</h3><ul><li><a href="#check" data-i18n="nav.check">검사</a></li><li><a href="#style" data-i18n="nav.style">스타일</a></li><li><a href="#browse" data-i18n="nav.browse">둘러보기</a></li><li><a href="#install" data-i18n="nav.install">설치</a></li></ul></nav>
+<nav aria-label="바로가기" data-i18n-aria="f.go"><h3 data-i18n="f.go">바로가기</h3><ul><li><a href="https://app.harness.brainchild.studio" target="_blank" rel="noopener noreferrer" data-i18n="cta.open">앱 열기</a></li><li><a href="https://app.harness.brainchild.studio/install" target="_blank" rel="noopener noreferrer" data-i18n="cta.starter">스타터 받기</a></li><li><a href="https://brainchild-studio.vercel.app/docs/works/harness-overview" target="_blank" rel="noopener noreferrer" data-i18n="f.docs">문서</a></li><li><a href="https://brainchild-studio.vercel.app/" target="_blank" rel="noopener noreferrer" data-i18n="f.studio">스튜디오</a></li></ul></nav>
+<div><h3 data-i18n="f.made">만든 곳</h3><ul><li>BrainChild</li><li><span data-i18n="f.contact">문의</span><a href="mailto:hello@brainchild.works">hello@brainchild.works</a></li></ul></div>
+</div><div class="fbot"><span>© 2026 BrainChild · <a class="fteam" href="https://brainchild.works" target="_blank" rel="noopener noreferrer">Brainchild Works ↗</a></span><span class="soc"><a href="https://www.instagram.com/brainchild.works_official/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.threads.com/@brainchild.works_official" target="_blank" rel="noopener noreferrer" aria-label="Threads"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg></a></span><span class="fend" data-i18n="f.end">검사, 스타일, 설치</span></div></footer>
 <script>
 (()=>{const D={"nav.aria":["주요 메뉴","Main menu"],"lang.aria":["언어","Language"],"nav.check":["검사","Check"],"nav.style":["스타일","Style"],"nav.browse":["둘러보기","Browse"],"nav.install":["설치","Install"],"cta.open":["앱 열기","Open app"],"cta.starter":["스타터 받기","Get the starter"],"cta.docs":["문서 보기","Read the docs"],
 "pill":["AI 디자인 하네스","AI design harness"],
@@ -215,7 +219,7 @@ footer .logo{flex-basis:100%}footer .fline{flex-basis:100%;margin:-4px 0 4px}
 "b.k":["둘러보기","Browse"],"b.h":["위젯 39개와 컴포넌트 75개를 한곳에서","39 widgets and 75 components in one place"],"b.p":["하나씩 크게 보고, 390·768·1280 폭과 밝게·어둡게로 바꿔 가며 확인해요.","Look at each one large, and switch between 390, 768 and 1280 widths, light and dark."],"b.f1":["위젯 39","39 widgets"],"b.f2":["컴포넌트 75","75 components"],"b.f3":["390 · 768 · 1280","390 · 768 · 1280"],
 "i.k":["내 프로젝트에 설치","Install in your project"],"i.h":["스타터 한 묶음으로 규칙과 검사기를 내 레포에","Rules and the checker in your repo, in one starter"],"i.p":["규칙 문서, 토큰, 검사기가 들어 있어요. 풀어서 넣으면 AI 에이전트가 같은 규칙을 읽어요.","It holds the rule docs, the tokens and the checker. Unzip it into your repo and your AI agent reads the same rules."],
 "e.h":["앱에서 바로 돌려 보기","Try it in the app"],"e.p":["설치 없이 브라우저에서 열려요. 문서는 스튜디오에 있어요.","It opens in the browser with no install. The docs live in the studio."],
-"f.line":["AI 디자인 하네스","AI design harness"]};
+"f.tag":["디자인 규칙은 시스템이 지키고, AI는 그 안에서 화면을 만들어요","The system keeps the design rules, and AI builds screens inside them"],"f.fine":["설치 없이 브라우저에서 열려요.","It opens in the browser with no install."],"f.sec":["이 페이지","On this page"],"f.go":["바로가기","Go to"],"f.docs":["문서","Docs"],"f.studio":["스튜디오","Studio"],"f.made":["만든 곳","Made by"],"f.contact":["문의","Contact"],"f.end":["검사, 스타일, 설치","Check, style, install"]};
 const root=document.documentElement;let lang=root.lang==='en'?'en':'ko';
 const t=k=>D[k][lang==='ko'?0:1];
 function apply(){root.lang=lang;document.title=lang==='ko'?'Harness | 디자인 규칙은 시스템이 지키고, AI는 그 안에서 화면을 만들어요':'Harness | The system keeps the design rules, AI builds inside them';
