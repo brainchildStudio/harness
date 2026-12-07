@@ -1,0 +1,385 @@
+/* 아이콘 탭. 위는 고른 아이콘을 크게 보는 진열대와 결, 묶음 고르기, 아래는 넓은 타일 그리드예요.
+ * 너비는 다이얼 패널이 열리고 닫힘에 따라 달라져서 컨테이너 기준으로 접어요. */
+@layer components {
+  .ic {
+    container: ic / inline-size;
+  }
+  .ic-sect {
+    padding-block: 32px;
+    border-top: 1px solid var(--line-default);
+  }
+  .ic-sect:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .ic-sect:last-child {
+    padding-bottom: 8px;
+  }
+  .ic-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .ic-no {
+    margin: 0 0 8px;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-subtle);
+  }
+  .ic-no b {
+    margin-right: 8px;
+    font-weight: 600;
+    color: var(--accent-text);
+  }
+  .ic-mono {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 12px;
+  }
+  .ic-plate {
+    padding: 24px;
+    border-radius: var(--card-radius);
+    background: var(--surface-raised);
+    box-shadow: inset 0 0 0 1px var(--line-default);
+  }
+
+  /* 진열대: 큰 그림 + 상세 | 결과 묶음 고르기 */
+  .ic-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 296px;
+    gap: 16px;
+  }
+  .ic-viewer {
+    display: grid;
+    grid-template-columns: 272px minmax(0, 1fr);
+    gap: 24px;
+    padding: 16px;
+    border-radius: var(--card-radius);
+    background: var(--surface-raised);
+    box-shadow: inset 0 0 0 1px var(--line-default);
+  }
+  .ic-stand {
+    display: grid;
+    place-items: center;
+    align-self: stretch;
+    min-height: 272px;
+    overflow: hidden;
+    border-radius: var(--radius-3);
+    /* ds-allow color/token-only: 기준 그림의 흰 바탕과 같은 흰색 판이에요 */
+    background: #ffffff;
+    box-shadow: inset 0 0 0 1px var(--line-default);
+  }
+  .ic-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 8px 8px 8px 0;
+  }
+  .ic-pane {
+    flex: 1;
+    min-height: 0;
+    max-height: 272px;
+    margin-top: 16px;
+    overflow: auto;
+  }
+  .ic-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+  }
+  .ic-opts {
+    display: grid;
+    gap: 8px;
+  }
+  .ic-opts[data-cols="2"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ic-opt {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    box-sizing: border-box;
+    min-height: 72px;
+    padding: 8px;
+    border: 0;
+    border-radius: var(--radius-3);
+    background: var(--surface-raised);
+    box-shadow: inset 0 0 0 1px var(--line-default);
+    color: var(--text-default);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: box-shadow var(--duration-1) var(--ease-default), background-color var(--duration-1) var(--ease-default);
+  }
+  .ic-opt:hover {
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+  }
+  .ic-opt[aria-checked="true"] {
+    box-shadow: inset 0 0 0 2px var(--accent-default);
+  }
+  .ic-opt-thumb {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    overflow: hidden;
+    border-radius: var(--radius-2);
+    /* ds-allow color/token-only: 기준 그림의 흰 바탕과 같은 흰색 판이에요 */
+    background: #ffffff;
+    box-shadow: inset 0 0 0 1px var(--line-default);
+  }
+  .ic-opt-mark {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-left: 8px;
+    border-radius: 50%;
+    background: var(--accent-default);
+    vertical-align: middle;
+  }
+
+  /* 타일 그리드 */
+  .ic-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .ic-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 8px 8px 12px;
+    border: 0;
+    border-radius: var(--card-radius);
+    background: var(--surface-raised);
+    box-shadow: inset 0 0 0 1px var(--line-default);
+    color: var(--text-default);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: box-shadow var(--duration-2) var(--ease-default), transform var(--duration-2) var(--ease-default);
+  }
+  .ic-tile:hover {
+    box-shadow: inset 0 0 0 1px var(--line-strong), var(--elev-pop);
+    transform: translateY(-4px);
+  }
+  .ic-tile[aria-pressed="true"] {
+    box-shadow: inset 0 0 0 2px var(--accent-default);
+  }
+  .ic-tile-stand {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--radius-3);
+    /* ds-allow color/token-only: 기준 그림의 흰 바탕과 같은 흰색 판이에요 */
+    background: #ffffff;
+  }
+  .ic-tile-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 8px;
+    padding-inline: 8px;
+  }
+
+  /* 만드는 과정: 한 줄로 이어진 세 단계 */
+  .ic-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-radius: var(--card-radius);
+    background: var(--surface-raised);
+    box-shadow: inset 0 0 0 1px var(--line-default);
+  }
+  .ic-step {
+    position: relative;
+    padding: 24px;
+    border-left: 1px solid var(--line-default);
+  }
+  .ic-step:first-child {
+    border-left: 0;
+  }
+  .ic-step-no {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 16px;
+    color: var(--accent-text);
+  }
+  .ic-step-no::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line-strong);
+  }
+  .ic-step-from {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--line-strong);
+  }
+
+  /* 3D 토큰 */
+  .ic-roles {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .ic-tones {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: hidden;
+    border-radius: var(--radius-2);
+    box-shadow: inset 0 0 0 1px var(--line-default);
+  }
+  .ic-tones i {
+    display: block;
+    height: 64px;
+    box-shadow: inset 0 0 0 1px var(--line-default);
+    transition: background-color var(--duration-2) var(--ease-default);
+  }
+  .ic-specs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 12px 0 0;
+  }
+  .ic-spec {
+    padding: 16px;
+    border-radius: var(--radius-3);
+    background: var(--surface-raised);
+    box-shadow: inset 0 0 0 1px var(--line-default);
+  }
+
+  /* clay-lint */
+  .ic-lint {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 16px;
+  }
+  .ic-stat {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 24px;
+    border-radius: var(--card-radius);
+    background: var(--accent-default);
+    color: var(--accent-on);
+  }
+  .ic-rules {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ic-bar {
+    position: relative;
+    display: inline-block;
+    width: 96px;
+    height: 4px;
+    margin-right: 8px;
+    border-radius: 999px;
+    background: var(--line-default);
+    vertical-align: middle;
+  }
+  .ic-bar i {
+    position: absolute;
+    inset: 0 auto 0 0;
+    border-radius: inherit;
+    background: var(--accent-default);
+  }
+  .ic-bar b {
+    position: absolute;
+    top: -4px;
+    bottom: -4px;
+    width: 2px;
+    background: var(--text-default);
+  }
+
+  @container ic (min-width: 1180px) {
+    .ic-grid {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .ic-grid[data-few] {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  @container ic (max-width: 840px) {
+    .ic-top {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ic-opts:not([data-cols="2"]) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .ic-roles,
+    .ic-specs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .ic-steps,
+    .ic-lint {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ic-step {
+      border-top: 1px solid var(--line-default);
+      border-left: 0;
+    }
+    .ic-step:first-child {
+      border-top: 0;
+    }
+  }
+  @container ic (max-width: 620px) {
+    .ic-head {
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+    }
+    .ic-viewer {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+    .ic-info {
+      padding: 0 4px 4px;
+    }
+    .ic-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .ic-opts:not([data-cols="2"]) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ic-plate,
+    .ic-step,
+    .ic-stat {
+      padding: 16px;
+    }
+    .ic-rules,
+    .ic-roles,
+    .ic-specs {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ic-bar {
+      width: 48px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ic-tile,
+    .ic-tile:hover {
+      transform: none;
+      transition: none;
+    }
+  }
+}
