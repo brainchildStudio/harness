@@ -375,12 +375,6 @@ body {
   line-height: 1.65;
   text-wrap: balance;
 }
-.wb-ehd .wb-enote {
-  margin-top: 8px;
-  color: var(--wb-tx-3);
-  font-size: 13px;
-  line-height: 1.5;
-}
 .wb-cards {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

@@ -15,8 +15,7 @@ export function Entry() {
       <main className="wb-emain">
         <div className="wb-ehd">
           <h1>어떤 일부터 할까요?</h1>
-          <p>붙여 넣은 코드를 정해진 규칙 12개로 검사하고, 어긴 곳은 고쳐 줘요.</p>
-          <p className="wb-enote">킬른은 내 스타일에 비춰 화면을 보고, 하네스는 정해진 규칙으로 판단해요.</p>
+          <p>화면 규칙을 시스템이 지키게 하고, AI는 그 안에서 화면을 만들어요.</p>
         </div>
         <ul className="wb-cards">
           {LANES.map((lane) => (

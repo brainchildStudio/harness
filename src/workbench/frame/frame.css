@@ -1,0 +1,36 @@
+/* ds-allow-file color/token-only, type/scale, space/scale: 작품 프레임의 틀 값(여백, 격자 196px)만 둔다. 색은 다이얼이 정한 토큰 변수만 쓴다 */
+/* 작품 프레임 문서. 문서 전체가 다이얼이 칠하는 작품 한 장이에요 */
+html,
+body {
+  min-height: 100%;
+}
+.fr-stage {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 16px;
+  border-radius: 0;
+  box-shadow: none;
+}
+.fr-stage[data-kind="icons"],
+.fr-stage[data-kind="tokens"] {
+  padding: 20px;
+}
+.fr-one {
+  display: grid;
+  place-items: center;
+  min-height: calc(100dvh - 32px);
+}
+.fr-one-fit {
+  transform-origin: top left;
+}
+.fr-one-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 196px);
+  grid-auto-rows: 196px;
+  gap: 16px;
+}
+.fr-shelf {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}

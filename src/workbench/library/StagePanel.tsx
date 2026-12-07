@@ -1,0 +1,111 @@
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import type { Dials } from "@/tokens/engine";
+import { isFromFrame, type FrameState, type ToFrame } from "../frame/protocol";
+import { assetKey, entryOf, type Asset } from "./assets";
+import { MoonIcon, ReplayIcon, SunIcon } from "./icons";
+
+export const WIDTHS = [390, 768, 1280] as const;
+type Width = (typeof WIDTHS)[number];
+const FRAME_SRC = `${import.meta.env.BASE_URL}frame.html`;
+const PAD = 10;
+
+type Props = {
+  asset: Asset;
+  title: string;
+  sub: string;
+  dials: Dials;
+  onTheme: (theme: Dials["theme"]) => void;
+  onSelect: (key: string) => void;
+};
+
+/**
+ * 가운데 판 「작품」. 판 안의 작품 프레임 하나가 다이얼 값으로 칠해져요.
+ * 프레임은 iframe 이라 위젯이 기대는 쇼케이스 스타일이 이 안에서만 먹고, 쉘에는 새지 않아요.
+ */
+export function StagePanel({ asset, title, sub, dials, onTheme, onSelect }: Props) {
+  const iframe = useRef<HTMLIFrameElement>(null);
+  const well = useRef<HTMLDivElement>(null);
+  const [box, setBox] = useState({ w: 0, h: 0 });
+  const [pickedWidth, setPickedWidth] = useState<Width | null>(null);
+  const [replay, setReplay] = useState(0);
+
+  useLayoutEffect(() => {
+    const el = well.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setBox({ w: el.clientWidth, h: el.clientHeight }));
+    ro.observe(el);
+    setBox({ w: el.clientWidth, h: el.clientHeight });
+    return () => ro.disconnect();
+  }, []);
+
+  // 고르지 않았으면 판에 들어가는 가장 넓은 폭
+  const availW = Math.max(0, box.w - PAD * 2);
+  const auto = [...WIDTHS].reverse().find((w) => w <= availW) ?? WIDTHS[0];
+  const width = pickedWidth ?? auto;
+  const scale = availW > 0 ? Math.min(1, availW / width) : 1;
+  const availH = Math.max(0, box.h - PAD * 2);
+
+  const state = useMemo<FrameState>(() => ({ dials, asset: assetKey(asset), replay }), [dials, asset, replay]);
+  const latest = useRef(state);
+  const post = useCallback(() => {
+    const msg: ToFrame = { src: "harness-bench", state: latest.current };
+    iframe.current?.contentWindow?.postMessage(msg, window.location.origin);
+  }, []);
+  useEffect(() => {
+    latest.current = state;
+    post();
+  }, [state, post]);
+  useEffect(() => {
+    const on = (e: MessageEvent) => {
+      if (e.source !== iframe.current?.contentWindow || e.origin !== window.location.origin || !isFromFrame(e.data)) return;
+      if (e.data.type === "ready") post();
+      else onSelect(e.data.asset);
+    };
+    window.addEventListener("message", on);
+    return () => window.removeEventListener("message", on);
+  }, [post, onSelect]);
+
+  return (
+    <>
+      <h2 className="wb-ph">
+        작품
+        <span className="wl-ph-sub">
+          <b>{title}</b>
+          {sub ? <i>{sub}</i> : null}
+        </span>
+      </h2>
+      <div className="wb-pb wl-stage-pb">
+        <div className="wb-well wl-stage" ref={well}>
+          <div className="wl-frame" style={{ width: width * scale, height: availH }}>
+            <iframe ref={iframe} title="작품 프레임" src={FRAME_SRC} className="wl-frame-doc" style={{ width, height: scale > 0 ? availH / scale : availH, transform: `scale(${scale})` }} onLoad={post} />
+          </div>
+        </div>
+      </div>
+      <div className="wl-tools" role="toolbar" aria-label="작품 도구">
+        <div className="wl-seg" role="radiogroup" aria-label="미리보기 폭">
+          {WIDTHS.map((w) => (
+            <button key={w} type="button" role="radio" aria-checked={w === width} onClick={() => setPickedWidth(w)} title={`폭 ${w}`}>
+              {w}
+            </button>
+          ))}
+        </div>
+        <div className="wl-seg" role="radiogroup" aria-label="밝기">
+          <button type="button" role="radio" aria-checked={dials.theme === "light"} onClick={() => onTheme("light")} title="밝게">
+            <SunIcon />
+            밝게
+          </button>
+          <button type="button" role="radio" aria-checked={dials.theme === "dark"} onClick={() => onTheme("dark")} title="어둡게">
+            <MoonIcon />
+            어둡게
+          </button>
+        </div>
+        {entryOf(asset) ? (
+          <button type="button" className="wl-tool" onClick={() => setReplay((n) => n + 1)} title="움직임 다시 재생">
+            <ReplayIcon />
+            다시 재생
+          </button>
+        ) : null}
+      </div>
+    </>
+  );
+}
