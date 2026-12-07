@@ -84,7 +84,7 @@ export function Widget(props: WidgetProps) {
     >
       <InspectBadge visible={hovered} />
       {glow ? <GlowEffect {...(typeof glow === "object" ? glow : {})} className={CORNER} active={glowActive ?? hovered} /> : null}
-      <div className={cn("h-full overflow-hidden bg-widget-surface ring-1 ring-widget-ring ring-inset", CORNER, surfaceClassName)}>
+      <div className={cn("w-surface h-full overflow-hidden", CORNER, surfaceClassName)}>
         <div className="relative flex h-full flex-col p-[var(--widget-pad)]">{children}</div>
       </div>
       {beam ? (

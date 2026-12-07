@@ -36,7 +36,7 @@ describe("Figma 변수 연결", () => {
 
   it("넣었다 다시 읽으면 같은 토큰이 나온다", () => {
     for (const d of CASES) {
-      const back = dialsFromFigma(flattenSpec(toFigmaSpec(d)), { ...PRESET_BASE, paper: d.paper, trend: d.trend, secondary: d.secondary, theme: d.theme });
+      const back = dialsFromFigma(flattenSpec(toFigmaSpec(d)), { ...PRESET_BASE, paper: d.paper, trend: d.trend, secondary: d.secondary, theme: d.theme, finish: d.finish });
       expect(buildTokens(back).vars).toEqual(buildTokens(d).vars);
     }
   });

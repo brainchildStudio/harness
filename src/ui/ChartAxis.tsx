@@ -165,7 +165,7 @@ export function LineChart({ lines, ticks, picked, onPick, label, announce, domai
                   transition={{ duration: m.d3, delay: m.d3 }}
                 />
               ) : (
-                <motion.path d={curveThrough(pts(l))} fill="none" stroke={toneVar(l.tone)} strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" {...p.draw(i)} />
+                <motion.path d={curveThrough(pts(l))} fill="none" stroke={toneVar(l.tone)} strokeWidth={2.5} className="h-ch-line" strokeLinecap="round" strokeLinejoin="round" {...p.draw(i)} />
               )}
             </g>
           ))}
@@ -318,7 +318,7 @@ export function Sparkline({ values, tone = 1, label }: { values: readonly number
             </linearGradient>
           </defs>
           <path d={curveFloor(pts, h)} fill={`url(#${gid})`} />
-          <path d={curveThrough(pts)} fill="none" stroke={toneVar(tone)} strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" />
+          <path d={curveThrough(pts)} fill="none" stroke={toneVar(tone)} strokeWidth={2.5} className="h-ch-line" strokeLinecap="round" strokeLinejoin="round" />
           <circle className="h-ch-pulse" cx={end[0]} cy={end[1]} r={4} fill={toneVar(tone)} />
           <circle cx={end[0]} cy={end[1]} r={4} fill={toneVar(tone)} stroke="var(--surface-raised)" strokeWidth={2} />
         </svg>

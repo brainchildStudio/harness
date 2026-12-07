@@ -110,17 +110,17 @@
   /* 바탕: 형제 서비스처럼 어두운 한 면 위쪽에 포인트 색이 옅게 번져요 */
   .sc-ground {
     background:
-      radial-gradient(70% 38% at 50% -8%, color-mix(in oklab, var(--shell-point) 13%, transparent), transparent 70%),
+      var(--ground-light, none),
       var(--surface-shell);
   }
   /* 작품 영역: 다이얼이 칠하는 화면이라 틀의 변수를 쓰지 않아요 */
   .sc-stage {
     border-radius: 28px;
-    background: var(--surface-canvas);
+    background: var(--stage-light, none), var(--surface-canvas);
     color: var(--text-default);
     box-shadow:
       0 0 0 1px var(--line-shell-strong),
-      0 24px 80px -32px color-mix(in oklab, var(--shell-point) 38%, transparent);
+      var(--stage-shadow, 0 0 0 0 transparent);
   }
   .sc-eyebrow {
     margin: 0;

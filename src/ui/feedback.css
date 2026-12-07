@@ -108,7 +108,8 @@
     box-sizing: border-box;
     padding: 8px 8px 8px 12px;
     border-radius: var(--radius-2);
-    background: var(--surface-raised);
+    background: var(--glass-sheen, none), var(--layer-fill, var(--surface-raised));
+    backdrop-filter: var(--glass-blur, none);
     box-shadow:
       var(--elev-pop),
       inset 0 0 0 1px var(--line-default);

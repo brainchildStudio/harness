@@ -1,6 +1,6 @@
 import { ArrowDownload20Regular, ArrowReset20Regular } from "@fluentui/react-icons";
 import { type CSSProperties, type ReactNode } from "react";
-import { DENSITIES, MOTIONS, NEUTRALS, PAIRINGS, PAIRING_META, PAPERS, PRESETS, RADIUS_MAX, SCALE_MAX, SCALE_MIN, TRENDS, activePreset } from "@/tokens/engine";
+import { APP_PRESET, DENSITIES, FINISHES, MOTIONS, NEUTRALS, PAIRINGS, PAIRING_META, PAPERS, PRESETS, RADIUS_MAX, SCALE_MAX, SCALE_MIN, TRENDS, activePreset } from "@/tokens/engine";
 import { useTokens } from "@/tokens/useTokens";
 import { Button } from "@/ui";
 import { colorName } from "@/tokens/colorName";
@@ -11,6 +11,7 @@ const NEUTRAL_LABEL = { cool: "차갑게", neutral: "중간", warm: "따뜻하�
 const DENSITY_LABEL = { compact: "촘촘", regular: "기본", airy: "여유" } as const;
 const MOTION_LABEL = { off: "없음", calm: "차분", lively: "생동" } as const;
 const PAPER_LABEL = { tint: "연한 바탕", white: "흰 바탕", ink: "어두운 셸" } as const;
+const FINISH_LABEL = { flat: "평면", glass: "유리" } as const;
 const TREND_LABEL = { kr: "한국식", global: "글로벌" } as const;
 
 /** 패널 안의 묶음. 패널 자체가 카드라서 소제목과 구분선만 둬요 */
@@ -83,7 +84,7 @@ export function DialPanel({ at, onExport }: { at: DialMode | "sheet"; onExport: 
     >
       <Group title="프리셋">
                 <div className="grid gap-2">
-                  {PRESETS.map((p) => {
+                  {[APP_PRESET, ...PRESETS.filter((p) => p !== APP_PRESET)].map((p) => {
                     const on = current?.slug === p.slug;
                     return (
                       <button
@@ -148,6 +149,9 @@ export function DialPanel({ at, onExport }: { at: DialMode | "sheet"; onExport: 
               <Group title="바탕">
                 <Row label="중성색 온도">
                   <Seg label="중성색 온도" value={dials.neutral} onChange={(v) => set({ neutral: v })} options={NEUTRALS.map((v) => ({ value: v, label: NEUTRAL_LABEL[v] }))} />
+                </Row>
+                <Row label="면의 결">
+                  <Seg label="면의 결" value={dials.finish} onChange={(v) => set({ finish: v })} options={FINISHES.map((v) => ({ value: v, label: FINISH_LABEL[v] }))} />
                 </Row>
                 <Row label="바탕">
                   <Seg label="바탕" value={dials.paper} onChange={(v) => set({ paper: v })} options={PAPERS.map((v) => ({ value: v, label: PAPER_LABEL[v] }))} />
