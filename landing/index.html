@@ -81,7 +81,7 @@ html.nav-stuck .nav::before{opacity:1}
 html.ov .stage{margin-top:104px;height:var(--H);aspect-ratio:1440/740;max-width:100%}
 html.ov .app{position:absolute;inset:0;margin:0;max-width:none;clip-path:inset(calc((1 - var(--b))*34%) calc((1 - var(--b))*40%) round 20px);opacity:min(1,calc(var(--b)*2.4));transform:translateY(calc((1 - var(--b))*28px)) scale(calc(.9 + .1*var(--b)))}
 html.ov .app img{height:100%;object-fit:cover;object-position:top}
-html.ov .mk{position:absolute;left:50%;top:calc(50% * (1 - var(--b)) - min(54px,var(--H)*.13)*var(--b));width:calc(var(--H)*.92);margin:0;transform:translate(-50%,-50%) scale(calc(1 - .8*var(--b)));z-index:2}
+html.ov .mk{position:absolute;left:50%;top:calc(50% * (1 - var(--b)) - var(--H)*.031*var(--b));width:calc(var(--H)*.92);margin:0;transform:translate(-50%,-50%) scale(calc(1 - .8*var(--b)));z-index:2}
 .hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:none;font-size:13px;color:var(--faint);transition:opacity .3s}
 html.pin .pin{height:calc(100vh + var(--F,180vh))}
 html.pin .hero{position:sticky;top:0;height:100vh;padding-top:92px;overflow:hidden}
