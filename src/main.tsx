@@ -1,24 +1,5 @@
-import "./styles.css";
-import { createRoot } from "react-dom/client";
-// 앱 바깥 틀
-import { TokenProvider } from "./tokens/store";
-import { ThemeRoot } from "./ui/ThemeRoot";
-// 앱 본체
-import { App } from "./app";
-// 개발 모드 검사
-import { StrictMode } from "react";
+// 주소가 /app 이면 작업대, 아니면 지금의 쇼케이스 페이지를 연다. 두 쪽이 서로의 전역 스타일을 끌어오지 않게 갈라 불러온다.
+const isWorkbench = /^\/app(\/|$)/.test(location.pathname);
 
-const mountPoint = document.querySelector<HTMLElement>("#root");
-if (mountPoint === null) throw new Error("#root 요소가 없어요");
-
-createRoot(mountPoint).render(
-  <StrictMode>
-    <TokenProvider>
-      {(tokens) => (
-        <ThemeRoot dark={tokens.dials.theme === "dark"}>
-          <App />
-        </ThemeRoot>
-      )}
-    </TokenProvider>
-  </StrictMode>,
-);
+if (isWorkbench) await import("./workbench/boot");
+else await import("./boot-site");

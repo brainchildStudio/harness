@@ -4,5 +4,5 @@
   "hookIgnore": ["fixtures/**"],
   "compHeights": {},
   "maxColorDistance": 0.14,
-  "tokenAllow": ["--radius", "--glow-angle", "--beam-*", "--_track", "--sc-r-*"]
+  "tokenAllow": ["--radius", "--glow-angle", "--beam-*", "--_track", "--sc-r-*", "--wb-*"]
 }
