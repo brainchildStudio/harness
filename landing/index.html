@@ -64,39 +64,50 @@ html.nav-stuck .nav::before{opacity:1}
 .hcta{display:flex;gap:10px;justify-content:center;margin-top:28px;flex-wrap:wrap}
 .demo{margin:56px auto 0;max-width:1080px;text-align:left;background:var(--bezel);padding:6px;border-radius:20px;box-shadow:inset 0 1px 0 #ffffff1f,0 0 0 1px #e8ebf538,0 40px 80px -40px #000,0 0 120px -40px #62e8b055}
 .demo img{border-radius:14px;width:100%;height:auto;background:#0c0f12}
-/* 히어로: 위반 카운트다운. 넓은 화면은 히어로를 화면 1.5배만큼 붙잡고 스크롤 진행도로 위반이 0으로 줄어듦 */
-.cd{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:56px;margin-top:40px;text-align:left}
-.cnt{min-width:300px}
-.cnt .eyb{font-size:13px;font-weight:700;color:var(--mut);letter-spacing:0}
-.cnt .row{display:flex;align-items:baseline;gap:10px;margin-top:2px}
-.cnt .big{font:760 clamp(104px,13vw,176px)/.92 var(--disp);letter-spacing:-.06em;color:#fff;font-variant-numeric:tabular-nums;min-width:2ch}
-.cnt .unit{font-size:clamp(20px,2vw,28px);font-weight:650;color:var(--mut)}
-.cnt .rail{height:6px;border-radius:9px;background:var(--card2);margin-top:22px;overflow:hidden;width:100%;max-width:340px}
-.cnt .rail i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);background:#e9ecf3;border-radius:9px}
-.cnt.done .rail i{background:var(--accent)}
-.cnt .st{display:flex;align-items:center;gap:8px;min-height:28px;margin-top:14px;font-size:15px;color:var(--ink2);font-variant-numeric:tabular-nums}
-.cnt .st svg{display:none;flex:none;width:20px;height:20px;padding:4px;border-radius:50%;background:var(--accent);color:#04140c}
-.cnt.done .st svg{display:block}
-.cnt.done .st{color:var(--ink)}
-.scr{position:relative;height:clamp(280px,calc(100vh - 440px),560px);aspect-ratio:768/686;background:var(--bezel);padding:6px;border-radius:20px;box-shadow:inset 0 1px 0 #ffffff1f,0 0 0 1px #e8ebf538,0 40px 80px -40px #000}
-.scr .shot{position:relative;width:100%;height:100%;border-radius:14px;overflow:hidden;container-type:inline-size;background:#0c0f12}
-.scr img{width:100%;height:100%;display:block}
-.pn{position:absolute;left:var(--x);top:var(--y);width:max(11px,2.6cqw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#181c29;box-shadow:0 0 0 max(1.5px,.26cqw) #ff7a7a;color:#fff;display:grid;place-items:center;font:700 max(6px,1.3cqw)/1 var(--sans);font-style:normal;transition:background .2s,box-shadow .2s,transform .2s}
-.pn svg{display:none;width:62%;height:62%}
-.pn.ok{background:var(--accent);box-shadow:0 0 0 max(1.5px,.26cqw) var(--accent);color:#04140c;transform:translate(-50%,-50%) scale(.92)}
-.pn.ok b{display:none}.pn.ok svg{display:block}
-.pn.pop{animation:pnpop .38s cubic-bezier(.2,.7,.2,1)}
-@keyframes pnpop{0%{box-shadow:0 0 0 0 #62e8b0aa}100%{box-shadow:0 0 0 max(1.5px,.26cqw) var(--accent),0 0 0 max(8px,1.5cqw) #62e8b000}}
+/* 히어로: 3D 마크. 두 조각이 다가와 맞물려 완성되고, 뒤로 앱 화면이 펼쳐짐. --a 는 조립(0~1), --b 는 펼침(0~1) */
+.hero{overflow-x:clip}
+.stage{display:flex;flex-direction:column;--a:1;--b:0;--H:clamp(260px,calc(100vh - 480px),520px);position:relative;margin:36px auto 0}
+.mk{order:-1;position:relative;width:min(300px,72vw);aspect-ratio:1;margin:0 auto;filter:drop-shadow(0 18px 30px #0009)}
+.mk::before{content:"";position:absolute;inset:4%;border-radius:50%;background:radial-gradient(closest-side,#62e8b042,#62e8b000);opacity:calc(var(--a)*var(--a))}
+.mk img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;user-select:none}
+.mk .pl{transform:translateX(calc((1 - var(--a))*-46%)) rotate(calc((1 - var(--a))*-7deg))}
+.mk .pr{transform:translateX(calc((1 - var(--a))*46%)) rotate(calc((1 - var(--a))*7deg))}
+.mk .pf{opacity:0}
+.mk.lk .pf{opacity:1;animation:lock .5s cubic-bezier(.2,.7,.2,1)}
+.mk.lk .pl,.mk.lk .pr{opacity:0}
+@keyframes lock{0%{transform:scale(1.04)}100%{transform:none}}
+.app{margin:30px auto 0;max-width:640px;background:var(--bezel);padding:6px;border-radius:20px;box-shadow:inset 0 1px 0 #ffffff1f,0 0 0 1px #e8ebf538,0 40px 80px -40px #000,0 0 120px -40px #62e8b055}
+.app img{display:block;width:100%;height:auto;border-radius:14px;background:#0c0f12}
+html.ov .stage{margin-top:66px;height:var(--H);aspect-ratio:1440/900;max-width:100%}
+html.ov .app{position:absolute;inset:0;margin:0;max-width:none;clip-path:inset(calc((1 - var(--b))*34%) calc((1 - var(--b))*40%) round 20px);opacity:min(1,calc(var(--b)*2.4));transform:translateY(calc((1 - var(--b))*28px)) scale(calc(.9 + .1*var(--b)))}
+html.ov .app img{height:100%;object-fit:cover}
+html.ov .mk{position:absolute;left:50%;top:calc(50% * (1 - var(--b)));width:calc(var(--H)*.92);margin:0;transform:translate(-50%,-50%) scale(calc(1 - .7*var(--b)));z-index:2}
 .hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:none;font-size:13px;color:var(--faint);transition:opacity .3s}
-html.pin .pin{height:calc(100vh + var(--F,150vh))}
+html.pin .pin{height:calc(100vh + var(--F,180vh))}
 html.pin .hero{position:sticky;top:0;height:100vh;padding-top:92px;overflow:hidden}
 html.pin h1{font-size:clamp(32px,3.6vw,52px)}
 html.pin .hlead{margin-top:14px;font-size:17px}
 html.pin .hcta{margin-top:22px}
-html.pin .cd{margin-top:28px}
 html.pin .hint{display:block}
-@media(max-width:960px){.cd{grid-template-columns:1fr;justify-items:center;gap:28px;margin-top:36px}.cnt{min-width:0;text-align:center}.cnt .row{justify-content:center}.cnt .rail{margin-inline:auto}.cnt .st{justify-content:center}.scr{height:auto;width:min(100%,520px)}}
-@media(max-width:760px){.cnt .big{font-size:96px}}
+/* 01 검사 안의 작은 위반 카운트다운. 보일 때 한 번 재생 */
+.cnt{margin-top:28px;max-width:340px}
+.cnt .eyb{font-size:13px;font-weight:700;color:var(--mut);letter-spacing:0}
+.cnt .row{display:flex;align-items:baseline;gap:8px;margin-top:2px}
+.cnt .big{font:760 64px/1 var(--disp);letter-spacing:-.05em;color:#fff;font-variant-numeric:tabular-nums;min-width:2ch}
+.cnt .unit{font-size:18px;font-weight:650;color:var(--mut)}
+.cnt .rail{height:6px;border-radius:9px;background:var(--card2);margin-top:14px;overflow:hidden;width:100%}
+.cnt .rail i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);background:#e9ecf3;border-radius:9px}
+.cnt.done .rail i{background:var(--accent)}
+.cnt .st{display:flex;align-items:center;gap:8px;min-height:28px;margin-top:12px;font-size:15px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.cnt .st svg{display:none;flex:none;width:20px;height:20px;padding:4px;border-radius:50%;background:var(--accent);color:#04140c}
+.cnt.done .st svg{display:block}
+.cnt.done .st{color:var(--ink)}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.dots i{display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#181c29;box-shadow:0 0 0 2px #ff7a7a;color:#04140c;transition:background .2s,box-shadow .2s}
+.dots i svg{display:none;width:62%;height:62%}
+.dots i.ok{background:var(--accent);box-shadow:0 0 0 2px var(--accent)}.dots i.ok svg{display:block}
+.dots i.pop{animation:pnpop .38s cubic-bezier(.2,.7,.2,1)}
+@keyframes pnpop{0%{box-shadow:0 0 0 0 #62e8b0aa}100%{box-shadow:0 0 0 2px var(--accent),0 0 0 8px #62e8b000}}
 /* 구역 */
 section{position:relative}
 .sec{margin-top:112px}
@@ -155,10 +166,10 @@ footer .logo{flex-basis:100%}footer .fline{flex-basis:100%;margin:-4px 0 4px}
 <h1 class="rise" style="--i:1" data-i18n="h1">디자인 규칙은 시스템이 지키고,<br>AI는 그 안에서 화면을 만들어요</h1>
 <p class="hlead rise" style="--i:2" data-i18n="lead">규칙으로 검사하고, 다이얼로 스타일을 맞추고, 내 프로젝트에 그대로 설치해요.</p>
 <div class="hcta rise" style="--i:3"><a class="hbtn main" href="https://app.harness.brainchild.studio" target="_blank" rel="noopener" data-i18n="cta.open">앱 열기</a><a class="hbtn sub" href="https://app.harness.brainchild.studio/install" target="_blank" rel="noopener" data-i18n="cta.starter">스타터 받기</a></div>
-<div class="cd rise" style="--i:4" role="group" data-i18n-aria="cd.aria" aria-label="위반 42건이 스크롤을 따라 0건으로 줄어드는 예시">
-<div class="cnt" id="cnt"><p class="eyb" data-i18n="cd.k">위반 건수</p><div class="row"><b class="big" id="cn" aria-hidden="true">42</b><span class="unit" data-i18n="cd.u">건</span></div><div class="rail" aria-hidden="true"><i id="rl"></i></div><p class="st"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.6 3.6 7.4-8"/></svg><span id="st"></span></p></div>
-<div class="scr"><div class="shot"><img src="img/screen.webp" width="768" height="686" alt="" data-i18n-alt="cd.alt"><div id="pns" aria-hidden="true"></div></div></div></div>
-<p class="hint" id="hint" aria-hidden="true" data-i18n="cd.hint">아래로 내려서 위반 고치기</p></div></header></div>
+<div class="stage rise" id="stage" style="--i:4" role="img" data-i18n-aria="m.aria" aria-label="하네스 마크의 두 조각이 맞물려 완성되고, 뒤로 앱 화면이 펼쳐지는 모습">
+<div class="app" aria-hidden="true"><img src="img/check.webp" width="1440" height="900" alt=""></div>
+<div class="mk" id="mk" aria-hidden="true"><img class="pl" src="img/mark-L.webp" width="2074" height="2074" alt=""><img class="pr" src="img/mark-R.webp" width="2074" height="2074" alt=""><img class="pf" src="img/mark-full.webp" width="2074" height="2074" alt=""></div></div>
+<p class="hint" id="hint" aria-hidden="true" data-i18n="m.hint">아래로 내려서 조각 맞추기</p></div></header></div>
 
 <ul class="nums w" aria-label="규모">
 <li class="panel"><b>12</b><span data-i18n="n.rules">규칙</span></li>
@@ -167,7 +178,7 @@ footer .logo{flex-basis:100%}footer .fline{flex-basis:100%;margin:-4px 0 4px}
 <li class="panel"><b>42 → 0</b><span data-i18n="n.issues">위반 건수 예시</span></li></ul>
 
 <section class="sec w row" id="check" aria-labelledby="check-h">
-<div class="tx"><p class="eye"><b>01</b><span data-i18n="c.k">규칙으로 검사</span></p><h2 id="check-h" data-i18n="c.h">AI가 만든 화면의 위반을 번호로 확인</h2><p class="lead" data-i18n="c.p">규칙 12개로 화면을 읽고 고칠 곳에 번호를 붙여요. 이유를 알려 주고, 안전한 곳은 한 번에 고쳐요.</p><ul class="facts"><li data-i18n="c.f1">규칙 12</li><li data-i18n="c.f2">ds-lint</li><li data-i18n="c.f3">자동 수정</li></ul></div>
+<div class="tx"><p class="eye"><b>01</b><span data-i18n="c.k">규칙으로 검사</span></p><h2 id="check-h" data-i18n="c.h">AI가 만든 화면의 위반을 번호로 확인</h2><p class="lead" data-i18n="c.p">규칙 12개로 화면을 읽고 고칠 곳에 번호를 붙여요. 이유를 알려 주고, 안전한 곳은 한 번에 고쳐요.</p><ul class="facts"><li data-i18n="c.f1">규칙 12</li><li data-i18n="c.f2">ds-lint</li><li data-i18n="c.f3">자동 수정</li></ul><div class="cnt" id="cnt" role="group" data-i18n-aria="cd.aria" aria-label="위반 42건이 0건으로 줄어드는 예시"><p class="eyb" data-i18n="cd.k">위반 건수</p><div class="row"><b class="big" id="cn" aria-hidden="true">42</b><span class="unit" data-i18n="cd.u">건</span></div><div class="rail" aria-hidden="true"><i id="rl"></i></div><p class="st"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.6 3.6 7.4-8"/></svg><span id="st"></span></p><div class="dots" id="pns" aria-hidden="true"></div></div></div>
 <div class="vis panel"><div class="cut"><img src="img/check.webp" width="1440" height="900" alt="" loading="lazy"></div></div></section>
 
 <section class="sec w row flip" id="style" aria-labelledby="style-h">
@@ -197,7 +208,7 @@ footer .logo{flex-basis:100%}footer .fline{flex-basis:100%;margin:-4px 0 4px}
 "pill":["AI 디자인 하네스","AI design harness"],
 "h1":["디자인 규칙은 시스템이 지키고,<br>AI는 그 안에서 화면을 만들어요","The system keeps the design rules.<br>AI builds screens inside them"],
 "lead":["규칙으로 검사하고, 다이얼로 스타일을 맞추고, 내 프로젝트에 그대로 설치해요.","Check with rules, tune the style with dials, and install it in your own project."],
-"cd.aria":["위반 42건이 스크롤을 따라 0건으로 줄어드는 예시","An example where 42 violations drop to 0 as you scroll"],"cd.k":["위반 건수","Violations"],"cd.u":["건","left"],"cd.alt":["송금 확인 화면 예시. 규칙을 어긴 곳마다 번호 핀이 붙어 있어요","A transfer confirmation screen. Each place that breaks a rule carries a numbered pin"],"cd.hint":["아래로 내려서 위반 고치기","Scroll down to fix them"],
+"cd.aria":["위반 42건이 0건으로 줄어드는 예시","An example where 42 violations drop to 0"],"cd.k":["위반 건수","Violations"],"cd.u":["건","left"],"m.aria":["하네스 마크의 두 조각이 맞물려 완성되고, 뒤로 앱 화면이 펼쳐지는 모습","The two halves of the Harness mark lock together, then the app screen unfolds behind it"],"m.hint":["아래로 내려서 조각 맞추기","Scroll down to fit the pieces"],
 "n.rules":["규칙","Rules"],"n.widgets":["위젯","Widgets"],"n.comps":["컴포넌트","Components"],"n.issues":["위반 건수 예시","Issues, in the example"],
 "c.k":["규칙으로 검사","Check with rules"],"c.h":["AI가 만든 화면의 위반을 번호로 확인","See every violation in an AI-made screen, numbered"],"c.p":["규칙 12개로 화면을 읽고 고칠 곳에 번호를 붙여요. 이유를 알려 주고, 안전한 곳은 한 번에 고쳐요.","12 rules read the screen and number what to fix. Each one comes with a reason, and the safe ones are fixed in one click."],"c.f1":["규칙 12","12 rules"],"c.f2":["ds-lint","ds-lint"],"c.f3":["자동 수정","Auto fix"],
 "s.k":["다이얼로 스타일","Style with dials"],"s.h":["색, 모서리, 글자를 돌리면 전체가 함께 바뀜","Turn color, corners and type, and everything moves together"],"s.p":["다이얼 하나가 토큰을 바꾸고, 위젯과 컴포넌트가 같은 값을 따라가요. 마음에 드는 값은 그대로 내보내요.","One dial changes the tokens, and widgets and components follow the same values. Export the ones you like as they are."],"s.f1":["프리셋","Presets"],"s.f2":["토큰","Tokens"],"s.f3":["Figma 변수","Figma variables"],
@@ -217,55 +228,60 @@ apply();
 const f=()=>root.classList.toggle('nav-stuck',scrollY>24);addEventListener('scroll',f,{passive:true});f();
 })();</script>
 <script>
-/* 위반 카운트다운: 진행도 p(0~1) 하나로 숫자, 막대, 핀을 그림.
-   넓은 화면(961px 이상, 높이 640px 이상)은 히어로를 화면 1.5배만큼 붙잡고 스크롤 값을 조금 늦게 따라감.
-   좁은 화면은 고정 없이 처음 보일 때 한 번 1.8초 재생. 동작 줄이기는 다 고친 끝 상태 한 장. 그리는 중에만 rAF, 탭이 숨으면 멈춤 */
+/* 히어로 3D 마크: 진행도 p(0~1) 하나로 조립(--a, 0~.5)과 펼침(--b, .58~1)을 그림.
+   넓은 화면(961px 이상, 높이 640px 이상)은 히어로를 화면 1.8배만큼 붙잡고 스크롤 값을 조금 늦게 따라감.
+   좁은 화면은 고정 없이 처음 보일 때 조각만 한 번 맞춤. 동작 줄이기는 완성된 끝 상태 한 장. 그리는 중에만 rAF, 탭이 숨으면 멈춤 */
 (()=>{
 const root=document.documentElement,$=id=>document.getElementById(id);
-const mq=matchMedia('(min-width:961px) and (min-height:640px)'),calm=matchMedia('(prefers-reduced-motion:reduce)');
-const cn=$('cn'),rl=$('rl'),st=$('st'),cnt=$('cnt'),pns=$('pns'),hint=$('hint'),scr=document.querySelector('.scr');
-const TOTAL=42,W=768,H=686;
-/* 예시 화면의 위반 핀 14개 중심 좌표(앱에서 잰 값, 768x686 기준) */
-const PINS=[[645.05,27.05],[610.1,39.9],[603.3,68.7],[603.3,109.3],[603.3,169.5],[603.3,202.1],[603.3,287.1],[632.1,359.6],[632.1,446],[294,446],[610.1,446],[200.1,519.6],[150.5,546.8],[632.1,617.2]];
-const T={ko:{fix:n=>'고친 위반 '+n+'건',done:'모든 규칙을 통과해요'},en:{fix:n=>n+' fixed',done:'Every rule passes'}};
-const CHK='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.6 3.6 7.4-8"/></svg>';
-const els=PINS.map((c,i)=>{const e=document.createElement('i');e.className='pn';e.style.setProperty('--x',(c[0]/W*100).toFixed(3)+'%');e.style.setProperty('--y',(c[1]/H*100).toFixed(3)+'%');e.innerHTML='<b>'+(i+1)+'</b>'+CHK;pns.appendChild(e);return e});
-const cl=v=>v<0?0:v>1?1:v;
-let shown=-1,F=0,ys=-1,lt=0,tick=0,played=false,kept=0;
+const ovq=matchMedia('(min-width:961px)'),pinq=matchMedia('(min-width:961px) and (min-height:640px)'),calm=matchMedia('(prefers-reduced-motion:reduce)');
+const stage=$('stage'),mk=$('mk'),hint=$('hint');
+const cl=v=>v<0?0:v>1?1:v,out=u=>1-Math.pow(1-u,3),io=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
 const lg=()=>root.lang==='en'?'en':'ko';
-function paint(p){
- const q=cl((p-.04)/.86),fixed=Math.round(q*TOTAL),left=TOTAL-fixed,okN=Math.floor(q*PINS.length+.02);
- const key=fixed*100+okN+(q>=1?1e5:0)+(lg()==='en'?1e6:0);
- rl.style.transform='scaleX('+q.toFixed(4)+')';
- if(hint)hint.style.opacity=p>.02?0:1;
- if(key===shown)return;
- shown=key;
- cn.textContent=left;
- const done=q>=1;cnt.classList.toggle('done',done);
- st.textContent=done?T[lg()].done:T[lg()].fix(fixed);
- els.forEach((e,i)=>{const ok=i<okN;if(ok&&!e.classList.contains('ok')&&!calm.matches){e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}e.classList.toggle('ok',ok)})}
-/* 넓은 화면: 스크롤 위치를 조금 늦게 따라감(휠 한 칸씩 끊기는 것을 이어 줌) */
+let F=0,ys=-1,lt=0,tick=0,played=false,mp=0;
+function paintMark(p){mp=p;
+ const a=out(cl(p/.5)),b=root.classList.contains('ov')?io(cl((p-.58)/.42)):0;
+ stage.style.setProperty('--a',a.toFixed(4));stage.style.setProperty('--b',b.toFixed(4));
+ mk.classList.toggle('lk',a>=.999);
+ if(hint)hint.style.opacity=p>.02?0:1}
 function frame(now){tick=0;
  if(!root.classList.contains('pin'))return;
  const yt=cl(scrollY/F);now=now||performance.now();
  if(ys<0)ys=yt;else{ys+=(yt-ys)*Math.min(1,Math.min(now-lt,48)/1000*13);if(Math.abs(yt-ys)<.0006)ys=yt}
- lt=now;paint(ys);
+ lt=now;paintMark(ys);
  if(ys!==yt)tick=requestAnimationFrame(frame)}
 function layout(){
- const on=mq.matches&&!calm.matches;
- root.classList.toggle('pin',on);
- if(on){F=Math.round(innerHeight*1.5);root.style.setProperty('--F',F+'px');ys=-1;shown=-1;frame()}
- else{root.style.removeProperty('--F');if(calm.matches){paint(1)}else paint(played?1:0)}}
-/* 좁은 화면: 처음 보일 때 한 번 재생 */
+ const ov=ovq.matches,pin=pinq.matches&&!calm.matches;
+ root.classList.toggle('ov',ov);root.classList.toggle('pin',pin);
+ if(pin){F=Math.round(innerHeight*1.8);root.style.setProperty('--F',F+'px');ys=-1;frame()}
+ else{root.style.removeProperty('--F');paintMark(ov||calm.matches||played?1:0)}}
+/* 고정이 아닐 때(좁은 화면): 처음 보일 때 조각만 한 번 맞춤 */
 function play(){if(played)return;played=true;const t0=performance.now();
- (function step(now){if(root.classList.contains('pin')){paint(1);return}const u=cl((now-t0)/1800);paint(1-Math.pow(1-u,2.4));if(u<1)requestAnimationFrame(step)})(t0)}
-if(!calm.matches&&'IntersectionObserver' in window){new IntersectionObserver((es,io)=>{if(es.some(e=>e.isIntersecting)&&!root.classList.contains('pin')){io.disconnect();play()}},{threshold:.5}).observe(scr)}
+ (function step(now){if(root.classList.contains('pin'))return;const u=cl((now-t0)/1500);paintMark(ovq.matches?1:u*.5);if(u<1)requestAnimationFrame(step)})(t0)}
+if(!calm.matches&&'IntersectionObserver' in window){new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)&&!root.classList.contains('ov')){o.disconnect();play()}},{threshold:.4}).observe(mk)}
 addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(frame)},{passive:true});
-addEventListener('resize',layout);mq.addEventListener('change',layout);calm.addEventListener('change',layout);
-document.addEventListener('visibilitychange',()=>{lt=performance.now()});
-document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{shown=-1;paint(root.classList.contains('pin')?ys<0?0:ys:played||calm.matches?1:0)}));
+addEventListener('resize',layout);ovq.addEventListener('change',layout);pinq.addEventListener('change',layout);calm.addEventListener('change',layout);
 if(document.fonts)document.fonts.ready.then(layout);
 layout();
+
+/* 01 검사 안의 작은 카운트다운: 보일 때 한 번 재생 */
+const cn=$('cn'),rl=$('rl'),st=$('st'),cnt=$('cnt'),pns=$('pns'),TOTAL=42,N=14;
+const T={ko:{fix:n=>'고친 위반 '+n+'건',done:'모든 규칙을 통과해요'},en:{fix:n=>n+' fixed',done:'Every rule passes'}};
+const CHK='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.6 3.6 7.4-8"/></svg>';
+const dots=[...Array(N)].map(()=>{const e=document.createElement('i');e.innerHTML=CHK;pns.appendChild(e);return e});
+let shown=-1,cp=0,cplayed=false;
+function paintCount(p){cp=p;
+ const q=cl((p-.04)/.86),fixed=Math.round(q*TOTAL),okN=Math.floor(q*N+.02);
+ const key=fixed*100+okN+(q>=1?1e5:0)+(lg()==='en'?1e6:0);
+ rl.style.transform='scaleX('+q.toFixed(4)+')';
+ if(key===shown)return;shown=key;
+ cn.textContent=TOTAL-fixed;const done=q>=1;cnt.classList.toggle('done',done);
+ st.textContent=done?T[lg()].done:T[lg()].fix(fixed);
+ dots.forEach((e,i)=>{const ok=i<okN;if(ok&&!e.classList.contains('ok')&&!calm.matches){e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}e.classList.toggle('ok',ok)})}
+function countPlay(){if(cplayed)return;cplayed=true;const t0=performance.now();
+ (function step(now){const u=cl((now-t0)/1900);paintCount(1-Math.pow(1-u,2.4));if(u<1)requestAnimationFrame(step)})(t0)}
+if(calm.matches||!('IntersectionObserver' in window)){cplayed=true;paintCount(1)}
+else{paintCount(0);new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();countPlay()}},{threshold:.6}).observe(cnt)}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{shown=-1;paintCount(cp)}));
 })();
 </script>
 </body></html>
