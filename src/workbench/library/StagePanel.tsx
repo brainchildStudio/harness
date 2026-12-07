@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Dials } from "@/tokens/engine";
 import { isFromFrame, type FrameState, type ToFrame } from "../frame/protocol";
 import { assetKey, entryOf, type Asset } from "./assets";
@@ -15,18 +15,25 @@ type Props = {
   /** 판 머리 이름. 기본은 작품 */
   heading?: string;
   asset?: Asset;
-  title: string;
-  sub: string;
+  title?: string;
+  sub?: string;
   dials: Dials;
   onTheme: (theme: Dials["theme"]) => void;
   onSelect: (key: string) => void;
+  /** 판 머리를 통째로 바꿀 때(탭줄 등). 있으면 heading, title, sub 는 쓰지 않아요 */
+  head?: ReactNode;
+  /** 밝기 고르기를 숨겨요. 밝기와 무관한 화면용 */
+  noTheme?: boolean;
+  /** 검사 작업대의 화면과 핀 */
+  check?: FrameState["check"];
+  onPin?: (n: number) => void;
 };
 
 /**
  * 가운데 판 「작품」. 판 안의 작품 프레임 하나가 다이얼 값으로 칠해져요.
  * 프레임은 iframe 이라 위젯이 기대는 쇼케이스 스타일이 이 안에서만 먹고, 쉘에는 새지 않아요.
  */
-export function StagePanel({ fixed, heading = "작품", asset, title, sub, dials, onTheme, onSelect }: Props) {
+export function StagePanel({ fixed, heading = "작품", asset, title, sub, dials, onTheme, onSelect, head, noTheme, check, onPin }: Props) {
   const iframe = useRef<HTMLIFrameElement>(null);
   const well = useRef<HTMLDivElement>(null);
   const [box, setBox] = useState({ w: 0, h: 0 });
@@ -49,7 +56,7 @@ export function StagePanel({ fixed, heading = "작품", asset, title, sub, dials
   const scale = availW > 0 ? Math.min(1, availW / width) : 1;
   const availH = Math.max(0, box.h - PAD * 2);
 
-  const state = useMemo<FrameState>(() => ({ dials, asset: fixed ?? (asset ? assetKey(asset) : ""), replay }), [dials, asset, fixed, replay]);
+  const state = useMemo<FrameState>(() => ({ dials, asset: fixed ?? (asset ? assetKey(asset) : ""), replay, check }), [dials, asset, fixed, replay, check]);
   const latest = useRef(state);
   const post = useCallback(() => {
     const msg: ToFrame = { src: "harness-bench", state: latest.current };
@@ -63,21 +70,24 @@ export function StagePanel({ fixed, heading = "작품", asset, title, sub, dials
     const on = (e: MessageEvent) => {
       if (e.source !== iframe.current?.contentWindow || e.origin !== window.location.origin || !isFromFrame(e.data)) return;
       if (e.data.type === "ready") post();
+      else if (e.data.type === "pin") onPin?.(e.data.n);
       else onSelect(e.data.asset);
     };
     window.addEventListener("message", on);
     return () => window.removeEventListener("message", on);
-  }, [post, onSelect]);
+  }, [post, onSelect, onPin]);
 
   return (
     <>
-      <h2 className="wb-ph">
-        {heading}
-        <span className="wl-ph-sub">
-          <b>{title}</b>
-          {sub ? <i>{sub}</i> : null}
-        </span>
-      </h2>
+      {head ?? (
+        <h2 className="wb-ph">
+          {heading}
+          <span className="wl-ph-sub">
+            <b>{title}</b>
+            {sub ? <i>{sub}</i> : null}
+          </span>
+        </h2>
+      )}
       <div className="wb-pb wl-stage-pb">
         <div className="wb-well wl-stage" ref={well}>
           <div className="wl-frame" style={{ width: width * scale, height: availH }}>
@@ -93,7 +103,7 @@ export function StagePanel({ fixed, heading = "작품", asset, title, sub, dials
             </button>
           ))}
         </div>
-        <div className="wl-seg" role="radiogroup" aria-label="밝기">
+        {noTheme ? null : <div className="wl-seg" role="radiogroup" aria-label="밝기">
           <button type="button" role="radio" aria-checked={dials.theme === "light"} onClick={() => onTheme("light")} title="밝게">
             <SunIcon />
             밝게
@@ -102,7 +112,7 @@ export function StagePanel({ fixed, heading = "작품", asset, title, sub, dials
             <MoonIcon />
             어둡게
           </button>
-        </div>
+        </div>}
         {asset && entryOf(asset) ? (
           <button type="button" className="wl-tool" onClick={() => setReplay((n) => n + 1)} title="움직임 다시 재생">
             <ReplayIcon />

@@ -18,6 +18,7 @@
     "harness:snapshot": "node scripts/harness-snapshot.ts",
     "widgets:snapshot": "node scripts/widget-lint-snapshot.ts",
     "browser-lint": "node scripts/browser-lint/check.mjs",
+    "check-lane": "node scripts/check-lane.mjs",
     "design-check": "node tools/design-check/cli.ts",
     "infra:snapshot": "node scripts/infra-snapshot.ts",
     "clay": "node tools/clay/cli.ts",

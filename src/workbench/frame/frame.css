@@ -94,3 +94,64 @@ body {
 .fr-ramp-roles {
   height: 20px;
 }
+
+/* 검사 작업대의 화면: 시연 화면 한 장과 번호 핀. 핀 색은 위반 심각도 고정 색이에요 */
+.fr-stage[data-kind="check"] {
+  padding: 16px;
+}
+.fr-check {
+  display: grid;
+  place-items: start center;
+  min-height: calc(100dvh - 32px);
+}
+.fr-check-wrap {
+  position: relative;
+}
+.fr-check-fit {
+  transform-origin: top left;
+}
+.fr-check-pins {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.fr-check-box {
+  position: absolute;
+  border-radius: 2px;
+  outline: 2px dashed #6a52ff;
+  outline-offset: -1px;
+}
+.fr-pin {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #181c29;
+  box-shadow: 0 0 0 2px #ff7a7a;
+  color: #ffffff;
+  font: 700 11px / 1 Pretendard, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.15s;
+}
+.fr-pin[data-sev="warn"] {
+  box-shadow: 0 0 0 2px #f2b544;
+}
+.fr-pin[data-on="true"] {
+  transform: scale(1.25);
+  z-index: 1;
+}
+.fr-pin::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--touch-min, 44px);
+  height: var(--touch-min, 44px);
+  transform: translate(-50%, -50%);
+}

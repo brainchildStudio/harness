@@ -65,3 +65,8 @@ vercel build --prod && vercel deploy --prebuilt --prod
 
 - 외부 키트의 이름은 코드, 문서, 커밋 어디에도 적지 않는다.
 - 공개물에 실명 성을 쓰지 않는다. 만든 사람은 Jiyu, 연락처는 brainchild.idea@gmail.com.
+
+## M2 규칙으로 검사 (/app/check)
+- 붙여 넣기, 검사, 고치기가 실제 상태를 따라가요. 브라우저 ds-lint(oxc wasm)로 .tsx, .html 을 검사하고 자동 수정해요.
+- 코드는 src/workbench/check/, 대조는 `pnpm check-lane`(화면 결과와 Node 결과 비교).
+- 화면 탭은 예시 세 파일만 그려요. 임의 코드는 코드 탭만 나와요.
