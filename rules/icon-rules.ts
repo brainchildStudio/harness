@@ -2,7 +2,9 @@
 // 정의(JSON)는 렌더 없이, 렌더 결과(PNG, WebP, WebM)는 만든 뒤에 검사한다.
 import type { Rule } from "./rules.ts";
 
-export const ICON_RULES: Rule[] = [
+/** 클레이 아이콘 규칙은 작업대에 안 나와서 영문판이 없어요 */
+type IconRule = Omit<Rule, "titleEn" | "summaryEn" | "whyEn" | "howEn">;
+export const ICON_RULES: IconRule[] = [
   {
     id: "icon/palette-role",
     group: "icon",
@@ -109,4 +111,4 @@ export const ICON_RULES: Rule[] = [
   },
 ];
 
-export const ICON_RULE_BY_ID: Record<string, Rule> = Object.fromEntries(ICON_RULES.map((r) => [r.id, r]));
+export const ICON_RULE_BY_ID: Record<string, IconRule> = Object.fromEntries(ICON_RULES.map((r) => [r.id, r]));

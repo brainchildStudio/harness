@@ -17,6 +17,9 @@ export interface Violation {
   message: string;
   /** 고칠 방법 (고칠 값을 알면 그 값까지) */
   how: string;
+  /** 영문판 (작업대 lang=en). 한국어 글은 그대로 두고 같은 값을 영어로 */
+  messageEn?: string;
+  howEn?: string;
   /** --fix 가 적용할 수정. 없으면 직접 고쳐야 해요. */
   fix?: Edit;
   /** 잘린 원문 */

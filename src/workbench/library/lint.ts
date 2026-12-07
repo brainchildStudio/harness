@@ -1,7 +1,7 @@
 import type { Entry } from "@/catalog";
 import { WIDGET_LINT } from "@/showcase/widget-lint.generated";
 
-export type Snap = { path: string; score: number; errors: number; warnings: number; ui: readonly string[]; motion: readonly string[]; violations: readonly { line: number; rule: string; severity: string; message: string; how: string; fixable: boolean }[] };
+export type Snap = { path: string; score: number; errors: number; warnings: number; ui: readonly string[]; motion: readonly string[]; violations: readonly { line: number; rule: string; severity: string; message: string; messageEn: string; how: string; howEn: string; fixable: boolean }[] };
 
 /** 위젯의 검사 기록. 스냅숏은 pnpm widgets:snapshot 이 빌드 전에 만들어요. 컴포넌트 예시는 기록이 없어요 */
 export const snapOf = (entry: Entry): Snap | undefined => (entry.file ? ((WIDGET_LINT.widgets as Record<string, Snap>)[entry.id] as Snap | undefined) : undefined);

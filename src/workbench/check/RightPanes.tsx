@@ -1,5 +1,5 @@
-import { GROUP_LABEL } from "../../../rules/rules.ts";
-import { useT } from "../i18n";
+import { GROUP_LABEL, GROUP_LABEL_EN } from "../../../rules/rules.ts";
+import { useLang, useT } from "../i18n";
 import { pairOf, ruleOf, RULE_LIST, type Cfg, type Marked, type Report } from "./engine";
 
 type Item = Marked["items"][number];
@@ -21,10 +21,11 @@ type DetailProps = { report: Report | null; marked: Marked | null; item: Item | 
 /** 고른 위반의 규칙 설명, 고치는 법, 전후 한 줄. 아래에 자동 수정 */
 export function DetailPane({ report, marked, item, stale, trail, canUndo, onUndo, onPick, fix }: DetailProps) {
   const t = useT();
+  const lang = useLang();
   if (!report || !marked) return <Empty title={t("고를 위반이 없어요", "No violation selected")} hint={t("검사하면 어긴 규칙과 고치는 법을 여기에 보여 줘요", "Run a check to see the broken rule and how to fix it here")} />;
   const rule = item ? ruleOf(item.v.ruleId) : undefined;
   const pin = item ? marked.pins.find((p) => p.n === item.n) : undefined;
-  const pair = item ? pairOf(report.text, item.v) : null;
+  const pair = item ? pairOf(report.text, item.v, lang === "en") : null;
   const left = report.violations.length - report.fixable;
   return (
     <div className="ck-detail">
@@ -35,18 +36,18 @@ export function DetailPane({ report, marked, item, stale, trail, canUndo, onUndo
               <span className="ck-pn" data-sev={item.v.severity}>
                 {item.n}
               </span>
-              <b>{rule.title}</b>
+              <b>{t(rule.title, rule.titleEn)}</b>
               <span className="wl-n tabular">{t(`${item.v.line}줄`, `L${item.v.line}`)}</span>
             </div>
             <div className="wl-rule-id">
               {rule.id} · {item.v.severity === "error" ? t("오류", "Error") : t("주의", "Warning")}
               {item.v.fix ? t(" · 자동 수정 가능", " · Auto-fixable") : ""}
             </div>
-            <p className="ck-p">{item.v.message}</p>
+            <p className="ck-p">{t(item.v.message, item.v.messageEn ?? item.v.message)}</p>
             <h3>{t("고치는 법", "How to fix")}</h3>
-            <p className="ck-p">{item.v.how}</p>
+            <p className="ck-p">{t(item.v.how, item.v.howEn ?? item.v.how)}</p>
             <h3>{t("왜 지켜요", "Why it matters")}</h3>
-            <p className="ck-p ck-why">{plain(rule.why)}</p>
+            <p className="ck-p ck-why">{plain(t(rule.why, rule.whyEn))}</p>
             <h3>{pair.real ? t("고치기 전", "Before the fix") : t("어긴 코드", "Violating code")}</h3>
             <pre className="ck-pre" data-kind="bad">
               {pair.before}
@@ -62,7 +63,7 @@ export function DetailPane({ report, marked, item, stale, trail, canUndo, onUndo
                   {pin.ids.map((i) => (
                     <li key={i}>
                       <button type="button" className="ck-mini" aria-pressed={marked.items[i].id === item.id} onClick={() => onPick(i)}>
-                        {ruleOf(marked.items[i].v.ruleId)?.title}
+                        {(() => { const r = ruleOf(marked.items[i].v.ruleId); return r ? t(r.title, r.titleEn) : ""; })()}
                         <span className="wl-n tabular">{t(`${marked.items[i].v.line}줄`, `L${marked.items[i].v.line}`)}</span>
                       </button>
                     </li>
@@ -119,18 +120,18 @@ export function RulesPane({ cfg, onCfg, report }: { cfg: Cfg; onCfg: (c: Cfg) =>
         {t(`켜진 규칙 ${on}개, 전체 ${RULE_LIST.length}개`, `${on} of ${RULE_LIST.length} rules on`)}
       </p>
       {groups.map((g) => (
-        <section key={g} aria-label={GROUP_LABEL[g]} className="wl-rg">
-          <h3>{GROUP_LABEL[g]}</h3>
+        <section key={g} aria-label={t(GROUP_LABEL[g], GROUP_LABEL_EN[g])} className="wl-rg">
+          <h3>{t(GROUP_LABEL[g], GROUP_LABEL_EN[g])}</h3>
           <ul className="wl-list-plain">
             {RULE_LIST.filter((r) => r.group === g).map((r) => {
               const off = cfg.off.includes(r.id);
               const idle = (r.id === "copy/hapsyo" && cfg.tone === "haeyo") || (r.id === "copy/haeyo" && cfg.tone === "hapsyo");
               const n = count(r.id);
               return (
-                <li key={r.id} className="ck-rule" data-idle={idle} title={plain(r.summary)}>
-                  <button type="button" role="switch" aria-checked={!off} aria-label={t(`${r.title} 켜기`, `Turn on ${r.title}`)} className="ck-sw" onClick={() => onCfg({ ...cfg, off: off ? cfg.off.filter((x) => x !== r.id) : [...cfg.off, r.id] })} />
+                <li key={r.id} className="ck-rule" data-idle={idle} title={plain(t(r.summary, r.summaryEn))}>
+                  <button type="button" role="switch" aria-checked={!off} aria-label={t(`${r.title} 켜기`, `Turn on ${r.titleEn}`)} className="ck-sw" onClick={() => onCfg({ ...cfg, off: off ? cfg.off.filter((x) => x !== r.id) : [...cfg.off, r.id] })} />
                   <span className="ck-rule-t">
-                    {r.title}
+                    {t(r.title, r.titleEn)}
                     <i>{idle ? (r.id === "copy/hapsyo" ? t("합쇼체를 고르면 켜져요", "On when Hapsyo is picked") : t("해요체를 고르면 켜져요", "On when Haeyo is picked")) : r.id}</i>
                   </span>
                   <span className="wl-n tabular">{report && !off && !idle ? (n ? t(`${n}건`, `${n}`) : t("통과", "Pass")) : ""}</span>

@@ -1,5 +1,5 @@
 // 검사 작업대의 순수 계산. 검사기 모듈(core)은 밖에서 받아요: 브라우저는 browser.ts(wasm), 테스트는 lint.ts(Node)를 꽂아요.
-import { GROUP_LABEL, RULES, type Rule } from "../../../rules/rules.ts";
+import { GROUP_LABEL, GROUP_LABEL_EN, RULES, type Rule } from "../../../rules/rules.ts";
 import { parseSource } from "../../../tools/ds-lint/host.ts";
 import type { LintConfig, Violation } from "../../../tools/ds-lint/types.ts";
 import repoConfig from "../../../ds-lint.config.json";
@@ -132,6 +132,7 @@ export function mark(text: string, vs: Violation[], withElements: boolean): Mark
 export const RULE_LIST: readonly Rule[] = RULES;
 export const ruleOf = (id: string) => RULES.find((r) => r.id === id);
 export const groupLabel = (r: Rule) => GROUP_LABEL[r.group];
+export const groupLabelEn = (r: Rule) => GROUP_LABEL_EN[r.group];
 
 /** 규칙 순서대로, 규칙 안은 줄 순서대로 */
 export function byRule(m: Marked) {
@@ -143,7 +144,7 @@ export function byRule(m: Marked) {
 export type Pair = { before: string; after: string; real: boolean };
 
 /** 위반이 놓인 줄 가운데 가까운 부분만 잘라 전후를 보여 줘요. 자동 수정이 없으면 규칙의 좋은 예를 대신 보여 줘요 */
-export function pairOf(text: string, v: Violation): Pair {
+export function pairOf(text: string, v: Violation, en = false): Pair {
   const ls = offsetOf(text, v.line, 1);
   const nl = text.indexOf("\n", ls);
   const line = text.slice(ls, nl < 0 ? text.length : nl);
@@ -159,7 +160,7 @@ export function pairOf(text: string, v: Violation): Pair {
     return { before: cut(line, a, b), after: cut(fixed, a, b + delta), real: true };
   }
   const a = Math.max(0, c0 - 20);
-  return { before: cut(line, a, Math.min(line.length, c0 + 60)), after: ruleOf(v.ruleId)?.good ?? "", real: false };
+  return { before: cut(line, a, Math.min(line.length, c0 + 60)), after: (en ? ruleOf(v.ruleId)?.goodEn : undefined) ?? ruleOf(v.ruleId)?.good ?? "", real: false };
 }
 
 /** 위반 한 줄의 밑줄 범위(0부터, 줄 안). 잘린 원문 길이를 따라요 */

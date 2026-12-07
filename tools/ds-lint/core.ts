@@ -72,7 +72,7 @@ export function lintSource(file: string, text: string, cfg: LintConfig = DEFAULT
   // 긴 줄표는 어떤 파일이든 글자 그대로 찾는다
   for (let i = text.indexOf(EM_DASH); i >= 0; i = text.indexOf(EM_DASH, i + 1)) {
     const e = emDashEdit(text, i);
-    raw.push({ ruleId: "copy/no-emdash", start: i, end: i + 1, message: "긴 줄표(U+2014)를 썼어요", how: "쉼표, 하이픈, 괄호로 바꿔요", replacement: e.text });
+    raw.push({ ruleId: "copy/no-emdash", start: i, end: i + 1, message: "긴 줄표(U+2014)를 썼어요", how: "쉼표, 하이픈, 괄호로 바꿔요", messageEn: "An em dash (U+2014) is used", howEn: "Replace it with a comma, hyphen or parentheses", replacement: e.text });
     (raw[raw.length - 1] as RawHit & { editStart?: number; editEnd?: number }).editStart = e.start;
     (raw[raw.length - 1] as RawHit & { editStart?: number; editEnd?: number }).editEnd = e.end;
   }
@@ -101,6 +101,7 @@ export function lintSource(file: string, text: string, cfg: LintConfig = DEFAULT
       severity: mode ?? rule.severity,
       message: h.message,
       how: h.how,
+      ...(h.messageEn ? { messageEn: h.messageEn, howEn: h.howEn } : {}),
       fix: !suppressed && !(plainJs && h.ruleId === "color/token-only") && h.replacement !== undefined && rule.fix !== "manual" && rule.fix !== "suggest" ? { start: ex.editStart ?? h.start, end: ex.editEnd ?? h.end, text: h.replacement } : undefined,
       snippet: text.slice(h.start, Math.min(h.end, h.start + 60)).replace(/\s+/g, " "),
       ...(suppressed ? { suppressed: true } : {}),

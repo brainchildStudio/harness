@@ -49,9 +49,9 @@ export function ListPane({ report, marked, sel, stale, onSel }: Props) {
       ) : (
         <div className="ck-groups" data-stale={stale}>
           {groups.map((g) => (
-            <section key={g.rule.id} aria-label={g.rule.title}>
+            <section key={g.rule.id} aria-label={t(g.rule.title, g.rule.titleEn)}>
               <h3 className="ck-gh">
-                <span>{g.rule.title}</span>
+                <span>{t(g.rule.title, g.rule.titleEn)}</span>
                 <i className="tabular">{g.items.length}</i>
               </h3>
               <ul>

@@ -76,6 +76,7 @@ const usageOf = (name: string, file?: string) =>
 /** 코드 탭: 설치 명령, 사용법, 소스, AI 프롬프트 */
 function CodeTab({ entry, onCopied }: { entry: Entry | null; onCopied: () => void }) {
   const t = useT();
+  const lang = useLang();
   const [view, setView] = useState<View>("usage");
   const [source, setSource] = useState<string | null | undefined>(undefined);
   useEffect(() => {
@@ -92,7 +93,7 @@ function CodeTab({ entry, onCopied }: { entry: Entry | null; onCopied: () => voi
   if (!entry.file) return <Empty title={t("소스 파일이 따로 없는 예시예요", "This example has no separate source file")} hint={t("이 컴포넌트가 읽는 토큰은 토큰 탭에서 봐요", "See the tokens this component reads in the Tokens tab")} />;
 
   const name = source?.match(/export function (\w+)/)?.[1] ?? "Widget";
-  const code = view === "source" ? (source ?? "") : view === "prompt" ? aiPrompt(entry, snapOf(entry), name) : usageOf(name, entry.file);
+  const code = view === "source" ? (source ?? "") : view === "prompt" ? aiPrompt(entry, snapOf(entry), name, lang === "en" ? { title: entryLabel("en", entry) } : undefined) : usageOf(name, entry.file);
   const path = view === "source" ? `src/widgets/${entry.file}.tsx` : view === "prompt" ? t("AI 에게 붙여 넣는 글", "Text to paste into AI") : "src/dashboard.tsx";
   const install = entry.domain ? `npx shadcn@latest add ${location.origin}/r/${entry.domain}-${entry.id}.json` : "";
 
@@ -225,6 +226,7 @@ function CheckTab({ asset, entry, onPick }: { asset: Asset; entry: Entry | null;
   const snap = snapOf(entry);
   if (!entry.file || !snap) return <Empty title={t("검사 기록이 없어요", "No check record")} hint={t("공용 컴포넌트 예시는 위젯 검사 대상이 아니에요", "Shared component examples are not checked like widgets")} />;
   const groups = [...new Set(RULES.map((r) => r.group))];
+  const groupEn = (g: string) => RULES.find((r) => r.group === g)?.groupEn ?? g;
   const failed = new Set(snap.violations.map((v) => v.rule)).size;
   return (
     <div className="wl-pad">
@@ -236,8 +238,8 @@ function CheckTab({ asset, entry, onPick }: { asset: Asset; entry: Entry | null;
         </p>
       </div>
       {groups.map((g) => (
-        <section key={g} aria-label={g} className="wl-rg">
-          <h3>{g}</h3>
+        <section key={g} aria-label={t(g, groupEn(g))} className="wl-rg">
+          <h3>{t(g, groupEn(g))}</h3>
           <ul className="wl-list-plain">
             {RULES.filter((r) => r.group === g).map((r) => {
               const vs = snap.violations.filter((v) => v.rule === r.id);
@@ -245,16 +247,16 @@ function CheckTab({ asset, entry, onPick }: { asset: Asset; entry: Entry | null;
                 <li key={r.id} className="wl-rule" data-bad={vs.length > 0}>
                   <div className="wl-rule-h">
                     <i className="wl-mark" aria-hidden />
-                    <span>{r.title}</span>
+                    <span>{t(r.title, r.titleEn)}</span>
                     <span className="wl-n tabular">{vs.length ? t(`위반 ${vs.length}건`, `${vs.length} violations`) : t("통과", "Pass")}</span>
                   </div>
                   <div className="wl-rule-id">{r.id}</div>
                   {vs.map((v, i) => (
                     <div key={i} className="wl-viol">
                       <div>
-                        <b>{t(`${v.line}줄`, `L${v.line}`)}</b> {v.message}
+                        <b>{t(`${v.line}줄`, `L${v.line}`)}</b> {t(v.message, v.messageEn)}
                       </div>
-                      <div className="wl-muted">{t("고치는 법", "How to fix")}: {v.how}</div>
+                      <div className="wl-muted">{t("고치는 법", "How to fix")}: {t(v.how, v.howEn)}</div>
                       {r.fix === "auto" ? <div className="wl-auto">{t("자동 수정 가능", "Auto-fixable")}</div> : null}
                     </div>
                   ))}

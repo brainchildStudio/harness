@@ -8,6 +8,8 @@ import type { LintConfig } from "./types.ts";
 
 type N = any; // oxc 의 ESTree 노드. 필요한 필드만 읽는다.
 
+type En = { messageEn: string; howEn: string };
+
 export interface RawHit extends Finding {
   /** 원본 전체 기준 위치 */
 }
@@ -75,7 +77,7 @@ export function scanTs(file: string, text: string, cfg: LintConfig): { hits: Raw
   for (const c of res.comments) addComment(sup, c.value, lineOf(c.start), lineOf(c.end));
 
   const push = (f: Finding, base: number) => hits.push({ ...f, start: f.start + base, end: f.end + base });
-  const pushAt = (ruleId: string, start: number, end: number, message: string, how: string, replacement?: string) => hits.push({ ruleId, start, end, message, how, replacement });
+  const pushAt = (ruleId: string, start: number, end: number, message: string, how: string, replacement?: string, en?: En) => hits.push({ ruleId, start, end, message, how, replacement, ...en });
 
   // import 경로: 컴포넌트를 알아보기 위한 표
   const imports = new Map<string, string>();
@@ -137,7 +139,7 @@ export function scanTs(file: string, text: string, cfg: LintConfig): { hits: Raw
         if (f) push(f, start);
       } else if (SPACE_PROP.test(ctx.key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`))) {
         const r = spaceMessage(node.value);
-        if (r) pushAt("space/scale", start, end, r.message, `${r.step}px 로 바꿔요`, String(r.step * Math.sign(node.value)));
+        if (r) pushAt("space/scale", start, end, r.message, `${r.step}px 로 바꿔요`, String(r.step * Math.sign(node.value)), { messageEn: r.messageEn, howEn: `Replace with ${r.step}px` });
       }
     }
   };
@@ -267,26 +269,26 @@ export function scanTs(file: string, text: string, cfg: LintConfig): { hits: Raw
     const pressable = intrinsic && (baseTag === "button" || baseTag === "a" || (role !== null && PRESS_ROLES.has(role)) || attrs.some((a) => a.type === "JSXAttribute" && ["onClick", "onPointerDown", "onMouseDown"].includes(nameOf(a.name) ?? "")));
     if (pressable && !hasHit && P.touchMinPx > 0) {
       const h = heightOf(tokens, style);
-      if (h !== null && h < P.touchMinPx) pushAt("touch/min-44", open.start, open.end, `누르는 요소 <${tag}> 의 높이가 ${h}px 예요 (44px 미만)`, "높이를 `min-h-11` 로 올리거나, 보이는 크기는 두고 `hit-44` 로 누르는 영역만 넓혀요");
+      if (h !== null && h < P.touchMinPx) pushAt("touch/min-44", open.start, open.end, `누르는 요소 <${tag}> 의 높이가 ${h}px 예요 (44px 미만)`, "높이를 `min-h-11` 로 올리거나, 보이는 크기는 두고 `hit-44` 로 누르는 영역만 넓혀요", undefined, { messageEn: `Tap target <${tag}> is ${h}px tall (under 44px)`, howEn: "Raise the height to `min-h-11`, or keep the visible size and widen only the tap area with `hit-44`" });
     }
     const src = imports.get(tag.split(".")[0]);
     if (src && src.includes("/ui/") && cfg.compHeights[tag] && !hasHit) {
       const sizeAttr = strOf(attrByName("size")?.value) ?? "default";
       const h = cfg.compHeights[tag][sizeAttr] ?? cfg.compHeights[tag].default;
-      if (h !== undefined && h < P.touchMinPx) pushAt("touch/min-44", open.start, open.end, `${tag}(size=${sizeAttr}) 의 눈에 보이는 높이가 ${h}px 예요 (44px 미만)`, `\`hit-44\` 를 className 에 더해 누르는 영역을 44px 로 넓혀요`);
+      if (h !== undefined && h < P.touchMinPx) pushAt("touch/min-44", open.start, open.end, `${tag}(size=${sizeAttr}) 의 눈에 보이는 높이가 ${h}px 예요 (44px 미만)`, `\`hit-44\` 를 className 에 더해 누르는 영역을 44px 로 넓혀요`, undefined, { messageEn: `The visible height of ${tag}(size=${sizeAttr}) is ${h}px (under 44px)`, howEn: "Add `hit-44` to className to widen the tap area to 44px" });
     }
 
     // a11y/label
     if ((isButton || (baseTag === "button")) && !hasVisibleText(el)) {
       const labelled = ["aria-label", "aria-labelledby", "title"].some((n) => attrByName(n));
-      if (!labelled) pushAt("a11y/label", open.start, open.end, `글자가 없는 버튼 <${tag}> 에 이름(aria-label)이 없어요`, "버튼이 하는 일을 명사로 `aria-label` 에 적어요. 예: aria-label=\"링크 복사\"");
+      if (!labelled) pushAt("a11y/label", open.start, open.end, `글자가 없는 버튼 <${tag}> 에 이름(aria-label)이 없어요`, "버튼이 하는 일을 명사로 `aria-label` 에 적어요. 예: aria-label=\"링크 복사\"", undefined, { messageEn: `Button <${tag}> with no text has no name (aria-label)`, howEn: "Write what the button does as a noun in `aria-label`, for example aria-label=\"Copy link\"" });
     }
 
     if (["input", "select", "textarea"].includes(baseTag) && !ctx.inLabel) {
       const type = strOf(attrByName("type")?.value);
       const named = ["aria-label", "aria-labelledby", "id", "title"].some((n) => attrByName(n));
       if (!named && !["hidden", "submit", "button", "reset", "image"].includes(type ?? "")) {
-        pushAt("a11y/label", open.start, open.end, `입력 요소 <${tag}> 에 이름이 없어요 (placeholder 는 이름이 아니에요)`, "`aria-label` 을 달거나 <label htmlFor> 와 `id` 로 이어요. 예: aria-label=\"메모\"");
+        pushAt("a11y/label", open.start, open.end, `입력 요소 <${tag}> 에 이름이 없어요 (placeholder 는 이름이 아니에요)`, "`aria-label` 을 달거나 <label htmlFor> 와 `id` 로 이어요. 예: aria-label=\"메모\"", undefined, { messageEn: `Input <${tag}> has no name (a placeholder is not a name)`, howEn: "Add an `aria-label`, or link a <label htmlFor> to its `id`, for example aria-label=\"Memo\"" });
       }
     }
 
@@ -300,7 +302,7 @@ export function scanTs(file: string, text: string, cfg: LintConfig): { hits: Raw
         const w = worstContrast(fgExpr, bg);
         if (w && w.ratio < 4.5) {
           const sug = suggestOnBg(w.fg, w.bg);
-          pushAt("contrast/aa", open.start, open.end, `글자 ${fgExpr} 와 바탕 ${bg} 의 대비가 ${w.ratio.toFixed(2)}:1 이에요 (${w.theme === "dark" ? "어두운" : "밝은"} 모드, 기준 4.5:1)`, `글자를 ${sug} 쯤으로 바꾸거나 토큰(--text-muted 등)을 써요`);
+          pushAt("contrast/aa", open.start, open.end, `글자 ${fgExpr} 와 바탕 ${bg} 의 대비가 ${w.ratio.toFixed(2)}:1 이에요 (${w.theme === "dark" ? "어두운" : "밝은"} 모드, 기준 4.5:1)`, `글자를 ${sug} 쯤으로 바꾸거나 토큰(--text-muted 등)을 써요`, undefined, { messageEn: `Text ${fgExpr} on background ${bg} has a contrast of ${w.ratio.toFixed(2)}:1 (${w.theme === "dark" ? "dark" : "light"} mode, needs 4.5:1)`, howEn: `Change the text to about ${sug}, or use a token such as --text-muted` });
           break;
         }
       }
@@ -322,7 +324,7 @@ export function scanTs(file: string, text: string, cfg: LintConfig): { hits: Raw
           end = at;
           replacement = ' className="tabular"';
         }
-        pushAt("number/tabular", open.start, open.end, `바뀌는 숫자를 보여 주는 <${tag}> 가 고정폭 숫자(tabular-nums)가 아니에요`, "`tabular` 클래스를 더해요", replacement);
+        pushAt("number/tabular", open.start, open.end, `바뀌는 숫자를 보여 주는 <${tag}> 가 고정폭 숫자(tabular-nums)가 아니에요`, "`tabular` 클래스를 더해요", replacement, { messageEn: `<${tag}> shows a changing number but is not in tabular figures (tabular-nums)`, howEn: "Add the `tabular` class" });
         if (replacement !== undefined) {
           const last = hits[hits.length - 1];
           last.start = at;

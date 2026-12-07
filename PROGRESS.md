@@ -20,7 +20,8 @@
 
 ## 작업대 한·영 (12-07)
 - `src/workbench/i18n.ts`(`useT`, 키 `harness-lang`, `?lang=`), `labels.ts`(카탈로그·프리셋 영문). 프레임에는 `FrameState.lang` 으로 전달.
-- 한국어로 남는 것: 규칙 제목·메시지·how/why(rules.ts 에 영문 없음), AI 프롬프트 본문, 항목 설명, 프레임 안 위젯 예시 문구.
+- 규칙 영문(12-07): `rules/rules.ts` 의 `titleEn/summaryEn/whyEn/howEn`, `GROUP_LABEL_EN`. 위반 메시지는 `Violation.messageEn/howEn`(tools/ds-lint 가 같은 값 보간으로 만듦), 스냅숏(`widget-lint.generated.ts`, `data.generated.ts`)에도 실려요. `aiPrompt` 는 `en` 인자로 영문판(항목 설명은 뺌). `llms.txt`·`DESIGN.md` 는 한국어 그대로.
+- 한국어로 남는 것: 항목 설명, 프레임 안 위젯 예시 문구, 한국어 문구 규칙의 예시(`good/bad`), 토큰 내보내기 주석.
 
 ## 다음 할 일
 

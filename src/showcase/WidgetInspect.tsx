@@ -69,8 +69,22 @@ export function RulesTab({ entry }: { entry: Entry }) {
 }
 
 /** AI 에게 이 위젯을 만들게 하거나 고치게 할 때 그대로 붙여 넣는 글 */
-export function aiPrompt(entry: Entry, snap: Snap | undefined, name: string) {
+/** en 을 주면 영문판. 항목 설명은 한국어뿐이라 영문판에서는 빼요 */
+export function aiPrompt(entry: Entry, snap: Snap | undefined, name: string, en?: { title: string }) {
   const comps = snap ? [...snap.ui, ...snap.motion] : [];
+  if (en) {
+    return `Build or fix the ${en.title} widget (${name}) in src/widgets.
+File: ${snap?.path ?? "src/widgets/..."}
+Size: ${entry.size}
+
+Requirements
+- Build the screen only from @/ui components and tokens. Do not write color, font size or spacing values directly in code.
+${comps.length ? `- Components used: ${comps.join(", ")}\n` : ""}- Tokens used: ${entry.tokens.join(", ")}
+- Rules to follow: ${WIDGET_LINT.rules.map((r) => r.id).join(", ")}
+- Screen copy: buttons and labels as nouns, descriptions in the polite haeyo style. No em dashes.
+
+Before you finish, run \`pnpm ds-lint ${snap?.path ?? "<file>"}\` and confirm 0 violations.`;
+  }
   return `src/widgets 에 있는 ${entry.title} 위젯(${name})을 만들거나 고쳐 줘.
 파일: ${snap?.path ?? "src/widgets/..."}
 크기: ${entry.size}

@@ -72,7 +72,7 @@ export function scanCss(file: string, text: string, cfg: LintConfig): { hits: Ra
   }
   root.walkComments((c) => addComment(sup, c.text, c.source!.start!.line, c.source!.end!.line));
 
-  const pushAt = (ruleId: string, start: number, end: number, message: string, how: string, replacement?: string) => hits.push({ ruleId, start, end, message, how, replacement });
+  const pushAt = (ruleId: string, start: number, end: number, message: string, how: string, replacement?: string, en?: { messageEn: string; howEn: string }) => hits.push({ ruleId, start, end, message, how, replacement, ...en });
   const valueStartOf = (d: Declaration) => d.source!.start!.offset + d.prop.length + (d.raws.between?.length ?? 1);
 
   root.walkDecls((d) => {
@@ -90,7 +90,7 @@ export function scanCss(file: string, text: string, cfg: LintConfig): { hits: Ra
         const gradient = /gradient\(/.test(value);
         const decorative = gradient || /shadow/.test(prop);
         const f = colorFinding(hit, { role: roleOfCssProp(prop), maxDistance: cfg.maxColorDistance, wholeValue: whole, decorative });
-        pushAt(f.ruleId, vs + f.start, vs + f.end, f.message, f.how, f.replacement);
+        pushAt(f.ruleId, vs + f.start, vs + f.end, f.message, f.how, f.replacement, { messageEn: f.messageEn!, howEn: f.howEn! });
       }
     }
     // type/scale
@@ -98,12 +98,12 @@ export function scanCss(file: string, text: string, cfg: LintConfig): { hits: Ra
       const m = value.match(/^(-?\d*\.?\d+)(px|rem)$/);
       if (m) {
         const f = sizeFinding(parseFloat(m[1]) * (m[2] === "rem" ? 16 : 1), 0, value.length, "css");
-        if (f) pushAt(f.ruleId, vs, vs + value.length, f.message, f.how, f.replacement);
+        if (f) pushAt(f.ruleId, vs, vs + value.length, f.message, f.how, f.replacement, { messageEn: f.messageEn!, howEn: f.howEn! });
       }
     }
     // space/scale
     if (SPACE_PROP.test(prop)) {
-      for (const f of spaceFindingsInValue(value)) pushAt(f.ruleId, vs + f.start, vs + f.end, f.message, f.how, f.replacement);
+      for (const f of spaceFindingsInValue(value)) pushAt(f.ruleId, vs + f.start, vs + f.end, f.message, f.how, f.replacement, { messageEn: f.messageEn!, howEn: f.howEn! });
     }
   });
 
@@ -142,7 +142,7 @@ export function scanCss(file: string, text: string, cfg: LintConfig): { hits: Ra
       }
       if (eff !== null && eff < P.touchMinPx && at) {
         const vs = valueStartOf(at);
-        pushAt("touch/min-44", vs, vs + at.value.length, `누르는 요소(${r.selector.replace(/\s+/g, " ")})의 높이가 ${eff}px 예요 (44px 미만)`, `${at.prop} 를 var(--touch-min)(44px) 이상으로 올리거나, 보이는 크기는 두고 ::after 로 누르는 영역을 넓혀요`, at.prop.startsWith("min-") || at.prop === "height" ? "var(--touch-min)" : undefined);
+        pushAt("touch/min-44", vs, vs + at.value.length, `누르는 요소(${r.selector.replace(/\s+/g, " ")})의 높이가 ${eff}px 예요 (44px 미만)`, `${at.prop} 를 var(--touch-min)(44px) 이상으로 올리거나, 보이는 크기는 두고 ::after 로 누르는 영역을 넓혀요`, at.prop.startsWith("min-") || at.prop === "height" ? "var(--touch-min)" : undefined, { messageEn: `Tap target (${r.selector.replace(/\s+/g, " ")}) is ${eff}px tall (under 44px)`, howEn: `Raise ${at.prop} to var(--touch-min) (44px) or more, or keep the visible size and widen the tap area with ::after` });
         const last = hits[hits.length - 1];
         // 높이를 바꾸는 일은 자리가 달라질 수 있어 자동 수정하지 않는다
         delete last.replacement;
@@ -156,7 +156,7 @@ export function scanCss(file: string, text: string, cfg: LintConfig): { hits: Ra
       const w = worstContrast(fg.value, bg.value);
       if (w && w.ratio < 4.5) {
         const vs = valueStartOf(fg);
-        pushAt("contrast/aa", vs, vs + fg.value.length, `글자 ${fg.value} 와 바탕 ${bg.value} 의 대비가 ${w.ratio.toFixed(2)}:1 이에요 (${w.theme === "dark" ? "어두운" : "밝은"} 모드, 기준 4.5:1)`, `글자를 ${suggestOnBg(w.fg, w.bg)} 쯤으로 바꾸거나 토큰(--text-muted 등)을 써요`);
+        pushAt("contrast/aa", vs, vs + fg.value.length, `글자 ${fg.value} 와 바탕 ${bg.value} 의 대비가 ${w.ratio.toFixed(2)}:1 이에요 (${w.theme === "dark" ? "어두운" : "밝은"} 모드, 기준 4.5:1)`, `글자를 ${suggestOnBg(w.fg, w.bg)} 쯤으로 바꾸거나 토큰(--text-muted 등)을 써요`, undefined, { messageEn: `Text ${fg.value} on background ${bg.value} has a contrast of ${w.ratio.toFixed(2)}:1 (${w.theme === "dark" ? "dark" : "light"} mode, needs 4.5:1)`, howEn: `Change the text to about ${suggestOnBg(w.fg, w.bg)}, or use a token such as --text-muted` });
       }
     }
   });

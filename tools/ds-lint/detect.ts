@@ -9,6 +9,8 @@ export interface Finding {
   end: number;
   message: string;
   how: string;
+  messageEn?: string;
+  howEn?: string;
   replacement?: string;
 }
 
@@ -89,6 +91,7 @@ export const alphaText = (a: number) => String(Math.round(a * 1000) / 1000).repl
 
 export function colorFinding(hit: ColorHit, o: ColorOpts): Finding {
   const base = { ruleId: "color/token-only", start: hit.start, end: hit.end };
+  const colorMsgEn = { messageEn: `Color value ${hit.text} is written directly in code` };
   const alphaForm = hit.kind === "fn" || normHex(hit.text) === null || hit.text.length === 9 || hit.text.length === 5;
   if (alphaForm) {
     // 알파 색: 앱이 rgb 채널 토큰(--이름-rgb)을 갖고 있으면 그걸로 옮긴다
@@ -99,31 +102,32 @@ export function colorFinding(hit: ColorHit, o: ColorOpts): Finding {
         const chan = `${near.name}${P.channelSuffix}`;
         const tok = al.alpha >= 1 ? v(near.name) : `rgb(var(${chan}) / ${alphaText(al.alpha)})`;
         if (al.alpha >= 1 || P.vars[P.themes[0]]?.[chan] !== undefined) {
-          return { ...base, message: `색 값 ${hit.text} 을 코드에 직접 썼어요`, how: `${tok} 로 바꿔요 (${near.value}, 거리 ${near.distance.toFixed(2)})`, replacement: o.wrap ? o.wrap(tok) : tok };
+          return { ...base, ...colorMsgEn, message: `색 값 ${hit.text} 을 코드에 직접 썼어요`, how: `${tok} 로 바꿔요 (${near.value}, 거리 ${near.distance.toFixed(2)})`, howEn: `Replace with ${tok} (${near.value}, distance ${near.distance.toFixed(2)})`, replacement: o.wrap ? o.wrap(tok) : tok };
         }
       }
     }
-    return { ...base, message: `색 값 ${hit.text} 을 코드에 직접 썼어요`, how: "알파가 있는 색은 토큰으로 바로 옮길 수 없어요. 그림자, 스크림은 토큰(`--shadow-*`, `--scrim`)을 쓰고, 장식이면 `// ds-decor: 사유` 를 달아요." };
+    return { ...base, ...colorMsgEn, message: `색 값 ${hit.text} 을 코드에 직접 썼어요`, how: "알파가 있는 색은 토큰으로 바로 옮길 수 없어요. 그림자, 스크림은 토큰(`--shadow-*`, `--scrim`)을 쓰고, 장식이면 `// ds-decor: 사유` 를 달아요.", howEn: "A color with alpha cannot map straight to a token. Use a token (`--shadow-*`, `--scrim`) for shadows and scrims, and add `// ds-decor: reason` if it is decoration." };
   }
   const near = nearestToken(hit.text, o.role);
-  if (!near) return { ...base, message: `색 값 ${hit.text} 을 코드에 직접 썼어요`, how: "쓰임에 맞는 토큰을 골라 `var(--...)` 로 바꿔요." };
+  if (!near) return { ...base, ...colorMsgEn, message: `색 값 ${hit.text} 을 코드에 직접 썼어요`, how: "쓰임에 맞는 토큰을 골라 `var(--...)` 로 바꿔요.", howEn: "Pick a token that fits the role and replace it with `var(--...)`." };
   const close = near.distance <= o.maxDistance;
   const tok = v(near.name);
   const msg = `색 값 ${hit.text} 을 코드에 직접 썼어요`;
-  if (!close) return { ...base, message: msg, how: `가장 가까운 토큰 ${tok}(${near.value})도 색이 많이 달라요. 토큰에 없는 색이면 토큰부터 만들고, 있으면 쓰임에 맞는 토큰을 골라요.` };
-  if (o.decorative && !P.custom) return { ...base, message: msg, how: `${tok}(${near.value}) 로 바꾸거나, 장식이면 \`// ds-decor: 사유\` 를 달아요.` };
-  return { ...base, message: msg, how: `${tok} 로 바꿔요 (${near.value}, 거리 ${near.distance.toFixed(2)})`, replacement: o.wrap ? o.wrap(tok) : tok };
+  if (!close) return { ...base, ...colorMsgEn, message: msg, how: `가장 가까운 토큰 ${tok}(${near.value})도 색이 많이 달라요. 토큰에 없는 색이면 토큰부터 만들고, 있으면 쓰임에 맞는 토큰을 골라요.`, howEn: `Even the nearest token ${tok} (${near.value}) is a very different color. If the color is not a token, create the token first; if it is, pick the one that fits the role.` };
+  if (o.decorative && !P.custom) return { ...base, ...colorMsgEn, message: msg, how: `${tok}(${near.value}) 로 바꾸거나, 장식이면 \`// ds-decor: 사유\` 를 달아요.`, howEn: `Replace with ${tok} (${near.value}), or add \`// ds-decor: reason\` if it is decoration.` };
+  return { ...base, ...colorMsgEn, message: msg, how: `${tok} 로 바꿔요 (${near.value}, 거리 ${near.distance.toFixed(2)})`, howEn: `Replace with ${tok} (${near.value}, distance ${near.distance.toFixed(2)})`, replacement: o.wrap ? o.wrap(tok) : tok };
 }
 
 // ---------- 글자 크기 ----------
 
-export function sizeMessage(px: number): { message: string; step: number } | null {
+export function sizeMessage(px: number): { message: string; messageEn: string; step: number } | null {
   if (px === 0) return null;
   const rounded = Math.round(px * 100) / 100;
   if (P.scalePx.includes(rounded)) return null;
   const step = nearestStep(rounded, P.scalePx);
   const message = rounded < P.minTextPx ? `글자 크기 ${rounded}px 는 ${P.minTextPx}px 미만이라 읽을 수 없어요` : `글자 크기 ${rounded}px 는 타입 단계(${P.scalePx.join(", ")})에 없어요`;
-  return { message, step };
+  const messageEn = rounded < P.minTextPx ? `Font size ${rounded}px is under ${P.minTextPx}px and cannot be read` : `Font size ${rounded}px is not in the type scale (${P.scalePx.join(", ")})`;
+  return { message, messageEn, step };
 }
 
 export function sizeFinding(px: number, start: number, end: number, form: "css" | "tw" | "plain" | "number"): Finding | null {
@@ -135,7 +139,7 @@ export function sizeFinding(px: number, start: number, end: number, form: "css" 
   else if (form === "tw") replacement = `text-[${r.step}px]`;
   else if (form === "number") replacement = String(r.step);
   else replacement = `${r.step}px`;
-  return { ruleId: "type/scale", start, end, message: r.message, how: `${r.step}px${tok ? `(${tok})` : ""} 로 바꿔요`, replacement };
+  return { ruleId: "type/scale", start, end, message: r.message, messageEn: r.messageEn, how: `${r.step}px${tok ? `(${tok})` : ""} 로 바꿔요`, howEn: `Replace with ${r.step}px${tok ? ` (${tok})` : ""}`, replacement };
 }
 
 const TW_SIZE_PX: Record<string, number> = { xs: 12, sm: 14, base: 16, lg: 18, xl: 20, "2xl": 24, "3xl": 30, "4xl": 36, "5xl": 48, "6xl": 60, "7xl": 72, "8xl": 96, "9xl": 128 };
@@ -145,11 +149,11 @@ const TW_SIZE_PX: Record<string, number> = { xs: 12, sm: 14, base: 16, lg: 18, x
 const SPACE_PREFIX = "p|px|py|pt|pr|pb|pl|ps|pe|m|mx|my|mt|mr|mb|ml|ms|me|gap|gap-x|gap-y|space-x|space-y";
 export const SPACE_PROP = /^(padding|margin)(-(top|right|bottom|left|inline|block)(-(start|end))?)?$|^(gap|row-gap|column-gap)$/;
 
-export function spaceMessage(px: number): { message: string; step: number } | null {
+export function spaceMessage(px: number): { message: string; messageEn: string; step: number } | null {
   const abs = Math.abs(px);
   if (abs % P.spaceStep === 0 || P.spaceAllow.includes(abs)) return null;
   const step = round4(abs);
-  return { message: `간격 ${px}px 는 ${P.spaceStep}의 배수가 아니에요`, step };
+  return { message: `간격 ${px}px 는 ${P.spaceStep}의 배수가 아니에요`, messageEn: `Spacing ${px}px is not a multiple of ${P.spaceStep}`, step };
 }
 
 function twSpace(neg: string, prefix: string, px: number): string {
@@ -187,7 +191,7 @@ export function classFindings(s: string, named: boolean, maxDistance: number): F
       const sp = prefix.replace(/^-/, "");
       if (new RegExp(`^(${SPACE_PREFIX})$`).test(sp)) {
         const r = spaceMessage(px);
-        if (r) out.push({ ruleId: "space/scale", start, end, message: r.message.replace("간격", `간격(${m[0]})`), how: `${r.step}px 로 바꿔요`, replacement: twSpace(prefix.startsWith("-") ? "-" : "", sp, px) });
+        if (r) out.push({ ruleId: "space/scale", start, end, message: r.message.replace("간격", `간격(${m[0]})`), messageEn: r.messageEn.replace("Spacing", `Spacing (${m[0]})`), how: `${r.step}px 로 바꿔요`, howEn: `Replace with ${r.step}px`, replacement: twSpace(prefix.startsWith("-") ? "-" : "", sp, px) });
       }
       continue;
     }
@@ -225,7 +229,7 @@ export function classFindings(s: string, named: boolean, maxDistance: number): F
   for (const m of s.matchAll(new RegExp(`(?<![\\w\\]-])(-?)(${SPACE_PREFIX})-(\\d+\\.5)(?![\\w.\\[-])`, "g"))) {
     const px = parseFloat(m[3]) * 4;
     const r = spaceMessage(px);
-    if (r) out.push({ ruleId: "space/scale", start: m.index!, end: m.index! + m[0].length, message: `간격 ${m[0]}(${px}px)는 4의 배수가 아니에요`, how: `${r.step}px 로 바꿔요`, replacement: twSpace(m[1], m[2], px) });
+    if (r) out.push({ ruleId: "space/scale", start: m.index!, end: m.index! + m[0].length, message: `간격 ${m[0]}(${px}px)는 4의 배수가 아니에요`, messageEn: `Spacing ${m[0]} (${px}px) is not a multiple of 4`, how: `${r.step}px 로 바꿔요`, howEn: `Replace with ${r.step}px`, replacement: twSpace(m[1], m[2], px) });
   }
   return out;
 }
@@ -255,7 +259,7 @@ export function spaceFindingsInValue(value: string): Finding[] {
   const out: Finding[] = [];
   for (const len of topLevelLengths(value)) {
     const r = spaceMessage(len.px);
-    if (r) out.push({ ruleId: "space/scale", start: len.start, end: len.end, message: r.message, how: `${len.px < 0 ? "-" : ""}${r.step}px 로 바꿔요`, replacement: `${len.px < 0 ? "-" : ""}${r.step}px` });
+    if (r) out.push({ ruleId: "space/scale", start: len.start, end: len.end, message: r.message, messageEn: r.messageEn, how: `${len.px < 0 ? "-" : ""}${r.step}px 로 바꿔요`, howEn: `Replace with ${len.px < 0 ? "-" : ""}${r.step}px`, replacement: `${len.px < 0 ? "-" : ""}${r.step}px` });
   }
   return out;
 }
@@ -273,9 +277,9 @@ export function buttonNounFinding(text: string): Finding | null {
   if (!/^[가-힣]{2,}하기$/.test(trimmed) && trimmed !== "다음으로") return null;
   const at = text.indexOf(trimmed);
   const noun = BUTTON_NOUN[trimmed];
-  const base = { ruleId: "copy/button-noun", start: at, end: at + trimmed.length, message: `버튼 문구 「${trimmed}」가 「~하기」 꼴이에요` };
-  if (noun) return { ...base, how: `「${noun}」으로 바꿔요`, replacement: noun };
-  return { ...base, how: `동작을 명사로 줄여요. 예: 「${trimmed.replace(/하기$/, "")}」` };
+  const base = { ruleId: "copy/button-noun", start: at, end: at + trimmed.length, message: `버튼 문구 「${trimmed}」가 「~하기」 꼴이에요`, messageEn: `Button label "${trimmed}" uses the "-hagi" form` };
+  if (noun) return { ...base, how: `「${noun}」으로 바꿔요`, howEn: `Replace with "${noun}"`, replacement: noun };
+  return { ...base, how: `동작을 명사로 줄여요. 예: 「${trimmed.replace(/하기$/, "")}」`, howEn: `Shorten the action to a noun, for example "${trimmed.replace(/하기$/, "")}"` };
 }
 
 /** 설명 문장이 해요체가 아닌지 */
@@ -289,7 +293,7 @@ export function haeyoFindings(text: string): Finding[] {
     if (!bad) continue;
     const hint = HAEYO_HINT.find(([re]) => re.test(piece))?.[1] ?? "~해요, ~예요 로 끝내요";
     const lead = m[0].length - m[0].trimStart().length;
-    out.push({ ruleId: "copy/haeyo", start: m.index! + lead, end: m.index! + m[0].trimEnd().length, message: `설명 문장 「${piece.trim().slice(-14)}」이 해요체가 아니에요`, how: hint });
+    out.push({ ruleId: "copy/haeyo", start: m.index! + lead, end: m.index! + m[0].trimEnd().length, message: `설명 문장 「${piece.trim().slice(-14)}」이 해요체가 아니에요`, messageEn: `The sentence ending "${piece.trim().slice(-14)}" is not in the haeyo style`, how: hint, howEn: "End it with a haeyo ending (-haeyo, -yeyo)" });
   }
   return out;
 }
@@ -304,7 +308,7 @@ export function hapsyoFindings(text: string): Finding[] {
     if (!/(어요|아요|해요|에요|예요|세요|네요|군요|래요|돼요|워요|려요|까요|지요|죠)[.!?]?$/.test(piece)) continue;
     const hint = HAPSYO_HINT.find(([re]) => re.test(piece))?.[1] ?? "~합니다, ~입니다 로 끝내요";
     const lead = m[0].length - m[0].trimStart().length;
-    out.push({ ruleId: "copy/hapsyo", start: m.index! + lead, end: m.index! + m[0].trimEnd().length, message: `설명 문장 「${piece.trim().slice(-14)}」이 합쇼체가 아니에요`, how: hint });
+    out.push({ ruleId: "copy/hapsyo", start: m.index! + lead, end: m.index! + m[0].trimEnd().length, message: `설명 문장 「${piece.trim().slice(-14)}」이 합쇼체가 아니에요`, messageEn: `The sentence ending "${piece.trim().slice(-14)}" is not in the hapsyo style`, how: hint, howEn: "End it with a hapsyo ending (-hamnida, -imnida)" });
   }
   return out;
 }

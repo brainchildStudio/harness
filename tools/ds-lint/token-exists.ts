@@ -90,6 +90,8 @@ export function tokenExistsFindings(file: string, text: string, cfg: LintConfig)
       end: start + name.length,
       message: `${name} 는 토큰 CSS 에 없는 이름이에요. 값이 비어서 색이나 크기가 사라질 수 있어요`,
       how: near ? `이름이 가장 가까운 토큰은 var(${near}) 예요. 쓰임이 맞는지 보고 바꿔요` : "토큰 CSS 에 있는 이름으로 바꿔요",
+      messageEn: `${name} is not a name in the token CSS. The value ends up empty, so a color or size can vanish`,
+      howEn: near ? `The closest token is var(${near}). Check it fits the role, then switch` : "Use a name that exists in the token CSS",
     });
   }
   return out;

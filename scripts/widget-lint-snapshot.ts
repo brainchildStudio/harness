@@ -2,7 +2,7 @@
 // 대상은 src/widgets/*/catalog.ts 의 entries 전부. 카탈로그를 읽어 따라가므로 위젯이 늘면 다시 돌리기만 하면 돼요.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { GROUP_LABEL, RULES } from "../rules/rules.ts";
+import { GROUP_LABEL, GROUP_LABEL_EN, RULES } from "../rules/rules.ts";
 import { lintSource, loadConfig, summarize, type LintConfig } from "../tools/ds-lint/lint.ts";
 import { designScore } from "../tools/ds-lint/score.ts";
 
@@ -36,7 +36,7 @@ export function lintWidget(path: string, text: string, cfg: LintConfig) {
     warnings: s.warnings,
     ui: uiImports(text),
     motion: uiImports(text, "@/motion"),
-    violations: vs.map((v) => ({ line: v.line, rule: v.ruleId, severity: v.severity, message: v.message, how: v.how, fixable: !!v.fix })),
+    violations: vs.map((v) => ({ line: v.line, rule: v.ruleId, severity: v.severity, message: v.message, messageEn: v.messageEn ?? v.message, how: v.how, howEn: v.howEn ?? v.how, fixable: !!v.fix })),
   };
 }
 
@@ -48,7 +48,7 @@ export function buildSnapshot(root: string) {
   for (const { id, path } of list) {
     if (existsSync(join(root, path))) widgets[id] = lintWidget(path, readFileSync(join(root, path), "utf8"), cfg);
   }
-  const rules = RULES.map((r) => ({ id: r.id, group: GROUP_LABEL[r.group], title: r.title, severity: r.severity, fix: r.fix, how: r.how }));
+  const rules = RULES.map((r) => ({ id: r.id, group: GROUP_LABEL[r.group], groupEn: GROUP_LABEL_EN[r.group], title: r.title, titleEn: r.titleEn, severity: r.severity, fix: r.fix, how: r.how, howEn: r.howEn }));
   return { rules, widgets };
 }
 
