@@ -13,8 +13,12 @@
     font-size: var(--text-xs);
     font-variant-numeric: tabular-nums;
   }
+  /* 선 굵기는 면의 결을 따라요. 유리는 가늘게 */
+  .h-ch-line {
+    stroke-width: var(--chart-stroke, 2.5px);
+  }
   .h-ch-grid {
-    stroke: var(--line-default);
+    stroke: var(--glass-hair, var(--line-default));
     stroke-width: 1;
   }
   .h-ch-fade {

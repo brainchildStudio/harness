@@ -30,7 +30,7 @@ export function LazyWidget({ entry, index, onInspect, style }: { entry: Entry; i
 
   const Body = entry.Component;
   const slot = index % 6;
-  const hollow = <div aria-hidden className="rounded-[var(--widget-radius)] bg-widget-surface/50 ring-1 ring-inset ring-widget-ring" />;
+  const hollow = <div aria-hidden className="w-surface rounded-[var(--widget-radius)] opacity-50" />;
   return (
     <div ref={cell} data-widget={entry.id} style={style} className={cn("grid grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)]", SPAN[entry.size])}>
       {live ? (

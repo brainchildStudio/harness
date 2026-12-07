@@ -9,6 +9,7 @@ export type Motion = "off" | "calm" | "lively";
 export type Theme = "light" | "dark";
 export type Paper = "tint" | "white" | "ink";
 export type Trend = "kr" | "global";
+export type Finish = "flat" | "glass";
 
 export type Dials = {
   hue: number; // 0..360. 브랜드 색 램프의 색상각
@@ -22,6 +23,7 @@ export type Dials = {
   density: Density;
   motion: Motion;
   theme: Theme;
+  finish: Finish; // 면의 결. flat 은 불투명한 면과 선, glass 는 반투명 층에 안쪽 가는 선과 위에서 받는 빛
   trend: Trend; // 등락색. kr 은 상승 빨강 하락 파랑, global 은 상승 초록 하락 빨강
 };
 
@@ -32,6 +34,7 @@ export const MOTIONS: Motion[] = ["off", "calm", "lively"];
 export const THEMES: Theme[] = ["light", "dark"];
 export const PAPERS: Paper[] = ["tint", "white", "ink"];
 export const TRENDS: Trend[] = ["kr", "global"];
+export const FINISHES: Finish[] = ["flat", "glass"];
 
 export const RADIUS_MAX = 20;
 export const SCALE_MIN = 90;
@@ -50,6 +53,7 @@ export const PRESET_BASE: Dials = {
   density: "regular",
   motion: "calm",
   theme: "light",
+  finish: "flat",
   trend: "kr",
 };
 
@@ -242,7 +246,8 @@ export function buildSemantic(dials: Dials, accent: string[], neutral: string[])
     }
   }
 
-  const soft = dark ? a(950) : a(50);
+  // 유리 결의 어두운 면에서는 옅은 브랜드 판도 불투명한 진한 색 대신, 면 위에 브랜드 색을 얇게 얹은 값
+  const soft = dark ? (dials.finish === "glass" ? mix(accentDefault, surface.raised, 0.17) : a(950)) : a(50);
   const textStep = idx(ACCENT_STEPS, dark ? 300 : 600);
   const textAgainst = [surface.canvas, surface.raised, soft];
   let accentText = a(ACCENT_STEPS[textStep]);
@@ -368,6 +373,8 @@ export function buildTokens(dials: Dials): Tokens {
   const m = MOTION_META[dials.motion];
   const r = dials.radius;
   const dark = dials.theme === "dark";
+  const glass = dials.finish === "glass";
+  const hair = (a: number) => (dark ? `rgb(255 255 255 / ${a})` : `rgb(16 20 40 / ${round(a * 0.8)})`);
 
   const vars: Record<string, string> = {};
   // 원시
@@ -439,11 +446,24 @@ export function buildTokens(dials: Dials): Tokens {
   vars["--widget-surface"] = "var(--surface-raised)";
   vars["--widget-ring"] = (dials.paper === "white" || dials.paper === "ink") && !dark ? "var(--line-default)" : dark ? "rgb(255 255 255 / 0.08)" : "rgb(0 0 0 / 0.05)";
   // 떠 있는 것의 그림자, 눌림 바탕, 선택 테두리. 같은 값을 여러 곳에서 쓰니 토큰으로 둔다.
-  vars["--elev-pop"] = dark ? "0 8px 24px rgb(0 0 0 / 0.5)" : "0 8px 24px rgb(0 0 0 / 0.16)";
-  vars["--elev-card"] = dark ? "0 1px 2px rgb(0 0 0 / 0.3)" : "0 1px 2px rgb(0 0 0 / 0.06)";
+  vars["--elev-pop"] = glass ? (dark ? "inset 0 1px 0 rgb(255 255 255 / 0.12), 0 0 0 1px rgb(255 255 255 / 0.07), 0 28px 64px -24px rgb(0 0 0 / 0.72)" : "inset 0 1px 0 rgb(255 255 255 / 0.95), 0 0 0 1px rgb(16 20 40 / 0.07), 0 28px 64px -28px rgb(16 20 40 / 0.3)") : dark ? "0 8px 24px rgb(0 0 0 / 0.5)" : "0 8px 24px rgb(0 0 0 / 0.16)";
+  vars["--elev-card"] = glass ? "0 0 0 0 transparent" : dark ? "0 1px 2px rgb(0 0 0 / 0.3)" : "0 1px 2px rgb(0 0 0 / 0.06)";
   vars["--elev-thumb"] = dark ? "0 2px 6px rgb(0 0 0 / 0.5)" : "0 2px 6px rgb(0 0 0 / 0.2)";
   vars["--scrim"] = dark ? "rgb(0 0 0 / 0.6)" : "rgb(10 12 20 / 0.4)";
   vars["--ring-sel"] = dark ? "rgb(255 255 255 / 0.55)" : "rgb(0 0 0 / 0.3)";
+  // 면의 결. 유리는 면을 반쯤 비우고, 깊이를 그림자 대신 위쪽 밝은 선과 안쪽 가는 선으로 낸다.
+  // 평면에서는 같은 변수가 지금까지의 선과 불투명한 면으로 풀려서 컴포넌트는 결을 몰라도 된다.
+  vars["--glass-sheen"] = !glass ? "none" : dark ? "linear-gradient(180deg, rgb(255 255 255 / 0.065), rgb(255 255 255 / 0) 62%)" : "linear-gradient(180deg, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0) 62%)";
+  vars["--glass-edge"] = !glass ? "inset 0 0 0 1px var(--widget-ring)" : dark ? `inset 0 1px 0 ${hair(0.11)}, inset 0 0 0 1px ${hair(0.065)}` : `inset 0 1px 0 rgb(255 255 255 / 0.95), inset 0 0 0 1px ${hair(0.09)}`;
+  vars["--glass-blur"] = glass ? "blur(22px) saturate(1.5)" : "none";
+  vars["--glass-hair"] = glass ? hair(0.1) : "var(--line-default)";
+  vars["--widget-fill"] = glass ? `color-mix(in oklab, var(--surface-raised) ${dark ? 58 : 64}%, transparent)` : "var(--widget-surface)";
+  vars["--layer-fill"] = glass ? `color-mix(in oklab, var(--surface-raised) ${dark ? 80 : 84}%, transparent)` : "var(--surface-raised)";
+  vars["--well-fill"] = glass ? (dark ? "rgb(0 0 0 / 0.28)" : "rgb(255 255 255 / 0.72)") : "var(--surface-raised)";
+  vars["--well-edge"] = !glass ? "none" : dark ? "inset 0 1px 2px rgb(0 0 0 / 0.4)" : "inset 0 1px 2px rgb(16 20 40 / 0.06)";
+  // 빛은 한 곳: 작품 영역 위쪽의 은은한 포인트 색 한 점, 그리고 주 버튼 아래
+  vars["--stage-light"] = glass ? `radial-gradient(52% 340px at 76% 0%, color-mix(in oklab, var(--accent-default) ${dark ? 20 : 16}%, transparent), transparent 72%)` : "none";
+  vars["--chart-stroke"] = glass ? "1.75px" : "2.5px";
   vars["--widget-radius"] = "var(--radius-4)";
   vars["--widget-pad"] = `${round(16 * mult)}px`;
   vars["--widget-gap"] = `${round(16 * mult)}px`;
@@ -451,18 +471,27 @@ export function buildTokens(dials: Dials): Tokens {
   vars["--chip-fg"] = "var(--text-inverse)";
   vars["--button-bg"] = "var(--accent-default)";
   vars["--button-fg"] = "var(--accent-on)";
-  vars["--button-radius"] = "var(--radius-2)";
+  vars["--button-radius"] = glass ? "calc(var(--radius-2) * 2)" : "var(--radius-2)";
+  vars["--button-edge"] = glass ? "inset 0 1px 0 rgb(255 255 255 / 0.3)" : "none";
+  vars["--button-secondary-bg"] = glass ? (dark ? "rgb(255 255 255 / 0.05)" : "rgb(255 255 255 / 0.66)") : "transparent";
   vars["--button-height"] = `${CONTROL_H[dials.density]}px`;
-  vars["--button-secondary-border"] = "var(--line-strong)";
+  vars["--button-secondary-border"] = glass ? hair(0.16) : "var(--line-strong)";
   vars["--button-secondary-fg"] = "var(--text-default)";
   vars["--button-weak-bg"] = "var(--accent-soft)";
   vars["--button-weak-fg"] = "var(--accent-text)";
   vars["--card-bg"] = "var(--surface-raised)";
+  vars["--card-fill"] = glass ? "var(--widget-fill)" : "var(--card-bg)";
+  // 머리 붙은 카드: 유리에서는 바깥 판이 반투명 층, 안쪽 웰이 한 단 꺼진 어두운 면
+  vars["--tile-fill"] = glass ? "var(--widget-fill)" : "var(--surface-sunken)";
+  vars["--tile-edge"] = glass ? "var(--glass-edge)" : "inset 0 0 0 1px var(--line-default)";
+  vars["--tile-well"] = glass ? "var(--well-fill)" : "var(--surface-raised)";
+  vars["--tile-well-edge"] = glass ? `var(--well-edge), inset 0 0 0 1px ${hair(0.05)}` : "inset 0 0 0 1px var(--line-default)";
+  vars["--card-edge"] = glass ? "var(--glass-edge)" : "none";
   vars["--card-line"] = "var(--line-default)";
   vars["--card-radius"] = "var(--radius-4)";
   vars["--card-pad"] = "var(--space-4)";
-  vars["--field-bg"] = "var(--surface-raised)";
-  vars["--field-line"] = "var(--line-strong)";
+  vars["--field-bg"] = glass ? "var(--well-fill)" : "var(--surface-raised)";
+  vars["--field-line"] = glass ? hair(0.18) : "var(--line-strong)";
   vars["--field-radius"] = "var(--radius-2)";
   vars["--field-height"] = `${CONTROL_H[dials.density]}px`;
   vars["--row-pad"] = "var(--space-3)";
@@ -474,6 +503,7 @@ export function buildTokens(dials: Dials): Tokens {
   vars["--badge-bg"] = "var(--accent-soft)";
   vars["--badge-fg"] = "var(--accent-text)";
   vars["--badge-radius"] = "var(--radius-full)";
+  vars["--badge-edge"] = glass ? "inset 0 0 0 1px color-mix(in oklab, currentColor 26%, transparent)" : "none";
   vars["--amount-weight"] = "var(--heading-weight)";
   vars["--amount-tracking"] = "var(--heading-tracking)";
   vars["--selection-bg"] = "var(--accent-secondary)";
@@ -521,7 +551,7 @@ export function resolveToken(name: string, t: Tokens): Chain | null {
 
 // ---------- 프리셋 ----------
 
-export type Preset = { slug: string; name: string; note: string; swatches: string[]; dials: Partial<Dials> };
+export type Preset = { slug: string; name: string; note: string; swatches: string[]; /** 이 프리셋이 처음 열리는 밝기. 없으면 밝게 */ theme?: Theme; dials: Partial<Dials> };
 
 export const hueOf = (hex: string) => Math.round(hexToOklch(hex).h);
 
@@ -542,17 +572,29 @@ export const PRESETS: Preset[] = [
     swatches: ["#f2f4f7", "#1a5cf0", "#ffffff"],
     dials: { hue: hueOf("#1a5cf0"), primary: "#1a5cf0", secondary: null, neutral: "cool", paper: "tint", pairing: "pretendard", radius: 12, scale: 112, density: "regular", motion: "calm", trend: "kr" },
   },
+  // 유리: 어두운 면 위 반투명 층, 큰 모서리, 깊이는 밝기 차와 안쪽 가는 선. 포인트 색은 한 곳만 은은하게 빛난다
+  {
+    slug: "glass",
+    name: "유리",
+    note: "어두운 유리, 빛나는 한 점",
+    swatches: ["#15171d", "#f2f3f6", "#8b96ff"],
+    theme: "dark",
+    dials: { hue: hueOf("#8b96ff"), primary: "#8b96ff", secondary: null, neutral: "cool", paper: "tint", pairing: "geist", radius: 14, scale: 104, density: "regular", motion: "calm", finish: "glass", trend: "kr" },
+  },
 ];
 
+// 엔진과 도구(내보내기, 검사, 클레이)의 기준 프리셋은 개인. 앱이 처음 열리는 프리셋은 따로 둔다
 export const DEFAULT_PRESET = PRESETS[0];
+export const APP_PRESET = PRESETS.find((p) => p.slug === "glass") ?? DEFAULT_PRESET;
 export const presetBySlug = (slug: string) => PRESETS.find((p) => p.slug === slug);
-export const presetDials = (p: Preset, theme: Theme = "light"): Dials => ({ ...PRESET_BASE, ...p.dials, theme });
+export const presetDials = (p: Preset, theme: Theme = p.theme ?? "light"): Dials => ({ ...PRESET_BASE, ...p.dials, theme });
 export const DEFAULT_DIALS: Dials = presetDials(DEFAULT_PRESET);
+export const APP_DIALS: Dials = presetDials(APP_PRESET);
 
 // ---------- URL 직렬화 ----------
 
-const KEYS: (keyof Dials)[] = ["hue", "primary", "secondary", "neutral", "paper", "pairing", "radius", "scale", "density", "motion", "theme", "trend"];
-const QUERY_KEY: Record<keyof Dials, string> = { hue: "hue", primary: "pri", secondary: "sec", neutral: "neutral", paper: "paper", pairing: "pairing", radius: "radius", scale: "scale", density: "density", motion: "motion", theme: "theme", trend: "trend" };
+const KEYS: (keyof Dials)[] = ["hue", "primary", "secondary", "neutral", "paper", "pairing", "radius", "scale", "density", "motion", "theme", "finish", "trend"];
+const QUERY_KEY: Record<keyof Dials, string> = { hue: "hue", primary: "pri", secondary: "sec", neutral: "neutral", paper: "paper", pairing: "pairing", radius: "radius", scale: "scale", density: "density", motion: "motion", theme: "theme", finish: "finish", trend: "trend" };
 export const QUERY_KEYS = ["preset", ...Object.values(QUERY_KEY)];
 
 export const sameDials = (a: Dials, b: Dials) => KEYS.every((k) => a[k] === b[k]);
@@ -562,7 +604,7 @@ const sameIgnoringTheme = (a: Dials, b: Dials) => sameDials({ ...a, theme: "ligh
 export function dialsToQuery(d: Dials): string {
   const q = new URLSearchParams();
   const hit = PRESETS.find((p) => sameIgnoringTheme(d, presetDials(p)));
-  const base = hit ? presetDials(hit, "light") : DEFAULT_DIALS;
+  const base = hit ? presetDials(hit) : DEFAULT_DIALS;
   if (hit && hit !== DEFAULT_PRESET) q.set("preset", hit.slug);
   for (const k of KEYS) {
     if (d[k] === base[k]) continue;
@@ -584,7 +626,7 @@ export function parseDials(input: URLSearchParams | Record<string, unknown> | nu
   let out: Dials = { ...base };
   const slug = get("preset");
   const preset = typeof slug === "string" ? presetBySlug(slug) : undefined;
-  if (preset) out = presetDials(preset, base.theme);
+  if (preset) out = presetDials(preset);
   const num = (k: "hue" | "radius" | "scale", lo: number, hi: number) => {
     const v = get(k);
     if (v === undefined || v === "") return;
@@ -614,6 +656,7 @@ export function parseDials(input: URLSearchParams | Record<string, unknown> | nu
   pickEnum("theme", THEMES);
   pickEnum("paper", PAPERS);
   pickEnum("trend", TRENDS);
+  pickEnum("finish", FINISHES);
   return out;
 }
 

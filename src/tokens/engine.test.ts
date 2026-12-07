@@ -171,8 +171,8 @@ describe("3층 변수", () => {
 });
 
 describe("프리셋과 URL", () => {
-  test("프리셋은 개인과 블루 핀테크, 이름이 서로 다르다", () => {
-    expect(PRESETS.map((p) => p.slug)).toEqual(["personal", "blue"]);
+  test("프리셋은 개인과 블루 핀테크, 유리. 이름이 서로 다르다", () => {
+    expect(PRESETS.map((p) => p.slug)).toEqual(["personal", "blue", "glass"]);
     expect(presetBySlug("blue")?.dials.scale).toBeGreaterThan(100);
     expect(DEFAULT_DIALS.primary).toBe("#0e0e0e");
   });

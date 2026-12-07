@@ -1,14 +1,14 @@
 // 다이얼 상태: URL 쿼리 > localStorage > 기본값. 바뀔 때마다 :root 에 CSS 변수를 심고 주소창 쿼리를 맞춘다.
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { TokenContext, type ToastItem, type TokenCtx } from "./context.ts";
-import { DEFAULT_DIALS, QUERY_KEYS, buildTokens, dialsToQuery, parseDials, presetBySlug, presetDials, sameDials, type Dials } from "./engine.ts";
+import { APP_DIALS, QUERY_KEYS, buildTokens, dialsToQuery, parseDials, presetBySlug, presetDials, sameDials, type Dials } from "./engine.ts";
 import { record, redo as redoStep, seal, startHistory, undo as undoStep } from "./history.ts";
 import { copy } from "@/copy";
 
 const STORAGE_KEY = "harness.tokens.1";
 
 function readInitial(): Dials {
-  if (typeof window === "undefined") return DEFAULT_DIALS;
+  if (typeof window === "undefined") return APP_DIALS;
   const q = new URLSearchParams(window.location.search);
   if (QUERY_KEYS.some((k) => q.has(k))) return parseDials(q);
   try {
@@ -17,7 +17,7 @@ function readInitial(): Dials {
   } catch {
     // 저장소가 막혀 있어도 동작한다
   }
-  return DEFAULT_DIALS;
+  return APP_DIALS;
 }
 
 const typing = (el: EventTarget | null) => {
@@ -124,15 +124,15 @@ export function TokenProvider({ children }: { children: (tokens: ReturnType<type
     );
   }, []);
   const reset = useCallback(() => {
-    setDials(DEFAULT_DIALS);
+    setDials(APP_DIALS);
     toast(copy.toast.reset);
   }, [toast]);
-  // 프리셋을 입혀도 지금의 라이트·다크는 지킨다
+  // 프리셋을 입혀도 지금의 라이트·다크는 지킨다. 밝기를 정해 둔 프리셋(유리)만 그 밝기로 연다
   const applyPreset = useCallback(
     (slug: string) => {
       const p = presetBySlug(slug);
       if (!p) return;
-      setDials((prev) => presetDials(p, prev.theme));
+      setDials((prev) => presetDials(p, p.theme ?? prev.theme));
       toast(copy.toast.preset(p.name));
     },
     [toast],
@@ -153,7 +153,7 @@ export function TokenProvider({ children }: { children: (tokens: ReturnType<type
     () => ({
       dials,
       tokens,
-      isDefault: sameDials(dials, DEFAULT_DIALS),
+      isDefault: sameDials(dials, APP_DIALS),
       set,
       reset,
       applyPreset,

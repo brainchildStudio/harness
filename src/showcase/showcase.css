@@ -116,7 +116,7 @@
   /* 작품 영역: 다이얼이 칠하는 화면이라 틀의 변수를 쓰지 않아요 */
   .sc-stage {
     border-radius: 28px;
-    background: var(--surface-canvas);
+    background: var(--stage-light, none), var(--surface-canvas);
     color: var(--text-default);
     box-shadow:
       0 0 0 1px var(--line-shell-strong),
