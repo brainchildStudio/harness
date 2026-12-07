@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import { hexToOklch } from "../../src/tokens/color.ts";
-import { buildClayTokens, CLAY_ROLES, CLAY_TONES, clayHexes } from "../../src/tokens/clay.ts";
+import { buildClayTokens, CLAY_ROLES, CLAY_TONES, clayHexes, claySecondaryHue, NEAR_SEC_OFFSET } from "../../src/tokens/clay.ts";
 import { PRESETS, presetDials } from "../../src/tokens/engine.ts";
 import { clayTokenFile } from "./export-tokens.ts";
 
@@ -34,6 +34,17 @@ describe("클레이 3D 토큰", () => {
     }
     expect(personal.palette.primary.base).not.toBe(blue.palette.primary.base);
     expect(personal.palette.secondary.base).not.toBe(blue.palette.secondary.base);
+  });
+
+  test("보조색은 주색 곁(주색 + 35도)에 놓여 화면의 아이콘과 같은 색이다", () => {
+    for (const [t, dials] of [[personal, presetDials(PRESETS[0])], [blue, presetDials(PRESETS[1])]] as const) {
+      const h = hexToOklch(t.palette.secondary.base).h;
+      expect(claySecondaryHue(dials)).toBe((dials.hue + NEAR_SEC_OFFSET) % 360);
+      expect(Math.abs(((h - (dials.hue + NEAR_SEC_OFFSET) + 540) % 360) - 180)).toBeLessThan(12);
+    }
+    // 둘째 색이 주색과 30도 넘게 떨어져 있으면 그 색을 그대로 쓴다
+    const split = { ...presetDials(PRESETS[1]), secondary: "#ff7a1a" };
+    expect(Math.abs(claySecondaryHue(split) - hexToOklch("#ff7a1a").h)).toBeLessThan(0.01);
   });
 
   test("중성색 온도가 중성 역할에 드러난다", () => {

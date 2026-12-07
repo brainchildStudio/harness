@@ -64,6 +64,16 @@ const MOTION_AMOUNT: Record<Motion, number> = { off: 0.4, calm: 0.7, lively: 1 }
 
 const round = (v: number, d = 2) => Math.round(v * 10 ** d) / 10 ** d;
 
+/** 보조색이 따로 없을 때 주색에서 떨어뜨리는 색상각. 반대편으로 밀면 보라 옆에 올리브가 생겨서 곁에 둔다 */
+export const NEAR_SEC_OFFSET = 35;
+
+/** 보조색 색상각. 프리셋 둘째 색이 주색과 30도 넘게 떨어져 있으면 그 색을, 아니면 주색 곁(주색 + 35도)을 쓴다. 화면의 아이콘과 3D 토큰이 이 규칙 하나를 같이 읽는다 */
+export function claySecondaryHue(dials: Dials): number {
+  const own = dials.secondary ? hexToOklch(dials.secondary).h : null;
+  const apart = own !== null && Math.abs(((own - dials.hue + 540) % 360) - 180) > 30;
+  return apart ? (own as number) : (dials.hue + NEAR_SEC_OFFSET) % 360;
+}
+
 export function buildClayTokens(dials: Dials, preset = "custom", finish: ClayFinish = "clay"): ClayTokens {
   const glass = finish === "glass";
   const gloss = finish === "gloss" || glass;
@@ -71,8 +81,7 @@ export function buildClayTokens(dials: Dials, preset = "custom", finish: ClayFin
   const tc = glass ? GLASS_C : gloss ? GLOSS_C : TONE_C;
   const t = buildTokens(dials);
   const hue = dials.hue;
-  // 보조색은 브랜드 색상각의 반대편. 프리셋 둘째 색이 같은 색상각이면 반대편으로 민다.
-  const secHue = dials.secondary && Math.abs(((hexToOklch(dials.secondary).h - hue + 540) % 360) - 180) > 30 ? hexToOklch(dials.secondary).h : (hue + 180) % 360;
+  const secHue = claySecondaryHue(dials);
   const ramp = (h: number) => Object.fromEntries((Object.keys(TONE_L) as ClayTone[]).map((tone) => [tone, oklchToHex({ l: tl[tone], c: tc[tone], h })])) as Record<ClayTone, string>;
 
   // 중성과 흰색은 중성 램프(온도가 반영된다)에서 가져온다

@@ -3,6 +3,12 @@
 @layer components {
   .ic {
     container: ic / inline-size;
+    /* ds-allow color/token-only: 기준 그림의 흰 바탕과 같은 흰색 판이에요 */
+    --ic-stand: #ffffff;
+  }
+  /* 어두운 화면에서는 흰 판이 화면에서 가장 밝은 면이 돼요. 우묵한 어두운 판에 위에서 빛 한 줄기만 떨어뜨려요 */
+  [data-theme="dark"] .ic {
+    --ic-stand: radial-gradient(78% 64% at 50% 30%, color-mix(in oklab, var(--text-default) 13%, transparent), transparent 72%), var(--tile-well, var(--surface-sunken));
   }
   .ic-sect {
     padding-block: 32px;
@@ -69,8 +75,7 @@
     min-height: 272px;
     overflow: hidden;
     border-radius: var(--radius-3);
-    /* ds-allow color/token-only: 기준 그림의 흰 바탕과 같은 흰색 판이에요 */
-    background: #ffffff;
+    background: var(--ic-stand);
     box-shadow: inset 0 0 0 1px var(--line-default);
   }
   .ic-info {
@@ -130,8 +135,7 @@
     height: 56px;
     overflow: hidden;
     border-radius: var(--radius-2);
-    /* ds-allow color/token-only: 기준 그림의 흰 바탕과 같은 흰색 판이에요 */
-    background: #ffffff;
+    background: var(--ic-stand);
     box-shadow: inset 0 0 0 1px var(--line-default);
   }
   .ic-opt-mark {
@@ -180,8 +184,7 @@
     aspect-ratio: 4 / 3;
     overflow: hidden;
     border-radius: var(--radius-3);
-    /* ds-allow color/token-only: 기준 그림의 흰 바탕과 같은 흰색 판이에요 */
-    background: #ffffff;
+    background: var(--ic-stand);
   }
   .ic-tile-foot {
     display: flex;
@@ -381,5 +384,11 @@
       transform: none;
       transition: none;
     }
+  }
+  /* 어두운 유리에서는 꽉 찬 포인트 색 판이 화면에서 혼자 빛나요. 유리 한 장에 포인트 색이 한쪽에서 번지게 바꿔요 */
+  [data-finish="glass"][data-theme="dark"] .ic-stat {
+    background: radial-gradient(120% 84% at 0% 0%, color-mix(in oklab, var(--accent-default) 46%, transparent), transparent 72%), var(--widget-fill);
+    box-shadow: var(--glass-edge);
+    color: var(--text-default);
   }
 }

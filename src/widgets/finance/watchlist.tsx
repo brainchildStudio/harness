@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import { AnimatedNumber, jitter, useLiveSeries, useMotion, usePresets, useTicker, Widget, WidgetHeader } from "./_shared";
 import { Segment } from "@/ui/Segment";
 import { cn } from "@/ui/cn";
@@ -39,7 +39,13 @@ function Tile({ stock, i, mode, picked, onPick, hold }: { stock: Stock; i: numbe
       onClick={onPick}
       {...presets.tactile}
       {...presets.enter(i)}
-      className={cn("relative flex min-w-0 cursor-pointer flex-col rounded-[var(--radius)] p-2 text-left ring-1 ring-inset transition-colors duration-mid", up ? "bg-trend-up-soft" : "bg-trend-down-soft", picked ? "ring-line-strong" : "ring-transparent")}
+      style={{ "--tile-trend": up ? "var(--trend-up)" : "var(--trend-down)" } as CSSProperties}
+      className={cn(
+        // 면은 등락색의 옅은 단계, 아래쪽에만 등락색이 맑게 번지고 테두리도 같은 색으로 잡아요
+        "relative flex min-w-0 cursor-pointer flex-col rounded-[var(--radius)] p-2 text-left ring-1 ring-inset transition-[box-shadow,background-color] duration-mid [background-image:linear-gradient(to_top,color-mix(in_oklab,var(--tile-trend)_28%,transparent),transparent_64%)]",
+        up ? "bg-trend-up-soft" : "bg-trend-down-soft",
+        picked ? "ring-[color-mix(in_oklab,var(--tile-trend)_85%,transparent)]" : "ring-[color-mix(in_oklab,var(--tile-trend)_26%,transparent)]",
+      )}
     >
       <span className="truncate text-xs font-semibold text-heading">{stock.name}</span>
       <AnimatedNumber value={price} format={{ maximumFractionDigits: 0 }} className="text-sm font-semibold text-heading" willChange />

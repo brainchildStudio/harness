@@ -12,9 +12,9 @@
             "deep": "#7b69c6"
           },
           "secondary": {
-            "soft": "#d3d6a1",
-            "base": "#aaab3f",
-            "deep": "#808000"
+            "soft": "#e9c2eb",
+            "base": "#cd87d1",
+            "deep": "#a35aa7"
           },
           "neutral": {
             "soft": "#dedede",
@@ -106,9 +106,9 @@
             "deep": "#7758da"
           },
           "secondary": {
-            "soft": "#dbde8f",
-            "base": "#abac00",
-            "deep": "#797a00"
+            "soft": "#fac1fc",
+            "base": "#db78e2",
+            "deep": "#a941b0"
           },
           "neutral": {
             "soft": "#dedede",
@@ -200,9 +200,9 @@
             "deep": "#8c79e0"
           },
           "secondary": {
-            "soft": "#e9ebc5",
-            "base": "#c2c564",
-            "deep": "#929300"
+            "soft": "#faddfb",
+            "base": "#e5a3e8",
+            "deep": "#b969be"
           },
           "neutral": {
             "soft": "#dedede",
@@ -296,9 +296,9 @@
             "deep": "#4d77cc"
           },
           "secondary": {
-            "soft": "#e8ce9d",
-            "base": "#cc9c33",
-            "deep": "#9c7200"
+            "soft": "#d6c8fa",
+            "base": "#af92eb",
+            "deep": "#8565c1"
           },
           "neutral": {
             "soft": "#d7dfe9",
@@ -390,9 +390,9 @@
             "deep": "#346be2"
           },
           "secondary": {
-            "soft": "#f8d28a",
-            "base": "#d19a00",
-            "deep": "#956d00"
+            "soft": "#dccfff",
+            "base": "#b28aff",
+            "deep": "#8552d3"
           },
           "neutral": {
             "soft": "#d7dfe9",
@@ -484,9 +484,9 @@
             "deep": "#5a89e6"
           },
           "secondary": {
-            "soft": "#f8e6c3",
-            "base": "#e3b65c",
-            "deep": "#b38300"
+            "soft": "#ebe3ff",
+            "base": "#c7adff",
+            "deep": "#9875da"
           },
           "neutral": {
             "soft": "#d7dfe9",
@@ -580,9 +580,9 @@
             "deep": "#7969c7"
           },
           "secondary": {
-            "soft": "#d4d5a0",
-            "base": "#abab3e",
-            "deep": "#817f00"
+            "soft": "#e9c2eb",
+            "base": "#cc87d2",
+            "deep": "#a25aa9"
           },
           "neutral": {
             "soft": "#d7dfe9",
@@ -674,9 +674,9 @@
             "deep": "#7558da"
           },
           "secondary": {
-            "soft": "#dcdd8f",
-            "base": "#adab00",
-            "deep": "#7b7900"
+            "soft": "#f9c1fd",
+            "base": "#da78e3",
+            "deep": "#a842b2"
           },
           "neutral": {
             "soft": "#d7dfe9",
@@ -768,9 +768,9 @@
             "deep": "#8b7ae0"
           },
           "secondary": {
-            "soft": "#eaebc5",
-            "base": "#c4c463",
-            "deep": "#949200"
+            "soft": "#f9ddfb",
+            "base": "#e4a3e9",
+            "deep": "#b869bf"
           },
           "neutral": {
             "soft": "#d7dfe9",

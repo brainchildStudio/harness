@@ -1,4 +1,4 @@
-// 위젯 탭과 컴포넌트 탭의 첫머리. 숫자는 카드 대신 가는 선으로 나눈 장부로 보여요. 연락처는 바닥줄에 있어요.
+// 위젯 탭 첫 화면과 나머지 탭의 머리. 숫자는 카드 대신 가는 선으로 나눈 장부로 보여요. 연락처는 바닥줄에 있어요.
 
 export type Stat = { label: string; n: number; unit: string };
 
@@ -45,14 +45,13 @@ export function Hero({ stats, total }: { stats: Stat[]; total: number }) {
   );
 }
 
-/** 목록 화면의 낮은 머리. 왼쪽에 이름과 한 줄, 오른쪽에 눕힌 장부 */
-export function ShelfIntro({ eyebrow, title, lead, stats }: { eyebrow: string; title: string; lead: string; stats?: Stat[] }) {
+/** 탭 머리. 모든 탭이 같은 리듬을 써요: 왼쪽에 이름과 한두 줄 설명, 오른쪽에 눕힌 장부(있을 때만) */
+export function TabHead({ title, lead, stats }: { title: string; lead: string; stats?: Stat[] }) {
   return (
-    <header className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6 pt-2">
+    <header className="sc-head">
       <div className="min-w-0">
-        <p className="sc-eyebrow mb-3">{eyebrow}</p>
-        <h1 className="m-0 text-[28px] font-bold leading-tight tracking-[-0.035em] text-heading sm:text-[36px]">{title}</h1>
-        <p className="m-0 mt-2 max-w-[520px] text-[14px] leading-relaxed text-secondary [word-break:keep-all]">{lead}</p>
+        <h1>{title}</h1>
+        <p>{lead}</p>
       </div>
       {stats ? <Ledger stats={stats} flat /> : null}
     </header>

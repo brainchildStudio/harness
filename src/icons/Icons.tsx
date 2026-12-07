@@ -1,10 +1,10 @@
 import { useMemo, useRef, useState, type ReactNode } from "react";
-import { CLAY_FINISHES, CLAY_ROLES, CLAY_TONES, FINISH_NAME, buildClayTokens, type ClayFinish, type ClayRole, type ClayTone } from "@/tokens/clay";
+import { CLAY_FINISHES, CLAY_ROLES, CLAY_TONES, FINISH_NAME, buildClayTokens, claySecondaryHue, type ClayFinish, type ClayRole, type ClayTone } from "@/tokens/clay";
 import { Segment } from "@/ui/Segment";
 import { useTokens } from "@/tokens/useTokens";
 import { cn } from "@/ui/cn";
 import { DEFAULT_PRESET } from "@/tokens/engine";
-import { hexToOklch, hexToRgb } from "@/tokens/color";
+import { hexToRgb } from "@/tokens/color";
 import type { Dials } from "@/tokens/engine";
 import { CLAY } from "./data.generated";
 import "./icons.css";
@@ -21,14 +21,11 @@ function hslHue(hex: string) {
 const ART_HUE = 157;
 /** 기준 그림의 보조색(분홍)의 OKLCH 색상각. 초록과 반대편에 그렸다 */
 const ART_SEC_HUE = 337;
-/** 보조색이 따로 없는 프리셋은 주색 곁(주색 + 35도)에 둬서 두 톤이 한 계열로 보이게 한다. 반대편으로 밀면 보라 옆에 올리브가 생긴다 */
-const NEAR_SEC_OFFSET = 35;
 /** 기준 그림은 위 색으로 그렸다. 층마다 지금 색상각과 기준 색상각 차이만큼 돌린다(주색 층, 보조색 층) */
 function iconHueShifts(dials: Dials, finish: ClayFinish) {
   const base = (d: Dials) => buildClayTokens(d, "custom", finish).palette.primary.base;
   const ref = { ...dials, ...DEFAULT_PRESET.dials, secondary: null } as Dials;
-  const hasSec = dials.secondary && Math.abs(((hexToOklch(dials.secondary).h - dials.hue + 540) % 360) - 180) > 30;
-  const secHue = hasSec ? hexToOklch(dials.secondary as string).h : (dials.hue + NEAR_SEC_OFFSET) % 360;
+  const secHue = claySecondaryHue(dials);
   const diff = (now: string, art: string) => Math.round(((hslHue(now) - hslHue(art) + 540) % 360) - 180);
   return {
     primary: diff(base(dials), base({ ...ref, hue: ART_HUE })),

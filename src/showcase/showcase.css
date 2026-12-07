@@ -146,6 +146,51 @@
     white-space: pre;
   }
 
+  /* 탭 머리: 탭마다 같은 리듬. 이름 한 줄, 설명 한두 줄, 오른쪽에 눕힌 장부 */
+  .sc-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px 40px;
+    padding-top: 8px;
+  }
+  .sc-head h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+    color: var(--text-default);
+  }
+  .sc-head p {
+    margin: 8px 0 0;
+    max-width: 640px;
+    font-size: 14px;
+    line-height: 1.6;
+    word-break: keep-all;
+    color: var(--text-muted);
+  }
+  @media (min-width: 640px) {
+    .sc-head h1 {
+      font-size: 30px;
+    }
+  }
+  /* 작품 영역 바로 위 한 줄: 왼쪽에 섹션 칩이나 소제목, 오른쪽에 지금 칠한 프리셋 안내 */
+  .sc-stagebar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 24px;
+  }
+  .sc-stagebar-note {
+    margin: 0 4px 0 auto;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--text-subtle);
+  }
+
   /* 첫머리 숫자 장부: 카드 없이 가는 선으로만 나눠요 */
   .sc-ledger {
     display: grid;
@@ -265,28 +310,35 @@
     font-size: 24px;
   }
 
-  /* 작품 영역 위에 꽂힌 프리셋 탭. 고른 탭은 작품 영역과 같은 종이로 이어져요 */
+  /* 작품 영역 위에 꽂힌 프리셋 탭. 고른 탭은 작품 영역과 같은 종이로 이어져요.
+     자리가 모자라면 글자를 자르지 않고 덜 중요한 것부터 접어요: 고르지 않은 탭의 설명과 번호, 그다음 색 점 */
+  .sc-tabs-host {
+    container: tabs / inline-size;
+  }
   .sc-tabs {
     position: relative;
     z-index: 1;
     display: flex;
     align-items: flex-end;
     gap: 4px;
-    padding: 0 24px;
+    padding: 0 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .sc-tabs::-webkit-scrollbar {
+    display: none;
   }
   .sc-tab {
     display: flex;
-    flex: 1 1 0;
+    flex: 0 0 auto;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
     box-sizing: border-box;
-    min-width: 0;
-    max-width: 264px;
-    min-height: 56px;
+    min-height: 48px;
     position: relative;
     top: -1px;
     margin: 0;
-    padding: 8px 16px;
+    padding: 8px 8px;
     border: 1px solid var(--line-default);
     border-bottom: 0;
     border-radius: 16px 16px 0 0;
@@ -294,6 +346,7 @@
     color: var(--text-muted);
     font: inherit;
     text-align: left;
+    white-space: nowrap;
     cursor: pointer;
     transition: background-color var(--duration-1) var(--ease-default), color var(--duration-1) var(--ease-default);
   }
@@ -303,16 +356,26 @@
   }
   .sc-tab[aria-checked="true"] {
     top: 0;
-    min-height: 64px;
+    min-height: 56px;
     border-color: var(--line-shell-strong);
     background: var(--surface-canvas);
     color: var(--text-default);
     cursor: default;
   }
-  .sc-tab-note {
+  .sc-tab-name {
     display: block;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .sc-tab-note {
+    display: none;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--text-muted);
   }
   .sc-tab-no {
+    display: none;
     font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
     font-size: 12px;
     letter-spacing: 0.08em;
@@ -322,9 +385,21 @@
     color: var(--accent-text);
   }
   .sc-tab-dots {
-    display: inline-flex;
+    display: none;
     flex: none;
-    margin-left: auto;
+    margin-left: 4px;
+    padding-left: 4px;
+  }
+  @container tabs (min-width: 350px) {
+    .sc-tabs {
+      padding: 0 12px;
+    }
+    .sc-tab {
+      padding: 8px 12px;
+    }
+    .sc-tab[aria-checked="true"] .sc-tab-dots {
+      display: inline-flex;
+    }
   }
   .sc-tab-dots i {
     width: 16px;
@@ -333,25 +408,39 @@
     border-radius: 50%;
     box-shadow: 0 0 0 1px var(--line-strong);
   }
-  @media (max-width: 639px) {
+  /* 중간 폭: 탭마다 색 점, 고른 탭에는 번호와 설명 */
+  @container tabs (min-width: 600px) {
     .sc-tabs {
-      padding: 0 16px;
+      padding: 0 24px;
     }
     .sc-tab {
-      gap: 8px;
-      padding: 8px 12px;
-    }
-    .sc-tab {
-      flex: 0 1 auto;
-      min-height: 48px;
+      gap: 12px;
+      min-height: 56px;
+      padding: 8px 16px;
     }
     .sc-tab[aria-checked="true"] {
-      min-height: 56px;
+      min-height: 64px;
+    }
+    .sc-tab-dots {
+      display: inline-flex;
+    }
+    .sc-tab[aria-checked="true"] .sc-tab-no,
+    .sc-tab[aria-checked="true"] .sc-tab-note {
+      display: block;
+    }
+  }
+  /* 넓은 폭: 탭 넷 모두 번호와 설명까지 */
+  @container tabs (min-width: 940px) {
+    .sc-tab {
+      flex: 1 1 auto;
+      max-width: 280px;
     }
     .sc-tab-no,
-    .sc-tab-note,
-    .sc-tab:not([aria-checked="true"]) .sc-tab-dots {
-      display: none;
+    .sc-tab-note {
+      display: block;
+    }
+    .sc-tab-dots {
+      margin-left: auto;
     }
   }
 

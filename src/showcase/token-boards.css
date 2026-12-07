@@ -501,4 +501,10 @@
       animation: none;
     }
   }
+  /* 어두운 유리에서는 꽉 찬 포인트 색 판이 화면에서 혼자 빛나요. 유리 한 장에 포인트 색이 한쪽에서 번지게 바꿔요 */
+  [data-finish="glass"][data-theme="dark"] .tb-glyph {
+    background: radial-gradient(120% 84% at 0% 0%, color-mix(in oklab, var(--accent-default) 46%, transparent), transparent 72%), var(--widget-fill);
+    box-shadow: var(--glass-edge);
+    color: var(--text-default);
+  }
 }

@@ -14,7 +14,7 @@ import { Docs } from "@/showcase/Docs";
 import { ExportDialog } from "@/showcase/ExportDialog";
 import { Board, IndexStrip, ShelfHead } from "@/showcase/Gallery";
 import { Header, TABS, type Tab } from "@/showcase/Header";
-import { Hero, ShelfIntro, type Stat } from "@/showcase/Hero";
+import { Hero, TabHead, type Stat } from "@/showcase/Hero";
 import { ShellFooter } from "@/showcase/ShellFooter";
 import { StageTabs } from "@/showcase/StageTabs";
 import { useFrameVars } from "@/showcase/frame";
@@ -30,7 +30,7 @@ const INTRO: Record<Tab, [string, string]> = {
   widgets: ["위젯", "분야마다 위젯이 모두 같은 토큰에서 색, 모서리, 숫자 크기를 받아요. 다이얼을 돌리면 이 화면이 바로 달라져요."],
   components: ["공통 컴포넌트", "버튼부터 스위치, 슬라이더, 시트, 표, 차트까지 묶음별로 모았어요. 색과 크기를 직접 정하지 않고 토큰만 읽어요."],
   harness: ["하네스", "디자인 규칙을 사람이 아니라 시스템이 지키게 해요."],
-  icons: ["아이콘", "토큰이 지키는 클레이 3D 아이콘이에요. 지금 보이는 아이콘은 GPT 가 그린 기준 그림 그대로예요. Blender 도형 조합으로 옮기는 3D 재현은 실험 중이에요."],
+  icons: ["아이콘", "토큰이 지키는 클레이 3D 아이콘이에요. 지금 보이는 그림은 GPT 가 그린 기준 그림이고, Blender 도형 조합으로 옮기는 3D 재현은 실험 중이에요."],
   docs: ["문서", "설치부터 위젯 만들기, 다이얼과 토큰, 규칙과 검사까지 이 하네스를 쓰는 방법을 모았어요."],
   tokens: ["토큰", "원시, 시맨틱, 컴포넌트 세 층으로 쌓은 토큰을 한눈에 봐요. 글자 색은 대비를 자동으로 맞춰요."],
 };
@@ -184,74 +184,50 @@ export function App() {
   // 좁은 화면에서 왼쪽 메뉴를 대신하는 칩 줄. 분야를 먼저 고르면 그 분류가 이어서 나와요
   const chosenDomain = navDomains.find((d) => d.slug === domainSlug);
   const narrowChips =
-    tab === "components" ? null : tab === "widgets" ? (
+    tab === "widgets" ? (
       <div className="flex flex-col gap-2 lg:hidden">
         <Chips items={[{ slug: "all", label: "전체", count: shelf.items.length }, ...navDomains.map((d) => ({ slug: d.slug, label: d.name, count: d.count }))]} value={domainSlug} onChange={(s) => setView((v) => ({ ...v, cat: s }))} />
         {chosenDomain ? <Chips items={[{ slug: chosenDomain.slug, label: "모두", count: chosenDomain.count }, ...chosenDomain.categories.map((c) => ({ slug: catKey(chosenDomain.slug, c.slug), label: c.name, count: c.count }))]} value={cat} onChange={(s) => setView((v) => ({ ...v, cat: s }))} /> : null}
       </div>
-    ) : tab === "docs" || tab === "harness" ? null : (
-      <Chips items={chips} value={cat} onChange={(s) => setView((v) => ({ ...v, cat: s }))} />
-    );
+    ) : null;
 
   const [title, lead] = INTRO[tab];
   const stageNote = `다이얼이 칠하는 화면 · ${activePreset(dials)?.name ?? "직접 조정"} · ${dials.theme === "dark" ? "어둡게" : "밝게"}`;
   const stats = statsOf(noun, shelf.items.length, tab === "widgets" ? ["분야", domains.length] : ["묶음", componentGroups.length], tokens.fixes.length);
-  const intro =
-    tab === "widgets" && cat === "all" ? (
-      <Hero stats={stats} total={widgets.length} />
-    ) : tab === "widgets" || tab === "components" ? (
-      <ShelfIntro eyebrow={tab} title={title} lead={lead} stats={tab === "components" ? stats : undefined} />
-    ) : tab === "harness" ? (
-      // 본문 챕터마다 머리가 있어서 탭 머리는 한 줄로 줄여요
-      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-        <h1 className="m-0 text-[24px] font-bold leading-tight tracking-[-0.03em] text-heading">{title}</h1>
-        <p className="m-0 text-[14px] leading-relaxed text-secondary">{lead}</p>
-      </div>
-    ) : (
-      <>
-        <p className="sc-eyebrow mb-3">{tab}</p>
-        <h1 className="m-0 text-[30px] font-bold leading-tight tracking-[-0.035em] text-heading sm:text-[36px]">{title}</h1>
-        <p className="mt-2 max-w-[640px] text-[14px] leading-relaxed text-secondary">{lead}</p>
-      </>
-    );
+  // 머리는 탭마다 같은 리듬이에요. 위젯 첫 화면만 소개 한 장을 따로 써요
+  const intro = tab === "widgets" && cat === "all" ? <Hero stats={stats} total={widgets.length} /> : <TabHead title={title} lead={lead} stats={tab === "components" ? stats : undefined} />;
 
-  // 위젯 탭은 프리셋 탭이 꽂힌 작품 영역, 컴포넌트 탭은 묶음 색인 줄이 붙은 견본 판, 나머지 탭은 지금대로예요
+  // 작품 영역 바로 위 한 줄: 왼쪽에 섹션 칩(없으면 소제목), 오른쪽에 지금 칠한 프리셋 안내
+  const stageBar = (
+    <div className="sc-stagebar">
+      {chips.length ? <Chips items={chips} value={cat} onChange={pick} /> : <p className="sc-eyebrow">Stage</p>}
+      <p className="sc-stagebar-note">{stageNote}</p>
+    </div>
+  );
+
+  // 위젯 탭은 프리셋 탭이 꽂힌 작품 영역, 컴포넌트 탭은 묶음 색인 줄이 붙은 견본 판이에요
   const stage =
     tab === "widgets" ? (
       <div>
         <StageTabs />
-        <div className="sc-stage p-4 md:p-6" style={tokens.vars as CSSProperties}>
+        <div className="sc-stage p-4 md:p-6" data-finish={dials.finish} data-theme={dials.theme} style={tokens.vars as CSSProperties}>
           {body()}
         </div>
       </div>
-    ) : tab === "harness" ? (
-      // 섹션 칩과 작품 영역 안내를 한 줄에 놓아 본문을 올려요
-      <>
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-          <Chips items={chips} value={cat} onChange={pick} />
-          <p className="m-0 text-[12px] text-tertiary">{stageNote}</p>
-        </div>
-        <div className="sc-stage -mt-2 p-4 md:p-6" style={tokens.vars as CSSProperties}>
-          {body()}
-        </div>
-      </>
     ) : (
-      <>
-        <div className="flex items-center justify-between gap-3">
-          <p className="sc-eyebrow">Stage</p>
-          <p className="m-0 text-right text-[12px] text-tertiary">{stageNote}</p>
-        </div>
+      <div className="flex flex-col gap-3">
+        {stageBar}
         {tab === "components" ? (
-          <div className="sc-stage -mt-3" style={tokens.vars as CSSProperties}>
+          <div className="sc-stage" data-finish={dials.finish} data-theme={dials.theme} style={tokens.vars as CSSProperties}>
             <IndexStrip total={shelf.items.length} groups={navDomains} value={cat} onChange={pick} />
             <div className="p-4 md:p-6">{body()}</div>
           </div>
         ) : (
-          <div className="sc-stage -mt-3 p-4 md:p-6" style={tokens.vars as CSSProperties}>
+          <div className="sc-stage p-4 md:p-6" data-finish={dials.finish} data-theme={dials.theme} style={tokens.vars as CSSProperties}>
             {body()}
           </div>
         )}
-      </>
+      </div>
     );
 
   // 문서는 읽는 글이라 탭 머리와 작품 영역 없이 바로 놓아요
@@ -265,7 +241,7 @@ export function App() {
         <motion.div key={`${tab}-${tab === "widgets" && cat === "all"}`} {...FADE_IN}>
           {intro}
         </motion.div>
-        <motion.div key={tab === "components" ? tab : `${tab}/${cat}`} className={cn("flex flex-col gap-6", tab === "widgets" ? "mt-8" : tab === "harness" ? "mt-4" : "mt-6")} {...FADE_IN}>
+        <motion.div key={tab === "components" ? tab : `${tab}/${cat}`} className={cn("flex flex-col gap-6", tab === "widgets" ? "mt-8" : "mt-5")} {...FADE_IN}>
           {narrowChips}
           {stage}
         </motion.div>

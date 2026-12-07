@@ -1,6 +1,6 @@
 # 진행 상황
 
-다른 세션이나 Codex 가 이어받을 때 먼저 읽는 파일이다. 끝난 일은 지우고 지금 상태만 둔다. (마지막 갱신 2026-12-05)
+다른 세션이나 Codex 가 이어받을 때 먼저 읽는 파일이다. 끝난 일은 지우고 지금 상태만 둔다. (마지막 갱신 2026-12-07)
 계획 전체는 `PLAN.md`, 이 레포의 약속은 `CLAUDE.md` 에 있다.
 
 ## 지금 어디쯤
@@ -13,6 +13,8 @@
 - 모바일(12-04): 435px 아래 격자는 행이 내용만큼 늘어(`.bento` `minmax(var(--row), auto)`) 카드가 안 잘린다. 터치 기기(`pointer: coarse`)에서만 버튼·칩의 누르는 영역을 가로세로 44px 로 넓힌다(`src/styles.css`). 남은 흠: 붙은 버튼끼리 넓힌 영역이 겹침, 세그먼트처럼 overflow 로 잘리는 틀 안은 44px 미만.
 
 - 브랜드 보라(12-06, 미커밋): 개인 프리셋 포인트를 초록 #1f7a4d 에서 보라 #5b44a8 로(`src/tokens/engine.ts`, 어두운 테마는 엔진이 대비 보정). 파비콘·apple-touch-icon·og.png 교체(`public/`, `index.html` og 태그). 클레이 아이콘은 초록 기준 그림이라 `Icons.tsx` 의 `ART_HUE` 로 기준 색상각을 고정(보조색이 올리브로 돌아가는 흠). `pnpm clay tokens` 로 clay-tokens.json 갱신.
+
+- 틀·탭·유리 결 다듬기(12-07, 미커밋): 탭 머리를 하나로 맞춤(`TabHead` 제목+한 줄 설명, 그 아래 `.sc-stagebar` 에 섹션 칩과 무대 설명, `src/showcase/Hero.tsx`·`src/app.tsx`·`showcase.css`). 프리셋 탭은 유리가 맨 앞이고 너비(컨테이너 쿼리 350·600·940)에 따라 점·번호·설명을 접어 잘리지 않는다(`StageTabs.tsx`). 다이얼 패널은 내보내기 버튼 위로 흐려지게(`SideSheet.tsx`). 클레이 보조색 규칙을 `claySecondaryHue`(주색 + 35도, `src/tokens/clay.ts`) 하나로 모아 화면 아이콘과 3D 토큰이 같은 색이다(올리브 흠 해결, `pnpm clay tokens` 로 다시 만듦). 유리·어두운 무대 전용 덧칠은 `.sc-stage[data-finish="glass"][data-theme="dark"]` 로 건다: 아이콘 받침(`--ic-stand`), `.tb-glyph`·`.ic-stat`, 하네스 출력 판(`.hx-console`). 관심 종목 타일은 등락색 테두리와 아래 빛으로 또렷하게(`watchlist.tsx`, 엔진 `--trend-*-soft`). 남은 흠: 기준 그림에 흰 바닥이 구워진 아이콘(종 등)은 어두운 받침에서 흰 타원이 보임, 토큰 탭 「대비 보정 밝게」 판은 밝은 테마 견본이라 흰 판 그대로.
 
 ## 다음 할 일
 

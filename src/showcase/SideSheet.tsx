@@ -113,12 +113,12 @@ export function SideSheet({ at, id, label, title, sub, actions, footer, wide, on
           </button>
         </header>
 
-        <div className={cn("min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-6", full && "px-6")}>
+        <div className={cn("min-h-0 flex-1 overflow-y-auto overscroll-contain px-4", footer ? "pb-12" : "pb-6", full && "px-6")}>
           <div className={cn("mx-auto w-full", full && measure)}>{children}</div>
         </div>
 
         {footer ? (
-          <footer className={cn("relative shrink-0 px-4 pb-4 pt-2 before:pointer-events-none before:absolute before:inset-x-0 before:-top-6 before:h-6 before:bg-gradient-to-t before:from-[var(--surface-raised)] before:to-transparent", full && "px-6")}>
+          <footer className={cn("relative shrink-0 px-4 pb-4 pt-2 before:pointer-events-none before:absolute before:inset-x-0 before:-top-14 before:h-14 before:bg-gradient-to-t before:from-[var(--surface-raised)] before:via-[color-mix(in_oklab,var(--surface-raised)_72%,transparent)] before:to-transparent", full && "px-6")}>
             <div className={cn("mx-auto w-full", full && measure)}>{footer}</div>
           </footer>
         ) : null}

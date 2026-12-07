@@ -279,11 +279,12 @@ export function buildSemantic(dials: Dials, accent: string[], neutral: string[])
   const downHue = dials.trend === "kr" ? 255 : 25;
   const trendL = dark ? 0.72 : 0.6;
   const trendHex = (h: number) => oklchToHex({ l: trendL, c: 0.2, h });
-  const softOf = (hex: string) => mix(hex, surface.raised, dark ? (vivid ? 0.24 : 0.2) : 0.1);
+  // 어두운 유리에서는 회색 면에 섞으면 탁해져서, 같은 색상각의 짙고 맑은 색을 따로 뽑는다
+  const softOf = (hex: string, h: number) => (dark && vivid ? oklchToHex({ l: 0.3, c: 0.1, h }) : mix(hex, surface.raised, dark ? 0.2 : 0.1));
   const up = trendHex(upHue);
   const down = trendHex(downHue);
-  const upSoft = softOf(up);
-  const downSoft = softOf(down);
+  const upSoft = softOf(up, upHue);
+  const downSoft = softOf(down, downHue);
   const fitTrendText = (token: string, hex: string, h: number, soft: string) => {
     const against = [surface.canvas, surface.raised, soft];
     if (against.every((bg) => contrast(hex, bg) >= AA_TEXT)) return hex;

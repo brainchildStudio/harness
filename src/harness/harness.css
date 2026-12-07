@@ -76,4 +76,11 @@
     );
     box-shadow: inset 0 0 0 2px var(--status-negative);
   }
+
+  /* 유리 결의 어두운 무대에서는 흰 판이 혼자 떠요. 출력 판을 무대보다 깊은 우물로 바꿔요 */
+  .sc-stage[data-finish="glass"][data-theme="dark"] .hx-console {
+    --surface-inverse: color-mix(in oklab, var(--surface-sunken) 62%, black);
+    --text-inverse: var(--text-default);
+    box-shadow: var(--glass-edge);
+  }
 }
