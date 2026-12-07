@@ -128,6 +128,8 @@ export type Semantic = {
   text: { default: string; muted: string; subtle: string; inverse: string; onShell: string; onShellMuted: string; onShellActive: string; onShellIcon: string };
   line: { default: string; strong: string; shell: string; shellStrong: string };
   accent: { default: string; on: string; text: string; soft: string; secondary: string; secondaryOn: string };
+  /** 어두운 틀(셸) 위에서 읽히는 포인트 색. 프리셋의 보조색이 있으면 그것, 없으면 브랜드 색에서 밝기만 밀어 만들어요 */
+  shell: { point: string; pointOn: string };
   trend: { up: string; down: string; upText: string; downText: string; upSoft: string; downSoft: string };
   status: { positive: string; negative: string; warning: string };
   series: { fill: string[]; text: string[] };
@@ -204,17 +206,17 @@ export function buildSemantic(dials: Dials, accent: string[], neutral: string[])
   const shellDark = dark || dials.paper === "ink";
   // 어두운 셸 값은 상단 바 실측값 그대로(중성색 온도와 상관없이 무채색)
   const shellSurface = shellDark
-    ? { shell: "#000000", shellRaised: "#101010", shellActive: "#171717" }
+    ? { shell: "#0a0b0f", shellRaised: "#12141a", shellActive: "#f2f3f6" }
     : { shell: surface.canvas, shellRaised: surface.raised, shellActive: surface.inverse };
   const onShell = shellDark ? "#ffffff" : textDefault;
-  let onShellMuted = shellDark ? "#a3a3a3" : text.muted;
+  let onShellMuted = shellDark ? "#a1a6b2" : text.muted;
   if (contrast(onShellMuted, shellSurface.shell) < AA_TEXT) {
     fixes.push({ token: "text.onShellMuted", from: onShellMuted, to: textDefault, reason: "AA on shell" });
     onShellMuted = textDefault;
   }
-  const onShellIcon = shellDark ? "#cccccc" : onShellMuted;
-  const onShellActive = shellDark ? "#ffffff" : textInverse;
-  const shellLine = shellDark ? { shell: "#1f1f1f", shellStrong: "#434343" } : { shell: line.default, shellStrong: line.strong };
+  const onShellIcon = shellDark ? "#cfd3dc" : onShellMuted;
+  const onShellActive = shellDark ? "#0a0b0f" : textInverse;
+  const shellLine = shellDark ? { shell: "#1d2028", shellStrong: "#303440" } : { shell: line.default, shellStrong: line.strong };
 
   const white = "#ffffff";
   const ink = neutral[neutral.length - 1];
@@ -313,12 +315,19 @@ export function buildSemantic(dials: Dials, accent: string[], neutral: string[])
     seriesText.push(contrast(fill, surface.raised) >= AA_TEXT ? fill : nudgeForContrast(h, o.l, o.c, dark ? 1 : -1, [surface.raised, surface.canvas]));
   });
 
+  // 틀 위 포인트 색: 보조색, 없으면 브랜드 색. 틀 바탕에서 글자 기준(4.5:1)을 넘기도록 밝기만 민다
+  const pointSrc = dials.secondary ?? dials.primary ?? accentDefault;
+  const po = hexToOklch(pointSrc);
+  const point = nudgeForContrast(po.h, po.l, po.c, shellDark ? 1 : -1, [shellSurface.shell, shellSurface.shellRaised]);
+  const pointOn = fitOnColor(point, "#ffffff", shellSurface.shell).on;
+
   return {
     semantic: {
       surface: { ...surface, ...shellSurface },
       text: { ...text, onShell, onShellMuted, onShellActive, onShellIcon },
       line: { ...line, ...shellLine },
       accent: { default: accentDefault, on, text: accentText, soft, secondary, secondaryOn },
+      shell: { point, pointOn },
       trend: { up, down, upText, downText, upSoft, downSoft },
       status,
       series: { fill: seriesFill, text: seriesText },
@@ -397,6 +406,8 @@ export function buildTokens(dials: Dials): Tokens {
   vars["--text-on-shell-icon"] = s.text.onShellIcon;
   vars["--line-shell"] = s.line.shell;
   vars["--line-shell-strong"] = s.line.shellStrong;
+  vars["--shell-point"] = s.shell.point;
+  vars["--shell-point-on"] = s.shell.pointOn;
   vars["--text-default"] = s.text.default;
   vars["--text-muted"] = s.text.muted;
   vars["--text-subtle"] = s.text.subtle;

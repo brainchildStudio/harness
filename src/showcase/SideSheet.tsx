@@ -1,9 +1,8 @@
 // 옆에 붙는 시트 틀: 머리, 보기 방식 메뉴, 사이드바·플로팅·전체 페이지·아래 시트
 import { Checkmark20Regular, Dismiss20Regular, FullScreenMaximize20Regular, PanelRight20Regular, PictureInPicture20Regular } from "@fluentui/react-icons";
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { buildTokens } from "@/tokens/engine";
-import { useTokens } from "@/tokens/useTokens";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/ui/cn";
+import { useFrameVars } from "./frame";
 import { leaveFullPage, setDialMode, useDialView, type DialMode } from "./dialView";
 
 const MODE_ITEMS: { mode: DialMode; label: string; Icon: typeof PanelRight20Regular }[] = [
@@ -68,13 +67,11 @@ function ModeMenu({ mode }: { mode: DialMode }) {
 
 /** 시트 옆에 붙는 두 번째 시트의 틀. 다이얼과 위젯 상세가 같은 자리와 같은 모드를 써요 */
 export function SideSheet({ at, id, label, title, sub, actions, footer, wide, onClose, children }: { at: DialMode | "sheet"; id: string; wide?: boolean; label: string; title: string; sub?: ReactNode; actions?: ReactNode; footer?: ReactNode; onClose: () => void; children: ReactNode }) {
-  const { dials } = useTokens();
+  const frame = useFrameVars();
   const view = useDialView();
   const full = at === "full";
   const measure = wide ? "max-w-[840px]" : "max-w-[560px]";
   const floating = at === "floating";
-  // 플로팅만 어두운 톤. 라이트에서도 다크 토큰을 이 상자 안에만 건다
-  const darkVars = floating ? (buildTokens({ ...dials, theme: "dark" }).vars as CSSProperties) : undefined;
 
   useEffect(() => {
     // 다른 창(모드 메뉴)이 Esc 를 먼저 썼으면 그 창만 닫혀요
@@ -94,7 +91,7 @@ export function SideSheet({ at, id, label, title, sub, actions, footer, wide, on
         role="dialog"
         aria-label={label}
         data-variant={at}
-        style={at === "sheet" ? { top: "24px", height: "calc(100dvh - 24px)" } : darkVars}
+        style={at === "sheet" ? { ...frame, top: "24px", height: "calc(100dvh - 24px)" } : frame}
         className={cn(
           "sc-sheet relative flex flex-col overflow-hidden text-[var(--text-default)]",
           at === "sheet" && "fixed inset-x-0 z-40 !rounded-b-none shadow-[var(--elev-pop)] animate-in duration-200 fade-in slide-in-from-bottom-6",

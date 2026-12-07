@@ -101,11 +101,35 @@
     background: var(--surface-raised);
     box-shadow: 0 0 0 1px var(--line-default);
   }
-  /* 헤더 아래를 덮는 큰 시트: 흰 면 + 1px 선, 그림자 없음 */
+  /* 옆에 붙는 패널: 어두운 유리 한 장. 1px 선과 큰 모서리, 그림자 없음 */
   .sc-sheet {
-    border-radius: calc(var(--card-radius) + 8px);
-    background: var(--surface-raised);
+    border-radius: 24px;
+    background: linear-gradient(180deg, color-mix(in oklab, var(--surface-raised) 92%, var(--accent-default)), var(--surface-raised) 38%);
     box-shadow: 0 0 0 1px var(--line-default);
+  }
+  /* 바탕: 형제 서비스처럼 어두운 한 면 위쪽에 포인트 색이 옅게 번져요 */
+  .sc-ground {
+    background:
+      radial-gradient(70% 38% at 50% -8%, color-mix(in oklab, var(--shell-point) 13%, transparent), transparent 70%),
+      var(--surface-shell);
+  }
+  /* 작품 영역: 다이얼이 칠하는 화면이라 틀의 변수를 쓰지 않아요 */
+  .sc-stage {
+    border-radius: 28px;
+    background: var(--surface-canvas);
+    color: var(--text-default);
+    box-shadow:
+      0 0 0 1px var(--line-shell-strong),
+      0 24px 80px -32px color-mix(in oklab, var(--shell-point) 38%, transparent);
+  }
+  .sc-eyebrow {
+    margin: 0;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-subtle);
   }
   .sc-pre {
     margin: 0;

@@ -3,6 +3,7 @@ import { type CSSProperties, type ReactNode } from "react";
 import { DENSITIES, MOTIONS, NEUTRALS, PAIRINGS, PAIRING_META, PAPERS, PRESETS, RADIUS_MAX, SCALE_MAX, SCALE_MIN, TRENDS, activePreset } from "@/tokens/engine";
 import { useTokens } from "@/tokens/useTokens";
 import { Button } from "@/ui";
+import { colorName } from "@/tokens/colorName";
 import { setDialOpen, type DialMode } from "./dialView";
 import { ICON_BUTTON, SideSheet } from "./SideSheet";
 
@@ -55,7 +56,10 @@ const HUE_TRACK = `linear-gradient(to right, ${Array.from({ length: 13 }, (_, i)
 export function DialPanel({ at, onExport }: { at: DialMode | "sheet"; onExport: () => void }) {
   const { dials, set, applyPreset, reset, isDefault, tokens } = useTokens();
   const current = activePreset(dials);
-  const accent = tokens.semantic.accent.default;
+  // 값 표기: 버튼 색과 포인트 색을 이름으로. 색상각만 돌린 값은 브랜드 색 이름과 각도
+  const button = dials.primary ?? tokens.semantic.accent.default;
+  const point = dials.secondary && dials.secondary !== button ? dials.secondary : null;
+  const colorSaid = dials.primary ? `버튼 ${colorName(button)}${point ? ` · 포인트 ${colorName(point)}` : ""}` : `${colorName(button)} · ${dials.hue}°`;
   const upDown = tokens.semantic.trend;
 
   return (
@@ -88,11 +92,11 @@ export function DialPanel({ at, onExport }: { at: DialMode | "sheet"; onExport: 
                         aria-pressed={on}
                         onClick={() => applyPreset(p.slug)}
                         className="flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-full px-4 text-left text-[14px] font-semibold ring-1 ring-inset transition-colors duration-mid"
-                        style={{ color: on ? "var(--accent-text)" : "var(--text-default)", background: on ? "var(--accent-soft)" : "transparent", ["--tw-ring-color" as string]: on ? "var(--accent-soft)" : "var(--line-default)" } as CSSProperties}
+                        style={{ color: on ? "var(--accent-text)" : "var(--text-default)", background: on ? "var(--accent-soft)" : "transparent", ["--tw-ring-color" as string]: on ? "color-mix(in oklab, var(--accent-text) 50%, transparent)" : "var(--line-default)" } as CSSProperties}
                       >
                         <span className="flex -space-x-1" aria-hidden>
                           {p.swatches.map((c) => (
-                            <span key={c} className="size-4 rounded-full ring-1 ring-black/15" style={{ background: c }} />
+                            <span key={c} className="size-4 rounded-full ring-1 ring-white/25" style={{ background: c }} />
                           ))}
                         </span>
                         {p.name}
@@ -108,12 +112,15 @@ export function DialPanel({ at, onExport }: { at: DialMode | "sheet"; onExport: 
                   label="브랜드 색"
                   value={
                     <span className="inline-flex items-center gap-2">
-                      <span className="size-3 rounded-full ring-1 ring-black/15" style={{ background: accent }} />
-                      {accent} · {dials.hue}°
+                      <span className="flex items-center" aria-hidden>
+                        <span className="size-3 rounded-full ring-1 ring-white/35" style={{ background: button }} />
+                        {point ? <span className="-ml-1 size-3 rounded-full ring-2 ring-[var(--surface-raised)]" style={{ background: point }} /> : null}
+                      </span>
+                      {colorSaid}
                     </span>
                   }
                 >
-                  <input className="sc-range" type="range" min={0} max={360} value={dials.hue} onChange={(e) => set({ hue: Number(e.target.value) })} aria-label="브랜드 색상각" style={{ ["--_track" as string]: HUE_TRACK } as CSSProperties} />
+                  <input className="sc-range" type="range" min={0} max={360} value={dials.hue} onChange={(e) => set({ hue: Number(e.target.value) })} aria-label={`브랜드 색상각 ${dials.hue}도`} style={{ ["--_track" as string]: HUE_TRACK } as CSSProperties} />
                 </Row>
               </Group>
 

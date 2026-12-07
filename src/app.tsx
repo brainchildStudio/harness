@@ -2,10 +2,10 @@ import { AnimatePresence, motion } from "motion/react";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { Apps20Regular, Color20Regular, ShieldCheckmark20Regular, Tag20Regular } from "@fluentui/react-icons";
 import { componentCategories, componentGroups, components, domains, widgetCategories, widgets, type Entry } from "@/catalog";
-import { copy } from "@/copy";
 import { HARNESS } from "@/harness/data.generated";
 import { Harness, HARNESS_SECTIONS } from "@/harness/Harness";
 import { ICON_SECTIONS, Icons } from "@/icons/Icons";
+import { activePreset } from "@/tokens/engine";
 import { useTokens } from "@/tokens/useTokens";
 import { Tile } from "@/ui";
 import { cn } from "@/ui/cn";
@@ -17,6 +17,8 @@ import { ExportDialog } from "@/showcase/ExportDialog";
 import { Board } from "@/showcase/Gallery";
 import { Header, TABS, type Tab } from "@/showcase/Header";
 import { Hero } from "@/showcase/Hero";
+import { ShellFooter } from "@/showcase/ShellFooter";
+import { useFrameVars } from "@/showcase/frame";
 import { PolishPanel } from "@/showcase/PolishPanel";
 import { TOKEN_SECTIONS, TokenBoards } from "@/showcase/TokenBoards";
 import { Toasts } from "@/showcase/Toasts";
@@ -98,7 +100,8 @@ export function App() {
   const [exporting, setExporting] = useState(false);
   const at = useDialAt(opened !== null || polish);
   const sheet = useRef<HTMLDivElement>(null);
-  const { tokens } = useTokens();
+  const { tokens, dials } = useTokens();
+  const frame = useFrameVars();
   const folded = useCatFold();
   useScrollingMark();
 
@@ -207,13 +210,15 @@ export function App() {
     );
 
   const [title, lead] = INTRO[tab];
+  const stageNote = `다이얼이 칠하는 화면 · ${activePreset(dials)?.name ?? "직접 조정"} · ${dials.theme === "dark" ? "어둡게" : "밝게"}`;
   const intro =
     tab === "widgets" && cat === "all" ? (
       <Hero />
     ) : (
       <>
-        <h1 className="m-0 text-[22px] font-bold tracking-tight text-heading">{title}</h1>
-        <p className="mt-1 max-w-[640px] text-[14px] leading-relaxed text-secondary">{lead}</p>
+        <p className="sc-eyebrow mb-3">{tab}</p>
+        <h1 className="m-0 text-[30px] font-bold leading-tight tracking-[-0.035em] text-heading sm:text-[36px]">{title}</h1>
+        <p className="mt-2 max-w-[640px] text-[14px] leading-relaxed text-secondary">{lead}</p>
       </>
     );
   const summary =
@@ -229,14 +234,19 @@ export function App() {
       </motion.div>
       <motion.div key={`${tab}/${cat}`} className="mt-6 flex flex-col gap-6" {...FADE_IN}>
         {narrowChips}
-        {body()}
-        <footer className="mt-10 text-[14px] text-tertiary">{copy.tagline}</footer>
+        <div className="flex items-center justify-between gap-3">
+          <p className="sc-eyebrow">Stage</p>
+          <p className="m-0 text-right text-[12px] text-tertiary">{stageNote}</p>
+        </div>
+        <div className="sc-stage -mt-3 p-4 md:p-6" style={tokens.vars as CSSProperties}>
+          {body()}
+        </div>
       </motion.div>
     </>
   );
 
   return (
-    <div className="flex h-dvh flex-col overflow-hidden bg-[var(--surface-shell)]">
+    <div className="sc-ground flex h-dvh flex-col overflow-hidden">
       <Header
         tab={tab}
         onTab={(t) => choose({ tab: t })}
@@ -247,19 +257,22 @@ export function App() {
         }}
       />
 
-      {/* 상단 바는 고정이고 스크롤은 안쪽 시트에서만 해요. 다이얼과 위젯 상세는 옆에 붙는 두 번째 시트예요 */}
-      <div className="flex min-h-0 flex-1 flex-col px-2 pb-2 pt-2 md:px-4 md:pb-4 md:pt-3">
-        <div className="flex min-h-0 flex-1 gap-2">
-          <main className={cn("sc-sheet min-h-0 min-w-0 flex-1 overflow-hidden", at === "full" && "hidden")}>
-            <div ref={sheet} className="h-full overflow-y-auto overscroll-contain p-4 md:p-6">
-              {tab === "widgets" || tab === "components" ? (
-                <div className="lg:grid lg:grid-cols-[var(--nav-w)_minmax(0,1fr)] lg:gap-8 lg:transition-[grid-template-columns] lg:duration-300 motion-reduce:transition-none" style={{ "--nav-w": `${folded ? CAT_W.folded : CAT_W.open}px` } as CSSProperties}>
-                  <CategoryNav heading={tab === "components" ? "묶음" : "분야"} total={shelf.items.length} domains={navDomains} value={cat} onChange={(k) => setView((v) => ({ ...v, cat: k }))} className="hidden lg:sticky lg:top-0 lg:block lg:max-h-[calc(100dvh-11rem)] lg:self-start lg:overflow-y-auto" />
-                  <div className="min-w-0">{page}</div>
-                </div>
-              ) : (
-                page
-              )}
+      {/* 머리줄은 고정이고 스크롤은 본문 영역에서만 해요. 다이얼과 위젯 상세는 옆에 붙는 유리 패널이에요 */}
+      <div className="flex min-h-0 flex-1 flex-col px-2 pb-2 md:px-4 md:pb-4">
+        <div className="flex min-h-0 flex-1 gap-3">
+          <main className={cn("min-h-0 min-w-0 flex-1 overflow-hidden text-[var(--text-default)]", at === "full" && "hidden")} style={frame}>
+            <div ref={sheet} className="h-full overflow-y-auto overscroll-contain px-2 pb-2 md:px-4">
+              <div className="mx-auto w-full max-w-[1480px]">
+                {tab === "widgets" || tab === "components" ? (
+                  <div className="lg:grid lg:grid-cols-[var(--nav-w)_minmax(0,1fr)] lg:gap-8 lg:transition-[grid-template-columns] lg:duration-300 motion-reduce:transition-none" style={{ "--nav-w": `${folded ? CAT_W.folded : CAT_W.open}px` } as CSSProperties}>
+                    <CategoryNav heading={tab === "components" ? "묶음" : "분야"} total={shelf.items.length} domains={navDomains} value={cat} onChange={(k) => setView((v) => ({ ...v, cat: k }))} className="hidden lg:sticky lg:top-0 lg:block lg:max-h-[calc(100dvh-11rem)] lg:self-start lg:overflow-y-auto" />
+                    <div className="min-w-0">{page}</div>
+                  </div>
+                ) : (
+                  page
+                )}
+                <ShellFooter />
+              </div>
             </div>
           </main>
           {at === "sidebar" || at === "full" ? side(at) : null}
