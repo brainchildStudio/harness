@@ -4,7 +4,11 @@
   "version": "0.0.0",
   "type": "module",
   "sideEffects": [
-    "**/*.css"
+    "**/*.css",
+    "src/main.tsx",
+    "src/boot-site.tsx",
+    "src/workbench/boot.tsx",
+    "src/workbench/frame/boot.tsx"
   ],
   "scripts": {
     "dev": "vite",
