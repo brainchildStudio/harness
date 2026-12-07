@@ -66,22 +66,22 @@ html.nav-stuck .nav::before{opacity:1}
 .demo img{border-radius:14px;width:100%;height:auto;background:#0c0f12}
 /* 히어로: 3D 마크. 두 조각이 다가와 맞물려 완성되고, 뒤로 앱 화면이 펼쳐짐. --a 는 조립(0~1), --b 는 펼침(0~1) */
 .hero{overflow-x:clip}
-.stage{display:flex;flex-direction:column;--a:1;--b:0;--H:clamp(260px,calc(100vh - 480px),520px);position:relative;margin:36px auto 0}
+.stage{display:flex;flex-direction:column;--a:1;--b:0;--H:clamp(260px,calc(100vh - 480px),600px);position:relative;margin:36px auto 0}
 .mk{order:-1;position:relative;width:min(300px,72vw);aspect-ratio:1;margin:0 auto;filter:drop-shadow(0 18px 30px #0009)}
 .mk::before{content:"";position:absolute;inset:4%;border-radius:50%;background:radial-gradient(closest-side,#62e8b042,#62e8b000);opacity:calc(var(--a)*var(--a))}
 .mk img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;user-select:none}
-.mk .pl{transform:translateX(calc((1 - var(--a))*-46%)) rotate(calc((1 - var(--a))*-7deg))}
-.mk .pr{transform:translateX(calc((1 - var(--a))*46%)) rotate(calc((1 - var(--a))*7deg))}
-.mk .pf{opacity:0}
+.mk .pl{transform:translateX(calc((1 - var(--a))*-46%)) rotate(calc((1 - var(--a))*-7deg));translate:0 var(--fyl,0px);rotate:var(--frl,0deg)}
+.mk .pr{transform:translateX(calc((1 - var(--a))*46%)) rotate(calc((1 - var(--a))*7deg));translate:0 var(--fyr,0px);rotate:var(--frr,0deg)}
+.mk .pf{opacity:0;translate:0 var(--fyf,0px)}
 .mk.lk .pf{opacity:1;animation:lock .5s cubic-bezier(.2,.7,.2,1)}
 .mk.lk .pl,.mk.lk .pr{opacity:0}
 @keyframes lock{0%{transform:scale(1.04)}100%{transform:none}}
 .app{margin:30px auto 0;max-width:640px;background:var(--bezel);padding:6px;border-radius:20px;box-shadow:inset 0 1px 0 #ffffff1f,0 0 0 1px #e8ebf538,0 40px 80px -40px #000,0 0 120px -40px #62e8b055}
 .app img{display:block;width:100%;height:auto;border-radius:14px;background:#0c0f12}
-html.ov .stage{margin-top:66px;height:var(--H);aspect-ratio:1440/900;max-width:100%}
+html.ov .stage{margin-top:104px;height:var(--H);aspect-ratio:1440/740;max-width:100%}
 html.ov .app{position:absolute;inset:0;margin:0;max-width:none;clip-path:inset(calc((1 - var(--b))*34%) calc((1 - var(--b))*40%) round 20px);opacity:min(1,calc(var(--b)*2.4));transform:translateY(calc((1 - var(--b))*28px)) scale(calc(.9 + .1*var(--b)))}
-html.ov .app img{height:100%;object-fit:cover}
-html.ov .mk{position:absolute;left:50%;top:calc(50% * (1 - var(--b)));width:calc(var(--H)*.92);margin:0;transform:translate(-50%,-50%) scale(calc(1 - .7*var(--b)));z-index:2}
+html.ov .app img{height:100%;object-fit:cover;object-position:top}
+html.ov .mk{position:absolute;left:50%;top:calc(50% * (1 - var(--b)) - min(54px,var(--H)*.13)*var(--b));width:calc(var(--H)*.92);margin:0;transform:translate(-50%,-50%) scale(calc(1 - .8*var(--b)));z-index:2}
 .hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:none;font-size:13px;color:var(--faint);transition:opacity .3s}
 html.pin .pin{height:calc(100vh + var(--F,180vh))}
 html.pin .hero{position:sticky;top:0;height:100vh;padding-top:92px;overflow:hidden}
@@ -92,8 +92,8 @@ html.pin .hint{display:block}
 /* 01 검사 안의 작은 위반 카운트다운. 보일 때 한 번 재생 */
 .cnt{margin-top:28px;max-width:340px}
 .cnt .eyb{font-size:13px;font-weight:700;color:var(--mut);letter-spacing:0}
-.cnt .row{display:flex;align-items:baseline;gap:8px;margin-top:2px}
-.cnt .big{font:760 64px/1 var(--disp);letter-spacing:-.05em;color:#fff;font-variant-numeric:tabular-nums;min-width:2ch}
+.cnt .row{display:flex;align-items:baseline;gap:6px;margin-top:2px}
+.cnt .big{font:760 64px/1 var(--disp);letter-spacing:-.05em;color:#fff;font-variant-numeric:tabular-nums}
 .cnt .unit{font-size:18px;font-weight:650;color:var(--mut)}
 .cnt .rail{height:6px;border-radius:9px;background:var(--card2);margin-top:14px;overflow:hidden;width:100%}
 .cnt .rail i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);background:#e9ecf3;border-radius:9px}
@@ -262,6 +262,21 @@ addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(frame)},{pass
 addEventListener('resize',layout);ovq.addEventListener('change',layout);pinq.addEventListener('change',layout);calm.addEventListener('change',layout);
 if(document.fonts)document.fonts.ready.then(layout);
 layout();
+/* 가만히 있을 때 둥둥 떠 있는 움직임: 조각은 (1-a) 비율로 크게, 완성 마크는 작게 계속. 보일 때와 탭이 보일 때만 rAF, 동작 줄이기는 없음 */
+let fl=0,fvis=true;
+function floatStep(now){fl=0;if(calm.matches||!fvis||document.hidden)return;
+ const t=now/1000,a=out(cl(mp/.5)),k=1-a,w=Math.PI*2,S=mk.style;
+ S.setProperty('--fyl',(8*k*Math.sin(w*t/5)).toFixed(2)+'px');
+ S.setProperty('--fyr',(8*k*Math.sin(w*t/5+2.2)).toFixed(2)+'px');
+ S.setProperty('--frl',(1.1*k*Math.sin(w*t/6.4+.6)).toFixed(3)+'deg');
+ S.setProperty('--frr',(1.1*k*Math.sin(w*t/6.4+3.1)).toFixed(3)+'deg');
+ S.setProperty('--fyf',(4*Math.sin(w*t/5.5+1)).toFixed(2)+'px');
+ fl=requestAnimationFrame(floatStep)}
+function floatOn(){if(!fl&&!calm.matches&&fvis&&!document.hidden)fl=requestAnimationFrame(floatStep)}
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{fvis=es.some(e=>e.isIntersecting);floatOn()}).observe(stage);
+document.addEventListener('visibilitychange',floatOn);
+calm.addEventListener('change',()=>{if(calm.matches)['--fyl','--fyr','--frl','--frr','--fyf'].forEach(v=>mk.style.removeProperty(v));else floatOn()});
+floatOn();
 
 /* 01 검사 안의 작은 카운트다운: 보일 때 한 번 재생 */
 const cn=$('cn'),rl=$('rl'),st=$('st'),cnt=$('cnt'),pns=$('pns'),TOTAL=42,N=14;
