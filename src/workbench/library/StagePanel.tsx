@@ -10,7 +10,11 @@ const FRAME_SRC = `${import.meta.env.BASE_URL}frame.html`;
 const PAD = 10;
 
 type Props = {
-  asset: Asset;
+  /** 에셋 대신 프레임 안 견본 보드 같은 고정 화면을 보일 때 그 키. 이때 asset 은 없어요 */
+  fixed?: string;
+  /** 판 머리 이름. 기본은 작품 */
+  heading?: string;
+  asset?: Asset;
   title: string;
   sub: string;
   dials: Dials;
@@ -22,7 +26,7 @@ type Props = {
  * 가운데 판 「작품」. 판 안의 작품 프레임 하나가 다이얼 값으로 칠해져요.
  * 프레임은 iframe 이라 위젯이 기대는 쇼케이스 스타일이 이 안에서만 먹고, 쉘에는 새지 않아요.
  */
-export function StagePanel({ asset, title, sub, dials, onTheme, onSelect }: Props) {
+export function StagePanel({ fixed, heading = "작품", asset, title, sub, dials, onTheme, onSelect }: Props) {
   const iframe = useRef<HTMLIFrameElement>(null);
   const well = useRef<HTMLDivElement>(null);
   const [box, setBox] = useState({ w: 0, h: 0 });
@@ -45,7 +49,7 @@ export function StagePanel({ asset, title, sub, dials, onTheme, onSelect }: Prop
   const scale = availW > 0 ? Math.min(1, availW / width) : 1;
   const availH = Math.max(0, box.h - PAD * 2);
 
-  const state = useMemo<FrameState>(() => ({ dials, asset: assetKey(asset), replay }), [dials, asset, replay]);
+  const state = useMemo<FrameState>(() => ({ dials, asset: fixed ?? (asset ? assetKey(asset) : ""), replay }), [dials, asset, fixed, replay]);
   const latest = useRef(state);
   const post = useCallback(() => {
     const msg: ToFrame = { src: "harness-bench", state: latest.current };
@@ -68,7 +72,7 @@ export function StagePanel({ asset, title, sub, dials, onTheme, onSelect }: Prop
   return (
     <>
       <h2 className="wb-ph">
-        작품
+        {heading}
         <span className="wl-ph-sub">
           <b>{title}</b>
           {sub ? <i>{sub}</i> : null}
@@ -99,7 +103,7 @@ export function StagePanel({ asset, title, sub, dials, onTheme, onSelect }: Prop
             어둡게
           </button>
         </div>
-        {entryOf(asset) ? (
+        {asset && entryOf(asset) ? (
           <button type="button" className="wl-tool" onClick={() => setReplay((n) => n + 1)} title="움직임 다시 재생">
             <ReplayIcon />
             다시 재생

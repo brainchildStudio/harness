@@ -58,7 +58,7 @@ function Range({ label, value, min, max, onChange, track }: { label: string; val
 }
 
 /** 다이얼 탭. 지금 다이얼 패널의 기능을 형제 밀도로 다시 배치했어요 */
-export function DialTab() {
+export function DialTab({ presets = true }: { presets?: boolean } = {}) {
   const { dials, set, applyPreset, reset, isDefault, tokens } = useTokens();
   const current = activePreset(dials);
   const button = dials.primary ?? tokens.semantic.accent.default;
@@ -77,7 +77,7 @@ export function DialTab() {
         </button>
       </div>
 
-      <Section title="프리셋">
+      {presets ? <Section title="프리셋">
         <div className="wl-presets">
           {[APP_PRESET, ...PRESETS.filter((p) => p !== APP_PRESET)].map((p) => (
             <button key={p.slug} type="button" aria-pressed={current?.slug === p.slug} onClick={() => applyPreset(p.slug)}>
@@ -90,7 +90,7 @@ export function DialTab() {
             </button>
           ))}
         </div>
-      </Section>
+      </Section> : null}
 
       <Section title="색">
         <Row

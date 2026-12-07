@@ -5,6 +5,8 @@ import { TokenBoards } from "@/showcase/TokenBoards";
 import { Board, ShelfHead } from "@/showcase/Gallery";
 import { ThemeRoot } from "@/ui/ThemeRoot";
 import { assetKey, entryOf, parseAsset, shelfOf, type Asset } from "../library/assets";
+import { StyleBoard } from "../style/StyleBoard";
+import { BOARD_KEY } from "../style/boardKey";
 import { FrameTokens } from "./FrameTokens";
 import { isToFrame, type FromFrame, type FrameState } from "./protocol";
 
@@ -87,14 +89,15 @@ export function Frame() {
   }, []);
 
   const asset = useMemo(() => (state ? parseAsset(state.asset) : null), [state]);
-  if (!state || !asset) return null;
+  const board = state?.asset === BOARD_KEY;
+  if (!state || (!asset && !board)) return null;
   const { dials } = state;
   return (
     <FrameTokens dials={dials}>
       {(tokens) => (
         <ThemeRoot dark={dials.theme === "dark"}>
-          <div className="sc-stage fr-stage" data-finish={dials.finish} data-theme={dials.theme} data-kind={asset.kind} style={tokens.vars as CSSProperties}>
-            <Content asset={asset} replay={state.replay} />
+          <div className="sc-stage fr-stage" data-finish={dials.finish} data-theme={dials.theme} data-kind={asset ? asset.kind : "board"} style={tokens.vars as CSSProperties}>
+            {asset ? <Content asset={asset} replay={state.replay} /> : <StyleBoard />}
           </div>
         </ThemeRoot>
       )}

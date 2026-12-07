@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { ChevronLeft, EmptyMark } from "./icons";
 import { linkClick } from "./router";
 import { ENTRY_HREF, type Lane } from "./routes";
@@ -17,11 +17,18 @@ type BenchProps = {
   panes?: [ReactNode, ReactNode, ReactNode];
   /** 상태줄 가운데 항목. 없으면 길 이름 */
   status?: ReactNode;
+  /** 좁은 화면에서 판 한 장을 밖에서 열고 싶을 때. n 이 바뀔 때마다 그 판으로 가요 */
+  jump?: { pane: number; n: number };
 };
 
 /** 작업대 쉘: 머리줄 40, 3단 판, 상태줄 26. 판 속은 길마다 채워요 */
-export function Bench({ lane, step = 0, stats = lane.stats, action, panes, status }: BenchProps) {
+export function Bench({ lane, step = 0, stats = lane.stats, action, panes, status, jump }: BenchProps) {
   const [pane, setPane] = useState(0);
+  const jumpPane = jump?.pane;
+  const jumpN = jump?.n ?? 0;
+  useEffect(() => {
+    if (jumpN > 0 && jumpPane !== undefined) setPane(jumpPane);
+  }, [jumpN, jumpPane]);
   return (
     <div className="wb wb-bench" data-pane={pane}>
       <header className="wb-head">

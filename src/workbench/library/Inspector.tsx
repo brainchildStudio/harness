@@ -6,6 +6,7 @@ import { aiPrompt } from "@/showcase/WidgetInspect";
 import { highlight } from "@/showcase/CodeBlock";
 import { entriesOf, entryOf, type Asset } from "./assets";
 import { DialTab } from "./DialTab";
+import { TabBar } from "./TabBar";
 import { CheckIcon, CopyIcon } from "./icons";
 import { RULES, snapOf, summary } from "./lint";
 
@@ -25,15 +26,7 @@ export function Inspector({ asset, tab, onTab, onCopied, onPick }: Props) {
   const entry = entryOf(asset);
   return (
     <>
-      <div className="wb-ph wl-tabhead">
-        <div className="wl-seg wl-seg-fill" role="tablist" aria-label="속성">
-          {TABS.map((t) => (
-            <button key={t.value} type="button" role="tab" id={`${id}-${t.value}`} aria-selected={tab === t.value} aria-controls={`${id}-p`} tabIndex={tab === t.value ? 0 : -1} onClick={() => onTab(t.value)}>
-              {t.label}
-            </button>
-          ))}
-        </div>
-      </div>
+      <TabBar label="속성" id={id} tabs={TABS} value={tab} onChange={onTab} />
       <div className="wl-tabbody" role="tabpanel" id={`${id}-p`} aria-labelledby={`${id}-${tab}`}>
         {tab === "dial" ? <DialTab /> : tab === "code" ? <CodeTab entry={entry} onCopied={onCopied} /> : tab === "tokens" ? <TokensTab entry={entry} /> : <CheckTab asset={asset} entry={entry} onPick={onPick} />}
       </div>
