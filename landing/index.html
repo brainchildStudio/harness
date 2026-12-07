@@ -43,8 +43,8 @@ h3{font-size:16px;font-weight:680;letter-spacing:-.02em}
 .nav{position:fixed;z-index:60;top:14px;left:50%;transform:translateX(-50%);width:var(--cw);height:56px;display:flex;align-items:center;gap:32px}
 .nav::before{content:"";position:absolute;z-index:-1;top:-14px;bottom:-8px;left:50%;width:100vw;transform:translateX(-50%);background:rgba(15,17,23,.9);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);opacity:0;transition:opacity .25s ease-out;pointer-events:none}
 html.nav-stuck .nav::before{opacity:1}
-.logo{display:flex;align-items:center;gap:8px;font:700 18px/1 var(--disp);letter-spacing:-.03em}
-.logo img{width:24px;height:24px;border-radius:6px;flex:none}
+.logo{display:flex;align-items:center;gap:10px;font:700 20px/1 var(--disp);letter-spacing:-.03em}
+.logo img{width:32px;height:32px;border-radius:8px;flex:none}
 .nav ul{display:flex;gap:30px;margin:0 auto;font-size:14px;font-weight:500}
 .nav ul a{display:flex;align-items:center;min-height:44px;color:var(--mut);transition:color .15s}.nav ul a:hover{color:var(--ink)}
 .nr{display:flex;align-items:center;gap:14px}
@@ -98,7 +98,7 @@ section{position:relative}
 .page{width:var(--cw);margin:0 auto}
 footer{width:var(--cw);margin:40px auto 0;padding:24px 0 32px;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;font-size:13.5px;color:var(--faint)}
 footer .logo{font-size:16px;color:var(--ink)}
-footer .logo img{width:24px;height:24px}
+footer .logo img{width:28px;height:28px}
 footer .fline{margin-right:auto}
 footer a:hover{color:var(--ink)}
 footer a.m{display:inline-flex;align-items:center;min-height:44px}
@@ -115,13 +115,13 @@ footer .logo{flex-basis:100%}footer .fline{flex-basis:100%;margin:-4px 0 4px}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 </style></head><body>
 <main id="top">
-<header class="hero"><nav class="nav" data-i18n-aria="nav.aria" aria-label="주요 메뉴"><a class="logo" href="#top"><img src="icon.webp" width="24" height="24" alt="">Harness</a>
+<header class="hero"><nav class="nav" data-i18n-aria="nav.aria" aria-label="주요 메뉴"><a class="logo" href="#top"><img src="icon.webp" width="32" height="32" alt="">Harness</a>
 <ul><li><a href="#check" data-i18n="nav.check">검사</a></li><li><a href="#style" data-i18n="nav.style">스타일</a></li><li><a href="#browse" data-i18n="nav.browse">둘러보기</a></li><li><a href="#install" data-i18n="nav.install">설치</a></li></ul>
-<div class="nr"><div class="lang" role="group" data-i18n-aria="lang.aria" aria-label="언어"><button type="button" data-lang="en" lang="en" aria-pressed="false" aria-label="English">EN</button><button type="button" data-lang="ko" lang="ko" aria-pressed="true" aria-label="한국어">KO</button></div><a class="hbtn main sm" href="https://app.harness.brainchild.studio" data-i18n="cta.open">앱 열기</a></div></nav>
+<div class="nr"><div class="lang" role="group" data-i18n-aria="lang.aria" aria-label="언어"><button type="button" data-lang="en" lang="en" aria-pressed="false" aria-label="English">EN</button><button type="button" data-lang="ko" lang="ko" aria-pressed="true" aria-label="한국어">KO</button></div><a class="hbtn main sm" href="https://app.harness.brainchild.studio" target="_blank" rel="noopener" data-i18n="cta.open">앱 열기</a></div></nav>
 <div class="w"><span class="hpill rise"><i></i><span data-i18n="pill">AI 디자인 하네스</span></span>
 <h1 class="rise" style="--i:1" data-i18n="h1">디자인 규칙은 시스템이 지키고,<br>AI는 그 안에서 화면을 만들어요</h1>
 <p class="hlead rise" style="--i:2" data-i18n="lead">규칙으로 검사하고, 다이얼로 스타일을 맞추고, 내 프로젝트에 그대로 설치해요.</p>
-<div class="hcta rise" style="--i:3"><a class="hbtn main" href="https://app.harness.brainchild.studio" data-i18n="cta.open">앱 열기</a><a class="hbtn sub" href="https://app.harness.brainchild.studio/install" data-i18n="cta.starter">스타터 받기</a></div>
+<div class="hcta rise" style="--i:3"><a class="hbtn main" href="https://app.harness.brainchild.studio" target="_blank" rel="noopener" data-i18n="cta.open">앱 열기</a><a class="hbtn sub" href="https://app.harness.brainchild.studio/install" target="_blank" rel="noopener" data-i18n="cta.starter">스타터 받기</a></div>
 <div class="demo rise" style="--i:4"><img src="img/style.webp" width="1440" height="900" alt="Harness 앱 화면. 왼쪽 프리셋, 가운데 미리보기, 오른쪽 다이얼" data-i18n-alt="demo.alt"></div></div></header>
 
 <ul class="nums w" aria-label="규모">
@@ -143,13 +143,13 @@ footer .logo{flex-basis:100%}footer .fline{flex-basis:100%;margin:-4px 0 4px}
 <div class="vis panel"><div class="cut"><img src="img/browse.webp" width="1440" height="900" alt="" loading="lazy"></div></div></section>
 
 <section class="sec w row flip" id="install" aria-labelledby="install-h">
-<div class="tx"><p class="eye"><b>04</b><span data-i18n="i.k">내 프로젝트에 설치</span></p><h2 id="install-h" data-i18n="i.h">스타터 한 묶음으로 규칙과 검사기를 내 레포에</h2><p class="lead" data-i18n="i.p">규칙 문서, 토큰, 검사기가 들어 있어요. 풀어서 넣으면 AI 에이전트가 같은 규칙을 읽어요.</p><a class="hbtn main" style="margin-top:22px" href="https://app.harness.brainchild.studio/install" data-i18n="cta.starter">스타터 받기</a></div>
+<div class="tx"><p class="eye"><b>04</b><span data-i18n="i.k">내 프로젝트에 설치</span></p><h2 id="install-h" data-i18n="i.h">스타터 한 묶음으로 규칙과 검사기를 내 레포에</h2><p class="lead" data-i18n="i.p">규칙 문서, 토큰, 검사기가 들어 있어요. 풀어서 넣으면 AI 에이전트가 같은 규칙을 읽어요.</p><a class="hbtn main" style="margin-top:22px" href="https://app.harness.brainchild.studio/install" target="_blank" rel="noopener" data-i18n="cta.starter">스타터 받기</a></div>
 <div class="vis panel"><div class="cut"><img src="img/install.webp" width="1440" height="900" alt="" loading="lazy"></div></div></section>
 
-<section class="end" aria-labelledby="end-h"><div class="in"><h2 id="end-h" data-i18n="e.h">앱에서 바로 돌려 보기</h2><p data-i18n="e.p">설치 없이 브라우저에서 열려요. 문서는 스튜디오에 있어요.</p><div class="hcta"><a class="hbtn main" href="https://app.harness.brainchild.studio" data-i18n="cta.open">앱 열기</a><a class="hbtn sub" href="https://brainchild-studio.vercel.app/docs/works/harness-overview" data-i18n="cta.docs">문서 보기</a></div></div></section>
+<section class="end" aria-labelledby="end-h"><div class="in"><h2 id="end-h" data-i18n="e.h">앱에서 바로 돌려 보기</h2><p data-i18n="e.p">설치 없이 브라우저에서 열려요. 문서는 스튜디오에 있어요.</p><div class="hcta"><a class="hbtn main" href="https://app.harness.brainchild.studio" target="_blank" rel="noopener" data-i18n="cta.open">앱 열기</a><a class="hbtn sub" href="https://brainchild-studio.vercel.app/docs/works/harness-overview" data-i18n="cta.docs">문서 보기</a></div></div></section>
 </main>
 <footer>
-<a class="logo" href="#top"><img src="icon.webp" width="24" height="24" alt="">Harness</a>
+<a class="logo" href="#top"><img src="icon.webp" width="32" height="32" alt="">Harness</a>
 <span class="fline" data-i18n="f.line">AI 디자인 하네스</span>
 <span>Made by BrainChild</span>
 <a class="m" href="mailto:hello@brainchild.works">hello@brainchild.works</a>
