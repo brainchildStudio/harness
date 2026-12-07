@@ -1,0 +1,79 @@
+/* 하네스 탭의 판. 색은 모두 다이얼 토큰에서 와요. 레이아웃은 작품 영역 너비(컨테이너)를 따라요. */
+@layer components {
+  .hx {
+    container: hx / inline-size;
+  }
+
+  /* 시연 화면을 올려 두는 바닥. 점 격자만 있고 글자는 올리지 않아요 */
+  .hx-desk {
+    border-radius: var(--card-radius);
+    background:
+      radial-gradient(circle at 1px 1px, var(--line-default) 1px, transparent 1px) 0 0 / 12px 12px,
+      var(--surface-sunken);
+  }
+
+  /* 기계가 낸 출력을 보여 주는 판. 화면에서 가장 대비가 큰 면이에요 */
+  .hx-console {
+    border-radius: var(--card-radius);
+    background: var(--surface-inverse);
+    color: var(--text-inverse);
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+  .hx-console-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 12px;
+    padding: 0 16px;
+    border-bottom: 1px solid color-mix(in oklab, var(--text-inverse) 16%, transparent);
+  }
+  .hx-console-body {
+    margin: 0;
+    overflow: auto;
+    padding: 16px;
+    font: inherit;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .hx-dim {
+    color: color-mix(in oklab, var(--text-inverse) 64%, var(--surface-inverse));
+  }
+  .hx-bad {
+    color: color-mix(in oklab, var(--status-negative) 45%, var(--text-inverse));
+  }
+  .hx-good {
+    color: color-mix(in oklab, var(--status-positive) 45%, var(--text-inverse));
+  }
+  .hx-key {
+    color: color-mix(in oklab, var(--accent-text) 40%, var(--text-inverse));
+  }
+  .hx-console-tab {
+    position: relative;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 0 4px;
+    border: 0;
+    background: transparent;
+    color: color-mix(in oklab, var(--text-inverse) 64%, var(--surface-inverse));
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .hx-console-tab[aria-checked="true"] {
+    color: var(--text-inverse);
+    box-shadow: inset 0 -2px 0 var(--text-inverse);
+  }
+
+  /* 기준에 못 미치는 밝기 구간. 빗금으로만 알려요 */
+  .hx-hatch {
+    background: repeating-linear-gradient(
+      135deg,
+      color-mix(in oklab, var(--surface-raised) 70%, transparent) 0 4px,
+      transparent 4px 8px
+    );
+    box-shadow: inset 0 0 0 2px var(--status-negative);
+  }
+}
