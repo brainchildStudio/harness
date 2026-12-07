@@ -8,7 +8,8 @@
     "src/main.tsx",
     "src/boot-site.tsx",
     "src/workbench/boot.tsx",
-    "src/workbench/frame/boot.tsx"
+    "src/workbench/frame/boot.tsx",
+    "tools/ds-lint/browser.ts"
   ],
   "scripts": {
     "dev": "vite",
