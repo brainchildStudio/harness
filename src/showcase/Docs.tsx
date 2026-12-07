@@ -1,381 +1,43 @@
-// 문서 화면. 글 내용을 데이터로 두고 블록 종류별로 그려요. 왼쪽 목차는 읽는 위치를 따라가요.
-import { useEffect, useState, type ReactNode, type RefObject } from "react";
-import { HARNESS } from "@/harness/data.generated";
+// 문서 화면. 한 번에 한 장씩 읽어요. 왼쪽은 묶음별 목차, 가운데는 글, 넓은 화면의 오른쪽은 이 장 안의 자리예요.
+// 읽는 화면이라 다이얼이 칠하는 판이 아니라 틀의 바탕 위에 바로 놓여요(틀 변수를 스스로 걸어요).
+import { useEffect, useMemo, useState, type RefObject } from "react";
+import { ArrowLeft16Regular, ArrowRight16Regular, Checkmark16Regular, ChevronDown16Regular, Copy16Regular } from "@fluentui/react-icons";
 import { cn } from "@/ui/cn";
-import { CodeLines, CopyButton } from "./CodeBlock";
+import { useCopy } from "./CodeBlock";
+import { useFrameVars } from "./frame";
+import { anchorsOf, Draw, type Anchor } from "./docs/blocks";
+import { CHAPTERS, GROUPS, type Chapter } from "./docs/content";
+import { chapterMarkdown } from "./docs/markdown";
+import "./docs.css";
 
-type Cell = string;
-type Block =
-  | { kind: "text"; body: ReactNode }
-  | { kind: "code"; body: string; file?: string }
-  | { kind: "table"; head: string[]; rows: Cell[][] }
-  | { kind: "terms"; rows: [string, string][] }
-  | { kind: "steps"; steps: { title: string; blocks: Block[] }[] }
-  | { kind: "sizes" }
-  | { kind: "facts"; rows: [string, string][] }
-  | { kind: "cards"; rows: { title: string; body: string; tag: string }[] }
-  | { kind: "sub"; title: string }
-  | { kind: "video"; src: string; poster: string; caption: string };
+const KEY = "doc";
+const byId = (id: string | null) => CHAPTERS.find((c) => c.id === id);
+const two = (n: number) => String(n).padStart(2, "0");
 
-type Chapter = { id: string; label: string; blocks: Block[] };
-
-const mono = (s: string) => (
-  <code className="rounded-md bg-accent-soft px-1 py-px font-mono text-[12px] text-accent-text">{s}</code>
-);
-
-const SIZE_SPECS = [
-  { name: "small", across: 1, down: 1 },
-  { name: "medium", across: 2, down: 1 },
-  { name: "large", across: 2, down: 2 },
-  { name: "xlarge", across: 4, down: 2 },
-] as const;
-
-const WIDGET_PROPS = [
-  ["size", "small | medium | large | xlarge", "필수", "격자에서 차지하는 칸이에요. 1x1, 2x1, 2x2, 4x2"],
-  ["index", "number", "0", "격자 안의 순서예요. 등장 시간 차이를 정해요"],
-  ["label", "string", "없음", "스크린 리더가 읽는 이름이에요"],
-  ["glow", "boolean | 옵션", "없음", "올려 두면 뒤에 빛이 번져요"],
-  ["glowActive", "boolean", "false", "올리지 않아도 빛을 켜 둬요. 실시간 상태에 써요"],
-  ["pressable", "boolean", "false", "누르면 살짝 눌려요. 안에 버튼이 있는 위젯은 꺼요"],
-  ["onPress", "() => void", "없음", "위젯을 눌렀을 때 불려요"],
-  ["beam", "boolean | 옵션", "없음", "테두리를 따라 빛이 돌아요"],
-  ["surfaceClassName", "string", "없음", "바탕을 통째로 바꿀 때 써요"],
-  ["className", "string", "없음", "바깥 래퍼에 붙는 클래스예요"],
-];
-
-const COLUMNS = ["이름", "형식", "기본값", "설명"];
-
-const CHAPTERS: Chapter[] = [
-  {
-    id: "intro",
-    label: "처음이라면",
-    blocks: [
-      { kind: "text", body: "AI에게 화면을 만들어 달라고 하면 색과 간격을 그때그때 다르게 고르곤 해요. 하네스는 디자인 규칙을 미리 정해 두고, AI가 파일을 고칠 때마다 바로 검사해서 어긋난 곳을 고치게 하는 도구 모음이에요." },
-      {
-        kind: "video",
-        src: "/demo/harness-demo.mp4",
-        poster: "/demo/harness-demo.poster.webp",
-        caption: "80초 시연. 규칙을 안 읽힌 AI가 만든 송금 확인 화면에서 훅이 위반 23건을 돌려 주고, AI가 그 안내만 보고 0건까지 고쳐요. 이어서 브랜드 색 토큰과 다이얼로 화면 전체를 바꿔요.",
-      },
-      {
-        kind: "steps",
-        steps: [
-          { title: "위젯 구경하기", blocks: [{ kind: "text", body: <>위젯 탭에서 위젯을 둘러봐요. 위젯 모서리의 {mono("</>")} 단추를 누르면 코드와 설치 명령이 나와요.</> }] },
-          { title: "색과 모양 바꿔 보기", blocks: [{ kind: "text", body: "다이얼에서 색, 모서리, 글꼴을 바꾸면 모든 화면이 함께 바뀌어요. 마음에 들면 「토큰 내보내기」로 값을 받아 가요." }] },
-          { title: "내 프로젝트에 붙이기", blocks: [{ kind: "text", body: "같은 규칙과 검사기를 내 프로젝트에서 쓰고 싶으면 다음 장의 하네스 스타터를 받아요." }] },
-        ],
-      },
-      { kind: "sub", title: "자주 나오는 말" },
-      {
-        kind: "terms",
-        rows: [
-          ["토큰", "색이나 간격 같은 디자인 값에 붙인 이름이에요. 값 대신 이름을 쓰면 한 곳만 바꿔도 모든 화면이 따라와요"],
-          ["다이얼", "토큰 값을 한꺼번에 바꾸는 조절 장치예요. 넓은 화면에서는 오른쪽에, 폰에서는 위쪽 색 단추 안에 있어요"],
-          ["규칙", "화면이 지켜야 할 약속이에요. 색은 토큰으로만 쓰기, 글자 대비 지키기 같은 것들이에요"],
-          ["ds-lint", "파일이 규칙을 지키는지 확인하는 검사기예요"],
-          ["훅", "AI가 파일을 고친 직후 검사기를 자동으로 돌리는 장치예요"],
-        ],
-      },
-    ],
-  },
-  {
-    id: "get",
-    label: "하네스 받기",
-    blocks: [
-      { kind: "text", body: <>이 사이트의 규칙과 검사기를 내 React 프로젝트로 옮겨 오는 압축 파일이에요. 규칙 문서, AI가 읽는 안내, 고친 직후 검사하는 훅, 따로 설치할 것 없는 검사기가 들어 있어요. <a href="/harness-starter.zip" download className="font-semibold text-accent-text underline underline-offset-2">하네스 스타터 받기</a></> },
-      {
-        kind: "steps",
-        steps: [
-          { title: "풀기", blocks: [{ kind: "text", body: "프로젝트 루트에서 풀어요. 같은 이름의 파일만 덮어써요." }, { kind: "code", body: "unzip harness-starter.zip\ncp -R harness-starter/. . && rm -r harness-starter" }] },
-          { title: "설정 합치기", blocks: [{ kind: "text", body: <>AI가 규칙을 읽고 검사를 돌리도록 연결하는 단계예요. {mono(".claude/settings.snippet.json")} 의 훅을 {mono(".claude/settings.json")} 에 합치고, {mono("CLAUDE.md.snippet")} 을 {mono("CLAUDE.md")} 맨 아래에 붙여요.</> }] },
-          { title: "첫 검사", blocks: [{ kind: "text", body: <>위반이 나오면 잘 붙은 거예요. 자동으로 고칠 수 있는 것은 {mono("--fix")} 로 고쳐요.</> }, { kind: "code", body: "node .harness/ds-lint.mjs src\nnode .harness/ds-lint.mjs --fix src" }] },
-        ],
-      },
-    ],
-  },
-  {
-    id: "start",
-    label: "이 레포 실행",
-    blocks: [
-      { kind: "text", body: "개발자용이에요. 이 사이트의 소스를 내 컴퓨터에서 직접 띄워 볼 때 쓰는 명령이에요." },
-      {
-        kind: "facts",
-        rows: [
-          [`${HARNESS.rules.length}개`, "디자인 규칙"],
-          ["12개", "다이얼 값"],
-          ["4.5:1", "글자 대비 기준"],
-        ],
-      },
-      {
-        kind: "steps",
-        steps: [
-          {
-            title: "설치와 실행",
-            blocks: [
-              { kind: "text", body: <>패키지 관리자는 {mono("pnpm")} 하나만 써요.</> },
-              { kind: "code", body: "pnpm install\npnpm dev" },
-            ],
-          },
-          {
-            title: "자주 쓰는 명령",
-            blocks: [
-              {
-                kind: "terms",
-                rows: [
-                  ["pnpm dev", "개발 서버를 켜요"],
-                  ["pnpm build", "타입 검사 뒤에 빌드해요"],
-                  ["pnpm test", "토큰 엔진과 검사기 테스트를 돌려요"],
-                  ["pnpm ds-lint <파일>", "화면 파일이 규칙을 지키는지 검사해요"],
-                  ["pnpm rules:build", "규칙 원천에서 llms.txt 와 DESIGN.md 를 다시 만들어요"],
-                ],
-              },
-            ],
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "grid",
-    label: "격자와 크기",
-    blocks: [
-      { kind: "text", body: <>위젯은 네 가지 크기 중 하나를 골라요. 한 칸은 가로로 늘어나고 높이는 {mono("196px")} 로 고정이라 숫자와 차트가 세로로 어긋나지 않아요. 칸 사이는 16px이에요.</> },
-      { kind: "sizes" },
-      { kind: "text", body: "분야마다 위젯 수가 달라도 위치를 적지 않아요. 크기만 정하면 진열장이 빈칸 없이 채워요." },
-    ],
-  },
-  {
-    id: "use",
-    label: "위젯 쓰기",
-    blocks: [
-      { kind: "text", body: <>위젯 패널의 설치 명령으로 받으면 {mono("src/widgets/<분야>/")} 에 들어와요. {mono(".shelf-grid")} 안의 {mono(".bento")} 에 넣으면 크기에 맞춰 자리를 잡아요.</> },
-      {
-        kind: "code",
-        file: "src/dashboard.tsx",
-        body: `import { SpendingWidget } from "@/widgets/finance/spending";
-import { WatchlistWidget } from "@/widgets/finance/watchlist";
-
-export const Home = () => (
-  <main className="shelf-grid">
-    <div className="bento">
-      <SpendingWidget index={0} />
-      <WatchlistWidget index={1} />
-    </div>
-  </main>
-);`,
-      },
-    ],
-  },
-  {
-    id: "props",
-    label: "속성",
-    blocks: [
-      { kind: "text", body: <>{mono("Widget")} 은 위젯의 바깥 틀이에요. 나타날 때의 움직임, 마우스를 올리거나 눌렀을 때의 반응, 뒤에 번지는 빛을 맡고, 안쪽 내용은 자유롭게 채워요.</> },
-      { kind: "table", head: COLUMNS, rows: WIDGET_PROPS },
-      { kind: "sub", title: "WidgetHeader" },
-      { kind: "text", body: "위젯 맨 위 줄이에요. 색 칩 아이콘과 이름을 한 줄로 놓아요." },
-      {
-        kind: "table",
-        head: COLUMNS,
-        rows: [
-          ["icon", "ReactNode", "없음", "색 칩 안의 아이콘이에요"],
-          ["title", "ReactNode", "필수", "위젯 이름이에요"],
-          ["subtitle", "ReactNode", "없음", "이름 아래 회색 한 줄이에요"],
-          ["tint", "string", "accent", "칩 색이에요. series-1 같은 토큰 이름을 써요"],
-          ["extra", "ReactNode", "없음", "오른쪽 끝에 붙는 칸이에요"],
-        ],
-      },
-      { kind: "sub", title: "AnimatedNumber" },
-      { kind: "text", body: "바뀌는 숫자에는 모두 이걸 써요. 자릿수가 굴러가는 시간은 모션 다이얼이 정해요." },
-      {
-        kind: "table",
-        head: COLUMNS,
-        rows: [
-          ["value", "number", "필수", "보여 줄 숫자예요"],
-          ["format", "Intl 형식", "없음", "천 단위, 퍼센트 같은 형식이에요"],
-          ["prefix, suffix", "string", "없음", "숫자 앞뒤에 붙는 글자예요"],
-          ["trend", "-1 | 0 | 1", "자동", "자릿수가 돌아가는 방향이에요"],
-          ["willChange", "boolean", "false", "초당 여러 번 바뀌는 숫자에만 켜요"],
-        ],
-      },
-    ],
-  },
-  {
-    id: "write",
-    label: "위젯 만들기",
-    blocks: [
-      {
-        kind: "steps",
-        steps: [
-          {
-            title: "파일 만들기",
-            blocks: [
-              { kind: "text", body: <>{mono("src/widgets/분야/이름.tsx")} 에 위젯 하나를 파일 하나로 써요. 색과 크기는 토큰만 읽어요.</> },
-              {
-                kind: "code",
-                file: "src/widgets/finance/savings-goal.tsx",
-                body: `import { Airplane20Filled } from "@fluentui/react-icons";
-import { AnimatedNumber, Widget, WidgetHeader } from "@/motion";
-import { PCT0 } from "@/format";
-
-export function SavingsGoalWidget(props: { index?: number }) {
-  return (
-    <Widget size="small" index={props.index} label="여행 적금">
-      <WidgetHeader icon={<Airplane20Filled />} tint="series-2" title="여행 적금" subtitle="6월 15일 출발" />
-      <AnimatedNumber value={0.82} format={PCT0} className="num-md text-heading" />
-    </Widget>
-  );
-}`,
-              },
-            ],
-          },
-          {
-            title: "분야 목록에 올리기",
-            blocks: [
-              { kind: "text", body: <>분야마다 폴더 하나와 {mono("catalog.ts")} 하나예요. 분야 이름, 분류, 위젯 목록을 적으면 사이드 목록과 전체 보기에 바로 나와요.</> },
-              {
-                kind: "code",
-                file: "src/widgets/finance/catalog.ts",
-                body: `export const domain: Domain = { slug: "finance", name: "금융", order: 1 };
-export const categories: Category[] = [{ slug: "goal", name: "목표" }];
-export const entries: Entry[] = [
-  { id: "savings", file: "finance/savings-goal", title: "여행 적금", description: "적금을 비행 길로 그렸어요", size: "small", category: "goal", tokens: ["widget.surface"], Component: SavingsGoalWidget },
-];`,
-              },
-            ],
-          },
-          {
-            title: "검사하기",
-            blocks: [{ kind: "text", body: <>{mono("pnpm ds-lint src/widgets/finance/savings-goal.tsx")} 가 위반 없음으로 끝나면 끝나요.</> }],
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "theme",
-    label: "다이얼과 테마",
-    blocks: [
-      { kind: "text", body: "다이얼 열두 개 중 하나만 움직여도 사이트 전체의 색과 모양이 한 번에 바뀌어요. 지금 설정은 주소에 담겨서, 링크를 보내면 받은 사람도 같은 화면을 봐요." },
-      {
-        kind: "terms",
-        rows: [
-          ["hue, primary, secondary", "브랜드 색. 프리셋을 고르면 hex 로 들어와요"],
-          ["neutral", "중성색 온도. cool, neutral, warm"],
-          ["paper", "밝은 테마의 바탕. tint, white, ink"],
-          ["pairing", "글꼴 짝. pretendard, geist, manrope"],
-          ["radius, scale", "모서리 0~20px, 큰 숫자 90~130%"],
-          ["density, motion", "밀도 compact, regular, airy. 모션 off, calm, lively"],
-          ["theme, trend", "라이트나 다크. 등락색 kr 은 상승 빨강, global 은 상승 초록"],
-        ],
-      },
-      { kind: "text", body: <>코드에서는 {mono("useTokens()")} 로 읽고 바꿔요.</> },
-      {
-        kind: "code",
-        file: "src/ThemeToggle.tsx",
-        body: `import { useTokens } from "@/tokens/useTokens";
-
-export function ThemeToggle() {
-  const { dials, set } = useTokens();
-  const dark = dials.theme === "dark";
-  return (
-    <button type="button" onClick={() => set({ theme: dark ? "light" : "dark" })}>
-      {dark ? "라이트로 바꾸기" : "다크로 바꾸기"}
-    </button>
-  );
-}`,
-      },
-    ],
-  },
-  {
-    id: "tokens",
-    label: "색과 토큰",
-    blocks: [
-      { kind: "text", body: "화면에 #1a5cf0 같은 값을 직접 적지 않고 토큰 이름을 써요. 그래서 값을 한 곳에서 바꾸면 모든 화면이 따라와요. 토큰은 세 층으로 쌓여 있고, 아래로 갈수록 쓰임에 가까워요." },
-      {
-        kind: "cards",
-        rows: [
-          { title: "원시 값", body: "색 단계, 간격, 글자 크기처럼 값만 있는 층이에요", tag: "accent 50~950, space 4~128" },
-          { title: "쓰임 이름", body: "「강조 색」「흐린 글자」처럼 쓰임으로 이름 붙인 층이에요. 다이얼이 이 층을 바꿔요", tag: "accent.default, text.muted, trend.up" },
-          { title: "컴포넌트", body: "위젯이나 버튼이 위 층에서 골라 쓰는 값이에요", tag: "widget.surface, button.radius, card.bg" },
-        ],
-      },
-      { kind: "text", body: "화면에서는 값을 적지 않고 변수 이름만 써요. 글자와 바탕의 대비가 4.5:1에 못 미치면 엔진이 글자 색을 자동으로 고쳐요." },
-      {
-        kind: "code",
-        file: "src/screen.tsx",
-        body: `<div className="bg-[var(--surface-raised)] text-[var(--text-default)]">
-  <span className="text-[var(--text-muted)]">지난달보다</span>
-  <span style={{ color: "var(--accent-default)" }}>+2.31%</span>
-</div>`,
-      },
-    ],
-  },
-  {
-    id: "figma",
-    label: "Figma 연결",
-    blocks: [
-      { kind: "text", body: "다이얼에서 만든 토큰을 Figma 변수로 넣고, 디자이너가 Figma에서 바꾼 값을 다시 다이얼로 가져와요. 코드와 Figma가 같은 값을 쓰게 돼요. Figma 쪽 작업은 Figma MCP가 연결된 AI가 해요." },
-      {
-        kind: "steps",
-        steps: [
-          {
-            title: "Figma에 넣기",
-            blocks: [
-              { kind: "text", body: <>지금 다이얼 주소를 넘기면 넣기 스크립트가 만들어져요. AI가 이 스크립트를 Figma MCP의 {mono("use_figma")} 로 돌려요. 같은 이름의 변수는 새로 만들지 않고 고쳐 써요.</> },
-              { kind: "code", body: 'pnpm figma push "?preset=blue"\n# build/figma/push.js 를 use_figma 로 실행' },
-            ],
-          },
-          {
-            title: "Figma에서 가져오기",
-            blocks: [
-              { kind: "text", body: <>읽기 스크립트를 돌린 결과를 파일로 저장하고 {mono("read")} 에 넘기면, 바뀐 값만 골라 다이얼 주소로 알려 줘요. 그 주소를 열면 사이트가 Figma 값으로 바뀌어요.</> },
-              { kind: "code", body: 'pnpm figma pull\n# build/figma/pull.js 를 use_figma 로 실행하고 결과를 pulled.json 으로 저장\npnpm figma read pulled.json "?preset=blue"' },
-            ],
-          },
-          {
-            title: "컴포넌트와 위젯 넣기",
-            blocks: [
-              { kind: "text", body: <>컴포넌트 스크립트도 {mono("use_figma")} 로 돌려요. 위젯 화면은 캡처 ID를 분야 수만큼 받은 뒤 헤드리스 브라우저로 찍어 보내요.</> },
-              { kind: "code", body: "pnpm figma components\n# build/figma/components.js 를 use_figma 로 실행\nnode scripts/figma-capture-widgets.mjs <promptId> <캡처ID...>" },
-            ],
-          },
-        ],
-      },
-      { kind: "sub", title: "Figma에 생기는 것" },
-      {
-        kind: "terms",
-        rows: [
-          ["하네스 원시", "색 단계, 간격, 모서리, 글자 크기, 글꼴, 모션 시간이에요. 값만 있고 고르는 목록에는 안 나와요"],
-          ["하네스 시맨틱", "바탕, 글자, 선, 브랜드 색, 등락색, 차트 색이에요. 원시 색을 가리키고, 쓰는 자리(채우기, 글자, 선)에서만 골라져요"],
-          ["개발 모드 이름", "변수마다 var(--accent-default) 같은 CSS 이름이 붙어서 개발 모드에서 바로 보여요"],
-          ["하네스 컴포넌트", "버튼(4종, 2크기), 배지, 입력칸, 카드, 목록 줄, 위젯 틀이에요. 색과 모서리, 간격, 글자 크기가 모두 변수에 묶여서 다이얼을 바꿔 다시 넣으면 같이 바뀌어요"],
-          ["위젯 화면", "위젯 39개를 분야별로 캡처해 고칠 수 있는 레이어로 넣어요. 생김새를 참고하는 판이라 변수와는 묶이지 않아요"],
-        ],
-      },
-      { kind: "text", body: "Figma 무료 플랜은 컬렉션 하나에 모드를 하나만 둘 수 있어요. 그래서 어두운 테마 값은 「하네스 시맨틱 어둡게」 컬렉션에 따로 들어가요. 유료 플랜에서는 한 컬렉션 안에 밝게와 어둡게 두 모드로 들어가요." },
-      { kind: "text", body: "바탕 종류, 등락색 방식, 테마처럼 Figma 변수에 없는 값은 가져올 때 지금 다이얼 그대로 둬요." },
-    ],
-  },
-  {
-    id: "rules",
-    label: "규칙과 검사",
-    blocks: [
-      { kind: "text", body: <>규칙은 화면이 지켜야 할 약속이고, 검사기가 파일마다 지켰는지 확인해요. 아래는 지금 켜져 있는 규칙이에요. 규칙의 원천은 {mono("rules/rules.ts")} 하나예요. 사람이 읽는 문서와 AI가 읽는 파일, 검사기가 모두 여기서 나와요. 규칙을 고치면 {mono("pnpm rules:build")} 로 다시 만들어요.</> },
-      { kind: "cards", rows: HARNESS.rules.map((r) => ({ title: r.title, body: r.summary.replace(/`/g, ""), tag: r.id })) },
-      { kind: "text", body: <>규칙을 잠깐 꺼야 할 때는 바로 앞 줄에 {mono("// ds-allow 규칙이름: 사유")} 를 적어요.</> },
-    ],
-  },
-];
-
-const BOX = "rounded-xl ring-1 ring-inset ring-line";
-const BODY = "m-0 text-[14px] leading-relaxed text-secondary";
-
-function useReadingAt(scroller: RefObject<HTMLDivElement | null>) {
-  const [current, setCurrent] = useState<string>(CHAPTERS[0].id);
+/** 읽는 장을 주소의 doc 에 담아요. 탭을 떠나면 지워요 */
+function useChapter() {
+  const [id, setId] = useState(() => byId(new URLSearchParams(window.location.search).get(KEY))?.id ?? CHAPTERS[0].id);
   useEffect(() => {
+    const write = (value: string | null) => {
+      const q = new URLSearchParams(window.location.search);
+      if (value) q.set(KEY, value);
+      else q.delete(KEY);
+      const qs = q.toString();
+      window.history.replaceState(null, "", `${window.location.pathname}${qs ? `?${qs}` : ""}${window.location.hash}`);
+    };
+    write(id === CHAPTERS[0].id ? null : id);
+    return () => write(null);
+  }, [id]);
+  return [id, setId] as const;
+}
+
+/** 스크롤 위치에 걸린 자리를 알려 줘요 */
+function useReadingAt(scroller: RefObject<HTMLDivElement | null>, anchors: Anchor[]) {
+  const [current, setCurrent] = useState<string | undefined>(anchors[0]?.id);
+  useEffect(() => {
+    setCurrent(anchors[0]?.id);
     const root = scroller.current;
-    if (!root) return;
+    if (!root || anchors.length === 0) return;
     const watcher = new IntersectionObserver(
       (hits) => {
         const first = hits.find((h) => h.isIntersecting);
@@ -383,176 +45,173 @@ function useReadingAt(scroller: RefObject<HTMLDivElement | null>) {
       },
       { root, rootMargin: "0px 0px -70% 0px" },
     );
-    CHAPTERS.forEach((c) => {
-      const el = document.getElementById(c.id);
+    anchors.forEach((a) => {
+      const el = document.getElementById(a.id);
       if (el) watcher.observe(el);
     });
     return () => watcher.disconnect();
-  }, [scroller]);
+  }, [scroller, anchors]);
   return current;
 }
 
-function SizeChart() {
+const jump = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+
+// 한글 소제목은 모노 대문자 대신 작은 고딕으로 둬요
+const LABEL = "m-0 text-[12px] font-medium text-tertiary";
+const ROW = "relative hit-44 flex min-h-9 w-full cursor-pointer items-center border-0 text-left text-[14px] transition-colors duration-mid";
+
+function Toc({ current, onPick }: { current: string; onPick: (id: string) => void }) {
   return (
-    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-      {SIZE_SPECS.map(({ name, across, down }) => (
-        <figure key={name} className={cn("m-0 p-3", BOX)}>
-          <div className="grid h-[72px] place-items-center" aria-hidden>
-            <div className="grid gap-1" style={{ gridTemplateColumns: `repeat(${across}, 16px)`, gridAutoRows: across > 2 ? 8 : 16 }}>
-              {Array.from({ length: across * down }, (_, n) => (
-                <span key={n} className="rounded bg-accent-soft" />
-              ))}
-            </div>
-          </div>
-          <figcaption className="mt-2 font-mono text-[12px] text-heading">{name}</figcaption>
-          <span className="text-[12px] text-tertiary tabular">{`${across}x${down}`}</span>
-        </figure>
+    <div className="flex flex-col gap-6">
+      {GROUPS.map((g) => (
+        <div key={g.label} className="flex flex-col gap-1">
+          <p className={cn(LABEL, "mb-1 px-3")}>{g.label}</p>
+          {g.ids.map((id) => {
+            const on = id === current;
+            return (
+              <button key={id} type="button" onClick={() => onPick(id)} aria-current={on ? "page" : undefined} className={cn(ROW, "rounded-lg px-3", on ? "dx-on font-semibold text-heading" : "bg-transparent text-secondary hover:text-heading")}>
+                {byId(id)?.label}
+              </button>
+            );
+          })}
+        </div>
       ))}
     </div>
   );
 }
 
-function Draw({ block }: { block: Block }): ReactNode {
-  switch (block.kind) {
-    case "text":
-      return <p className={BODY}>{block.body}</p>;
-    case "video":
-      // 길어서 저절로 돌지 않아요. 소리 트랙은 인코딩에서 뺐어요
-      return (
-        <figure className="m-0">
-          <video src={block.src} poster={block.poster} aria-label={block.caption} muted playsInline controls preload="none" width={1280} height={800} className={cn("block h-auto w-full overflow-hidden bg-black", BOX)} />
-          <figcaption className="mt-2 text-[12px] leading-relaxed text-tertiary">{block.caption}</figcaption>
-        </figure>
-      );
-    case "sub":
-      return <h3 className="m-0 mt-2 text-[14px] font-semibold text-heading">{block.title}</h3>;
-    case "sizes":
-      return <SizeChart />;
-    case "code":
-      return (
-        <div className="overflow-hidden rounded-xl ring-widget-ring ring-1 ring-inset">
-          <div className="flex items-center gap-2 border-b border-line pl-4 pr-1">
-            <span className="min-w-0 flex-1 truncate font-mono text-[12px] text-tertiary">{block.file ?? "터미널"}</span>
-            <CopyButton text={block.body} />
-          </div>
-          <CodeLines code={block.body} />
-        </div>
-      );
-    case "table":
-      return (
-        <div className={cn("overflow-x-auto", BOX)}>
-          <table className="w-full min-w-[520px] border-collapse text-left text-[14px]">
-            <thead>
-              <tr className="border-b border-line text-[12px] text-tertiary">
-                {block.head.map((h) => (
-                  <th key={h} className="px-3 py-2 font-semibold">
-                    {h}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {block.rows.map((row) => (
-                <tr key={row[0]} className="border-b border-line align-top last:border-0">
-                  {row.map((text, c) => (
-                    <td key={c} className={cn("px-3 py-2", c === 0 ? "font-mono text-[12px] text-heading" : c === 1 ? "font-mono text-[12px] text-secondary" : c === 2 ? "text-[12px] text-tertiary" : "text-secondary")}>
-                      {text}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      );
-    case "terms":
-      return (
-        <dl className="m-0 flex flex-col gap-2">
-          {block.rows.map(([term, note]) => (
-            <div key={term} className="flex flex-wrap items-baseline gap-x-3 text-[14px] text-secondary">
-              <dt>{mono(term)}</dt>
-              <dd className="m-0">{note}</dd>
-            </div>
-          ))}
-        </dl>
-      );
-    case "facts":
-      return (
-        <div className="grid grid-cols-3 gap-2">
-          {block.rows.map(([value, name]) => (
-            <div key={name} className={cn("px-3 py-3", BOX)}>
-              <div className="text-[22px] font-semibold leading-none text-heading tabular">{value}</div>
-              <div className="mt-1 text-[12px] text-tertiary">{name}</div>
-            </div>
-          ))}
-        </div>
-      );
-    case "cards":
-      return (
-        <ul className="m-0 flex list-none flex-col gap-2 p-0">
-          {block.rows.map((r) => (
-            <li key={r.title} className={cn("px-4 py-3", BOX)}>
-              <div className="flex flex-wrap items-baseline gap-x-3">
-                <span className="text-[14px] font-semibold text-heading">{r.title}</span>
-                <span className="font-mono text-[12px] text-tertiary">{r.tag}</span>
-              </div>
-              <p className="m-0 mt-1 text-[14px] text-secondary">{r.body}</p>
-            </li>
-          ))}
-        </ul>
-      );
-    case "steps":
-      return (
-        <ol className="m-0 flex list-none flex-col gap-6 p-0">
-          {block.steps.map((s, n) => (
-            <li key={s.title} className="grid grid-cols-[24px_minmax(0,1fr)] gap-x-4">
-              <span className="grid size-6 place-items-center rounded-full bg-accent-soft text-[12px] font-semibold text-accent-text tabular">{n + 1}</span>
-              <div className="flex min-w-0 flex-col gap-3 pt-1">
-                <strong className="text-[14px] text-heading">{s.title}</strong>
-                {s.blocks.map((b, i) => (
-                  <Draw key={i} block={b} />
-                ))}
-              </div>
-            </li>
-          ))}
-        </ol>
-      );
-  }
+function CopyMarkdown({ chapter }: { chapter: Chapter }) {
+  const { copy, copied } = useCopy();
+  const Mark = copied ? Checkmark16Regular : Copy16Regular;
+  return (
+    <button type="button" onClick={() => copy(chapterMarkdown(chapter))} className="inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full border-0 bg-transparent px-4 text-[12px] font-medium text-secondary ring-1 ring-inset ring-line transition-colors duration-mid hover:text-heading hover:ring-line-strong">
+      <Mark style={copied ? { color: "var(--status-positive)" } : undefined} />
+      {copied ? "복사됨" : "Markdown 복사"}
+    </button>
+  );
 }
 
 /** 문서 화면 */
 export function Docs({ scroller }: { scroller: RefObject<HTMLDivElement | null> }) {
-  const current = useReadingAt(scroller);
-  const jump = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-  return (
-    <div className="mt-6 grid gap-8 lg:grid-cols-[176px_minmax(0,1fr)]">
-      <nav aria-label="이 페이지" className="hidden lg:block">
-        <div className="sticky top-6 flex flex-col gap-1">
-          <span className="mb-1 px-3 text-[12px] font-semibold text-tertiary">이 페이지</span>
-          {CHAPTERS.map((c) => (
-            <button
-              key={c.id}
-              type="button"
-              onClick={() => jump(c.id)}
-              aria-current={current === c.id ? "true" : undefined}
-              className={cn("min-h-11 cursor-pointer rounded-lg border-0 px-3 text-left text-[14px] transition-colors duration-mid", current === c.id ? "bg-accent-soft font-semibold text-accent-text" : "bg-transparent text-secondary hover:bg-[color-mix(in_oklab,var(--text-default)_6%,transparent)]")}
-            >
-              {c.label}
-            </button>
-          ))}
-        </div>
-      </nav>
+  const frame = useFrameVars();
+  const [id, setId] = useChapter();
+  const [menu, setMenu] = useState(false);
+  const at = Math.max(0, CHAPTERS.findIndex((c) => c.id === id));
+  const chapter = CHAPTERS[at];
+  const group = GROUPS.find((g) => g.ids.includes(chapter.id))?.label ?? "";
+  const anchors = useMemo(() => anchorsOf(chapter), [chapter]);
+  const ids = useMemo(() => new Map(anchors.map((a) => [a.label, a.id])), [anchors]);
+  const reading = useReadingAt(scroller, anchors);
 
-      <article className="flex min-w-0 max-w-[680px] flex-col gap-12">
-        {CHAPTERS.map((c) => (
-          <section key={c.id} id={c.id} className="flex scroll-mt-4 flex-col gap-4">
-            <h2 className="m-0 text-[18px] font-semibold text-heading">{c.label}</h2>
-            {c.blocks.map((b, i) => (
-              <Draw key={i} block={b} />
+  const open = (next: string) => {
+    setId(next);
+    setMenu(false);
+    scroller.current?.scrollTo({ top: 0 });
+  };
+
+  // 첫 문단은 한 줄 요약 자리에 크게 놓아요
+  const [first, ...rest] = chapter.blocks;
+  const lead = first?.kind === "text" ? first.body : null;
+  const blocks = lead ? rest : chapter.blocks;
+  const prev = CHAPTERS[at - 1];
+  const next = CHAPTERS[at + 1];
+  const PAGER = "group flex min-h-20 cursor-pointer flex-col justify-center gap-1 rounded-2xl border-0 bg-transparent px-5 ring-1 ring-inset ring-line transition-colors duration-mid hover:ring-line-strong";
+
+  return (
+    <div className="dx @container/dx text-[var(--text-default)]" style={frame}>
+      <div className="grid gap-x-12 gap-y-6 @3xl/dx:grid-cols-[200px_minmax(0,1fr)] @6xl/dx:grid-cols-[200px_minmax(0,1fr)_200px]">
+        <nav aria-label="문서 목차" className="hidden @3xl/dx:block">
+          <div className="sticky top-6 max-h-[calc(100dvh-8rem)] overflow-y-auto pb-6">
+            <Toc current={chapter.id} onPick={open} />
+          </div>
+        </nav>
+
+        {/* 좁은 화면: 목차를 접어 두고 지금 장 이름만 보여요 */}
+        <div className="@3xl/dx:hidden">
+          <button type="button" aria-expanded={menu} onClick={() => setMenu((on) => !on)} className="dx-on flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-xl border-0 px-4 text-left text-[14px] text-heading">
+            <span className={LABEL}>목차</span>
+            <span className="min-w-0 flex-1 truncate font-semibold">{chapter.label}</span>
+            <span className="font-mono text-[12px] text-tertiary tabular">{`${two(at + 1)} / ${two(CHAPTERS.length)}`}</span>
+            <ChevronDown16Regular className={cn("transition-transform duration-mid", menu && "rotate-180")} />
+          </button>
+          {menu ? (
+            <nav aria-label="문서 목차" className="mt-4 px-1 pb-2">
+              <Toc current={chapter.id} onPick={open} />
+            </nav>
+          ) : null}
+        </div>
+
+        <article key={chapter.id} className="dx-in @container/art w-full min-w-0 max-w-[760px] pb-8 @6xl/dx:mx-auto">
+          <header className="flex flex-col gap-4 border-b border-line pb-8">
+            <div className="flex items-center justify-between gap-3">
+              <p className={cn(LABEL, "flex flex-wrap items-center gap-x-2")}>
+                <span>문서</span>
+                <span aria-hidden>/</span>
+                <span>{group}</span>
+                <span className="hidden font-mono tabular @3xl/dx:inline">{`· ${two(at + 1)}/${two(CHAPTERS.length)}`}</span>
+              </p>
+              <CopyMarkdown chapter={chapter} />
+            </div>
+            <h1 className="m-0 text-[28px] font-bold leading-tight tracking-[-0.035em] text-heading @3xl/dx:text-[36px]">{chapter.label}</h1>
+            {lead ? <p className="m-0 text-[18px] leading-[1.7] text-secondary">{lead}</p> : null}
+            {anchors.length > 0 ? (
+              <ul aria-label="이 장에서" className="m-0 flex list-none flex-wrap gap-x-4 p-0 @6xl/dx:hidden">
+                {anchors.map((a, n) => (
+                  <li key={a.id}>
+                    <button type="button" onClick={() => jump(a.id)} className={cn(ROW, "w-auto gap-2 bg-transparent p-0 text-secondary hover:text-heading")}>
+                      <span className="font-mono text-[12px] text-tertiary tabular">{two(n + 1)}</span>
+                      {a.label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </header>
+
+          <div className="flex flex-col gap-6 pt-8">
+            {blocks.map((b, i) => (
+              <Draw key={i} block={b} ids={ids} />
             ))}
-          </section>
-        ))}
-      </article>
+          </div>
+
+          <nav aria-label="이전 장과 다음 장" className="mt-16 grid gap-3 border-t border-line pt-8 @xl/art:grid-cols-2">
+            {prev ? (
+              <button type="button" onClick={() => open(prev.id)} className={cn(PAGER, "items-start text-left")}>
+                <span className="flex items-center gap-1 text-[12px] text-tertiary">
+                  <ArrowLeft16Regular /> 이전
+                </span>
+                <span className="text-[16px] font-semibold text-heading">{prev.label}</span>
+              </button>
+            ) : (
+              <span className="hidden @xl/art:block" />
+            )}
+            {next ? (
+              <button type="button" onClick={() => open(next.id)} className={cn(PAGER, "items-end text-right")}>
+                <span className="flex items-center gap-1 text-[12px] text-tertiary">
+                  다음 <ArrowRight16Regular />
+                </span>
+                <span className="text-[16px] font-semibold text-heading">{next.label}</span>
+              </button>
+            ) : null}
+          </nav>
+        </article>
+
+        {anchors.length > 0 ? (
+          <aside aria-label="이 장에서" className="hidden @6xl/dx:block">
+            <div className="sticky top-6 flex flex-col">
+              <p className={cn(LABEL, "mb-3")}>이 장에서</p>
+              {anchors.map((a) => {
+                const on = a.id === reading;
+                return (
+                  <button key={a.id} type="button" onClick={() => jump(a.id)} aria-current={on ? "location" : undefined} className={cn(ROW, "border-l border-solid bg-transparent pl-3", on ? "border-l-accent text-heading" : "border-l-line text-secondary hover:text-heading")}>
+                    {a.label}
+                  </button>
+                );
+              })}
+            </div>
+          </aside>
+        ) : null}
+      </div>
     </div>
   );
 }

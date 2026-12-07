@@ -1,0 +1,76 @@
+/* 문서 화면. 읽는 글이라 다이얼이 칠하는 판(Stage) 없이 틀의 바탕 위에 바로 놓아요.
+ * 아래 세 규칙은 문서가 들어 있을 때만 판과 탭 제목을 걷어 내요. 문서 장 제목이 그 자리를 맡아요. */
+.sc-stage:has(> .dx) {
+  margin-top: 0;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+div:has(+ .sc-stage > .dx),
+div:has(+ div > .sc-stage > .dx) {
+  display: none;
+}
+
+.dx {
+  padding: var(--space-2) 0 0;
+}
+@media (min-width: 768px) {
+  .dx {
+    padding: var(--space-4) var(--space-2) 0;
+  }
+}
+
+/* 고른 줄: 한 단 올라온 판에 가는 선. 회색 칸을 깔지 않아요 */
+.dx-on {
+  background: var(--surface-raised);
+  box-shadow: inset 0 0 0 1px var(--line-default);
+}
+
+/* 글 안의 코드 조각: 색 칩 대신 가는 선 */
+.dx-code {
+  padding: 0 4px;
+  border-radius: 6px;
+  background: var(--surface-raised);
+  box-shadow: inset 0 0 0 1px var(--line-default);
+  color: var(--text-default);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.875em;
+  overflow-wrap: anywhere;
+}
+.dx-link {
+  color: var(--accent-text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 영상 재생 단추. 포스터 글자를 가리지 않게 왼쪽 아래에 둬요 */
+.dx-play-pill {
+  background: var(--surface-raised);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--text-default);
+  transition: transform var(--duration-2) var(--ease-default);
+}
+.dx-play:hover .dx-play-pill {
+  transform: translateY(-2px);
+}
+
+/* 장을 바꾸면 글이 살짝 올라오며 나타나요 */
+@keyframes dx-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.dx-in {
+  animation: dx-in var(--duration-3, 320ms) var(--ease-default, ease) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dx-in {
+    animation: none;
+  }
+  .dx-play-pill {
+    transition: none;
+  }
+}
