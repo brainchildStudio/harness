@@ -1,17 +1,4 @@
-/* 문서 화면. 읽는 글이라 다이얼이 칠하는 판(Stage) 없이 틀의 바탕 위에 바로 놓아요.
- * 아래 세 규칙은 문서가 들어 있을 때만 판과 탭 제목을 걷어 내요. 문서 장 제목이 그 자리를 맡아요. */
-.sc-stage:has(> .dx) {
-  margin-top: 0;
-  padding: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-div:has(+ .sc-stage > .dx),
-div:has(+ div > .sc-stage > .dx) {
-  display: none;
-}
-
+/* 문서 화면. 읽는 글이라 다이얼이 칠하는 판(Stage) 없이 틀의 바탕 위에 바로 놓아요. 문서 장 제목이 탭 제목 자리를 맡아요. */
 .dx {
   padding: var(--space-2) 0 0;
 }

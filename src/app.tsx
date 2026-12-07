@@ -29,7 +29,7 @@ const FADE_IN = { initial: { opacity: 0, y: 6 }, animate: { opacity: 1, y: 0 }, 
 const INTRO: Record<Tab, [string, string]> = {
   widgets: ["위젯", "분야마다 위젯이 모두 같은 토큰에서 색, 모서리, 숫자 크기를 받아요. 다이얼을 돌리면 이 화면이 바로 달라져요."],
   components: ["공통 컴포넌트", "버튼부터 스위치, 슬라이더, 시트, 표, 차트까지 묶음별로 모았어요. 색과 크기를 직접 정하지 않고 토큰만 읽어요."],
-  harness: ["하네스", "디자인 규칙을 사람이 아니라 시스템이 지키게 해요. 규칙 하나를 사람과 AI와 검사기가 같이 읽고, 규칙을 어긴 화면은 바로 되돌아와요."],
+  harness: ["하네스", "디자인 규칙을 사람이 아니라 시스템이 지키게 해요."],
   icons: ["아이콘", "토큰이 지키는 클레이 3D 아이콘이에요. 지금 보이는 아이콘은 GPT 가 그린 기준 그림 그대로예요. Blender 도형 조합으로 옮기는 3D 재현은 실험 중이에요."],
   docs: ["문서", "설치부터 위젯 만들기, 다이얼과 토큰, 규칙과 검사까지 이 하네스를 쓰는 방법을 모았어요."],
   tokens: ["토큰", "원시, 시맨틱, 컴포넌트 세 층으로 쌓은 토큰을 한눈에 봐요. 글자 색은 대비를 자동으로 맞춰요."],
@@ -116,12 +116,12 @@ export function App() {
     }));
   }, [tab, shelfOf]);
 
-  // 위젯 외 탭의 칩 목록
+  // 위젯 외 탭의 칩 목록. 섹션은 하나씩이라 개수를 적지 않아요
   const chips: SideItem[] = useMemo(() => {
-    const flat = (n: number, rows: readonly { slug: string; label: string }[]) => [{ slug: "all", label: "전체", count: n }, ...rows.map((r) => ({ ...r, count: 1 }))];
-    if (tab === "harness") return flat(HARNESS_SECTIONS.length, HARNESS_SECTIONS);
-    if (tab === "icons") return flat(ICON_SECTIONS.length, ICON_SECTIONS);
-    if (tab === "tokens") return flat(5, TOKEN_SECTIONS);
+    const flat = (rows: readonly { slug: string; label: string }[]) => [{ slug: "all", label: "전체" }, ...rows];
+    if (tab === "harness") return flat(HARNESS_SECTIONS);
+    if (tab === "icons") return flat(ICON_SECTIONS);
+    if (tab === "tokens") return flat(TOKEN_SECTIONS);
     return [];
   }, [tab]);
 
@@ -175,8 +175,7 @@ export function App() {
   };
 
   const body = () => {
-    if (tab === "docs") return <Docs scroller={sheet} />;
-    if (tab === "harness") return <Harness section={cat} />;
+    if (tab === "harness") return <Harness section={cat} onSection={pick} />;
     if (tab === "icons") return <Icons section={cat} />;
     if (tab === "tokens") return <TokenBoards section={cat} />;
     return shelfView();
@@ -190,7 +189,7 @@ export function App() {
         <Chips items={[{ slug: "all", label: "전체", count: shelf.items.length }, ...navDomains.map((d) => ({ slug: d.slug, label: d.name, count: d.count }))]} value={domainSlug} onChange={(s) => setView((v) => ({ ...v, cat: s }))} />
         {chosenDomain ? <Chips items={[{ slug: chosenDomain.slug, label: "모두", count: chosenDomain.count }, ...chosenDomain.categories.map((c) => ({ slug: catKey(chosenDomain.slug, c.slug), label: c.name, count: c.count }))]} value={cat} onChange={(s) => setView((v) => ({ ...v, cat: s }))} /> : null}
       </div>
-    ) : tab === "docs" ? null : (
+    ) : tab === "docs" || tab === "harness" ? null : (
       <Chips items={chips} value={cat} onChange={(s) => setView((v) => ({ ...v, cat: s }))} />
     );
 
@@ -202,6 +201,12 @@ export function App() {
       <Hero stats={stats} total={widgets.length} />
     ) : tab === "widgets" || tab === "components" ? (
       <ShelfIntro eyebrow={tab} title={title} lead={lead} stats={tab === "components" ? stats : undefined} />
+    ) : tab === "harness" ? (
+      // 본문 챕터마다 머리가 있어서 탭 머리는 한 줄로 줄여요
+      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+        <h1 className="m-0 text-[24px] font-bold leading-tight tracking-[-0.03em] text-heading">{title}</h1>
+        <p className="m-0 text-[14px] leading-relaxed text-secondary">{lead}</p>
+      </div>
     ) : (
       <>
         <p className="sc-eyebrow mb-3">{tab}</p>
@@ -219,6 +224,17 @@ export function App() {
           {body()}
         </div>
       </div>
+    ) : tab === "harness" ? (
+      // 섹션 칩과 작품 영역 안내를 한 줄에 놓아 본문을 올려요
+      <>
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+          <Chips items={chips} value={cat} onChange={pick} />
+          <p className="m-0 text-[12px] text-tertiary">{stageNote}</p>
+        </div>
+        <div className="sc-stage -mt-2 p-4 md:p-6" style={tokens.vars as CSSProperties}>
+          {body()}
+        </div>
+      </>
     ) : (
       <>
         <div className="flex items-center justify-between gap-3">
@@ -238,17 +254,23 @@ export function App() {
       </>
     );
 
-  const page = (
-    <>
-      <motion.div key={`${tab}-${tab === "widgets" && cat === "all"}`} {...FADE_IN}>
-        {intro}
+  // 문서는 읽는 글이라 탭 머리와 작품 영역 없이 바로 놓아요
+  const page =
+    tab === "docs" ? (
+      <motion.div key="docs" className="mt-6" {...FADE_IN}>
+        <Docs scroller={sheet} />
       </motion.div>
-      <motion.div key={tab === "components" ? tab : `${tab}/${cat}`} className={cn("flex flex-col gap-6", tab === "widgets" ? "mt-8" : "mt-6")} {...FADE_IN}>
-        {narrowChips}
-        {stage}
-      </motion.div>
-    </>
-  );
+    ) : (
+      <>
+        <motion.div key={`${tab}-${tab === "widgets" && cat === "all"}`} {...FADE_IN}>
+          {intro}
+        </motion.div>
+        <motion.div key={tab === "components" ? tab : `${tab}/${cat}`} className={cn("flex flex-col gap-6", tab === "widgets" ? "mt-8" : tab === "harness" ? "mt-4" : "mt-6")} {...FADE_IN}>
+          {narrowChips}
+          {stage}
+        </motion.div>
+      </>
+    );
 
   return (
     <div className="sc-ground flex h-dvh flex-col overflow-hidden">

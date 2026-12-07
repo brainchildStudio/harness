@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ArrowRight16Regular } from "@fluentui/react-icons";
 import { cn } from "@/ui/cn";
 import { APPS } from "./apps.generated";
 import { HARNESS } from "./data.generated";
@@ -43,20 +44,23 @@ const B = HARNESS.board;
 const APP_BEFORE = APPS.reduce((s, a) => s + a.before, 0);
 const APP_AFTER = APPS.reduce((s, a) => s + a.after, 0);
 
-/** 전체 보기 첫머리. 여섯 섹션의 결과를 숫자 한 줄로 먼저 보여 줘요 */
-function Ledger() {
-  const cells: { label: string; from?: number; to: number; unit: string; note: string }[] = [
-    { label: "규칙", to: HARNESS.rules.length, unit: "개", note: "한 곳에 적고 모두가 읽어요" },
-    { label: "시연 화면", from: FIX.before.violations.length, to: 0, unit: "건", note: `자동 수정 뒤 ${FIX.after.violations.length}건, 손질 뒤 0건` },
-    { label: "이 레포", from: B.baselineTotal, to: B.nowTotal, unit: "건", note: `파일 ${B.srcFiles}개를 검사했어요` },
-    { label: `출시한 앱 ${APPS.length}개`, from: APP_BEFORE, to: APP_AFTER, unit: "건", note: APPS.map((a) => a.label).join(", ") },
-    { label: "PR 검사", to: INFRA.comment.visualShots, unit: "장", note: "PR 마다 화면을 기준과 견줘요" },
+/** 전체 보기 첫머리. 여섯 섹션의 결과를 숫자 한 줄로 먼저 보여 줘요. 칸을 누르면 그 숫자가 나온 섹션으로 가요 */
+function Ledger({ onSection }: { onSection?: (slug: HarnessSection) => void }) {
+  const cells: { go: HarnessSection; label: string; from?: number; to: number; unit: string; note: string }[] = [
+    { go: "flow", label: "규칙", to: HARNESS.rules.length, unit: "개", note: "한 곳에 적고 모두가 읽어요" },
+    { go: "compare", label: "시연 화면", from: FIX.before.violations.length, to: 0, unit: "건", note: `자동 수정 뒤 ${FIX.after.violations.length}건, 손질 뒤 0건` },
+    { go: "board", label: "이 레포", from: B.baselineTotal, to: B.nowTotal, unit: "건", note: `파일 ${B.srcFiles}개를 검사했어요` },
+    { go: "apps", label: `출시한 앱 ${APPS.length}개`, from: APP_BEFORE, to: APP_AFTER, unit: "건", note: APPS.map((a) => a.label).join(", ") },
+    { go: "infra", label: "PR 검사", to: INFRA.comment.visualShots, unit: "장", note: "PR 마다 화면을 기준과 견줘요" },
   ];
   return (
     <dl aria-label="하네스 결과 요약" className="m-0 grid grid-cols-2 gap-x-4 gap-y-6 @2xl:grid-cols-3 @4xl:grid-cols-5 @4xl:gap-x-0">
       {cells.map((c, i) => (
-        <div key={c.label} className={cn("min-w-0 @4xl:px-5", i === 0 ? "@4xl:pl-0" : "@4xl:border-l @4xl:border-line", i === cells.length - 1 && "@4xl:pr-0")}>
-          <dt className="sc-eyebrow">{c.label}</dt>
+        <div key={c.label} className={cn("group relative min-w-0 @4xl:px-5", i === 0 ? "@4xl:pl-0" : "@4xl:border-l @4xl:border-line", i === cells.length - 1 && "@4xl:pr-0")}>
+          <dt className={cn("sc-eyebrow flex items-center justify-between gap-2", onSection && "transition-colors duration-mid group-hover:text-accent-text")}>
+            {c.label}
+            {onSection ? <ArrowRight16Regular aria-hidden className="shrink-0 transition-transform duration-mid group-hover:translate-x-1 motion-reduce:transition-none" /> : null}
+          </dt>
           <dd className="m-0 mt-3 flex flex-wrap items-baseline gap-x-2 text-heading">
             {c.from === undefined ? null : (
               <>
@@ -71,6 +75,11 @@ function Ledger() {
             <span className="text-base font-semibold">{c.unit}</span>
           </dd>
           <dd className="m-0 mt-2 text-xs text-secondary">{c.note}</dd>
+          {onSection ? (
+            <dd className="m-0">
+              <button type="button" onClick={() => onSection(c.go)} aria-label={`${HARNESS_SECTIONS.find((s) => s.slug === c.go)?.label} 섹션`} className="absolute -inset-y-2 inset-x-0 cursor-pointer rounded-lg border-0 bg-transparent p-0" />
+            </dd>
+          ) : null}
         </div>
       ))}
     </dl>
@@ -97,7 +106,7 @@ function Chapter({ no, slug, title, first, children }: { no: number; slug: Harne
   );
 }
 
-export function Harness({ section }: { section: string }) {
+export function Harness({ section, onSection }: { section: string; onSection?: (slug: HarnessSection) => void }) {
   const all = section === "all";
   const list = HARNESS_SECTIONS.filter((s) => all || s.slug === section);
   return (
@@ -105,7 +114,7 @@ export function Harness({ section }: { section: string }) {
       <div className="@4xl:p-2">
         {all ? (
           <div className="mb-10 border-b border-line pb-8 @4xl:mb-12">
-            <Ledger />
+            <Ledger onSection={onSection} />
           </div>
         ) : null}
         {list.map((s, i) => (
