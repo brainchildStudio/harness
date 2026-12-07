@@ -12,7 +12,7 @@ export function Entry() {
     <div className="wb wb-entry">
       <header className="wb-etop">
         <a className="wb-brand" href={entryHref()} onClick={linkClick}>
-          <img src="/brand/harness-icon.webp" alt="" width={24} height={24} />
+          <img src="/brand/harness-mark.png" alt="" width={24} height={24} />
           <span>{t("AI 디자인 하네스", "Harness")}</span>
         </a>
         <LangSwitch />
