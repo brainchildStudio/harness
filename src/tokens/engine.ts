@@ -176,10 +176,17 @@ const SERIES_OFFSET = [0, 150, 55, 215, 285, 330];
 const SERIES_L = { light: 0.6, dark: 0.72 };
 // 다크에서는 채도를 더 낮춰 막대와 점이 튀지 않고 차분히 놓이게 한다
 const SERIES_C = { light: 0.13, dark: 0.085 };
+// 유리 결은 범주색을 쨍하게: 채도를 올리고 어두운 면에서는 더 밝게. 색상각도 여섯이 고르게 벌어지게 따로 잡는다
+// (기본 보라에서 보라, 노랑, 분홍, 초록, 하늘, 주황. 기본 간격은 끝의 셋이 파랑 쪽에 몰린다)
+// 파랑에서 보라 사이는 밝으면 채도가 빠져서 그 구간만 밝기를 낮춘다
+const VIVID_OFFSET = [0, 155, 55, 220, 285, 115];
+const VIVID_L = { light: 0.6, dark: 0.79 };
+const VIVID_C = { light: 0.2, dark: 0.175 };
 
 export function buildSemantic(dials: Dials, accent: string[], neutral: string[]): { semantic: Semantic; fixes: Fix[] } {
   const fixes: Fix[] = [];
   const dark = dials.theme === "dark";
+  const vivid = dials.finish === "glass";
   const n = (step: number) => neutral[idx(NEUTRAL_STEPS, step)];
   const a = (step: number) => accent[idx(ACCENT_STEPS, step)];
 
@@ -247,7 +254,7 @@ export function buildSemantic(dials: Dials, accent: string[], neutral: string[])
   }
 
   // 유리 결의 어두운 면에서는 옅은 브랜드 판도 불투명한 진한 색 대신, 면 위에 브랜드 색을 얇게 얹은 값
-  const soft = dark ? (dials.finish === "glass" ? mix(accentDefault, surface.raised, 0.17) : a(950)) : a(50);
+  const soft = dark ? (dials.finish === "glass" ? mix(accentDefault, surface.raised, 0.22) : a(950)) : a(50);
   const textStep = idx(ACCENT_STEPS, dark ? 300 : 600);
   const textAgainst = [surface.canvas, surface.raised, soft];
   let accentText = a(ACCENT_STEPS[textStep]);
@@ -272,7 +279,7 @@ export function buildSemantic(dials: Dials, accent: string[], neutral: string[])
   const downHue = dials.trend === "kr" ? 255 : 25;
   const trendL = dark ? 0.72 : 0.6;
   const trendHex = (h: number) => oklchToHex({ l: trendL, c: 0.2, h });
-  const softOf = (hex: string) => mix(hex, surface.raised, dark ? 0.2 : 0.1);
+  const softOf = (hex: string) => mix(hex, surface.raised, dark ? (vivid ? 0.24 : 0.2) : 0.1);
   const up = trendHex(upHue);
   const down = trendHex(downHue);
   const upSoft = softOf(up);
@@ -290,9 +297,9 @@ export function buildSemantic(dials: Dials, accent: string[], neutral: string[])
 
   // 상태색(고정 의미): 긍정·부정·주의. 등락색과 따로 둔다
   const status = {
-    positive: oklchToHex({ l: dark ? 0.76 : 0.52, c: 0.15, h: 150 }),
-    negative: oklchToHex({ l: dark ? 0.72 : 0.55, c: 0.19, h: 25 }),
-    warning: oklchToHex({ l: dark ? 0.8 : 0.5, c: 0.13, h: 70 }),
+    positive: oklchToHex({ l: dark ? (vivid ? 0.82 : 0.76) : 0.52, c: vivid ? 0.21 : 0.15, h: 150 }),
+    negative: oklchToHex({ l: dark ? 0.72 : 0.55, c: vivid ? 0.22 : 0.19, h: 25 }),
+    warning: oklchToHex({ l: dark ? (vivid ? 0.84 : 0.8) : 0.5, c: vivid ? 0.17 : 0.13, h: vivid ? 80 : 70 }),
   };
   for (const k of ["positive", "negative", "warning"] as const) {
     if (contrast(status[k], surface.raised) < AA_TEXT) {
@@ -303,12 +310,14 @@ export function buildSemantic(dials: Dials, accent: string[], neutral: string[])
     }
   }
 
-  const sl = dark ? SERIES_L.dark : SERIES_L.light;
+  const sl = vivid ? (dark ? VIVID_L.dark : VIVID_L.light) : dark ? SERIES_L.dark : SERIES_L.light;
+  const sc = vivid ? (dark ? VIVID_C.dark : VIVID_C.light) : dark ? SERIES_C.dark : SERIES_C.light;
   const seriesFill: string[] = [];
   const seriesText: string[] = [];
-  SERIES_OFFSET.forEach((off, i) => {
+  (vivid ? VIVID_OFFSET : SERIES_OFFSET).forEach((off, i) => {
     const h = (dials.hue + off) % 360;
-    let fill = oklchToHex({ l: sl, c: dark ? SERIES_C.dark : SERIES_C.light, h });
+    const deep = vivid && dark && h >= 250 && h <= 320 ? 0.1 : 0;
+    let fill = oklchToHex({ l: sl - deep, c: sc + deep * 0.3, h });
     if (contrast(fill, surface.raised) < NON_TEXT_MIN) {
       const o = hexToOklch(fill);
       const fixed = nudgeForContrast(h, o.l, o.c, dark ? 1 : -1, [surface.raised], NON_TEXT_MIN);
@@ -463,6 +472,9 @@ export function buildTokens(dials: Dials): Tokens {
   vars["--well-edge"] = !glass ? "none" : dark ? "inset 0 1px 2px rgb(0 0 0 / 0.4)" : "inset 0 1px 2px rgb(16 20 40 / 0.06)";
   // 빛은 한 곳: 작품 영역 위쪽의 은은한 포인트 색 한 점, 그리고 주 버튼 아래
   vars["--stage-light"] = glass ? `radial-gradient(52% 340px at 76% 0%, color-mix(in oklab, var(--accent-default) ${dark ? 20 : 16}%, transparent), transparent 72%)` : "none";
+  // 유리 결에서는 틀 위쪽 빛과 작품 영역 아래 번짐을 끄고 작품 영역의 한 점만 남긴다
+  vars["--ground-light"] = glass ? "none" : "radial-gradient(70% 38% at 50% -8%, color-mix(in oklab, var(--shell-point) 13%, transparent), transparent 70%)";
+  vars["--stage-shadow"] = glass ? "0 0 0 0 transparent" : "0 24px 80px -32px color-mix(in oklab, var(--shell-point) 38%, transparent)";
   vars["--chart-stroke"] = glass ? "1.75px" : "2.5px";
   vars["--widget-radius"] = "var(--radius-4)";
   vars["--widget-pad"] = `${round(16 * mult)}px`;
@@ -577,9 +589,9 @@ export const PRESETS: Preset[] = [
     slug: "glass",
     name: "유리",
     note: "어두운 유리, 빛나는 한 점",
-    swatches: ["#15171d", "#f2f3f6", "#8b96ff"],
+    swatches: ["#15171d", "#f2f3f6", "#9a85ff"],
     theme: "dark",
-    dials: { hue: hueOf("#8b96ff"), primary: "#8b96ff", secondary: null, neutral: "cool", paper: "tint", pairing: "geist", radius: 14, scale: 104, density: "regular", motion: "calm", finish: "glass", trend: "kr" },
+    dials: { hue: hueOf("#9a85ff"), primary: "#9a85ff", secondary: null, neutral: "cool", paper: "tint", pairing: "geist", radius: 14, scale: 104, density: "regular", motion: "calm", finish: "glass", trend: "kr" },
   },
 ];
 
