@@ -1,5 +1,7 @@
 /* 보여 주기 틀의 컨트롤. 색과 모서리는 모두 토큰 변수에서 와요. */
 @layer components {
+  /* 틀 반경. 킬른·핀치 앱 실측(판 13~14, 버튼·칩 4~10)에 맞춰 알약을 쓰지 않아요 */
+  :root { --sc-r-panel: 14px; --sc-r-ctl: 8px; }
   .sc-iconbtn {
     display: inline-grid;
     place-items: center;
@@ -103,7 +105,7 @@
   }
   /* 옆에 붙는 패널: 어두운 유리 한 장. 1px 선과 큰 모서리, 그림자 없음 */
   .sc-sheet {
-    border-radius: 24px;
+    border-radius: var(--sc-r-panel);
     background: linear-gradient(180deg, color-mix(in oklab, var(--surface-raised) 92%, var(--accent-default)), var(--surface-raised) 38%);
     box-shadow: 0 0 0 1px var(--line-default);
   }
@@ -115,7 +117,7 @@
   }
   /* 작품 영역: 다이얼이 칠하는 화면이라 틀의 변수를 쓰지 않아요 */
   .sc-stage {
-    border-radius: 28px;
+    border-radius: var(--sc-r-panel);
     background: var(--stage-light, none), var(--surface-canvas);
     color: var(--text-default);
     box-shadow:
@@ -449,7 +451,7 @@
     position: sticky;
     top: 0;
     z-index: 5;
-    border-radius: 28px 28px 0 0;
+    border-radius: var(--sc-r-panel) var(--sc-r-panel) 0 0;
     background: color-mix(in oklab, var(--surface-canvas) 92%, transparent);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--line-default);

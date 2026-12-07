@@ -484,7 +484,7 @@ export function buildTokens(dials: Dials): Tokens {
   vars["--chip-fg"] = "var(--text-inverse)";
   vars["--button-bg"] = "var(--accent-default)";
   vars["--button-fg"] = "var(--accent-on)";
-  vars["--button-radius"] = glass ? "calc(var(--radius-2) * 2)" : "var(--radius-2)";
+  vars["--button-radius"] = "var(--radius-2)";
   vars["--button-edge"] = glass ? "inset 0 1px 0 rgb(255 255 255 / 0.3)" : "none";
   vars["--button-secondary-bg"] = glass ? (dark ? "rgb(255 255 255 / 0.05)" : "rgb(255 255 255 / 0.66)") : "transparent";
   vars["--button-height"] = `${CONTROL_H[dials.density]}px`;
@@ -515,7 +515,7 @@ export function buildTokens(dials: Dials): Tokens {
   vars["--tab-line"] = "var(--accent-default)";
   vars["--badge-bg"] = "var(--accent-soft)";
   vars["--badge-fg"] = "var(--accent-text)";
-  vars["--badge-radius"] = "var(--radius-full)";
+  vars["--badge-radius"] = glass ? "var(--radius-1)" : "var(--radius-full)";
   vars["--badge-edge"] = glass ? "inset 0 0 0 1px color-mix(in oklab, currentColor 26%, transparent)" : "none";
   vars["--amount-weight"] = "var(--heading-weight)";
   vars["--amount-tracking"] = "var(--heading-tracking)";
@@ -585,14 +585,14 @@ export const PRESETS: Preset[] = [
     swatches: ["#f2f4f7", "#1a5cf0", "#ffffff"],
     dials: { hue: hueOf("#1a5cf0"), primary: "#1a5cf0", secondary: null, neutral: "cool", paper: "tint", pairing: "pretendard", radius: 12, scale: 112, density: "regular", motion: "calm", trend: "kr" },
   },
-  // 유리: 어두운 면 위 반투명 층, 큰 모서리, 깊이는 밝기 차와 안쪽 가는 선. 포인트 색은 한 곳만 은은하게 빛난다
+  // 유리: 어두운 면 위 반투명 층, 판 14 버튼 7 의 작은 모서리(킬른·핀치 앱과 같게), 깊이는 밝기 차와 안쪽 가는 선. 포인트 색은 한 곳만 은은하게 빛난다
   {
     slug: "glass",
     name: "유리",
     note: "어두운 유리, 빛나는 한 점",
     swatches: ["#15171d", "#f2f3f6", "#9a85ff"],
     theme: "dark",
-    dials: { hue: hueOf("#9a85ff"), primary: "#9a85ff", secondary: null, neutral: "cool", paper: "tint", pairing: "geist", radius: 14, scale: 104, density: "regular", motion: "calm", finish: "glass", trend: "kr" },
+    dials: { hue: hueOf("#9a85ff"), primary: "#9a85ff", secondary: null, neutral: "cool", paper: "tint", pairing: "geist", radius: 7, scale: 104, density: "regular", motion: "calm", finish: "glass", trend: "kr" },
   },
 ];
 

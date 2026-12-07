@@ -648,7 +648,7 @@
           "fit": 0.7
         },
         "shape": {
-          "bevel": 0.3,
+          "bevel": 0.26,
           "subdivision": 2
         },
         "motion": {
@@ -742,7 +742,7 @@
           "fit": 0.72
         },
         "shape": {
-          "bevel": 0.38,
+          "bevel": 0.34,
           "subdivision": 3
         },
         "motion": {
@@ -836,7 +836,7 @@
           "fit": 0.72
         },
         "shape": {
-          "bevel": 0.4,
+          "bevel": 0.36,
           "subdivision": 3
         },
         "motion": {

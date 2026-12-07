@@ -92,7 +92,7 @@ export function DialPanel({ at, onExport }: { at: DialMode | "sheet"; onExport: 
                         type="button"
                         aria-pressed={on}
                         onClick={() => applyPreset(p.slug)}
-                        className="flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-full px-4 text-left text-[14px] font-semibold ring-1 ring-inset transition-colors duration-mid"
+                        className="flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-[var(--sc-r-ctl)] px-4 text-left text-[14px] font-semibold ring-1 ring-inset transition-colors duration-mid"
                         style={{ color: on ? "var(--accent-text)" : "var(--text-default)", background: on ? "var(--accent-soft)" : "transparent", ["--tw-ring-color" as string]: on ? "color-mix(in oklab, var(--accent-text) 50%, transparent)" : "var(--line-default)" } as CSSProperties}
                       >
                         <span className="flex -space-x-1" aria-hidden>

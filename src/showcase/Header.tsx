@@ -19,10 +19,10 @@ export function Logo({ size = 22 }: { size?: number }) {
   );
 }
 
-const ROUND = "relative inline-flex size-10 hit-44 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--line-shell-strong)] bg-[var(--surface-shell-raised)] text-[var(--text-on-shell-icon)] transition-colors hover:text-[var(--text-on-shell)] disabled:cursor-default disabled:opacity-40 aria-pressed:border-[var(--shell-point)] aria-pressed:text-[var(--text-on-shell)]";
+const ROUND = "relative inline-flex size-10 hit-44 shrink-0 cursor-pointer items-center justify-center rounded-[var(--sc-r-ctl)] border border-[var(--line-shell-strong)] bg-[var(--surface-shell-raised)] text-[var(--text-on-shell-icon)] transition-colors hover:text-[var(--text-on-shell)] disabled:cursor-default disabled:opacity-40 aria-pressed:border-[var(--shell-point)] aria-pressed:text-[var(--text-on-shell)]";
 
 const navItem = (on: boolean) =>
-  cn("inline-flex h-10 hit-44 shrink-0 cursor-pointer items-center rounded-full border-0 text-[14px] whitespace-nowrap transition-colors", on ? "bg-[var(--surface-shell-active)] px-4 font-medium text-[var(--text-on-shell-active)]" : "bg-transparent px-3 text-[var(--text-on-shell-muted)] hover:text-[var(--text-on-shell)]");
+  cn("inline-flex h-10 hit-44 shrink-0 cursor-pointer items-center rounded-[var(--sc-r-ctl)] border-0 text-[14px] whitespace-nowrap transition-colors", on ? "bg-[var(--surface-shell-active)] px-4 font-medium text-[var(--text-on-shell-active)]" : "bg-transparent px-3 text-[var(--text-on-shell-muted)] hover:text-[var(--text-on-shell)]");
 
 /** 토큰 칩: 버튼 색과 포인트 색 두 점, 프리셋 이름. 누르면 다이얼 열고 닫기. 휴대폰 폭에서는 점만 */
 function DialChip() {
@@ -39,7 +39,7 @@ function DialChip() {
       aria-pressed={open}
       aria-controls="dial-panel"
       onClick={() => setDialOpen(!open)}
-      className="relative inline-flex h-10 hit-44 shrink-0 cursor-pointer items-center gap-2 rounded-full border border-[var(--line-shell-strong)] bg-[var(--surface-shell-raised)] px-3 text-[var(--text-on-shell-icon)] transition-colors hover:text-[var(--text-on-shell)] aria-pressed:border-[var(--shell-point)] aria-pressed:text-[var(--text-on-shell)] max-md:size-10 max-md:justify-center max-md:px-0"
+      className="relative inline-flex h-10 hit-44 shrink-0 cursor-pointer items-center gap-2 rounded-[var(--sc-r-ctl)] border border-[var(--line-shell-strong)] bg-[var(--surface-shell-raised)] px-3 text-[var(--text-on-shell-icon)] transition-colors hover:text-[var(--text-on-shell)] aria-pressed:border-[var(--shell-point)] aria-pressed:text-[var(--text-on-shell)] max-md:size-10 max-md:justify-center max-md:px-0"
     >
       <span className="flex items-center" aria-hidden>
         <span className="size-4 rounded-full ring-1 ring-white/35" style={{ background: button }} />
@@ -77,7 +77,7 @@ export function Header({ tab, onTab, polishOpen, onPolish }: { tab: Tab; onTab: 
         <MainNav tab={tab} onTab={onTab} className="hidden xl:flex" />
 
         <div className="flex items-center gap-3 justify-self-end">
-          <button type="button" aria-label="문구 다듬기" aria-pressed={polishOpen} aria-controls="polish-panel" onClick={onPolish} className="relative inline-flex h-10 hit-44 shrink-0 cursor-pointer items-center gap-2 rounded-full border border-[var(--line-shell-strong)] bg-[var(--surface-shell-raised)] px-3 text-[14px] font-medium text-[var(--text-on-shell-icon)] transition-colors hover:text-[var(--text-on-shell)] aria-pressed:border-[var(--shell-point)] aria-pressed:text-[var(--text-on-shell)] max-md:size-10 max-md:justify-center max-md:px-0">
+          <button type="button" aria-label="문구 다듬기" aria-pressed={polishOpen} aria-controls="polish-panel" onClick={onPolish} className="relative inline-flex h-10 hit-44 shrink-0 cursor-pointer items-center gap-2 rounded-[var(--sc-r-ctl)] border border-[var(--line-shell-strong)] bg-[var(--surface-shell-raised)] px-3 text-[14px] font-medium text-[var(--text-on-shell-icon)] transition-colors hover:text-[var(--text-on-shell)] aria-pressed:border-[var(--shell-point)] aria-pressed:text-[var(--text-on-shell)] max-md:size-10 max-md:justify-center max-md:px-0">
             <TextEditStyle20Regular />
             <span className="hidden md:inline">문구</span>
           </button>
