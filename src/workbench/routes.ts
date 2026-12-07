@@ -65,10 +65,10 @@ export const LANES: Lane[] = [
     title: "내 프로젝트에 설치",
     blurb: "스타터 한 줄로 내 저장소에 규칙과 검사기를 넣어요",
     steps: ["명령 복사", "설치", "검사"],
-    action: "명령 복사",
+    action: "스타터 받기",
     stats: [["규칙", "12"]],
     panes: [
-      { title: "설치 단계", empty: "시작한 설치가 없어요", hint: "설치 순서를 한 단계씩 짚어 줘요" },
+      { title: "단계", empty: "시작한 설치가 없어요", hint: "설치 순서를 한 단계씩 짚어 줘요" },
       { title: "명령", empty: "복사할 명령이 없어요", hint: "내 저장소에서 실행할 한 줄을 여기에 둬요" },
       { title: "깔리는 것", empty: "확인할 파일이 없어요", hint: "스타터가 저장소에 넣는 규칙과 검사기를 보여 줘요" },
     ],
@@ -77,14 +77,19 @@ export const LANES: Lane[] = [
 
 export type Route = { kind: "entry" } | { kind: "lane"; lane: Lane };
 
-/** 주소 한 줄을 화면으로. 모르는 길은 null */
-export function parseRoute(pathname: string): Route | null {
+/** 앱 도메인(app. 로 시작)이면 작업대가 루트(/)에서 돌아요. 아니면 /app 아래예요 */
+export const isRootHost = (hostname: string) => hostname.startsWith("app.");
+const currentRooted = () => typeof location !== "undefined" && isRootHost(location.hostname);
+
+/** 주소 한 줄을 화면으로. 모르는 길은 null. rooted 면 /check 꼴(루트), 아니면 /app/check 꼴 */
+export function parseRoute(pathname: string, rooted: boolean = currentRooted()): Route | null {
   const parts = pathname.replace(/\/+$/, "").split("/").filter(Boolean);
-  if (parts[0] !== "app") return null;
-  if (parts.length === 1) return { kind: "entry" };
-  const lane = LANES.find((l) => l.id === parts[1]);
-  return lane && parts.length === 2 ? { kind: "lane", lane } : null;
+  if (parts[0] === "app") parts.shift();
+  else if (!rooted) return null;
+  if (parts.length === 0) return { kind: "entry" };
+  const lane = LANES.find((l) => l.id === parts[0]);
+  return lane && parts.length === 1 ? { kind: "lane", lane } : null;
 }
 
-export const laneHref = (id: LaneId) => `/app/${id}`;
-export const ENTRY_HREF = "/app";
+export const entryHref = (rooted: boolean = currentRooted()) => (rooted ? "/" : "/app");
+export const laneHref = (id: LaneId, rooted: boolean = currentRooted()) => `${rooted ? "" : "/app"}/${id}`;

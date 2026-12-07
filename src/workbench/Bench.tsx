@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { ChevronLeft, EmptyMark } from "./icons";
 import { linkClick } from "./router";
-import { ENTRY_HREF, type Lane } from "./routes";
+import { entryHref, type Lane } from "./routes";
 
 export type BenchAction = { label: string; onClick?: () => void; title?: string };
 
@@ -32,10 +32,10 @@ export function Bench({ lane, step = 0, stats = lane.stats, action, panes, statu
   return (
     <div className="wb wb-bench" data-pane={pane}>
       <header className="wb-head">
-        <a className="wb-logo" href={ENTRY_HREF} onClick={linkClick} aria-label="입구로 돌아가기">
+        <a className="wb-logo" href={entryHref()} onClick={linkClick} aria-label="입구로 돌아가기">
           <img src="/brand/harness-icon.webp" alt="" width={22} height={22} />
         </a>
-        <a className="wb-btn is-ghost wb-lane" href={ENTRY_HREF} onClick={linkClick} title="입구로 돌아가기">
+        <a className="wb-btn is-ghost wb-lane" href={entryHref()} onClick={linkClick} title="입구로 돌아가기">
           <ChevronLeft />
           <span>{lane.title}</span>
         </a>

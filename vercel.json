@@ -1,6 +1,11 @@
 {
   "rewrites": [
     { "source": "/app", "destination": "/index.html" },
-    { "source": "/app/:path*", "destination": "/index.html" }
+    { "source": "/app/:path*", "destination": "/index.html" },
+    { "source": "/", "has": [{ "type": "host", "value": "app.(.*)" }], "destination": "/index.html" },
+    { "source": "/check", "has": [{ "type": "host", "value": "app.(.*)" }], "destination": "/index.html" },
+    { "source": "/style", "has": [{ "type": "host", "value": "app.(.*)" }], "destination": "/index.html" },
+    { "source": "/library", "has": [{ "type": "host", "value": "app.(.*)" }], "destination": "/index.html" },
+    { "source": "/install", "has": [{ "type": "host", "value": "app.(.*)" }], "destination": "/index.html" }
   ]
 }

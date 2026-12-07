@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ENTRY_HREF, parseRoute, type Route } from "./routes";
+import { entryHref, parseRoute, type Route } from "./routes";
 
 const listeners = new Set<() => void>();
 
@@ -14,7 +14,7 @@ export function navigate(href: string, replace = false) {
 export function linkClick(e: React.MouseEvent<HTMLAnchorElement>) {
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   e.preventDefault();
-  navigate(e.currentTarget.getAttribute("href") ?? ENTRY_HREF);
+  navigate(e.currentTarget.getAttribute("href") ?? entryHref());
 }
 
 export function useRoute(): Route {
@@ -30,7 +30,7 @@ export function useRoute(): Route {
   }, []);
   const route = parseRoute(path);
   useEffect(() => {
-    if (route === null) navigate(ENTRY_HREF, true);
+    if (route === null) navigate(entryHref(), true);
   }, [route]);
   return route ?? { kind: "entry" };
 }
