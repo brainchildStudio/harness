@@ -18,6 +18,10 @@
 
 - 개편 M0 (12-07, 미커밋): `/app` 작업대 쉘과 입구(`src/workbench/`, 머리줄 40·3단 232/828/348·상태줄 26, 쉘 변수 `--wb-*`). `src/main.tsx` 가 주소로 작업대(`workbench/boot`)와 쇼케이스(`boot-site`)를 갈라 불러옴. `vercel.json` 에 /app rewrite. 판 안은 빈 상태, 다음은 M1. 계획 `docs/overhaul/plan-B.md`.
 
+## 작업대 한·영 (12-07)
+- `src/workbench/i18n.ts`(`useT`, 키 `harness-lang`, `?lang=`), `labels.ts`(카탈로그·프리셋 영문). 프레임에는 `FrameState.lang` 으로 전달.
+- 한국어로 남는 것: 규칙 제목·메시지·how/why(rules.ts 에 영문 없음), AI 프롬프트 본문, 항목 설명, 프레임 안 위젯 예시 문구.
+
 ## 다음 할 일
 
 1. M3 문서·마무리(사례 페이지, 포폴). M6 Figma 연결은 12-03 문서 탭 장까지 넣고 배포함.

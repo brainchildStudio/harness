@@ -4,16 +4,21 @@ import { CheckBench } from "./check/CheckBench";
 import { Library } from "./library/Library";
 import { InstallBench } from "./install/InstallBench";
 import { StyleBench } from "./style/StyleBench";
+import { useLang } from "./i18n";
 import { useRoute } from "./router";
+import { laneText } from "./routes";
 
 export function WorkbenchApp() {
   const route = useRoute();
+  const lang = useLang();
+  const brand = lang === "en" ? "Harness" : "AI 디자인 하네스";
+  const lane = route.kind === "lane" ? laneText(route.lane, lang) : null;
   useEffect(() => {
-    document.title = route.kind === "lane" ? `${route.lane.title} | AI 디자인 하네스` : "AI 디자인 하네스";
-  }, [route]);
-  if (route.kind === "entry") return <Entry />;
-  if (route.lane.id === "check") return <CheckBench key="check" lane={route.lane} />;
-  if (route.lane.id === "style") return <StyleBench key="style" lane={route.lane} />;
-  if (route.lane.id === "install") return <InstallBench key="install" lane={route.lane} />;
-  return <Library key="library" lane={route.lane} />;
+    document.title = lane ? `${lane.title} | ${brand}` : brand;
+  }, [lane, brand]);
+  if (!lane) return <Entry />;
+  if (lane.id === "check") return <CheckBench key="check" lane={lane} />;
+  if (lane.id === "style") return <StyleBench key="style" lane={lane} />;
+  if (lane.id === "install") return <InstallBench key="install" lane={lane} />;
+  return <Library key="library" lane={lane} />;
 }

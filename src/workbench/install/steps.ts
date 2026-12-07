@@ -84,4 +84,81 @@ export const STARTER_FILES: { path: string; role: string; size: number }[] = [
   { path: ".harness/tokens.css", role: "기본 토큰이에요. 허용 색을 정하는 기준이 돼요", size: 6630 },
 ];
 
+/** 영문판. 단계 id 로 짝지어요 */
+const STEPS_EN: Record<string, Pick<InstallStep, "title" | "short" | "body" | "note"> & { files?: string[] }> = {
+  get: {
+    title: "Get it",
+    short: "Starter archive",
+    body: [
+      "An archive that moves this site's rules and checker into your React project.",
+      "It holds the rules doc, the guide AI reads, a hook that checks right after each edit, and a checker with nothing else to install.",
+      "Press Get starter above and harness-starter.zip downloads. Node 18 or later is required.",
+    ],
+  },
+  unpack: {
+    title: "Unpack",
+    short: "At the project root",
+    body: ["Unpack it at the project root.", "Only files with the same name are overwritten. If `.claude/` already exists, the files are merged in."],
+    files: ["Terminal"],
+  },
+  merge: {
+    title: "Merge settings",
+    short: "Link hooks and guide",
+    body: [
+      "This step connects things so AI reads the rules and runs the check.",
+      "Merge the hook in `.claude/settings.snippet.json` into `.claude/settings.json`. If that file does not exist, just rename the snippet to `settings.json`.",
+      "Paste `CLAUDE.md.snippet` at the bottom of `CLAUDE.md`.",
+      "You can delete both snippet files once you are done.",
+    ],
+  },
+  check: {
+    title: "First check",
+    short: "Violations mean it works",
+    body: ["If violations show up, it is attached correctly.", "Fix what can be fixed automatically with `--fix`."],
+    files: ["Terminal"],
+  },
+  figma: {
+    title: "Figma link",
+    short: "Optional, token round trip",
+    body: [
+      "Push the tokens you built with the dials to Figma variables, and bring back values a designer changed in Figma. Code and Figma then use the same values.",
+      "The Figma side is done by an AI with Figma MCP connected. Hand it the current dial address and a push script is made, and the AI runs it with `use_figma`. Variables with the same name are updated, not duplicated.",
+    ],
+    files: ["Push to Figma", "Pull from Figma"],
+    note: "Run these commands inside the harness repo. The starter does not include them.",
+  },
+};
+/** 코드 블록 안 주석의 영문판 */
+const CODE_EN: Record<string, string> = {
+  '# build/figma/push.js 를 use_figma 로 실행': "# run build/figma/push.js with use_figma",
+  '# build/figma/pull.js 를 use_figma 로 실행하고 결과를 pulled.json 으로 저장': "# run build/figma/pull.js with use_figma and save the result as pulled.json",
+};
+const STARTER_ROLE_EN: Record<string, string> = {
+  "README.md": "A guide to the 3-step install and how to change settings",
+  "DESIGN.md": "Token values and the full rules. Claude reads it before building a screen",
+  "llms.txt": "A one-line-per-rule summary and the order of work",
+  "CLAUDE.md.snippet": "Rule guide text to paste at the bottom of CLAUDE.md",
+  ".claude/settings.snippet.json": "A piece to merge check hooks and permissions into settings.json",
+  ".claude/hooks/ds-lint-feedback.mjs": "Checks only the edited file each time and sends violations back to Claude",
+  ".claude/skills/ds-screen/SKILL.md": "A skill that reads the rules before building a screen and checks it afterward",
+  ".harness/ds-lint.mjs": "The checker itself. Runs with Node alone",
+  ".harness/ds-lint.config.json": "Check scope and standards settings",
+  ".harness/tokens.css": "Default tokens. They set which colors are allowed",
+};
+
+/** 언어에 맞는 단계. 영문이 없는 칸은 한국어 그대로예요 */
+export function stepOf(s: InstallStep, lang: "ko" | "en"): InstallStep {
+  const e = lang === "en" ? STEPS_EN[s.id] : undefined;
+  if (!e) return s;
+  return {
+    ...s,
+    title: e.title,
+    short: e.short,
+    body: e.body,
+    note: e.note,
+    code: s.code?.map((c, i) => ({ file: e.files?.[i] ?? c.file, text: c.text.split("\n").map((l) => CODE_EN[l] ?? l).join("\n") })),
+  };
+}
+export const roleOf = (f: { path: string; role: string }, lang: "ko" | "en") => (lang === "en" ? STARTER_ROLE_EN[f.path] ?? f.role : f.role);
+
 export const fmtSize = (n: number) => (n >= 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(1)} MB` : n >= 1024 ? `${Math.round(n / 1024)} KB` : `${n} B`);

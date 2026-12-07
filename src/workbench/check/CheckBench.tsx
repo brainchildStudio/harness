@@ -3,6 +3,7 @@ import { APP_DIALS } from "@/tokens/engine";
 import { Bench } from "../Bench";
 import { StagePanel } from "../library/StagePanel";
 import { TabBar } from "../library/TabBar";
+import { useT } from "../i18n";
 import type { Lane } from "../routes";
 import "../library/library.css";
 import "./check.css";
@@ -23,17 +24,18 @@ const first = () => {
 type Step = { n: number; score: number };
 type RTab = "detail" | "rules";
 type CTab = "screen" | "code";
-const RTABS: { value: RTab; label: string }[] = [
-  { value: "detail", label: "위반 설명" },
-  { value: "rules", label: "규칙 12" },
-];
-const CTABS: { value: CTab; label: string }[] = [
-  { value: "screen", label: "화면" },
-  { value: "code", label: "코드" },
-];
 
 /** 규칙으로 검사 작업대. 붙여 넣기 > 검사 > 고치기 */
 export function CheckBench({ lane }: { lane: Lane }) {
+  const t = useT();
+  const RTABS: { value: RTab; label: string }[] = [
+    { value: "detail", label: t("위반 설명", "Violation") },
+    { value: "rules", label: t("규칙 12", "12 rules") },
+  ];
+  const CTABS: { value: CTab; label: string }[] = [
+    { value: "screen", label: t("화면", "Screen") },
+    { value: "code", label: t("코드", "Code") },
+  ];
   const rid = useId();
   const [core, setCore] = useState<Core | null>(null);
   const [text, setText] = useState(first);
@@ -143,30 +145,30 @@ export function CheckBench({ lane }: { lane: Lane }) {
 
   const stats: [string, string][] = trail.length
     ? [
-        ["점수", trail.map((t) => t.score).join(" → ")],
-        ["이슈", trail.map((t) => t.n).join(" → ")],
+        [t("점수", "Score"), trail.map((x) => x.score).join(" → ")],
+        [t("이슈", "Issues"), trail.map((x) => x.n).join(" → ")],
       ]
-    : [["점수", "-"], ["이슈", "-"]];
+    : [[t("점수", "Score"), "-"], [t("이슈", "Issues"), "-"]];
   const step = prev !== null || (example === "final" && trail.length > 1) ? 2 : fresh ? 1 : 0;
 
   const canFix = fresh && report !== null && report.fixable > 0;
   const action = fresh
-    ? { label: "자동 수정", onClick: canFix ? autoFix : undefined, title: canFix ? undefined : report && report.violations.length === 0 ? "고칠 위반이 없어요" : "남은 위반은 직접 고쳐야 해요" }
-    : { label: "검사", onClick: core && text.trim() ? runCheck : undefined, title: !core ? "검사기를 불러오고 있어요" : !text.trim() ? "코드를 먼저 붙여 넣어요" : undefined };
+    ? { label: t("자동 수정", "Auto fix"), onClick: canFix ? autoFix : undefined, title: canFix ? undefined : report && report.violations.length === 0 ? t("고칠 위반이 없어요", "No violations to fix") : t("남은 위반은 직접 고쳐야 해요", "The rest need a manual fix") }
+    : { label: t("검사", "Check"), onClick: core && text.trim() ? runCheck : undefined, title: !core ? t("검사기를 불러오고 있어요", "Loading the checker") : !text.trim() ? t("코드를 먼저 붙여 넣어요", "Paste some code first") : undefined };
 
   const stale = report !== null && !fresh;
   const lines = text.length === 0 ? 0 : text.split("\n").length;
-  const name = exampleOf(text) ? EXAMPLES[exampleOf(text)!].name : PASTED_NAME;
+  const name = exampleOf(text) ? EXAMPLES[exampleOf(text)!].name : t(PASTED_NAME, "Pasted code");
 
   const status = (
     <>
       <span className="wb-it">
         <i className="wb-dot wl-ok" />
-        저장됨
+        {t("저장됨", "Saved")}
       </span>
       <span className="wb-it wb-sep">{name}</span>
-      <span className="wb-it wb-sep">{report ? `위반 ${report.violations.length}건${stale ? " (이전 검사)" : ""}` : "검사 전"}</span>
-      <span className="wb-it wb-sep">자동 수정 가능 {report ? report.fixable : 0}건</span>
+      <span className="wb-it wb-sep">{report ? t(`위반 ${report.violations.length}건${stale ? " (이전 검사)" : ""}`, `${report.violations.length} violations${stale ? " (previous check)" : ""}`) : t("검사 전", "Not checked")}</span>
+      <span className="wb-it wb-sep">{t(`자동 수정 가능 ${report ? report.fixable : 0}건`, `${report ? report.fixable : 0} auto-fixable`)}</span>
     </>
   );
 
@@ -204,7 +206,7 @@ export function CheckBench({ lane }: { lane: Lane }) {
 
   const right = (
     <>
-      <TabBar label="규칙과 고치는 법" id={rid} tabs={RTABS} value={rtab} onChange={setRtab} />
+      <TabBar label={t("규칙과 고치는 법", "Rule and fix")} id={rid} tabs={RTABS} value={rtab} onChange={setRtab} />
       <div className="wl-tabbody ck-right" role="tabpanel" id={`${rid}-p`} aria-labelledby={`${rid}-${rtab}`}>
         {rtab === "detail" ? (
           <DetailPane report={report} marked={marked} item={item} stale={stale} trail={trail} canUndo={prev !== null} onUndo={undoFix} onPick={(i) => select(i)} fix={action.onClick && fresh ? autoFix : undefined} />

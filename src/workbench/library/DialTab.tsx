@@ -2,14 +2,18 @@ import { useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { APP_PRESET, DENSITIES, FINISHES, MOTIONS, NEUTRALS, PAIRINGS, PAIRING_META, PAPERS, PRESETS, RADIUS_MAX, SCALE_MAX, SCALE_MIN, TRENDS, activePreset, buildTokens } from "@/tokens/engine";
 import { colorName } from "@/tokens/colorName";
 import { useTokens } from "@/tokens/useTokens";
+import { useLang, useT } from "../i18n";
+import { colorLabel, pairingNote, presetName } from "../labels";
 import { ChevronIcon, ResetIcon } from "./icons";
 
-const NEUTRAL_LABEL = { cool: "차갑게", neutral: "중간", warm: "따뜻하게" } as const;
-const DENSITY_LABEL = { compact: "촘촘", regular: "기본", airy: "여유" } as const;
-const MOTION_LABEL = { off: "없음", calm: "차분", lively: "생동" } as const;
-const PAPER_LABEL = { tint: "연한 바탕", white: "흰 바탕", ink: "어두운 셸" } as const;
-const FINISH_LABEL = { flat: "평면", glass: "유리" } as const;
-const TREND_LABEL = { kr: "한국식", global: "글로벌" } as const;
+const LABEL = {
+  neutral: { cool: ["차갑게", "Cool"], neutral: ["중간", "Neutral"], warm: ["따뜻하게", "Warm"] },
+  density: { compact: ["촘촘", "Compact"], regular: ["기본", "Regular"], airy: ["여유", "Airy"] },
+  motion: { off: ["없음", "Off"], calm: ["차분", "Calm"], lively: ["생동", "Lively"] },
+  paper: { tint: ["연한 바탕", "Tinted"], white: ["흰 바탕", "White"], ink: ["어두운 셸", "Dark shell"] },
+  finish: { flat: ["평면", "Flat"], glass: ["유리", "Glass"] },
+  trend: { kr: ["한국식", "Korean"], global: ["글로벌", "Global"] },
+} as const;
 const HUE_TRACK = `linear-gradient(to right, ${Array.from({ length: 13 }, (_, i) => `oklch(0.62 0.19 ${i * 30})`).join(", ")})`;
 
 /** 접히는 섹션. 머리 28, 속은 위 2 / 옆 12 / 아래 6 */
@@ -59,25 +63,28 @@ function Range({ label, value, min, max, onChange, track }: { label: string; val
 
 /** 다이얼 탭. 지금 다이얼 패널의 기능을 형제 밀도로 다시 배치했어요 */
 export function DialTab({ presets = true }: { presets?: boolean } = {}) {
+  const t = useT();
+  const lang = useLang();
+  const L = <G extends keyof typeof LABEL>(g: G, v: keyof (typeof LABEL)[G]) => (LABEL[g][v] as readonly [string, string])[lang === "en" ? 1 : 0];
   const { dials, set, applyPreset, reset, isDefault, tokens } = useTokens();
   const current = activePreset(dials);
   const button = dials.primary ?? tokens.semantic.accent.default;
   const point = dials.secondary && dials.secondary !== button ? dials.secondary : null;
-  const colorSaid = dials.primary ? `버튼 ${colorName(button)}${point ? ` · 포인트 ${colorName(point)}` : ""}` : `${colorName(button)} · ${dials.hue}°`;
+  const colorSaid = dials.primary ? t(`버튼 ${colorName(button)}${point ? ` · 포인트 ${colorName(point)}` : ""}`, `Button ${colorLabel("en", colorName(button))}${point ? ` · Accent ${colorLabel("en", colorName(point))}` : ""}`) : `${t(colorName(button), colorLabel("en", colorName(button)))} · ${dials.hue}°`;
   // 쉘은 늘 어두워서 등락색 글자도 어두운 바탕용 값으로 보여요
   const upDown = useMemo(() => buildTokens({ ...dials, theme: "dark" }).semantic.trend, [dials]);
 
   return (
     <div className="wl-dial">
       <div className="wl-dial-top">
-        <span>{current ? current.name : "직접 조정함"}</span>
-        <button type="button" className="wl-tool" onClick={reset} disabled={isDefault} title="처음 값으로 되돌리기">
+        <span>{current ? presetName(lang, current.slug, current.name) : t("직접 조정함", "Custom")}</span>
+        <button type="button" className="wl-tool" onClick={reset} disabled={isDefault} title={t("처음 값으로 되돌리기", "Back to the initial values")}>
           <ResetIcon />
-          초기화
+          {t("초기화", "Reset")}
         </button>
       </div>
 
-      {presets ? <Section title="프리셋">
+      {presets ? <Section title={t("프리셋", "Presets")}>
         <div className="wl-presets">
           {[APP_PRESET, ...PRESETS.filter((p) => p !== APP_PRESET)].map((p) => (
             <button key={p.slug} type="button" aria-pressed={current?.slug === p.slug} onClick={() => applyPreset(p.slug)}>
@@ -86,15 +93,15 @@ export function DialTab({ presets = true }: { presets?: boolean } = {}) {
                   <i key={c} style={{ background: c }} />
                 ))}
               </span>
-              {p.name}
+              {presetName(lang, p.slug, p.name)}
             </button>
           ))}
         </div>
       </Section> : null}
 
-      <Section title="색">
+      <Section title={t("색", "Color")}>
         <Row
-          label="브랜드 색"
+          label={t("브랜드 색", "Brand color")}
           value={
             <>
               <i className="wl-dot" style={{ background: button }} aria-hidden />
@@ -103,58 +110,58 @@ export function DialTab({ presets = true }: { presets?: boolean } = {}) {
             </>
           }
         >
-          <Range label={`브랜드 색상각 ${dials.hue}도`} value={dials.hue} min={0} max={360} onChange={(hue) => set({ hue })} track={HUE_TRACK} />
+          <Range label={t(`브랜드 색상각 ${dials.hue}도`, `Brand hue ${dials.hue} degrees`)} value={dials.hue} min={0} max={360} onChange={(hue) => set({ hue })} track={HUE_TRACK} />
         </Row>
       </Section>
 
-      <Section title="모양">
-        <Row label="모서리" value={`${dials.radius}px`}>
-          <Range label="모서리 둥글기" value={dials.radius} min={0} max={RADIUS_MAX} onChange={(radius) => set({ radius })} />
+      <Section title={t("모양", "Shape")}>
+        <Row label={t("모서리", "Corners")} value={`${dials.radius}px`}>
+          <Range label={t("모서리 둥글기", "Corner radius")} value={dials.radius} min={0} max={RADIUS_MAX} onChange={(radius) => set({ radius })} />
         </Row>
-        <Row label="숫자 크기" value={`${dials.scale}%`}>
-          <Range label="큰 숫자 크기" value={dials.scale} min={SCALE_MIN} max={SCALE_MAX} onChange={(scale) => set({ scale })} />
-        </Row>
-      </Section>
-
-      <Section title="글자">
-        <Row label="글꼴">
-          <Seg label="글꼴" value={dials.pairing} onChange={(pairing) => set({ pairing })} options={PAIRINGS.map((p) => ({ value: p, label: p === "pretendard" ? "Pretendard" : p === "geist" ? "Geist" : "Manrope", style: { fontFamily: PAIRING_META[p].stack }, title: PAIRING_META[p].note }))} />
+        <Row label={t("숫자 크기", "Number size")} value={`${dials.scale}%`}>
+          <Range label={t("큰 숫자 크기", "Large number size")} value={dials.scale} min={SCALE_MIN} max={SCALE_MAX} onChange={(scale) => set({ scale })} />
         </Row>
       </Section>
 
-      <Section title="바탕">
-        <Row label="중성색 온도">
-          <Seg label="중성색 온도" value={dials.neutral} onChange={(neutral) => set({ neutral })} options={NEUTRALS.map((v) => ({ value: v, label: NEUTRAL_LABEL[v] }))} />
-        </Row>
-        <Row label="면의 결">
-          <Seg label="면의 결" value={dials.finish} onChange={(finish) => set({ finish })} options={FINISHES.map((v) => ({ value: v, label: FINISH_LABEL[v] }))} />
-        </Row>
-        <Row label="바탕">
-          <Seg label="바탕" value={dials.paper} onChange={(paper) => set({ paper })} options={PAPERS.map((v) => ({ value: v, label: PAPER_LABEL[v] }))} />
+      <Section title={t("글자", "Type")}>
+        <Row label={t("글꼴", "Typeface")}>
+          <Seg label={t("글꼴", "Typeface")} value={dials.pairing} onChange={(pairing) => set({ pairing })} options={PAIRINGS.map((p) => ({ value: p, label: p === "pretendard" ? "Pretendard" : p === "geist" ? "Geist" : "Manrope", style: { fontFamily: PAIRING_META[p].stack }, title: pairingNote(lang, p, PAIRING_META[p].note) }))} />
         </Row>
       </Section>
 
-      <Section title="밀도와 모션">
-        <Row label="밀도">
-          <Seg label="밀도" value={dials.density} onChange={(density) => set({ density })} options={DENSITIES.map((v) => ({ value: v, label: DENSITY_LABEL[v] }))} />
+      <Section title={t("바탕", "Surface")}>
+        <Row label={t("중성색 온도", "Neutral temperature")}>
+          <Seg label={t("중성색 온도", "Neutral temperature")} value={dials.neutral} onChange={(neutral) => set({ neutral })} options={NEUTRALS.map((v) => ({ value: v, label: L("neutral", v) }))} />
         </Row>
-        <Row label="모션">
-          <Seg label="모션" value={dials.motion} onChange={(motion) => set({ motion })} options={MOTIONS.map((v) => ({ value: v, label: MOTION_LABEL[v] }))} />
+        <Row label={t("면의 결", "Surface finish")}>
+          <Seg label={t("면의 결", "Surface finish")} value={dials.finish} onChange={(finish) => set({ finish })} options={FINISHES.map((v) => ({ value: v, label: L("finish", v) }))} />
+        </Row>
+        <Row label={t("바탕", "Background")}>
+          <Seg label={t("바탕", "Background")} value={dials.paper} onChange={(paper) => set({ paper })} options={PAPERS.map((v) => ({ value: v, label: L("paper", v) }))} />
+        </Row>
+      </Section>
+
+      <Section title={t("밀도와 모션", "Density and motion")}>
+        <Row label={t("밀도", "Density")}>
+          <Seg label={t("밀도", "Density")} value={dials.density} onChange={(density) => set({ density })} options={DENSITIES.map((v) => ({ value: v, label: L("density", v) }))} />
+        </Row>
+        <Row label={t("모션", "Motion")}>
+          <Seg label={t("모션", "Motion")} value={dials.motion} onChange={(motion) => set({ motion })} options={MOTIONS.map((v) => ({ value: v, label: L("motion", v) }))} />
         </Row>
       </Section>
 
       <Section
-        title="등락색"
+        title={t("등락색", "Up and down colors")}
         hint={
           <>
-            <span style={{ color: upDown.upText }}>▲ 상승</span> <span style={{ color: upDown.downText }}>▼ 하락</span>
+            <span style={{ color: upDown.upText }}>▲ {t("상승", "Up")}</span> <span style={{ color: upDown.downText }}>▼ {t("하락", "Down")}</span>
           </>
         }
       >
-        <Seg label="등락색" value={dials.trend} onChange={(trend) => set({ trend })} options={TRENDS.map((v) => ({ value: v, label: TREND_LABEL[v] }))} />
+        <Seg label={t("등락색", "Up and down colors")} value={dials.trend} onChange={(trend) => set({ trend })} options={TRENDS.map((v) => ({ value: v, label: L("trend", v) }))} />
       </Section>
 
-      <p className="wl-note">값은 바로 작품에 반영되고 이 브라우저에 저장돼요. 글자 색은 바탕과의 대비가 4.5:1에 못 미치면 자동으로 고쳐요{tokens.fixes.length ? ` (지금 ${tokens.fixes.length}건)` : ""}.</p>
+      <p className="wl-note">{t(`값은 바로 작품에 반영되고 이 브라우저에 저장돼요. 글자 색은 바탕과의 대비가 4.5:1에 못 미치면 자동으로 고쳐요${tokens.fixes.length ? ` (지금 ${tokens.fixes.length}건)` : ""}.`, `Values apply to the work right away and are saved in this browser. Text color is fixed automatically if its contrast with the background falls below 4.5:1${tokens.fixes.length ? ` (${tokens.fixes.length} now)` : ""}.`)}</p>
     </div>
   );
 }

@@ -6,6 +6,8 @@ import { Bench } from "../Bench";
 import { DialTab } from "../library/DialTab";
 import { StagePanel } from "../library/StagePanel";
 import { TabBar } from "../library/TabBar";
+import { useLang, useT, type T } from "../i18n";
+import { presetName } from "../labels";
 import type { Lane } from "../routes";
 import { BOARD_KEY } from "./boardKey";
 import { ExportTab } from "./ExportTab";
@@ -16,10 +18,10 @@ import "../library/library.css";
 import "./style.css";
 
 type Tab = "dial" | "tokens" | "export";
-const TABS: { value: Tab; label: string }[] = [
-  { value: "dial", label: "다이얼" },
-  { value: "tokens", label: "토큰" },
-  { value: "export", label: "내보내기" },
+const tabsOf = (t: T): { value: Tab; label: string }[] => [
+  { value: "dial", label: t("다이얼", "Dials") },
+  { value: "tokens", label: t("토큰", "Tokens") },
+  { value: "export", label: t("내보내기", "Export") },
 ];
 
 /** 다이얼로 스타일 작업대. 다이얼 값은 하네스 기존 저장 방식(주소 쿼리 + 브라우저 저장) 그대로예요 */
@@ -28,6 +30,8 @@ export function StyleBench({ lane }: { lane: Lane }) {
 }
 
 function Inner({ lane }: { lane: Lane }) {
+  const t = useT();
+  const lang = useLang();
   const { dials, set, tokens, undo, redo } = useTokens();
   const [tab, setTab] = useState<Tab>("dial");
   const [picked, setPicked] = useState(false);
@@ -58,10 +62,10 @@ function Inner({ lane }: { lane: Lane }) {
     <>
       <span className="wb-it">
         <i className="wb-dot wl-ok" />
-        저장됨
+        {t("저장됨", "Saved")}
       </span>
-      <span className="wb-it wb-sep">{preset ? preset.name : "직접 조정함"}</span>
-      <span className="wb-it wb-sep">대비 보정 {fixes}건</span>
+      <span className="wb-it wb-sep">{preset ? presetName(lang, preset.slug, preset.name) : t("직접 조정함", "Custom")}</span>
+      <span className="wb-it wb-sep">{t(`대비 보정 ${fixes}건`, `${fixes} contrast fixes`)}</span>
     </>
   );
 
@@ -69,13 +73,13 @@ function Inner({ lane }: { lane: Lane }) {
     <Bench
       lane={lane}
       step={step}
-      stats={[["대비 보정", `${fixes}건`]]}
-      action={{ label: "토큰 내보내기", onClick: exportNow }}
+      stats={[[t("대비 보정", "Contrast fixes"), t(`${fixes}건`, `${fixes}`)]]}
+      action={{ label: t("토큰 내보내기", "Export tokens"), onClick: exportNow }}
       jump={jump}
       status={status}
       panes={[
         <PresetsPanel key="p" trail={trail} onJump={go} onPicked={() => setPicked(true)} />,
-        <StagePanel key="s" fixed={BOARD_KEY} heading="미리보기" title="다이얼 결과" sub={preset ? preset.name : "직접 조정"} dials={dials} onTheme={(theme: Dials["theme"]) => set({ theme })} onSelect={() => undefined} />,
+        <StagePanel key="s" fixed={BOARD_KEY} heading={t("미리보기", "Preview")} title={t("다이얼 결과", "Dial result")} sub={preset ? presetName(lang, preset.slug, preset.name) : t("직접 조정", "Custom")} dials={dials} onTheme={(theme: Dials["theme"]) => set({ theme })} onSelect={() => undefined} />,
         <RightPane key="r" id={id} tab={tab} onTab={setTab} />,
       ]}
     />
@@ -83,9 +87,10 @@ function Inner({ lane }: { lane: Lane }) {
 }
 
 function RightPane({ id, tab, onTab }: { id: string; tab: Tab; onTab: (t: Tab) => void }) {
+  const t = useT();
   return (
     <>
-      <TabBar label="스타일" id={id} tabs={TABS} value={tab} onChange={onTab} />
+      <TabBar label={t("스타일", "Style")} id={id} tabs={tabsOf(t)} value={tab} onChange={onTab} />
       <div className="wl-tabbody" role="tabpanel" id={`${id}-p`} aria-labelledby={`${id}-${tab}`}>
         {tab === "dial" ? <DialTab presets={false} /> : tab === "tokens" ? <TokensTab /> : <ExportTab />}
       </div>

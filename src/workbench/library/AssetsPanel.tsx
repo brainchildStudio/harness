@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { components, widgets, type Entry } from "@/catalog";
-import { ICON_PARTS, TOKEN_PARTS, entryOf, kindNoun, matches, shelfOf, type Asset, type Kind } from "./assets";
+import { useLang, useT } from "../i18n";
+import { categoryName, domainName } from "../labels";
+import { ICON_PARTS, TOKEN_PARTS, entryLabel, entryOf, kindNoun, matches, partLabel, shelfOf, type Asset, type Kind } from "./assets";
 import { ChevronIcon, SearchIcon } from "./icons";
 
 const KINDS: Kind[] = ["widgets", "components", "icons", "tokens"];
@@ -10,6 +12,8 @@ type Props = { asset: Asset; onPick: (a: Asset) => void };
 
 /** 왼쪽 판 「에셋」: 찾기, 종류 칩 넷, 묶음·분류·에셋 목록 */
 export function AssetsPanel({ asset, onPick }: Props) {
+  const t = useT();
+  const lang = useLang();
   const [query, setQuery] = useState("");
   const list = useRef<HTMLDivElement>(null);
   const q = query.trim();
@@ -28,17 +32,17 @@ export function AssetsPanel({ asset, onPick }: Props) {
   return (
     <>
       <h2 className="wb-ph">
-        에셋
+        {t("에셋", "Assets")}
         <span className="wl-ph-n">{widgets.length + components.length}</span>
       </h2>
       <div className="wl-find">
         <SearchIcon />
-        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="에셋 찾기" aria-label="에셋 찾기" />
+        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("에셋 찾기", "Find assets")} aria-label={t("에셋 찾기", "Find assets")} />
       </div>
-      <div className="wl-kinds" role="group" aria-label="에셋 종류">
+      <div className="wl-kinds" role="group" aria-label={t("에셋 종류", "Asset type")}>
         {KINDS.map((k) => (
           <button key={k} type="button" className="wl-chip" aria-pressed={asset.kind === k} onClick={() => onPick(k === "icons" || k === "tokens" ? { kind: k, section: "all" } : { kind: k })}>
-            {kindNoun(k)}
+            {kindNoun(k, lang)}
             {COUNT[k] !== undefined ? <i>{COUNT[k]}</i> : null}
           </button>
         ))}
@@ -52,8 +56,9 @@ export function AssetsPanel({ asset, onPick }: Props) {
 
 /** 아이콘, 토큰의 절 목록 */
 function Parts({ asset, onPick, q }: Props & { asset: Extract<Asset, { section: string }>; q: string }) {
+  const lang = useLang();
   const parts: readonly { slug: string; label: string }[] = asset.kind === "icons" ? ICON_PARTS : TOKEN_PARTS;
-  const rows = [{ slug: "all", label: "전체" }, ...parts].filter((p) => !q || p.label.includes(q));
+  const rows = [{ slug: "all", label: lang === "en" ? "All" : "전체" }, ...parts.map((p) => ({ slug: p.slug, label: partLabel(lang, p.slug, p.label) }))].filter((p) => !q || p.label.toLowerCase().includes(q.toLowerCase()));
   return (
     <ul className="wl-rows">
       {rows.map((p) => (
@@ -69,6 +74,8 @@ function Parts({ asset, onPick, q }: Props & { asset: Extract<Asset, { section: 
 
 /** 위젯, 컴포넌트 트리: 묶음 > 분류 > 에셋 */
 function Tree({ asset, onPick, q }: Props & { asset: Extract<Asset, { kind: "widgets" | "components" }>; q: string }) {
+  const t = useT();
+  const lang = useLang();
   const shelf = shelfOf(asset.kind);
   const [open, setOpen] = useState<Set<string>>(() => new Set([asset.group ?? shelf.groups[0]?.slug ?? ""]));
   const on = entryOf(asset);
@@ -108,7 +115,7 @@ function Tree({ asset, onPick, q }: Props & { asset: Extract<Asset, { kind: "wid
         return (
           <li key={g.slug}>
             <div className="wl-row wl-row-group" aria-current={board ? "true" : undefined}>
-              <button type="button" className="wl-fold" aria-label={`${g.name} ${expanded ? "접기" : "펼치기"}`} aria-expanded={expanded} onClick={() => toggle(g.slug)}>
+              <button type="button" className="wl-fold" aria-label={`${domainName(lang, g.slug, g.name)} ${expanded ? t("접기", "collapse") : t("펼치기", "expand")}`} aria-expanded={expanded} onClick={() => toggle(g.slug)}>
                 <ChevronIcon open={expanded} />
               </button>
               <button
@@ -120,7 +127,7 @@ function Tree({ asset, onPick, q }: Props & { asset: Extract<Asset, { kind: "wid
                   onPick({ kind: asset.kind, group: g.slug });
                 }}
               >
-                <span className="wl-row-t">{g.name}</span>
+                <span className="wl-row-t">{domainName(lang, g.slug, g.name)}</span>
                 <span className="wl-n tabular">{g.count}</span>
               </button>
             </div>
@@ -131,7 +138,7 @@ function Tree({ asset, onPick, q }: Props & { asset: Extract<Asset, { kind: "wid
                   return (
                     <li key={c.slug}>
                       <button type="button" data-row className="wl-row wl-row-cat" aria-current={catOn ? "true" : undefined} onClick={() => onPick({ kind: asset.kind, group: g.slug, cat: c.slug })}>
-                        <span className="wl-row-t">{c.name}</span>
+                        <span className="wl-row-t">{categoryName(lang, g.slug, c.slug, c.name)}</span>
                         <span className="wl-n tabular">{c.entries.length}</span>
                       </button>
                       <ul className="wl-rows">
@@ -145,10 +152,10 @@ function Tree({ asset, onPick, q }: Props & { asset: Extract<Asset, { kind: "wid
                                 ref={cur ? here : undefined}
                                 className="wl-row wl-row-item"
                                 aria-current={cur ? "true" : undefined}
-                                title={e.description}
+                                title={lang === "en" ? undefined : e.description}
                                 onClick={() => onPick({ kind: asset.kind, group: g.slug, id: e.id })}
                               >
-                                <span className="wl-row-t">{e.title}</span>
+                                <span className="wl-row-t">{entryLabel(lang, e)}</span>
                               </button>
                             </li>
                           );
@@ -162,7 +169,7 @@ function Tree({ asset, onPick, q }: Props & { asset: Extract<Asset, { kind: "wid
           </li>
         );
       })}
-      {noHit ? <li className="wl-none">「{q}」에 맞는 에셋이 없어요</li> : null}
+      {noHit ? <li className="wl-none">{t(`「${q}」에 맞는 에셋이 없어요`, `No assets match "${q}"`)}</li> : null}
     </ul>
   );
 }

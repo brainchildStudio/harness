@@ -2,6 +2,8 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { TokenProvider } from "@/tokens/store";
 import { activePreset, type Dials } from "@/tokens/engine";
 import { useTokens } from "@/tokens/useTokens";
+import { useLang, useT } from "../i18n";
+import { presetName } from "../labels";
 import { Bench } from "../Bench";
 import type { Lane } from "../routes";
 import { AssetsPanel } from "./AssetsPanel";
@@ -20,6 +22,8 @@ export function Library({ lane }: { lane: Lane }) {
 }
 
 function LibraryBench({ lane }: { lane: Lane }) {
+  const t = useT();
+  const lang = useLang();
   const { dials, set } = useTokens();
   const [asset, setAsset] = useState<Asset>(initialAsset);
   const [tab, setTab] = useState<Tab>("dial");
@@ -52,11 +56,11 @@ function LibraryBench({ lane }: { lane: Lane }) {
   const step = taken ? 2 : entry ? 1 : 0;
 
   const sub = useMemo(() => {
-    if (asset.kind === "icons" || asset.kind === "tokens") return kindNoun(asset.kind);
-    if (entry) return `${kindNoun(asset.kind)} · ${entry.size}`;
-    return `${kindNoun(asset.kind)} ${entries.length}점`;
-  }, [asset, entry, entries.length]);
-  const title = assetTitle(asset);
+    if (asset.kind === "icons" || asset.kind === "tokens") return kindNoun(asset.kind, lang);
+    if (entry) return `${kindNoun(asset.kind, lang)} · ${entry.size}`;
+    return lang === "en" ? `${entries.length} ${kindNoun(asset.kind, lang).toLowerCase()}` : `${kindNoun(asset.kind)} ${entries.length}점`;
+  }, [asset, entry, entries.length, lang]);
+  const title = assetTitle(asset, lang);
   const preset = activePreset(dials);
   const lintCount = snap ? snap.violations.length : sum ? sum.issues : null;
 
@@ -64,11 +68,11 @@ function LibraryBench({ lane }: { lane: Lane }) {
     <>
       <span className="wb-it">
         <i className="wb-dot wl-ok" />
-        저장됨
+        {t("저장됨", "Saved")}
       </span>
       <span className="wb-it wb-sep">{title}</span>
-      <span className="wb-it wb-sep">{lintCount === null ? "검사 기록 없음" : `검사 ${lintCount}건`}</span>
-      <span className="wb-it wb-sep">{preset ? preset.name : "직접 조정함"}</span>
+      <span className="wb-it wb-sep">{lintCount === null ? t("검사 기록 없음", "No check record") : t(`검사 ${lintCount}건`, `${lintCount} check issues`)}</span>
+      <span className="wb-it wb-sep">{preset ? presetName(lang, preset.slug, preset.name) : t("직접 조정함", "Custom")}</span>
     </>
   );
 
@@ -77,8 +81,8 @@ function LibraryBench({ lane }: { lane: Lane }) {
       <Bench
         lane={lane}
         step={step}
-        stats={[["점수", score], ["이슈", issues]]}
-        action={{ label: "토큰 내보내기", onClick: () => setExporting(true) }}
+        stats={[[t("점수", "Score"), score], [t("이슈", "Issues"), issues]]}
+        action={{ label: t("토큰 내보내기", "Export tokens"), onClick: () => setExporting(true) }}
         status={status}
         panes={[
           <AssetsPanel key="a" asset={asset} onPick={pick} />,

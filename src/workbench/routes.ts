@@ -75,6 +75,63 @@ export const LANES: Lane[] = [
   },
 ];
 
+type LaneText = Omit<Lane, "id">;
+
+/** 길 정의 문구의 영문판 */
+const LANES_EN: Record<LaneId, LaneText> = {
+  check: {
+    title: "Check by rules",
+    blurb: "Paste code and it is checked against 12 fixed rules, then fixed",
+    steps: ["Paste", "Check", "Fix"],
+    action: "Check",
+    stats: [["Score", "-"], ["Issues", "-"]],
+    panes: [
+      { title: "Violations", empty: "No code checked yet", hint: "Paste code and the places that break a rule are collected here" },
+      { title: "Code and screen", empty: "No code pasted", hint: "Paste code to check it, and violations are pinned on the screen" },
+      { title: "Rule and fix", empty: "No violation selected", hint: "Pick a violation to see the broken rule and how to fix it" },
+    ],
+  },
+  style: {
+    title: "Style with dials",
+    blurb: "Set color, corners, and type with dials, then export tokens",
+    steps: ["Pick", "Dials", "Export"],
+    action: "Export tokens",
+    stats: [["Contrast fixes", "-"]],
+    panes: [
+      { title: "Presets", empty: "No preset picked", hint: "Pick a preset and every dial changes at once" },
+      { title: "Preview", empty: "Nothing to show", hint: "Turn a dial and the widgets change right away" },
+      { title: "Dials", empty: "No values to adjust", hint: "Set color, corners, and type size here" },
+    ],
+  },
+  library: {
+    title: "Browse",
+    blurb: "Open 39 widgets, 75 components, and the icons",
+    steps: ["Pick", "View", "Take"],
+    action: "Export tokens",
+    stats: [["Score", "-"], ["Issues", "-"]],
+    panes: [
+      { title: "Assets", empty: "No asset picked", hint: "Widgets, components, and icons are gathered here by category" },
+      { title: "Work", empty: "No work opened", hint: "Pick an asset to see it large, one at a time" },
+      { title: "Dials", empty: "No values to show", hint: "See dials, code, tokens, and check results here" },
+    ],
+  },
+  install: {
+    title: "Install in my project",
+    blurb: "One starter puts the rules and the checker in your repo",
+    steps: ["Copy", "Install", "Check"],
+    action: "Get starter",
+    stats: [["Rules", "12"]],
+    panes: [
+      { title: "Steps", empty: "No install started", hint: "Walks through the install one step at a time" },
+      { title: "Command", empty: "No command to copy", hint: "The one line to run in your repo sits here" },
+      { title: "What gets added", empty: "No files to check", hint: "Shows the rules and checker the starter adds to your repo" },
+    ],
+  },
+};
+
+/** 길 하나를 언어에 맞는 문구로. id 는 그대로예요 */
+export const laneText = (lane: Lane, lang: "ko" | "en"): Lane => (lang === "en" ? { id: lane.id, ...LANES_EN[lane.id] } : lane);
+
 export type Route = { kind: "entry" } | { kind: "lane"; lane: Lane };
 
 /** 앱 도메인(app. 로 시작)이면 작업대가 루트(/)에서 돌아요. 아니면 /app 아래예요 */

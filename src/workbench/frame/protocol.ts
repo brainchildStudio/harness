@@ -7,6 +7,8 @@ export type FrameState = {
   asset: string;
   /** 다시 재생을 누를 때마다 1씩 올라요 */
   replay: number;
+  /** 쉘의 언어. 프레임 안에 보이는 문구와 문서 lang 을 맞춰요 */
+  lang?: "ko" | "en";
   /** 검사 작업대의 화면: 어느 시연 화면을 그리고, 어느 요소에 어떤 번호 핀을 찍을지 */
   check?: { which: "before" | "after" | "final"; pins: { n: number; el: number; severity: "error" | "warn" }[]; active: number | null };
 };

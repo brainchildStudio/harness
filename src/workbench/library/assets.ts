@@ -1,3 +1,5 @@
+import type { Lang } from "../i18n";
+import { categoryName, domainName, entryTitle } from "../labels";
 import { componentCategories, componentGroups, components, domains, widgetCategories, widgets, type Entry } from "@/catalog";
 
 /** 둘러보기의 에셋 종류 넷 */
@@ -26,6 +28,23 @@ export const TOKEN_PARTS = [
   { slug: "motion", label: "모션" },
   { slug: "fixes", label: "대비 보정" },
 ] as const;
+
+/** 절 이름의 영문판 */
+const PART_EN: Record<string, string> = {
+  grid: "Icon grid",
+  process: "How it is made",
+  tokens: "3D tokens",
+  lint: "clay-lint",
+  color: "Color",
+  type: "Type",
+  shape: "Spacing and corners",
+  motion: "Motion",
+  fixes: "Contrast fixes",
+};
+export const partLabel = (lang: Lang, slug: string, ko: string) => (lang === "en" ? (PART_EN[slug] ?? ko) : ko);
+
+/** 에셋의 표시 이름. 영문판은 labels.ts 에 있어요 */
+export const entryLabel = (lang: Lang, e: Entry) => entryTitle(lang, e.domain, e.id, e.title);
 
 export const shelfOf = (kind: "widgets" | "components") =>
   kind === "widgets" ? { groups: domains, cats: widgetCategories, items: widgets } : { groups: componentGroups, cats: componentCategories, items: components };
@@ -75,22 +94,27 @@ export function entriesOf(a: Asset): Entry[] {
   return shelfOf(a.kind).items.filter((e) => (!group || e.domain === group) && (!cat || e.category === cat));
 }
 
-export const kindNoun = (kind: Kind) => (kind === "widgets" ? "위젯" : kind === "components" ? "컴포넌트" : kind === "icons" ? "아이콘" : "토큰");
+export const kindNoun = (kind: Kind, lang: Lang = "ko") =>
+  lang === "en" ? (kind === "widgets" ? "Widgets" : kind === "components" ? "Components" : kind === "icons" ? "Icons" : "Tokens") : kind === "widgets" ? "위젯" : kind === "components" ? "컴포넌트" : kind === "icons" ? "아이콘" : "토큰";
 
 /** 중앙 판 머리와 상태줄에 적는 이름 */
-export function assetTitle(a: Asset): string {
+export function assetTitle(a: Asset, lang: Lang = "ko"): string {
   if (a.kind === "icons" || a.kind === "tokens") {
     const parts: readonly { slug: string; label: string }[] = a.kind === "icons" ? ICON_PARTS : TOKEN_PARTS;
-    return a.section === "all" ? (a.kind === "icons" ? "아이콘 전체" : "토큰 전체") : (parts.find((p) => p.slug === a.section)?.label ?? kindNoun(a.kind));
+    const all = lang === "en" ? (a.kind === "icons" ? "All icons" : "All tokens") : a.kind === "icons" ? "아이콘 전체" : "토큰 전체";
+    const part = parts.find((p) => p.slug === a.section);
+    return a.section === "all" ? all : part ? partLabel(lang, part.slug, part.label) : kindNoun(a.kind, lang);
   }
   const one = entryOf(a);
-  if (one) return one.title;
+  if (one) return entryLabel(lang, one);
   const shelf = shelfOf(a.kind);
   const { group: gs, cat: cs } = a;
-  const group = shelf.groups.find((g) => g.slug === gs)?.name;
-  const cat = shelf.cats.find((c) => c.domain === gs && c.slug === cs)?.name;
-  return [group ?? `${kindNoun(a.kind)} 전체`, cat].filter(Boolean).join(" · ");
+  const g = shelf.groups.find((x) => x.slug === gs);
+  const c = shelf.cats.find((x) => x.domain === gs && x.slug === cs);
+  const group = g ? domainName(lang, g.slug, g.name) : undefined;
+  const cat = c ? categoryName(lang, gs, c.slug, c.name) : undefined;
+  return [group ?? (lang === "en" ? `All ${kindNoun(a.kind, lang).toLowerCase()}` : `${kindNoun(a.kind)} 전체`), cat].filter(Boolean).join(" · ");
 }
 
 /** 왼쪽 찾기 입력이 쓰는 한 줄 */
-export const matches = (e: Entry, q: string) => `${e.title} ${e.description} ${e.id}`.toLowerCase().includes(q.trim().toLowerCase());
+export const matches = (e: Entry, q: string) => `${e.title} ${entryLabel("en", e)} ${e.description} ${e.id}`.toLowerCase().includes(q.trim().toLowerCase());

@@ -7,6 +7,7 @@ import { TransferConfirmAfter } from "../../../fixtures/transfer-confirm.after";
 import { TransferConfirmBefore } from "../../../fixtures/transfer-confirm.before";
 import { TransferConfirmFinal } from "../../../fixtures/transfer-confirm.final";
 import { ThemeRoot } from "@/ui/ThemeRoot";
+import { setLang, useT } from "../i18n";
 import { assetKey, entryOf, parseAsset, shelfOf, type Asset } from "../library/assets";
 import { StyleBoard } from "../style/StyleBoard";
 import { BOARD_KEY } from "../style/boardKey";
@@ -83,6 +84,7 @@ type CheckState = NonNullable<FrameState["check"]>;
 
 /** 검사 작업대의 화면. 시연 화면 위에 위반 요소마다 번호 핀을 찍어요. k 번째 핀은 화면의 k 번째 요소에 걸려요 */
 function CheckScreen({ check }: { check: CheckState }) {
+  const t = useT();
   const Comp = SCREENS[check.which];
   const outer = useRef<HTMLDivElement>(null);
   const fit = useRef<HTMLDivElement>(null);
@@ -150,7 +152,7 @@ function CheckScreen({ check }: { check: CheckState }) {
         <div className="fr-check-pins">
           {hb ? <span className="fr-check-box" style={{ left: hb.x, top: hb.y, width: hb.w, height: hb.h }} /> : null}
           {check.pins.map((p, i) => (
-            <button key={p.n} type="button" className="fr-pin" data-sev={p.severity} data-on={p.n === check.active} aria-label={`위반 ${p.n}번`} style={{ left: at[i]?.x ?? 0, top: at[i]?.y ?? 0, opacity: spots[i] ? 1 : 0 }} onClick={() => send({ src: "harness-frame", type: "pin", n: p.n })}>
+            <button key={p.n} type="button" className="fr-pin" data-sev={p.severity} data-on={p.n === check.active} aria-label={t(`위반 ${p.n}번`, `Violation ${p.n}`)} style={{ left: at[i]?.x ?? 0, top: at[i]?.y ?? 0, opacity: spots[i] ? 1 : 0 }} onClick={() => send({ src: "harness-frame", type: "pin", n: p.n })}>
               {p.n}
             </button>
           ))}
@@ -172,6 +174,12 @@ export function Frame() {
     send({ src: "harness-frame", type: "ready" });
     return () => window.removeEventListener("message", on);
   }, []);
+
+  // 프레임은 별도 문서라 쉘이 알려 준 언어를 이 문서의 언어 상태에 넣어요
+  const lang = state?.lang;
+  useEffect(() => {
+    if (lang) setLang(lang);
+  }, [lang]);
 
   const asset = useMemo(() => (state ? parseAsset(state.asset) : null), [state]);
   const board = state?.asset === BOARD_KEY;

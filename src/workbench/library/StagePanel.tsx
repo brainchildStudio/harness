@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Dials } from "@/tokens/engine";
+import { useLang, useT } from "../i18n";
 import { isFromFrame, type FrameState, type ToFrame } from "../frame/protocol";
 import { assetKey, entryOf, type Asset } from "./assets";
 import { MoonIcon, ReplayIcon, SunIcon } from "./icons";
@@ -33,7 +34,9 @@ type Props = {
  * 가운데 판 「작품」. 판 안의 작품 프레임 하나가 다이얼 값으로 칠해져요.
  * 프레임은 iframe 이라 위젯이 기대는 쇼케이스 스타일이 이 안에서만 먹고, 쉘에는 새지 않아요.
  */
-export function StagePanel({ fixed, heading = "작품", asset, title, sub, dials, onTheme, onSelect, head, noTheme, check, onPin }: Props) {
+export function StagePanel({ fixed, heading, asset, title, sub, dials, onTheme, onSelect, head, noTheme, check, onPin }: Props) {
+  const t = useT();
+  const lang = useLang();
   const iframe = useRef<HTMLIFrameElement>(null);
   const well = useRef<HTMLDivElement>(null);
   const [box, setBox] = useState({ w: 0, h: 0 });
@@ -56,7 +59,7 @@ export function StagePanel({ fixed, heading = "작품", asset, title, sub, dials
   const scale = availW > 0 ? Math.min(1, availW / width) : 1;
   const availH = Math.max(0, box.h - PAD * 2);
 
-  const state = useMemo<FrameState>(() => ({ dials, asset: fixed ?? (asset ? assetKey(asset) : ""), replay, check }), [dials, asset, fixed, replay, check]);
+  const state = useMemo<FrameState>(() => ({ dials, asset: fixed ?? (asset ? assetKey(asset) : ""), replay, check, lang }), [dials, asset, fixed, replay, check, lang]);
   const latest = useRef(state);
   const post = useCallback(() => {
     const msg: ToFrame = { src: "harness-bench", state: latest.current };
@@ -81,7 +84,7 @@ export function StagePanel({ fixed, heading = "작품", asset, title, sub, dials
     <>
       {head ?? (
         <h2 className="wb-ph">
-          {heading}
+          {heading ?? t("작품", "Work")}
           <span className="wl-ph-sub">
             <b>{title}</b>
             {sub ? <i>{sub}</i> : null}
@@ -91,32 +94,32 @@ export function StagePanel({ fixed, heading = "작품", asset, title, sub, dials
       <div className="wb-pb wl-stage-pb">
         <div className="wb-well wl-stage" ref={well}>
           <div className="wl-frame" style={{ width: width * scale, height: availH }}>
-            <iframe ref={iframe} title="작품 프레임" src={FRAME_SRC} className="wl-frame-doc" style={{ width, height: scale > 0 ? availH / scale : availH, transform: `scale(${scale})` }} onLoad={post} />
+            <iframe ref={iframe} title={t("작품 프레임", "Work frame")} src={FRAME_SRC} className="wl-frame-doc" style={{ width, height: scale > 0 ? availH / scale : availH, transform: `scale(${scale})` }} onLoad={post} />
           </div>
         </div>
       </div>
-      <div className="wl-tools" role="toolbar" aria-label="작품 도구">
-        <div className="wl-seg" role="radiogroup" aria-label="미리보기 폭">
+      <div className="wl-tools" role="toolbar" aria-label={t("작품 도구", "Work tools")}>
+        <div className="wl-seg" role="radiogroup" aria-label={t("미리보기 폭", "Preview width")}>
           {WIDTHS.map((w) => (
-            <button key={w} type="button" role="radio" aria-checked={w === width} onClick={() => setPickedWidth(w)} title={`폭 ${w}`}>
+            <button key={w} type="button" role="radio" aria-checked={w === width} onClick={() => setPickedWidth(w)} title={t(`폭 ${w}`, `Width ${w}`)}>
               {w}
             </button>
           ))}
         </div>
-        {noTheme ? null : <div className="wl-seg" role="radiogroup" aria-label="밝기">
-          <button type="button" role="radio" aria-checked={dials.theme === "light"} onClick={() => onTheme("light")} title="밝게">
+        {noTheme ? null : <div className="wl-seg" role="radiogroup" aria-label={t("밝기", "Brightness")}>
+          <button type="button" role="radio" aria-checked={dials.theme === "light"} onClick={() => onTheme("light")} title={t("밝게", "Light")}>
             <SunIcon />
-            밝게
+            {t("밝게", "Light")}
           </button>
-          <button type="button" role="radio" aria-checked={dials.theme === "dark"} onClick={() => onTheme("dark")} title="어둡게">
+          <button type="button" role="radio" aria-checked={dials.theme === "dark"} onClick={() => onTheme("dark")} title={t("어둡게", "Dark")}>
             <MoonIcon />
-            어둡게
+            {t("어둡게", "Dark")}
           </button>
         </div>}
         {asset && entryOf(asset) ? (
-          <button type="button" className="wl-tool" onClick={() => setReplay((n) => n + 1)} title="움직임 다시 재생">
+          <button type="button" className="wl-tool" onClick={() => setReplay((n) => n + 1)} title={t("움직임 다시 재생", "Replay motion")}>
             <ReplayIcon />
-            다시 재생
+            {t("다시 재생", "Replay")}
           </button>
         ) : null}
       </div>

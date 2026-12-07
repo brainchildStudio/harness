@@ -5,15 +5,16 @@ import { CheckIcon, CopyIcon } from "../library/icons";
 import { TabBar } from "../library/TabBar";
 import { linkClick } from "../router";
 import { laneHref, type Lane } from "../routes";
-import { DOCS_URL, STARTER_FILES, STARTER_ZIP, STEPS, fmtSize } from "./steps";
+import { DOCS_URL, STARTER_FILES, STARTER_ZIP, STEPS, fmtSize, roleOf, stepOf } from "./steps";
+import { useLang, useT, type T } from "../i18n";
 import "../library/library.css";
 import "./install.css";
 
 const KEY = "harness.install.done";
 type Tab = "files" | "rules";
-const TABS: { value: Tab; label: string }[] = [
-  { value: "files", label: "깔리는 것" },
-  { value: "rules", label: `규칙 ${RULES.length}` },
+const tabsOf = (t: T): { value: Tab; label: string }[] => [
+  { value: "files", label: t("깔리는 것", "Installed") },
+  { value: "rules", label: `${t("규칙", "Rules")} ${RULES.length}` },
 ];
 
 function loadDone(): string[] {
@@ -45,6 +46,7 @@ function downloadStarter() {
 
 /** 내 프로젝트에 설치 작업대. 단계마다 명령을 크게 보여 주고, 끝낸 단계는 브라우저에 남겨요 */
 export function InstallBench({ lane }: { lane: Lane }) {
+  const t = useT();
   const [now, setNow] = useState(0);
   const [done, setDone] = useState<string[]>(loadDone);
   const [tab, setTab] = useState<Tab>("files");
@@ -69,10 +71,10 @@ export function InstallBench({ lane }: { lane: Lane }) {
     <>
       <span className="wb-it">
         <i className="wb-dot wl-ok" />
-        저장됨
+        {t("저장됨", "Saved")}
       </span>
       <span className="wb-it wb-sep tabular">
-        완료 {done.length}/{STEPS.length}
+        {t("완료", "Done")} {done.length}/{STEPS.length}
       </span>
     </>
   );
@@ -81,8 +83,8 @@ export function InstallBench({ lane }: { lane: Lane }) {
     <Bench
       lane={lane}
       step={step}
-      stats={[["완료", `${done.length}/${STEPS.length}`]]}
-      action={{ label: "스타터 받기", onClick: downloadStarter, title: "harness-starter.zip 내려받기" }}
+      stats={[[t("완료", "Done"), `${done.length}/${STEPS.length}`]]}
+      action={{ label: t("스타터 받기", "Get starter"), onClick: downloadStarter, title: t("harness-starter.zip 내려받기", "Download harness-starter.zip") }}
       jump={jump}
       status={status}
       panes={[
@@ -95,27 +97,30 @@ export function InstallBench({ lane }: { lane: Lane }) {
 }
 
 function StepList({ now, done, onPick, onToggle }: { now: number; done: string[]; onPick: (i: number) => void; onToggle: (id: string) => void }) {
+  const t = useT();
+  const lang = useLang();
   return (
     <>
       <h2 className="wb-ph">
-        단계
+        {t("단계", "Steps")}
         <span className="wl-ph-n tabular">
           {done.length}/{STEPS.length}
         </span>
       </h2>
       <div className="wb-pb">
         <ol className="in-steps">
-          {STEPS.map((s, i) => {
+          {STEPS.map((raw, i) => {
+            const s = stepOf(raw, lang);
             const ok = done.includes(s.id);
             return (
               <li key={s.id} className="in-step" aria-current={i === now ? "step" : undefined} data-done={ok}>
-                <button type="button" role="checkbox" aria-checked={ok} aria-label={`${s.title} 완료`} className="in-check" onClick={() => onToggle(s.id)}>
+                <button type="button" role="checkbox" aria-checked={ok} aria-label={`${s.title} ${t("완료", "done")}`} className="in-check" onClick={() => onToggle(s.id)}>
                   {ok ? <CheckIcon /> : null}
                 </button>
                 <button type="button" className="in-step-main" onClick={() => onPick(i)}>
                   <b>
                     <span className="tabular">{i + 1}</span> {s.title}
-                    {s.optional ? <em>선택</em> : null}
+                    {s.optional ? <em>{t("선택", "Optional")}</em> : null}
                   </b>
                   <small>{s.short}</small>
                 </button>
@@ -129,11 +134,12 @@ function StepList({ now, done, onPick, onToggle }: { now: number; done: string[]
 }
 
 function CodeBlock({ file, text }: { file: string; text: string }) {
+  const tr = useT();
   const [copied, setCopied] = useState(false);
   useEffect(() => {
     if (!copied) return;
-    const t = window.setTimeout(() => setCopied(false), 1400);
-    return () => window.clearTimeout(t);
+    const h = window.setTimeout(() => setCopied(false), 1400);
+    return () => window.clearTimeout(h);
   }, [copied]);
   const copy = () => {
     void navigator.clipboard?.writeText(text).catch(() => undefined);
@@ -143,12 +149,12 @@ function CodeBlock({ file, text }: { file: string; text: string }) {
     <figure className="in-code">
       <figcaption>
         <span>{file}</span>
-        <button type="button" className="wb-btn is-ghost" onClick={copy} aria-label={`${file} 명령 복사`}>
+        <button type="button" className="wb-btn is-ghost" onClick={copy} aria-label={`${file} ${tr("명령 복사", "copy command")}`}>
           {copied ? <CheckIcon /> : <CopyIcon />}
-          {copied ? "복사했어요" : "복사"}
+          {copied ? tr("복사했어요", "Copied") : tr("복사", "Copy")}
         </button>
       </figcaption>
-      <pre tabIndex={0} aria-label={`${file} 명령`}>
+      <pre tabIndex={0} aria-label={`${file} ${tr("명령", "command")}`}>
         {text}
       </pre>
     </figure>
@@ -156,33 +162,35 @@ function CodeBlock({ file, text }: { file: string; text: string }) {
 }
 
 function StepDetail({ now, done, onToggle, onNext }: { now: number; done: boolean; onToggle: () => void; onNext: () => void }) {
-  const s = STEPS[now];
+  const t = useT();
+  const lang = useLang();
+  const s = stepOf(STEPS[now], lang);
   const last = now === STEPS.length - 1;
   let extra: ReactNode = null;
   if (s.id === "get") {
     extra = (
       <a className="in-file" href={STARTER_ZIP} download>
         <b>harness-starter.zip</b>
-        <small className="tabular">{STARTER_FILES.length}개 파일 · 내려받기</small>
+        <small className="tabular">{STARTER_FILES.length}{t("개 파일 · 내려받기", " files · Download")}</small>
       </a>
     );
   } else if (s.id === "check") {
     extra = (
       <a className="in-link" href={laneHref("check")} onClick={linkClick}>
-        <b>규칙으로 검사해 보기</b>
-        <small>내 코드를 붙여 넣으면 이 사이트에서도 같은 규칙으로 검사해요</small>
+        <b>{t("규칙으로 검사해 보기", "Try the check")}</b>
+        <small>{t("내 코드를 붙여 넣으면 이 사이트에서도 같은 규칙으로 검사해요", "Paste your code and this site checks it with the same rules")}</small>
       </a>
     );
   }
   return (
     <>
       <h2 className="wb-ph">
-        명령
+        {t("명령", "Commands")}
         <span className="wl-ph-sub">
           <b>
             {now + 1}. {s.title}
           </b>
-          {s.optional ? <i>선택</i> : null}
+          {s.optional ? <i>{t("선택", "Optional")}</i> : null}
         </span>
       </h2>
       <div className="wb-pb in-detail-pb">
@@ -205,15 +213,15 @@ function StepDetail({ now, done, onToggle, onNext }: { now: number; done: boolea
           <div className="in-foot">
             <button type="button" className="wb-btn" role="checkbox" aria-checked={done} onClick={onToggle}>
               <CheckIcon />
-              {done ? "완료했어요" : "완료로 표시"}
+              {done ? t("완료했어요", "Done") : t("완료로 표시", "Mark as done")}
             </button>
             {last ? (
               <a className="wb-btn is-ghost" href={DOCS_URL} target="_blank" rel="noreferrer">
-                설치 문서 열기
+                {t("설치 문서 열기", "Open install docs")}
               </a>
             ) : (
               <button type="button" className="wb-btn is-ghost" onClick={onNext}>
-                다음 단계
+                {t("다음 단계", "Next step")}
               </button>
             )}
           </div>
@@ -224,18 +232,19 @@ function StepDetail({ now, done, onToggle, onNext }: { now: number; done: boolea
 }
 
 function Right({ tab, onTab }: { tab: Tab; onTab: (t: Tab) => void }) {
+  const t = useT();
   const id = "in-tabs";
   return (
     <>
-      <TabBar label="설치 안내" id={id} tabs={TABS} value={tab} onChange={onTab} />
+      <TabBar label={t("설치 안내", "Install guide")} id={id} tabs={tabsOf(t)} value={tab} onChange={onTab} />
       <div className="wl-tabbody" role="tabpanel" id={`${id}-p`} aria-labelledby={`${id}-${tab}`}>
         {tab === "files" ? <Files /> : <RuleList />}
         <p className="wl-muted in-doc">
-          자세한 순서는{" "}
+          {t("자세한 순서는", "Full steps are in the")}{" "}
           <a href={DOCS_URL} target="_blank" rel="noreferrer">
-            스튜디오 문서
+            {t("스튜디오 문서", "studio docs")}
           </a>
-          에 있어요.
+          {t("에 있어요.", ".")}
         </p>
       </div>
     </>
@@ -243,11 +252,13 @@ function Right({ tab, onTab }: { tab: Tab; onTab: (t: Tab) => void }) {
 }
 
 function Files() {
+  const t = useT();
+  const lang = useLang();
   return (
     <div className="wl-pad">
       <div className="wl-line">
-        <b>스타터 안 파일</b>
-        <span className="wl-n tabular">{STARTER_FILES.length}개</span>
+        <b>{t("스타터 안 파일", "Files in the starter")}</b>
+        <span className="wl-n tabular">{STARTER_FILES.length}{t("개", "")}</span>
       </div>
       <ul className="wl-list-plain">
         {STARTER_FILES.map((f) => (
@@ -256,7 +267,7 @@ function Files() {
               <code>{f.path}</code>
               <span className="wl-n tabular">{fmtSize(f.size)}</span>
             </span>
-            <small>{f.role}</small>
+            <small>{roleOf(f, lang)}</small>
           </li>
         ))}
       </ul>
@@ -265,11 +276,12 @@ function Files() {
 }
 
 function RuleList() {
+  const t = useT();
   return (
     <div className="wl-pad">
       <div className="wl-line">
-        <b>검사하는 규칙</b>
-        <span className="wl-n tabular">{RULES.length}개</span>
+        <b>{t("검사하는 규칙", "Rules checked")}</b>
+        <span className="wl-n tabular">{RULES.length}{t("개", "")}</span>
       </div>
       <ul className="wl-list-plain">
         {RULES.map((r) => (

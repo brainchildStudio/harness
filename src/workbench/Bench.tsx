@@ -1,5 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { ChevronLeft, EmptyMark } from "./icons";
+import { useT } from "./i18n";
+import { LangSwitch } from "./LangSwitch";
 import { linkClick } from "./router";
 import { entryHref, type Lane } from "./routes";
 
@@ -23,6 +25,7 @@ type BenchProps = {
 
 /** 작업대 쉘: 머리줄 40, 3단 판, 상태줄 26. 판 속은 길마다 채워요 */
 export function Bench({ lane, step = 0, stats = lane.stats, action, panes, status, jump }: BenchProps) {
+  const t = useT();
   const [pane, setPane] = useState(0);
   const jumpPane = jump?.pane;
   const jumpN = jump?.n ?? 0;
@@ -32,14 +35,14 @@ export function Bench({ lane, step = 0, stats = lane.stats, action, panes, statu
   return (
     <div className="wb wb-bench" data-pane={pane}>
       <header className="wb-head">
-        <a className="wb-logo" href={entryHref()} onClick={linkClick} aria-label="입구로 돌아가기">
+        <a className="wb-logo" href={entryHref()} onClick={linkClick} aria-label={t("입구로 돌아가기", "Back to start")}>
           <img src="/brand/harness-icon.webp" alt="" width={22} height={22} />
         </a>
-        <a className="wb-btn is-ghost wb-lane" href={entryHref()} onClick={linkClick} title="입구로 돌아가기">
+        <a className="wb-btn is-ghost wb-lane" href={entryHref()} onClick={linkClick} title={t("입구로 돌아가기", "Back to start")}>
           <ChevronLeft />
           <span>{lane.title}</span>
         </a>
-        <ol className="wb-steps" aria-label="진행 단계">
+        <ol className="wb-steps" aria-label={t("진행 단계", "Progress")}>
           {lane.steps.map((s, i) => (
             <li key={s} className={i === step ? "is-now" : undefined} aria-current={i === step ? "step" : undefined}>
               <i>{i + 1}</i>
@@ -55,7 +58,7 @@ export function Bench({ lane, step = 0, stats = lane.stats, action, panes, statu
             </span>
           ))}
         </div>
-        <button type="button" className="wb-btn is-primary" disabled={!action?.onClick} title={action?.title ?? (action ? undefined : "다음 단계에서 연결해요")} onClick={action?.onClick}>
+        <button type="button" className="wb-btn is-primary" disabled={!action?.onClick} title={action?.title ?? (action ? undefined : t("다음 단계에서 연결해요", "Coming in a later step"))} onClick={action?.onClick}>
           {action?.label ?? lane.action}
         </button>
       </header>
@@ -83,7 +86,7 @@ export function Bench({ lane, step = 0, stats = lane.stats, action, panes, statu
         ))}
       </main>
 
-      <nav className="wb-dock" aria-label="판 전환">
+      <nav className="wb-dock" aria-label={t("판 전환", "Switch panel")}>
         {lane.panes.map((p, i) => (
           <button key={p.title} type="button" className={i === pane ? "is-on" : undefined} aria-pressed={i === pane} onClick={() => setPane(i)}>
             {p.title}
@@ -96,19 +99,12 @@ export function Bench({ lane, step = 0, stats = lane.stats, action, panes, statu
           <>
             <span className="wb-it">
               <i className="wb-dot" />
-              저장할 내용 없음
+              {t("저장할 내용 없음", "Nothing to save")}
             </span>
             <span className="wb-it wb-sep">{lane.title}</span>
           </>
         )}
-        <span className="wb-lang" role="group" aria-label="언어">
-          <button type="button" className="is-on" aria-pressed="true">
-            KO
-          </button>
-          <button type="button" aria-pressed="false" disabled title="영문은 나중에 열어요">
-            EN
-          </button>
-        </span>
+        <LangSwitch />
       </footer>
     </div>
   );
