@@ -4,7 +4,7 @@ import { Segment } from "@/ui/Segment";
 import { useTokens } from "@/tokens/useTokens";
 import { cn } from "@/ui/cn";
 import { DEFAULT_PRESET } from "@/tokens/engine";
-import { hexToRgb } from "@/tokens/color";
+import { hexToOklch, hexToRgb } from "@/tokens/color";
 import type { Dials } from "@/tokens/engine";
 import { CLAY } from "./data.generated";
 
@@ -18,11 +18,21 @@ function hslHue(hex: string) {
 }
 /** 기준 그림의 주색 색상각(초록 시절 개인 색). 그림 파일이 이 색으로 그려져 있다 */
 const ART_HUE = 157;
-/** 기준 그림은 위 색으로 그렸다. 지금 다이얼의 주색과 기준 주색의 색상각 차이만큼 돌린다 */
-function iconHueShift(dials: Dials, finish: ClayFinish) {
-  const ref = buildClayTokens({ ...dials, ...DEFAULT_PRESET.dials, hue: ART_HUE, secondary: null } as Dials, "personal", finish).palette.primary.base;
-  const now = buildClayTokens(dials, "custom", finish).palette.primary.base;
-  return Math.round(((hslHue(now) - hslHue(ref) + 540) % 360) - 180);
+/** 기준 그림의 보조색(분홍)의 OKLCH 색상각. 초록과 반대편에 그렸다 */
+const ART_SEC_HUE = 337;
+/** 보조색이 따로 없는 프리셋은 주색 곁(주색 + 35도)에 둬서 두 톤이 한 계열로 보이게 한다. 반대편으로 밀면 보라 옆에 올리브가 생긴다 */
+const NEAR_SEC_OFFSET = 35;
+/** 기준 그림은 위 색으로 그렸다. 층마다 지금 색상각과 기준 색상각 차이만큼 돌린다(주색 층, 보조색 층) */
+function iconHueShifts(dials: Dials, finish: ClayFinish) {
+  const base = (d: Dials) => buildClayTokens(d, "custom", finish).palette.primary.base;
+  const ref = { ...dials, ...DEFAULT_PRESET.dials, secondary: null } as Dials;
+  const hasSec = dials.secondary && Math.abs(((hexToOklch(dials.secondary).h - dials.hue + 540) % 360) - 180) > 30;
+  const secHue = hasSec ? hexToOklch(dials.secondary as string).h : (dials.hue + NEAR_SEC_OFFSET) % 360;
+  const diff = (now: string, art: string) => Math.round(((hslHue(now) - hslHue(art) + 540) % 360) - 180);
+  return {
+    primary: diff(base(dials), base({ ...ref, hue: ART_HUE })),
+    secondary: diff(base({ ...dials, hue: secHue, secondary: null }), base({ ...ref, hue: ART_SEC_HUE })),
+  };
 }
 
 export const ICON_SECTIONS = [
@@ -56,7 +66,8 @@ type LintCell = { pass: boolean; errors: number; warns: number; violations: read
 function IconImage({ icon, finish, hover, big }: { icon: Icon; finish: ClayFinish; hover: boolean; big?: boolean }) {
   const size = big ? "size-60" : "size-24";
   const { dials } = useTokens();
-  const shift = useMemo(() => iconHueShift(dials, finish), [dials, finish]);
+  const shift = useMemo(() => iconHueShifts(dials, finish), [dials, finish]);
+  const path = `${BASE}clay/still/${finish}/personal/${icon.id}`;
   if (!icon.ref[finish].personal)
     return (
       <span className={cn("grid place-items-center text-center text-[12px] text-secondary", size)}>
@@ -67,7 +78,11 @@ function IconImage({ icon, finish, hover, big }: { icon: Icon; finish: ClayFinis
     );
   return (
     <span className="clay-press inline-block">
-      <img src={`${BASE}clay/still/${finish}/personal/${icon.id}.webp`} alt={`${icon.name} 아이콘`} width={big ? 240 : 96} height={big ? 240 : 96} loading="lazy" data-motion={icon.motion} data-live={hover ? "on" : "off"} style={shift ? { filter: `hue-rotate(${shift}deg)` } : undefined} className={cn("clay-ico block select-none object-contain", size)} draggable={false} />
+      {/* 주색층과 보조색층을 겹치고 층마다 색상각을 따로 돌려요. 움직임은 겹친 묶음 하나에 걸어 층이 어긋나지 않아요. */}
+      <span data-motion={icon.motion} data-live={hover ? "on" : "off"} className={cn("clay-ico relative block", size)}>
+        <img src={`${path}.pri.webp`} alt={`${icon.name} 아이콘`} width={big ? 240 : 96} height={big ? 240 : 96} loading="lazy" style={shift.primary ? { filter: `hue-rotate(${shift.primary}deg)` } : undefined} className={cn("block select-none object-contain", size)} draggable={false} />
+        <img src={`${path}.sec.webp`} alt="" aria-hidden width={big ? 240 : 96} height={big ? 240 : 96} loading="lazy" style={shift.secondary ? { filter: `hue-rotate(${shift.secondary}deg)` } : undefined} className={cn("pointer-events-none absolute inset-0 block select-none object-contain", size)} draggable={false} />
+      </span>
     </span>
   );
 }
@@ -194,7 +209,7 @@ function Grid({ preset, finish, group }: { preset: string; finish: ClayFinish; g
   return (
     <div>
       <p className="m-0 mt-4 text-[12px] text-secondary">
-        기준 그림은 개인 색으로 그렸고, 브랜드 색을 바꾸면 주색 부분이 그 색상각으로 돌아가요.
+        기준 그림은 초록과 분홍 두 톤으로 그렸어요. 그림을 주색 부분과 보조색 부분으로 나눠서, 브랜드 색을 바꾸면 주색은 주색 색상각으로, 보조색은 보조색 색상각으로 따로 돌아가요. 흰색과 그림자는 그대로예요.
       </p>
       <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 min-[964px]:grid-cols-4">
         {icons.map((i) => (
