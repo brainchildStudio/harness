@@ -780,3 +780,26 @@
     max-height: 50vh;
   }
 }
+
+/* 터치 기기와 좁은 폭: 위아래로 붙은 줄과 칩은 실제 높이를 44 로 키워요(::after 로 넓히면 이웃과 겹쳐요) */
+@media (pointer: coarse), (max-width: 760px) {
+  .wl-row,
+  .wl-row-main,
+  .wl-fold,
+  .wl-chip,
+  .wl-tool {
+    height: 44px;
+  }
+  .wl-row-cat {
+    height: 44px;
+  }
+  .wl-fold {
+    width: 32px;
+  }
+  .wl-find svg {
+    top: 14px;
+  }
+  .wl-find input {
+    height: 44px;
+  }
+}

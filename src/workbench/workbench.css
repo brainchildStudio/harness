@@ -526,3 +526,23 @@ body {
     transform: none;
   }
 }
+
+/* 터치 기기와 좁은 폭: 보이는 크기는 두고 누르는 영역만 44 로 넓혀요. 머리줄 버튼은 위아래로 나란히 서지 않아 겹치지 않아요 */
+@media (pointer: coarse), (max-width: 760px) {
+  .wb-btn,
+  .wb-logo,
+  .wb-brand {
+    position: relative;
+  }
+  .wb-btn::after,
+  .wb-logo::after,
+  .wb-brand::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 44px;
+    transform: translateY(-50%);
+  }
+}

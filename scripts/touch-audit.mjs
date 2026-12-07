@@ -1,11 +1,12 @@
 // 실제 화면에서 누르는 요소의 크기를 잰다. 정적 검사가 못 보는 컴포넌트와 CSS 가 만드는 높이를 확인하는 용도.
-// 사용: node scripts/touch-audit.mjs [주소] [너비]
+// 사용: node scripts/touch-audit.mjs [주소] [너비] [--touch]  (--touch 는 pointer: coarse 를 켠다)
 import { chromium } from "playwright-core";
 
 const url = process.argv[2] ?? "http://localhost:5188/";
 const width = Number(process.argv[3] ?? 1440);
+const touch = process.argv.includes("--touch");
 const browser = await chromium.launch({ headless: true });
-const page = await browser.newPage({ viewport: { width, height: 1000 } });
+const page = await browser.newPage({ viewport: { width, height: 1000 }, hasTouch: touch, isMobile: touch });
 await page.goto(url, { waitUntil: "networkidle" });
 await page.waitForTimeout(2500);
 const rows = await page.evaluate(() => {

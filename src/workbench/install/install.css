@@ -234,8 +234,24 @@
     min-height: 44px;
   }
   .in-check {
+    position: relative;
     width: 22px;
     height: 22px;
     margin-top: 11px;
+  }
+}
+/* 체크 상자는 보이는 크기는 두고 누르는 영역만 44 로 넓혀요. 단계 줄이 44 이상이라 이웃과 겹치지 않아요 */
+@media (pointer: coarse), (max-width: 760px) {
+  .in-check {
+    position: relative;
+  }
+  .in-check::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    transform: translate(-50%, -50%);
   }
 }
