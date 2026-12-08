@@ -1,0 +1,17 @@
+{
+  "id": "piggy",
+  "name": "돼지 저금통",
+  "motion": "bounce",
+  "parts": [
+    {"shape": "sphere", "pos": [-0.1, 0, 1.05], "size": [1.0, 1.0, 1.0], "color": "secondary"},
+    {"shape": "capsule", "pos": [-1.05, 0, 0.95], "size": [0.42, 0.55], "rot": [0, 90, 0], "color": "secondary", "tone": "deep"},
+    {"shape": "sphere", "pos": [-0.7, 0.65, 1.85], "size": [0.34, 0.17, 0.4], "rot": [-35, 0, 25], "color": "secondary"},
+    {"shape": "sphere", "pos": [-0.7, -0.65, 1.85], "size": [0.34, 0.17, 0.4], "rot": [35, 0, -25], "color": "secondary"},
+    {"shape": "capsule", "pos": [-0.75, 0.45, 0.28], "size": [0.28, 0.5], "color": "secondary"},
+    {"shape": "capsule", "pos": [-0.75, -0.45, 0.28], "size": [0.28, 0.5], "color": "secondary"},
+    {"shape": "capsule", "pos": [0.4, 0.45, 0.28], "size": [0.26, 0.5], "color": "secondary"},
+    {"shape": "capsule", "pos": [0.4, -0.45, 0.28], "size": [0.26, 0.5], "color": "secondary"},
+    {"shape": "torus", "pos": [1.05, 0, 1.4], "size": [0.17, 0.07], "rot": [0, 90, 0], "color": "secondary"},
+    {"shape": "cylinder", "pos": [0, 0, 1.9], "size": [0.38, 0.14], "rot": [90, 0, 0], "color": "neutral"}
+  ]
+}

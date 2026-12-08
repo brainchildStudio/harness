@@ -1,0 +1,10 @@
+{
+  "id": "lock",
+  "name": "자물쇠",
+  "motion": "wiggle",
+  "parts": [
+    {"shape": "roundbox", "pos": [0,0,0.6], "size": [1.5,0.9,1.2], "color": "secondary"},
+    {"shape": "torus", "pos": [0,0,1.45], "size": [0.5,0.17], "rot": [90,0,0], "color": "neutral", "material": "accent"},
+    {"shape": "cylinder", "pos": [0,-0.47,0.75], "size": [0.14,0.08], "rot": [90,0,0], "color": "white"}
+  ]
+}

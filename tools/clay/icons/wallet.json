@@ -1,0 +1,11 @@
+{
+  "id": "wallet",
+  "name": "지갑",
+  "motion": "wiggle",
+  "parts": [
+    {"shape": "roundbox", "pos": [0.1, 0.2, 1.85], "size": [1.9, 0.6, 0.55], "color": "primary", "tone": "soft"},
+    {"shape": "roundbox", "pos": [0, 0, 0.85], "size": [2, 1.0, 1.7], "color": "primary"},
+    {"shape": "roundbox", "pos": [0.68, -0.55, 0.9], "size": [0.95, 0.34, 0.95], "color": "primary", "tone": "deep"},
+    {"shape": "sphere", "pos": [0.66, -0.74, 0.9], "size": [0.18, 0.1, 0.18], "color": "white"}
+  ]
+}

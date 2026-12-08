@@ -1,0 +1,48 @@
+{
+  "note": "자동은 ds-lint --fix 가 바꾼 것, 손은 사람이 값을 정해 고친 것, 예외는 주석으로 이유를 적어 건너뛴 것이에요. 시간은 앱 브랜치를 만든 뒤 고치기 시작한 때부터이고, 설정 기능과 팔레트 추출 스크립트를 만든 시간은 넣지 않았어요.",
+  "apps": {
+    "fukuoka-now": {
+      "label": "또쿠오카",
+      "stack": "React + Vite + TypeScript",
+      "branch": "harness/ds-lint",
+      "startedAt": "2026-12-02 18:02:11",
+      "zeroAt": "2026-12-02 18:05:37",
+      "committedAt": "2026-12-02 18:07:29",
+      "zeroSeconds": 206,
+      "build": "pnpm build 통과 (tsc -b && vite build)",
+      "tests": "테스트 모음 없음. oxlint 는 원래 있던 경고만",
+      "perRule": {
+        "color/token-only": { "auto": 191, "manual": 4, "exception": 71 },
+        "type/scale": { "auto": 40, "manual": 0, "exception": 0 },
+        "space/scale": { "auto": 39, "manual": 0, "exception": 0 },
+        "number/tabular": { "auto": 38, "manual": 0, "exception": 0 },
+        "contrast/aa": { "auto": 0, "manual": 12, "exception": 7 },
+        "copy/haeyo": { "auto": 0, "manual": 3, "exception": 1 },
+        "a11y/label": { "auto": 0, "manual": 3, "exception": 0 },
+        "touch/min-44": { "auto": 0, "manual": 3, "exception": 0 }
+      },
+      "exceptions": "지역 카드와 지뢰찾기 그림 색 70, 지도 라이브러리 옵션 1, 비활성 글자와 브랜드 색 위 글자 7, 일본어 뜻풀이 데이터 1",
+      "excluded": "src/design, src/ui (디자인 캔버스용 별도 코드)"
+    },
+    "akasha": {
+      "label": "아카샤",
+      "stack": "바닐라 JS + Capacitor",
+      "branch": "harness/ds-lint",
+      "startedAt": "2026-12-02 18:19:27",
+      "zeroAt": "2026-12-02 18:20:31",
+      "committedAt": "2026-12-02 18:23:18",
+      "zeroSeconds": 64,
+      "build": "npm run build 통과, npm run check 통과 (웹 배포는 하지 않음)",
+      "tests": "npm test 704건 통과 (바꾸기 전과 같은 704건)",
+      "perRule": {
+        "color/token-only": { "auto": 1453, "manual": 0, "exception": 122 },
+        "space/scale": { "auto": 119, "manual": 0, "exception": 0 },
+        "type/scale": { "auto": 54, "manual": 0, "exception": 0 },
+        "touch/min-44": { "auto": 0, "manual": 3, "exception": 0 },
+        "copy/hapsyo": { "auto": 0, "manual": 0, "exception": 1 }
+      },
+      "exceptions": "공유 카드 캔버스 색 118, 주제 구분색 4, 개발자용 오류 문구 1",
+      "excluded": "src/vendor, src/locales/en.js, 테스트 파일, site/"
+    }
+  }
+}

@@ -1,0 +1,510 @@
+/* 토큰 탭. 섹션마다 형태가 달라요: 색은 칩 벽, 글자는 견본과 사다리, 간격은 계단, 모서리는 겹친 도면, 모션은 레인, 보정은 두 테마 나란히.
+ * 너비는 다이얼 패널이 열리고 닫힘에 따라 달라져서 컨테이너 기준으로 접어요. */
+@layer components {
+  .tb {
+    container: tb / inline-size;
+  }
+  .tb-sect {
+    padding-block: 32px;
+    border-top: 1px solid var(--line-default);
+  }
+  .tb-sect:first-child {
+    padding-top: 8px;
+    border-top: 0;
+  }
+  .tb-sect:last-child {
+    padding-bottom: 8px;
+  }
+  .tb-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .tb-no {
+    margin: 0 0 8px;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-subtle);
+  }
+  .tb-no b {
+    margin-right: 8px;
+    font-weight: 600;
+    color: var(--accent-text);
+  }
+  .tb-drivers {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .tb-driver {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 32px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: var(--surface-raised);
+    box-shadow: inset 0 0 0 1px var(--line-default);
+    font-size: 12px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .tb-driver b {
+    font-weight: 600;
+    color: var(--text-default);
+  }
+  /* 다이얼을 움직여 값이 바뀐 자리만 잠깐 물들어요 */
+  .tb-live {
+    border-radius: 4px;
+    animation: tb-flash 900ms ease-out;
+  }
+  @keyframes tb-flash {
+    from {
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+    to {
+      background: transparent;
+      box-shadow: 0 0 0 4px transparent;
+    }
+  }
+  .tb-mono {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 12px;
+  }
+  .tb-plate {
+    padding: 24px;
+    border-radius: var(--card-radius);
+    background: var(--surface-raised);
+    box-shadow: inset 0 0 0 1px var(--line-default);
+  }
+  .tb-sub {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 12px;
+    margin: 24px 0 12px;
+  }
+
+  /* 색: 틈 없이 붙은 칩 벽 */
+  .tb-wall {
+    --n: 11;
+    --n-narrow: 6;
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    overflow: hidden;
+    border-radius: var(--card-radius);
+    box-shadow: 0 0 0 1px var(--line-default);
+  }
+  .tb-chip {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+    min-height: 152px;
+    padding: 12px 8px 12px 12px;
+    transition: background-color var(--duration-2) var(--ease-default), color var(--duration-2) var(--ease-default);
+  }
+  .tb-wall[data-thin] .tb-chip {
+    min-height: 96px;
+  }
+  .tb-chip-tags {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .tb-chip-tags span::before {
+    content: "";
+    display: inline-block;
+    width: 4px;
+    height: 4px;
+    margin-right: 4px;
+    border-radius: 50%;
+    background: currentColor;
+    vertical-align: middle;
+  }
+  .tb-chip-step {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .tb-chip-hex {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    opacity: 0.8;
+  }
+
+  .tb-roles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tb-role {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    border-radius: var(--radius-3);
+    background: var(--surface-raised);
+    box-shadow: inset 0 0 0 1px var(--line-default);
+  }
+  .tb-role-swatch {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-2);
+    box-shadow: inset 0 0 0 1px var(--line-default);
+    transition: background-color var(--duration-2) var(--ease-default);
+  }
+  .tb-gauge {
+    position: relative;
+    height: 4px;
+    margin-top: 8px;
+    border-radius: 999px;
+    background: var(--line-default);
+  }
+  .tb-gauge i {
+    position: absolute;
+    inset: 0 auto 0 0;
+    border-radius: inherit;
+    background: currentColor;
+    transition: width var(--duration-3) var(--ease-default);
+  }
+  /* 4.5:1 눈금 */
+  .tb-gauge::after {
+    content: "";
+    position: absolute;
+    top: -4px;
+    bottom: -4px;
+    left: 37.5%;
+    width: 2px;
+    background: var(--text-default);
+  }
+  .tb-series {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: 100%;
+    gap: 12px;
+    height: 148px;
+  }
+  .tb-series > div {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    min-width: 0;
+  }
+  .tb-series-bar {
+    display: flex;
+    align-items: flex-end;
+  }
+  .tb-series i {
+    display: block;
+    width: 100%;
+    border-radius: var(--radius-2) var(--radius-2) 0 0;
+    transition: background-color var(--duration-2) var(--ease-default);
+  }
+
+  /* 글자: 색 판 위의 큰 견본 + 크기 사다리 */
+  .tb-type {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 16px;
+  }
+  .tb-glyph {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 24px;
+    border-radius: var(--card-radius);
+    background: var(--accent-default);
+    color: var(--accent-on);
+  }
+  .tb-glyph-big {
+    /* ds-allow type/scale: 글꼴 견본이라 타입 단계보다 크게 보여요 */
+    font-size: 112px;
+    font-weight: var(--heading-weight);
+    letter-spacing: var(--heading-tracking);
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .tb-ladder {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tb-ladder li {
+    display: grid;
+    grid-template-columns: 48px 48px minmax(0, 1fr);
+    align-items: baseline;
+    gap: 12px;
+    padding-block: 8px;
+    border-bottom: 1px solid var(--line-default);
+  }
+  .tb-ladder-sample {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tb-ladder li:last-child {
+    border-bottom: 0;
+  }
+  .tb-nums {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: end;
+    gap: 24px;
+  }
+  .tb-nums > div {
+    min-width: 0;
+    padding-top: 16px;
+    border-top: 2px solid var(--text-default);
+  }
+
+  /* 간격: 계단 */
+  .tb-stairs {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    overflow-x: auto;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tb-stairs li {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 32px;
+    text-align: center;
+  }
+  .tb-stairs i {
+    display: block;
+    border-radius: var(--radius-1);
+    background: var(--accent-default);
+    transition: width var(--duration-2) var(--ease-default), height var(--duration-2) var(--ease-default), border-radius var(--duration-2) var(--ease-default);
+  }
+  /* 모서리: 카드 안에 판, 판 안에 버튼이 겹친 도면 */
+  .tb-nest {
+    padding: 16px;
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+    transition: border-radius var(--duration-2) var(--ease-default);
+  }
+  .tb-nest > p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    margin: 0 0 12px;
+  }
+  .tb-nest-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .tb-nest-fill {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    min-height: 44px;
+    padding: 8px 16px;
+    background: var(--accent-default);
+    color: var(--accent-on);
+    transition: border-radius var(--duration-2) var(--ease-default);
+  }
+  .tb-nest-fill[data-soft] {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+  }
+
+  /* 모션: 레인 */
+  .tb-motion {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 304px;
+    gap: 16px;
+  }
+  .tb-lane {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr) 72px;
+    align-items: center;
+    gap: 16px;
+    padding-block: 8px;
+    border-bottom: 1px solid var(--line-default);
+  }
+  .tb-lane:last-of-type {
+    border-bottom: 0;
+  }
+  .tb-track {
+    position: relative;
+    height: 44px;
+    background: linear-gradient(var(--line-strong), var(--line-strong)) left center / 100% 1px no-repeat;
+  }
+  .tb-track::before,
+  .tb-track::after {
+    content: "";
+    position: absolute;
+    top: 12px;
+    bottom: 12px;
+    width: 1px;
+    background: var(--line-strong);
+  }
+  .tb-track::before {
+    left: 0;
+  }
+  .tb-track::after {
+    right: 0;
+  }
+  .tb-ball {
+    position: absolute;
+    top: 12px;
+    left: 0;
+    z-index: 1;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--accent-default);
+    box-shadow: 0 0 0 4px var(--surface-raised);
+  }
+  .tb-ball[data-on="true"] {
+    left: calc(100% - 20px);
+  }
+  .tb-curves {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .tb-curve svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  /* 대비 보정: 밝은 판과 어두운 판을 나란히 */
+  .tb-fixes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .tb-fix-panel {
+    padding: 24px;
+    border-radius: var(--card-radius);
+  }
+  .tb-fix-panel ul {
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tb-fix {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 72px 16px 72px;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    border-top: 1px solid;
+  }
+  .tb-fix-sample {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  @container tb (max-width: 860px) {
+    .tb-roles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .tb-type,
+    .tb-motion,
+    .tb-fixes {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @container tb (max-width: 640px) {
+    .tb-head {
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+    }
+    .tb-drivers {
+      justify-content: flex-start;
+    }
+    .tb-plate,
+    .tb-glyph,
+    .tb-fix-panel {
+      padding: 16px;
+    }
+    .tb-wall {
+      grid-template-columns: repeat(var(--n-narrow), minmax(0, 1fr));
+    }
+    .tb-chip,
+    .tb-wall[data-thin] .tb-chip {
+      min-height: 88px;
+      padding: 8px;
+    }
+    .tb-chip-hex {
+      display: none;
+    }
+    .tb-roles {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .tb-series {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: 112px 112px;
+      gap: 12px;
+      height: auto;
+    }
+    .tb-ladder li {
+      grid-template-columns: 40px 40px minmax(0, 1fr);
+      gap: 8px;
+    }
+    .tb-ladder-sample {
+      white-space: normal;
+    }
+    .tb-glyph-big {
+      /* ds-allow type/scale: 글꼴 견본이라 타입 단계보다 크게 보여요 */
+      font-size: 80px;
+    }
+    .tb-nums {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+    .tb-lane {
+      grid-template-columns: 80px minmax(0, 1fr) 64px;
+      gap: 12px;
+    }
+    .tb-lane > :last-child {
+      font-size: 14px;
+    }
+    .tb-fix {
+      grid-template-columns: minmax(0, 1fr) 56px 12px 56px;
+      gap: 8px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tb-live {
+      animation: none;
+    }
+  }
+  /* 어두운 유리에서는 꽉 찬 포인트 색 판이 화면에서 혼자 빛나요. 유리 한 장에 포인트 색이 한쪽에서 번지게 바꿔요 */
+  [data-finish="glass"][data-theme="dark"] .tb-glyph {
+    background: radial-gradient(120% 84% at 0% 0%, color-mix(in oklab, var(--accent-default) 46%, transparent), transparent 72%), var(--widget-fill);
+    box-shadow: var(--glass-edge);
+    color: var(--text-default);
+  }
+}

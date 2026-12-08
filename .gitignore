@@ -1,0 +1,44 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+.env
+.env.*
+.omc/
+.DS_Store
+.design-check/
+tests/visual/baseline/darwin/
+
+# 클레이 아이콘 중간 파일(프레임, 렌더 원본). 최종 아이콘만 public/clay 에 둔다.
+build/
+*.blend1
+tmp/
+
+# 하네스 스타터 묶음(빌드 산출물, pnpm starter:build)
+public/harness-starter.zip
+
+# shadcn 레지스트리 산출물(pnpm registry:build)
+public/r/
+.vercel
+.env*

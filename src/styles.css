@@ -1,0 +1,317 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@import "pretendard/dist/web/variable/pretendardvariable.css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/manrope";
+@import "./ui/ui.css";
+@import "./ui/input.css";
+@import "./ui/feedback.css";
+@import "./ui/layer.css";
+@import "./ui/display.css";
+@import "./ui/chart.css";
+@import "./showcase/showcase.css";
+
+/* 토큰 엔진이 :root 에 심는 변수(--surface-*, --text-*, --accent-*, --trend-*, --series-*)를
+ * Tailwind 클래스로 쓸 수 있게 잇는다. 값은 엔진이 정하고, 여기서는 이름만 건다. */
+@theme inline {
+  --color-widget-page: var(--widget-page);
+  --color-widget-surface: var(--widget-surface);
+  --color-widget-ring: var(--widget-ring);
+  --color-canvas: var(--surface-canvas);
+  --color-raised: var(--surface-raised);
+  --color-sunken: var(--surface-sunken);
+  --color-line: var(--line-default);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent-default);
+  --color-accent-on: var(--accent-on);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+  --color-trend-up: var(--trend-up);
+  --color-trend-down: var(--trend-down);
+  --color-trend-up-text: var(--trend-up-text);
+  --color-trend-down-text: var(--trend-down-text);
+  --color-trend-up-soft: var(--trend-up-soft);
+  --color-trend-down-soft: var(--trend-down-soft);
+  --color-series-1: var(--series-1);
+  --color-series-2: var(--series-2);
+  --color-series-3: var(--series-3);
+  --color-series-4: var(--series-4);
+  --color-series-5: var(--series-5);
+  --color-series-6: var(--series-6);
+  --color-series-1-text: var(--series-1-text);
+  --color-series-2-text: var(--series-2-text);
+  --color-series-3-text: var(--series-3-text);
+  --color-series-4-text: var(--series-4-text);
+  --color-series-5-text: var(--series-5-text);
+  --color-series-6-text: var(--series-6-text);
+  --color-status-positive: var(--status-positive);
+  --color-status-negative: var(--status-negative);
+  --color-status-warning: var(--status-warning);
+
+  /* 글자색 이름 */
+  --color-heading: var(--text-default);
+  --color-secondary: var(--text-muted);
+  --color-tertiary: var(--text-subtle);
+
+  /* 글자 크기. 본문 14px 을 기준으로 한 작은 네 단계 */
+  --text-sm: 12px;
+  --text-sm--line-height: 1.6667;
+  --text-base: 14px;
+  --text-base--line-height: 1.5714;
+  --text-lg: 16px;
+  --text-lg--line-height: 1.5;
+  --text-xl: 20px;
+  --text-xl--line-height: 1.5714;
+
+  /* 모서리는 모서리 다이얼, 간격 이름은 고정 */
+  --radius: var(--radius-2);
+  --radius-lg: min(calc(var(--radius-2) * 1.17), 16px);
+  --spacing-xxs: 4px;
+  --spacing-xs: 8px;
+  --spacing-sm: 12px;
+  --spacing-md: 20px;
+  --spacing-lg: 24px;
+  --font-sans: var(--font-body);
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+@theme {
+  --breakpoint-2xl: 1600px;
+  --breakpoint-xl: 1200px;
+  --breakpoint-lg: 992px;
+  --breakpoint-md: 768px;
+  --breakpoint-sm: 576px;
+}
+
+/* 표시 방식이 모서리 다이얼과 모션 다이얼을 따르는 작은 도구들 */
+@utility corner-squircle {
+  corner-shape: squircle;
+}
+@utility duration-fast {
+  transition-duration: var(--duration-1);
+}
+@utility duration-mid {
+  transition-duration: var(--duration-2);
+}
+@utility duration-slow {
+  transition-duration: var(--duration-3);
+}
+
+/* 큰 숫자 세 단계. 크기는 숫자 크기 다이얼(--num-scale)을 따라 같이 자란다. */
+@utility num-sm {
+  font-size: calc(var(--number-sm) * var(--num-fit, 1));
+  line-height: 1;
+  font-weight: var(--amount-weight);
+  letter-spacing: var(--amount-tracking);
+}
+@utility num-md {
+  font-size: calc(var(--number-md) * var(--num-fit, 1));
+  line-height: 1;
+  font-weight: var(--amount-weight);
+  letter-spacing: var(--amount-tracking);
+}
+@utility num-lg {
+  font-size: calc(var(--number-lg) * var(--num-fit, 1));
+  line-height: 1;
+  font-weight: var(--amount-weight);
+  letter-spacing: var(--amount-tracking);
+}
+@utility tabular {
+  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums;
+}
+
+/* 선택한 칸 테두리: 바탕색을 한 단계 진하게 보이게 하는 얇은 안쪽 선 */
+.ring-sel {
+  --tw-ring-color: var(--ring-sel);
+}
+
+/* 눌리는 모양은 작아도 누르는 영역은 44px. 눈에 안 보이는 ::after 가 위아래로 넓혀 준다. */
+@utility hit-44 {
+  /* 쓰는 쪽이 relative 나 absolute 로 자리를 잡아 둬야 한다 */
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    height: 44px;
+    translate: 0 -50%;
+  }
+}
+
+/* 터치 기기에서는 작은 칩과 버튼도 누르는 영역을 가로세로 44px 로 넓혀요. 보이는 크기는 그대로예요.
+ * 자리 잡기는 base 층이라 absolute 같은 유틸리티가 이겨요. ::after 는 층 밖에 둬서 hit-44 와 컴포넌트의 위아래 넓히기를 덮어써요.
+ * ::after 를 그림으로 쓰는 썸네일만 뺐어요. */
+@media (pointer: coarse) {
+  @layer base {
+    :where(.app-root) :where(button, a[href], [role="tab"], [role="switch"], [role="checkbox"], [role="radio"], [role="option"]):not(.h-thumb) {
+      position: relative;
+    }
+  }
+  .app-root :is(button, a[href], [role="tab"], [role="switch"], [role="checkbox"], [role="radio"], [role="option"]):not(.h-thumb)::after {
+    content: "";
+    position: absolute;
+    inset: auto;
+    left: 50%;
+    top: 50%;
+    width: max(100%, var(--touch-min, 44px));
+    height: max(100%, var(--touch-min, 44px));
+    translate: -50% -50%;
+  }
+}
+
+@layer base {
+  /* 앱 루트: 본문 14px 에 줄 높이 1.5714 */
+  .app-root {
+    color: var(--text-default);
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.5714;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus-ring, currentColor);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--selection-bg);
+    color: var(--selection-fg);
+  }
+}
+
+/* 글로우의 회전각을 각도 값으로 등록해 애니메이션할 수 있게 한다 */
+@property --glow-angle {
+  inherits: false;
+  initial-value: 0deg;
+  syntax: "<angle>";
+}
+@keyframes glow-spin {
+  from {
+    --glow-angle: 0deg;
+  }
+  to {
+    --glow-angle: 360deg;
+  }
+}
+/* 위젯 테두리를 도는 빛: 테두리 두께만 남기고 가운데를 마스크로 뚫는다 */
+.widget-beam {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  padding: 1.5px; /* ds-allow space/scale: 빛 두께 */
+  pointer-events: none;
+  background: conic-gradient(from var(--glow-angle), transparent 0 62%, var(--beam-color, var(--accent-default)) 100%);
+  mask:
+    linear-gradient(var(--text-default) 0 0) content-box,
+    linear-gradient(var(--text-default) 0 0);
+  mask-composite: exclude;
+  animation: glow-spin var(--beam-duration, 4s) linear infinite;
+}
+.widget-beam[data-reverse="true"] {
+  animation-direction: reverse;
+}
+
+/* 위젯 격자. 열은 너비에 맞춰 늘어 가로를 채우고, 행 높이는 위젯을 설계한 196px 로 고정해요.
+ * 칸이 가로로만 넓어지니 위젯 안에 세로 빈 곳이 생기지 않아요. 비는 칸은 app 이 위젯을 늘려 채워요. */
+.shelf-grid {
+  container: shelf / inline-size;
+}
+.bento {
+  --row: 196px;
+  display: grid;
+  grid-auto-flow: dense;
+  grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
+  grid-auto-rows: var(--row);
+  gap: 16px;
+}
+/* 좁은 폭은 2열로 두고 숫자와 안쪽 여백을 줄여 칸 안에 맞춘다 */
+@container (max-width: 619px) {
+  .bento {
+    --num-fit: 0.8;
+    --widget-pad: 12px;
+  }
+}
+@container (max-width: 435px) {
+  .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* 좁은 폭은 글이 더 많이 접혀 칸이 모자라요. 행은 196px 아래로는 줄지 않고 내용만큼 늘어요 */
+    grid-auto-rows: minmax(var(--row), auto);
+  }
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--surface-canvas);
+  color: var(--text-default);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+/* 바탕이 바뀔 때 번쩍이지 않게 한 박자 눕힌다 */
+body {
+  transition: background-color var(--duration-2, 200ms) var(--ease-default, ease);
+}
+
+[data-motion="off"] *,
+[data-motion="off"] *::before,
+[data-motion="off"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+/* 가는 스크롤바: 스크롤하거나 올려 둘 때만 보인다 */
+::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+::-webkit-scrollbar-corner,
+::-webkit-scrollbar-track {
+  background: none;
+}
+::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 999px;
+}
+[data-scrolling]::-webkit-scrollbar-thumb,
+:not(html, body):hover::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+}
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-color: transparent transparent;
+    scrollbar-width: thin;
+  }
+  [data-scrolling],
+  :not(html, body):hover {
+    scrollbar-color: var(--line-strong) transparent;
+  }
+}
+
+/* 아이콘 탭: 기준 그림에 CSS 움직임. 올리면 움직이고 누르면 말랑하게 눌려요. */
+.clay-press {
+  transform-origin: 50% 92%;
+  transition: transform 160ms ease-out;
+}
+button:active > span > .clay-press,
+button:active .clay-press {
+  transform: scale(1.06, 0.9);
+}
+.clay-ico {
+  transform-origin: 50% 92%;
+}
+.clay-ico[data-live="on"][data-motion="bounce"] { animation: clay-bounce 0.9s ease-in-out infinite; }
+.clay-ico[data-live="on"][data-motion="wiggle"] { animation: clay-wiggle 0.8s ease-in-out infinite; }
+.clay-ico[data-live="on"][data-motion="breathe"] { animation: clay-breathe 1.6s ease-in-out infinite; }
+.clay-ico[data-live="on"][data-motion="pop"] { animation: clay-pop 0.9s ease-out infinite; }
+@keyframes clay-bounce { 0%, 100% { transform: translateY(0) scale(1.04, 0.94); } 45% { transform: translateY(-8%) scale(0.97, 1.04); } }
+@keyframes clay-wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+@keyframes clay-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+@keyframes clay-pop { 0% { transform: scale(1); } 35% { transform: scale(1.1); } 60% { transform: scale(0.97); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .clay-ico { animation: none !important; }
+  .clay-press { transition: none; }
+}

@@ -1,0 +1,577 @@
+/* 보여 주기 틀의 컨트롤. 색과 모서리는 모두 토큰 변수에서 와요. */
+@layer components {
+  /* 틀 반경. 킬른·핀치 앱 실측(판 13~14, 버튼·칩 4~10)에 맞춰 알약을 쓰지 않아요 */
+  :root { --sc-r-panel: 14px; --sc-r-ctl: 8px; }
+  .sc-iconbtn {
+    display: inline-grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: var(--radius-2);
+    background: transparent;
+    color: var(--text-muted);
+    font-size: var(--text-xl);
+    cursor: pointer;
+    transition: background-color var(--duration-1) var(--ease-default), color var(--duration-1) var(--ease-default);
+  }
+  .sc-iconbtn:hover:not(:disabled) {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+  }
+  .sc-iconbtn:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  .sc-iconbtn[aria-pressed="true"],
+  .sc-iconbtn[aria-expanded="true"] {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+  }
+
+  /* 분절 선택: 선택된 칸은 옅은 브랜드 색 + 선, 회색 칸 위 글자를 쓰지 않아요 */
+  .sc-seg {
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px;
+    border-radius: calc(var(--radius-2) + 3px);
+    box-shadow: inset 0 0 0 1px var(--line-default);
+  }
+  .sc-seg button {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: var(--radius-2);
+    background: transparent;
+    color: var(--text-muted);
+    font: inherit;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color var(--duration-1) var(--ease-default), color var(--duration-1) var(--ease-default);
+  }
+  .sc-seg button:hover {
+    color: var(--text-default);
+  }
+  .sc-seg button[aria-checked="true"] {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+  }
+
+  .sc-range {
+    appearance: none;
+    width: 100%;
+    height: 44px;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  .sc-range::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--_track, var(--line-strong));
+  }
+  .sc-range::-moz-range-track {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--_track, var(--line-strong));
+  }
+  .sc-range::-webkit-slider-thumb {
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    margin-top: -8px;
+    border-radius: 50%;
+    border: 3px solid var(--surface-raised);
+    background: var(--accent-default);
+    box-shadow: 0 0 0 1px var(--line-strong), var(--elev-thumb);
+  }
+  .sc-range::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 3px solid var(--surface-raised);
+    background: var(--accent-default);
+    box-shadow: 0 0 0 1px var(--line-strong), var(--elev-thumb);
+  }
+
+  .sc-panel {
+    border-radius: var(--card-radius);
+    background: var(--surface-raised);
+    box-shadow: 0 0 0 1px var(--line-default);
+  }
+  /* 옆에 붙는 패널: 어두운 유리 한 장. 1px 선과 큰 모서리, 그림자 없음 */
+  .sc-sheet {
+    border-radius: var(--sc-r-panel);
+    background: linear-gradient(180deg, color-mix(in oklab, var(--surface-raised) 92%, var(--accent-default)), var(--surface-raised) 38%);
+    box-shadow: 0 0 0 1px var(--line-default);
+  }
+  /* 바탕: 형제 서비스처럼 어두운 한 면 위쪽에 포인트 색이 옅게 번져요 */
+  .sc-ground {
+    background:
+      var(--ground-light, none),
+      var(--surface-shell);
+  }
+  /* 작품 영역: 다이얼이 칠하는 화면이라 틀의 변수를 쓰지 않아요 */
+  .sc-stage {
+    border-radius: var(--sc-r-panel);
+    background: var(--stage-light, none), var(--surface-canvas);
+    color: var(--text-default);
+    box-shadow:
+      0 0 0 1px var(--line-shell-strong),
+      var(--stage-shadow, 0 0 0 0 transparent);
+  }
+  .sc-eyebrow {
+    margin: 0;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-subtle);
+  }
+  .sc-pre {
+    margin: 0;
+    max-height: 56vh;
+    overflow: auto;
+    padding: var(--space-4);
+    border-radius: var(--radius-3);
+    background: var(--surface-raised);
+    box-shadow: inset 0 0 0 1px var(--line-default);
+    color: var(--text-default);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.6;
+    white-space: pre;
+  }
+
+  /* 탭 머리: 탭마다 같은 리듬. 이름 한 줄, 설명 한두 줄, 오른쪽에 눕힌 장부 */
+  .sc-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px 40px;
+    padding-top: 8px;
+  }
+  .sc-head h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+    color: var(--text-default);
+  }
+  .sc-head p {
+    margin: 8px 0 0;
+    max-width: 640px;
+    font-size: 14px;
+    line-height: 1.6;
+    word-break: keep-all;
+    color: var(--text-muted);
+  }
+  @media (min-width: 640px) {
+    .sc-head h1 {
+      font-size: 30px;
+    }
+  }
+  /* 작품 영역 바로 위 한 줄: 왼쪽에 섹션 칩이나 소제목, 오른쪽에 지금 칠한 프리셋 안내 */
+  .sc-stagebar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 24px;
+  }
+  .sc-stagebar-note {
+    margin: 0 4px 0 auto;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--text-subtle);
+  }
+
+  /* 첫머리 숫자 장부: 카드 없이 가는 선으로만 나눠요 */
+  .sc-ledger {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0;
+    border-top: 1px solid var(--line-default);
+  }
+  .sc-ledger > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 12px 0 0;
+  }
+  .sc-ledger > div + div {
+    padding-left: 12px;
+    border-left: 1px solid var(--line-default);
+  }
+  .sc-ledger dt {
+    order: 2;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--text-subtle);
+  }
+  .sc-ledger dd {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--text-default);
+  }
+  .sc-ledger dd small {
+    margin-left: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--text-muted);
+  }
+  /* 넓으면 오른쪽 기둥으로 서서 숫자와 이름이 한 줄에 놓여요 */
+  .sc-hero {
+    container: hero / inline-size;
+  }
+  .sc-hero-grid {
+    display: grid;
+    gap: 24px;
+  }
+  .sc-hero h1 {
+    margin: 0;
+    max-width: 720px;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.22;
+    letter-spacing: -0.035em;
+    word-break: keep-all;
+    color: var(--text-default);
+  }
+  @container hero (min-width: 920px) {
+    .sc-hero h1 {
+      font-size: 36px;
+    }
+  }
+  @container hero (min-width: 680px) {
+    .sc-hero-grid {
+      grid-template-columns: minmax(0, 1fr) 208px;
+      gap: 40px;
+      align-items: end;
+    }
+    .sc-ledger {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .sc-ledger > div {
+      flex-direction: row;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 12px 0;
+    }
+    .sc-ledger > div + div {
+      padding-left: 0;
+      border-left: 0;
+      border-top: 1px solid var(--line-default);
+    }
+    .sc-ledger > div:last-child {
+      padding-bottom: 0;
+    }
+    .sc-ledger dt {
+      order: 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .sc-ledger dd {
+      font-size: 22px;
+    }
+  }
+  /* 한 줄 장부: 제목 옆에 눕혀 두는 꼴 */
+  .sc-ledger[data-flat] {
+    grid-template-columns: repeat(4, auto);
+    border-top: 0;
+  }
+  .sc-ledger[data-flat] > div {
+    flex-direction: column;
+    padding: 0 20px 0 0;
+  }
+  .sc-ledger[data-flat] > div + div {
+    padding-left: 20px;
+    border-left: 1px solid var(--line-default);
+    border-top: 0;
+  }
+  .sc-ledger[data-flat] > div:last-child {
+    padding-right: 0;
+  }
+  .sc-ledger[data-flat] dt {
+    order: 2;
+    font-size: 12px;
+    color: var(--text-subtle);
+  }
+  .sc-ledger[data-flat] dd {
+    font-size: 24px;
+  }
+
+  /* 작품 영역 위에 꽂힌 프리셋 탭. 고른 탭은 작품 영역과 같은 종이로 이어져요.
+     자리가 모자라면 글자를 자르지 않고 덜 중요한 것부터 접어요: 고르지 않은 탭의 설명과 번호, 그다음 색 점 */
+  .sc-tabs-host {
+    container: tabs / inline-size;
+  }
+  .sc-tabs {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    padding: 0 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .sc-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .sc-tab {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+    min-height: 48px;
+    position: relative;
+    top: -1px;
+    margin: 0;
+    padding: 8px 8px;
+    border: 1px solid var(--line-default);
+    border-bottom: 0;
+    border-radius: 16px 16px 0 0;
+    background: color-mix(in oklab, var(--surface-raised) 70%, transparent);
+    color: var(--text-muted);
+    font: inherit;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color var(--duration-1) var(--ease-default), color var(--duration-1) var(--ease-default);
+  }
+  .sc-tab:hover {
+    color: var(--text-default);
+    background: var(--surface-raised);
+  }
+  .sc-tab[aria-checked="true"] {
+    top: 0;
+    min-height: 56px;
+    border-color: var(--line-shell-strong);
+    background: var(--surface-canvas);
+    color: var(--text-default);
+    cursor: default;
+  }
+  .sc-tab-name {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .sc-tab-note {
+    display: none;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--text-muted);
+  }
+  .sc-tab-no {
+    display: none;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--text-subtle);
+  }
+  .sc-tab[aria-checked="true"] .sc-tab-no {
+    color: var(--accent-text);
+  }
+  .sc-tab-dots {
+    display: none;
+    flex: none;
+    margin-left: 4px;
+    padding-left: 4px;
+  }
+  @container tabs (min-width: 350px) {
+    .sc-tabs {
+      padding: 0 12px;
+    }
+    .sc-tab {
+      padding: 8px 12px;
+    }
+    .sc-tab[aria-checked="true"] .sc-tab-dots {
+      display: inline-flex;
+    }
+  }
+  .sc-tab-dots i {
+    width: 16px;
+    height: 16px;
+    margin-left: -4px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px var(--line-strong);
+  }
+  /* 중간 폭: 탭마다 색 점, 고른 탭에는 번호와 설명 */
+  @container tabs (min-width: 600px) {
+    .sc-tabs {
+      padding: 0 24px;
+    }
+    .sc-tab {
+      gap: 12px;
+      min-height: 56px;
+      padding: 8px 16px;
+    }
+    .sc-tab[aria-checked="true"] {
+      min-height: 64px;
+    }
+    .sc-tab-dots {
+      display: inline-flex;
+    }
+    .sc-tab[aria-checked="true"] .sc-tab-no,
+    .sc-tab[aria-checked="true"] .sc-tab-note {
+      display: block;
+    }
+  }
+  /* 넓은 폭: 탭 넷 모두 번호와 설명까지 */
+  @container tabs (min-width: 940px) {
+    .sc-tab {
+      flex: 1 1 auto;
+      max-width: 280px;
+    }
+    .sc-tab-no,
+    .sc-tab-note {
+      display: block;
+    }
+    .sc-tab-dots {
+      margin-left: auto;
+    }
+  }
+
+  /* 컴포넌트 탭의 묶음 색인 줄. 작품 영역 안 맨 위에 붙어 스크롤을 따라와요 */
+  .sc-index {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    border-radius: var(--sc-r-panel) var(--sc-r-panel) 0 0;
+    background: color-mix(in oklab, var(--surface-canvas) 92%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line-default);
+  }
+  .sc-index-row {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .sc-index-row::-webkit-scrollbar {
+    display: none;
+  }
+  .sc-index-cell {
+    position: relative;
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    box-sizing: border-box;
+    min-width: 96px;
+    min-height: 64px;
+    padding: 12px 16px;
+    border: 0;
+    border-left: 1px solid var(--line-default);
+    background: transparent;
+    color: var(--text-muted);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: color var(--duration-1) var(--ease-default), background-color var(--duration-1) var(--ease-default);
+  }
+  .sc-index-cell:first-child {
+    border-left: 0;
+    border-top-left-radius: 28px;
+    padding-left: 24px;
+  }
+  .sc-index-cell:last-child {
+    border-top-right-radius: 28px;
+  }
+  .sc-index-cell:hover {
+    background: color-mix(in oklab, var(--text-default) 4%, transparent);
+    color: var(--text-default);
+  }
+  .sc-index-cell[aria-current="true"] {
+    color: var(--text-default);
+  }
+  .sc-index-bar {
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 2px;
+    background: var(--accent-default);
+  }
+  .sc-index-sub {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 4px 12px;
+    border-top: 1px solid var(--line-default);
+  }
+  .sc-index-sub button {
+    min-height: 44px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: var(--radius-2);
+    background: transparent;
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .sc-index-sub button:hover {
+    color: var(--text-default);
+  }
+  .sc-index-sub button[aria-current="true"] {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    font-weight: 600;
+  }
+  .sc-index-sub button:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  /* 진열 구역 머리: 번호, 이름, 개수, 그리고 오른쪽에 분류 바로가기 */
+  .sc-shelfhead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    margin: 0 0 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line-default);
+  }
+  .sc-shelfhead h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-default);
+  }
+  .sc-shelfhead-cats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 16px;
+    margin-left: auto;
+  }
+  .sc-shelfhead-cats button {
+    min-height: 44px;
+    margin: -12px 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text-subtle);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .sc-shelfhead-cats button:hover {
+    color: var(--accent-text);
+  }
+}

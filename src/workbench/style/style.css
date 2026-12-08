@@ -1,0 +1,281 @@
+/* ds-allow-file color/token-only, type/scale, space/scale, touch/min-44: 스타일 작업대의 쉘 부분이에요. workbench.css 와 같은 도구 문법(13/11.5 글자, 22/26/28 높이)과 --wb-* 고정 색을 써요. 작품은 iframe 안이라 여기 규칙이 닿지 않아요 */
+
+/* ---------- 왼쪽: 프리셋과 되돌리기 기록 ---------- */
+.st-left {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 10px 10px;
+  scrollbar-width: thin;
+  scrollbar-color: #ffffff26 transparent;
+}
+.st-presets {
+  display: grid;
+  gap: 4px;
+}
+.st-preset {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: var(--wb-r-ctl);
+  background: var(--wb-base);
+  box-shadow: inset 0 0 0 1px var(--wb-line-soft);
+  color: var(--wb-tx-2);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.st-preset:hover {
+  color: var(--wb-tx);
+}
+.st-preset[aria-pressed="true"] {
+  background: var(--wb-well);
+  box-shadow: inset 0 0 0 1px #ffffff40;
+  color: var(--wb-tx);
+}
+.st-preset .wl-sw {
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px var(--wb-line);
+}
+.st-preset .wl-sw i {
+  width: 10px;
+  height: 22px;
+}
+.st-preset-t {
+  display: grid;
+  min-width: 0;
+  gap: 1px;
+}
+.st-preset-t b {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.st-preset-t i {
+  overflow: hidden;
+  color: var(--wb-tx-3);
+  font-size: 11.5px;
+  font-style: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.st-log-h {
+  display: flex;
+  align-items: center;
+  height: 28px;
+  margin-top: 12px;
+  padding: 0 2px;
+  box-shadow: inset 0 1px 0 var(--wb-line-soft);
+  color: var(--wb-tx);
+  font-size: 12px;
+}
+.st-log-h b {
+  font-weight: 650;
+}
+.st-log-tools {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+.st-log-tools .wl-tool {
+  flex: 1;
+  justify-content: center;
+}
+.st-log-empty {
+  margin: 4px 2px 0;
+}
+.st-log {
+  display: grid;
+}
+.st-log-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 26px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: var(--wb-r-ctl);
+  background: none;
+  color: var(--wb-tx-2);
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+.st-log-row:hover {
+  background: var(--wb-base);
+}
+.st-log-row i {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--wb-tx-3);
+}
+.st-log-row span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.st-log-row em {
+  margin-left: auto;
+  color: var(--wb-tx-3);
+  font-size: 11px;
+  font-style: normal;
+}
+.st-log-row[aria-current="true"] {
+  background: var(--wb-well);
+  color: var(--wb-tx);
+}
+.st-log-row[aria-current="true"] i {
+  background: var(--wb-accent-hover);
+}
+.st-log-row[data-undone="true"] {
+  color: var(--wb-tx-3);
+}
+
+/* ---------- 오른쪽: 토큰 ---------- */
+.st-role {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 3px 0;
+}
+.st-role-n {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  color: var(--wb-tx);
+  font-size: 12px;
+}
+.st-role-n small,
+.st-type small,
+.st-radii span {
+  color: var(--wb-tx-3);
+  font-size: 11px;
+}
+.st-role-v {
+  color: var(--wb-tx-3);
+  font-size: 11.5px;
+}
+.st-ratio {
+  min-width: 46px;
+  color: #7bd7a4;
+  font-size: 11.5px;
+  text-align: right;
+}
+.st-ratio[data-ok="false"] {
+  color: #ff9a8a;
+}
+.st-radii {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin: 4px 0 10px;
+  padding: 0;
+  list-style: none;
+}
+.st-radii li {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+  padding: 6px;
+  border-radius: var(--wb-r-ctl);
+  background: var(--wb-base);
+  box-shadow: inset 0 0 0 1px var(--wb-line-soft);
+}
+.st-radii i {
+  width: 28px;
+  height: 28px;
+  border-top: 2px solid var(--wb-tx-2);
+  border-left: 2px solid var(--wb-tx-2);
+}
+.st-radii b {
+  color: var(--wb-tx);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.st-type {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-height: 30px;
+  padding: 2px 0;
+  color: var(--wb-tx);
+}
+.st-type span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.st-type b {
+  min-width: 36px;
+  color: var(--wb-tx-2);
+  font-size: 11.5px;
+  font-weight: 500;
+  text-align: right;
+}
+
+/* ---------- 오른쪽: 내보내기 ---------- */
+.st-exp {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+.st-gap {
+  margin-top: 8px;
+}
+.st-em {
+  color: var(--wb-tx);
+  font-weight: 600;
+}
+.st-pre {
+  max-height: 260px;
+  margin: 0;
+  overflow: auto;
+  padding: 8px 10px;
+  border-radius: var(--wb-r-ctl);
+  background: var(--wb-base);
+  box-shadow: inset 0 0 0 1px var(--wb-line-soft);
+  color: var(--wb-tx-2);
+  font: 450 11px / 17px ui-monospace, SFMono-Regular, Menlo, monospace;
+  white-space: pre;
+  scrollbar-width: thin;
+  scrollbar-color: #ffffff26 transparent;
+}
+.st-btns {
+  display: flex;
+  gap: 6px;
+}
+.st-btns .wb-btn {
+  color: var(--wb-tx);
+}
+.st-steps {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 18px;
+  list-style: decimal;
+  color: var(--wb-tx-2);
+  font-size: 11.5px;
+  line-height: 17px;
+}
+.st-cmd {
+  display: block;
+  margin-top: 4px;
+  padding: 5px 8px;
+  border-radius: var(--wb-r-ctl);
+  background: var(--wb-base);
+  box-shadow: inset 0 0 0 1px var(--wb-line-soft);
+  color: var(--wb-tx);
+  font: 450 11px / 16px ui-monospace, SFMono-Regular, Menlo, monospace;
+  overflow-wrap: anywhere;
+}

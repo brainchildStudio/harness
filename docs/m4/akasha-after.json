@@ -1,0 +1,25 @@
+{
+  "app": "akasha",
+  "stage": "after",
+  "measuredAt": "2026-12-02T09:23:33.080Z",
+  "repo": {
+    "branch": "harness/ds-lint",
+    "commit": "072b7fc"
+  },
+  "config": "docs/m4/configs/akasha.json",
+  "scannedFiles": 115,
+  "total": 0,
+  "errors": 0,
+  "warnings": 0,
+  "autoFixable": 0,
+  "suppressed": 123,
+  "byRule": {},
+  "byRuleFixable": {},
+  "suppressedByRule": {
+    "color/token-only": 122,
+    "copy/hapsyo": 1
+  },
+  "byFile": {},
+  "byRuleFile": {},
+  "violations": []
+}

@@ -1,0 +1,157 @@
+/* ds-allow-file color/token-only, type/scale, space/scale: 작품 프레임의 틀 값(여백, 격자 196px)만 둔다. 색은 다이얼이 정한 토큰 변수만 쓴다 */
+/* 작품 프레임 문서. 문서 전체가 다이얼이 칠하는 작품 한 장이에요 */
+html,
+body {
+  min-height: 100%;
+}
+.fr-stage {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 16px;
+  border-radius: 0;
+  box-shadow: none;
+}
+.fr-stage[data-kind="icons"],
+.fr-stage[data-kind="tokens"] {
+  padding: 20px;
+}
+.fr-one {
+  display: grid;
+  place-items: center;
+  min-height: calc(100dvh - 32px);
+}
+.fr-one-fit {
+  transform-origin: top left;
+}
+.fr-one-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 196px);
+  grid-auto-rows: 196px;
+  gap: 16px;
+}
+.fr-shelf {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* 스타일 견본 보드. 위젯 격자(칸 196, 틈 16)는 위젯 원래 크기라 고정하고, 폭에 맞춰 통째로 줄여요 */
+.fr-board > div > .fr-board-body {
+  display: grid;
+  gap: 16px;
+  transform-origin: top left;
+}
+.fr-board-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 196px);
+  grid-auto-rows: 196px;
+  grid-auto-flow: dense;
+  gap: 16px;
+}
+.fr-board-grid[data-cols="2"] {
+  grid-template-columns: repeat(2, 196px);
+}
+.fr-board-cell {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+}
+.fr-board-cell[data-size="medium"] {
+  grid-column: span 2;
+}
+.fr-board-cell[data-size="large"] {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+.fr-board-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px 28px;
+}
+.fr-board-set {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.fr-board-field {
+  flex: 1 1 180px;
+  min-width: 160px;
+}
+.fr-ramp {
+  display: flex;
+  height: 28px;
+  overflow: hidden;
+  border-radius: 6px;
+}
+.fr-ramp + .fr-ramp {
+  margin-top: 6px;
+}
+.fr-ramp i {
+  flex: 1;
+}
+.fr-ramp-roles {
+  height: 20px;
+}
+
+/* 검사 작업대의 화면: 시연 화면 한 장과 번호 핀. 핀 색은 위반 심각도 고정 색이에요 */
+.fr-stage[data-kind="check"] {
+  padding: 16px;
+}
+.fr-check {
+  display: grid;
+  place-items: start center;
+  min-height: calc(100dvh - 32px);
+}
+.fr-check-wrap {
+  position: relative;
+}
+.fr-check-fit {
+  transform-origin: top left;
+}
+.fr-check-pins {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.fr-check-box {
+  position: absolute;
+  border-radius: 2px;
+  outline: 2px dashed #62e8b0;
+  outline-offset: -1px;
+}
+.fr-pin {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #181c29;
+  box-shadow: 0 0 0 2px #ff7a7a;
+  color: #ffffff;
+  font: 700 11px / 1 Pretendard, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.15s;
+}
+.fr-pin[data-sev="warn"] {
+  box-shadow: 0 0 0 2px #f2b544;
+}
+.fr-pin[data-on="true"] {
+  transform: scale(1.25);
+  z-index: 1;
+}
+.fr-pin::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--touch-min, 44px);
+  height: var(--touch-min, 44px);
+  transform: translate(-50%, -50%);
+}

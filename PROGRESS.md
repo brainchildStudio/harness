@@ -1,0 +1,75 @@
+# 진행 상황
+
+다른 세션이나 Codex 가 이어받을 때 먼저 읽는 파일이다. 끝난 일은 지우고 지금 상태만 둔다. (마지막 갱신 2026-12-07)
+계획 전체는 `PLAN.md`, 이 레포의 약속은 `CLAUDE.md` 에 있다.
+
+## 지금 어디쯤
+
+- 공개 사이트: https://harness.brainchild.studio (Vercel 개인 계정, 프로젝트 `ai-design-harness`). 레포는 비공개로 둔다.
+- 위젯 39개: 금융 19, 우리 앱 5, 일상 5, 일 5, 쇼핑 5. 모두 우리가 처음부터 쓴 코드다. 분야마다 `src/widgets/<분야>/catalog.ts` 로 등록한다(`docs/widget-brief.md`).
+- 받아 가는 것 셋: 토큰 내보내기, 하네스 스타터 zip(`scripts/build-starter.mjs`), 위젯별 설치 명령(shadcn 레지스트리, `scripts/build-registry.mjs`, `/r/<분야>-<id>.json`). 둘 다 `prebuild` 에서 만들어진다.
+
+- 컴포넌트 탭(12-03): 75개 데모(기본 11, 입력·선택 22, 피드백 11, 겹치는 층 9, 표시 11, 차트 11). 왼쪽 메뉴는 위젯 탭과 같은 `CategoryNav` 를 묶음(`componentGroups`) 단위로 재사용한다. 묶음마다 `src/catalog/components/<묶음>.ts`(데모는 `demo()` 로 늦게 불러옴), `src/ui/<묶음>.css`, `src/ui/group-<묶음>.ts`, `src/showcase/demos/<묶음>.tsx`. 번들 트리 흔들기를 위해 package.json 에 `sideEffects: ["**/*.css"]`. 차트는 라이브러리 없이 SVG(`src/ui/chart-kit.tsx`).
+- 모바일(12-04): 435px 아래 격자는 행이 내용만큼 늘어(`.bento` `minmax(var(--row), auto)`) 카드가 안 잘린다. 터치 기기(`pointer: coarse`)에서만 버튼·칩의 누르는 영역을 가로세로 44px 로 넓힌다(`src/styles.css`). 남은 흠: 붙은 버튼끼리 넓힌 영역이 겹침, 세그먼트처럼 overflow 로 잘리는 틀 안은 44px 미만.
+
+- 브랜드 보라(12-06, 미커밋): 개인 프리셋 포인트를 초록 #1f7a4d 에서 보라 #5b44a8 로(`src/tokens/engine.ts`, 어두운 테마는 엔진이 대비 보정). 파비콘·apple-touch-icon·og.png 교체(`public/`, `index.html` og 태그). 클레이 아이콘은 초록 기준 그림이라 `Icons.tsx` 의 `ART_HUE` 로 기준 색상각을 고정(보조색이 올리브로 돌아가는 흠). `pnpm clay tokens` 로 clay-tokens.json 갱신.
+
+- 틀·탭·유리 결 다듬기(12-07, 미커밋): 탭 머리를 하나로 맞춤(`TabHead` 제목+한 줄 설명, 그 아래 `.sc-stagebar` 에 섹션 칩과 무대 설명, `src/showcase/Hero.tsx`·`src/app.tsx`·`showcase.css`). 프리셋 탭은 유리가 맨 앞이고 너비(컨테이너 쿼리 350·600·940)에 따라 점·번호·설명을 접어 잘리지 않는다(`StageTabs.tsx`). 다이얼 패널은 내보내기 버튼 위로 흐려지게(`SideSheet.tsx`). 클레이 보조색 규칙을 `claySecondaryHue`(주색 + 35도, `src/tokens/clay.ts`) 하나로 모아 화면 아이콘과 3D 토큰이 같은 색이다(올리브 흠 해결, `pnpm clay tokens` 로 다시 만듦). 유리·어두운 무대 전용 덧칠은 `.sc-stage[data-finish="glass"][data-theme="dark"]` 로 건다: 아이콘 받침(`--ic-stand`), `.tb-glyph`·`.ic-stat`, 하네스 출력 판(`.hx-console`). 관심 종목 타일은 등락색 테두리와 아래 빛으로 또렷하게(`watchlist.tsx`, 엔진 `--trend-*-soft`). 남은 흠: 기준 그림에 흰 바닥이 구워진 아이콘(종 등)은 어두운 받침에서 흰 타원이 보임, 토큰 탭 「대비 보정 밝게」 판은 밝은 테마 견본이라 흰 판 그대로.
+
+- 개편 M0 (12-07, 미커밋): `/app` 작업대 쉘과 입구(`src/workbench/`, 머리줄 40·3단 232/828/348·상태줄 26, 쉘 변수 `--wb-*`). `src/main.tsx` 가 주소로 작업대(`workbench/boot`)와 쇼케이스(`boot-site`)를 갈라 불러옴. `vercel.json` 에 /app rewrite. 판 안은 빈 상태, 다음은 M1. 계획 `docs/overhaul/plan-B.md`.
+
+## 작업대 한·영 (12-07)
+- `src/workbench/i18n.ts`(`useT`, 키 `harness-lang`, `?lang=`), `labels.ts`(카탈로그·프리셋 영문). 프레임에는 `FrameState.lang` 으로 전달.
+- 규칙 영문(12-07): `rules/rules.ts` 의 `titleEn/summaryEn/whyEn/howEn`, `GROUP_LABEL_EN`. 위반 메시지는 `Violation.messageEn/howEn`(tools/ds-lint 가 같은 값 보간으로 만듦), 스냅숏(`widget-lint.generated.ts`, `data.generated.ts`)에도 실려요. `aiPrompt` 는 `en` 인자로 영문판(항목 설명은 뺌). `llms.txt`·`DESIGN.md` 는 한국어 그대로.
+- 한국어로 남는 것: 항목 설명, 프레임 안 위젯 예시 문구, 한국어 문구 규칙의 예시(`good/bad`), 토큰 내보내기 주석.
+
+## 다음 할 일
+
+1. M3 문서·마무리(사례 페이지, 포폴). M6 Figma 연결은 12-03 문서 탭 장까지 넣고 배포함.
+2. 시연 영상(12-04 끝): 80초, 문서 탭 「처음이라면」 맨 위(`public/demo/`)와 work.brainchild.kr 하네스 케이스에 실음. 다시 찍기는 워크트리 `../ai-design-harness-video`(브랜치 `demo/video`)에서 `vite --port 5320` 띄우고 `node demo/record.mjs`(`ONLY=03-screen` 처럼 장면만) → `sh demo/assemble.sh`. 다이얼 장면은 공개 사이트를 찍는다.
+
+## Figma 연결 (M6)
+
+- 코드: `src/tokens/figma.ts`(다이얼 → 변수 명세, 넣기·읽기 스크립트, 읽은 값 → 다이얼), 왕복 테스트 `figma.test.ts`.
+- 명령: `pnpm figma push "?preset=blue"` → `build/figma/push.js` 를 Figma MCP `use_figma` 로 실행. `pnpm figma pull` → `pull.js` 실행 결과를 json 으로 저장 → `pnpm figma read <json> "?기준"` 이 다이얼 주소를 준다.
+- 컬렉션: 「하네스 원시」(52개), 「하네스 시맨틱」(27개, 밝게). 무료 플랜은 모드가 하나뿐이라 어둡게는 「하네스 시맨틱 어둡게」 컬렉션으로 따로 들어간다.
+- 컴포넌트: `pnpm figma components` → `build/figma/components.js`(버튼 8변형, 배지, 입력칸, 카드, 목록 줄, 위젯 틀, 모두 변수에 묶임). 위젯 화면: `scripts/figma-capture-widgets.mjs`(generate_figma_design 캡처 ID 를 분야 수만큼 받고 헤드리스로 찍음, 변수와는 안 묶임).
+- 12-04 컴포넌트 탭도 넣음: `pnpm figma components-extra` → `build/figma/components-extra.js`(스위치·체크박스·라디오·칩·세그먼트·슬라이더·셀렉트·검색창·알림 배너 4톤·토스트·툴팁·진행 막대·단계·아바타·페이지네이션·하단 탭바·다이얼로그·빈 화면·하단 CTA, 19종 모두 변수에 묶임, 버튼은 첫 묶음 인스턴스). 섹션 「하네스 컴포넌트 · 추가」(26:3)는 위쪽 y -1230. 75개 전체는 묶음별 캡처 여섯 장(19:3~24:3, y 3480 줄, `CAP_H=20000 node scripts/figma-capture-widgets.mjs … "?tab=components&preset=blue"`). Figma 에는 Pretendard 가 없어 Noto Sans KR 로 그려진다.
+- 12-03 Figma 파일 정리: 「하네스」 페이지 위쪽 토큰 견본(5:30)·컴포넌트 섹션(9:2), 아래 위젯 캡처 다섯(7:2 금융, 8:2 우리 앱, 10:2 일상, 11:2 일, 12:2 쇼핑).
+- 12-03 실측: Figma 계정 brainchild.idea@gmail.com(무료, View 좌석)의 임시 파일 `yWqDj42jDQEAOiI2QLlLba` 에 79개 넣음, 견본 판(노드 5:30) 변수 연결. Figma 에서 radius/2=6, accent/default=#e4572e 로 바꾸고 읽으니 그 두 값만 다이얼에 잡힘. View 좌석은 MCP 읽기가 한 달 20번이라 아껴 쓴다.
+
+## 클레이 아이콘
+
+- 12-03 정지 아이콘은 GPT 기준 그림을 투명 배경으로 딴 것(`public/clay/still/`, `scripts/clay-cutouts.ts`), 움직임은 CSS. 기준 그림은 개인 색으로 그렸고, 지금 주색과 개인 주색의 색상각 차이만큼 `hue-rotate` 로 돌려 브랜드 색을 따라간다(중성 부분은 그대로).
+- Blender 도형 조합 3D(`tools/clay/`)는 실험으로 남김. 결이 기준 그림만 못해 화면에는 쓰지 않는다.
+- 12-05 도형 `puffy`(부푼 외곽선) 추가: 외곽선 꼭짓점을 둥글게 깎고 베개 단면으로 부풀림, 테두리 잔주름(`pleat`), 꼭짓점 색 그라데이션(`gradient` 톤). 샘플 셋 `tools/clay/icons/puffy/`(로더가 읽지 않아 쇼케이스엔 안 나옴). 킬른 3D 아이콘을 이걸로 다시 만들 예정. 남은 것: 금융 12개를 puffy 로 옮길지, glb 내보내기는 킬른 쪽(clay-studio 내보내기)에서.
+
+## 규칙
+
+- 12개(`rules/rules.ts`). 12-03 `token/exists`(토큰 CSS 에 없는 `var(--이름)`) 추가. 해요체와 합쇼체는 앱마다 하나만 켜므로 한 앱에 켜지는 것은 11개.
+- 12-04 검사기를 브라우저에서도 돌게 떼어 냄: 핵심은 `tools/ds-lint/core.ts`(node: 없음, 파서는 `host.ts` 로 꽂음), Node 는 `lint.ts`, 브라우저는 `browser.ts`(같은 `oxc-parser` 의 wasm 빌드). `.html` 은 `<style>`, `style=""`, `class=""`, 긴 줄표를 검사(`html.ts`). 헤드리스 크롬 대조는 `pnpm browser-lint`(위반 78 = 78).
+- 정당한 지역 변수는 `ds-lint.config.json` 의 `tokenAllow` 로 예외 처리한다.
+
+## 확인 명령
+
+- `pnpm test`, `pnpm build`
+- `pnpm ds-lint src`, `pnpm widgets:snapshot` (위젯별 규칙 검사, 결과를 커밋)
+- `pnpm motion-audit` (위젯마다 실시간 갱신을 포함해 움직임 4가지 이상)
+- 화면은 헤드리스로만 본다: `node scripts/shots.mjs <저장.png> "<쿼리>" 1440`
+
+## 배포
+
+소스는 올리지 않고 이 맥에서 빌드한 결과만 올린다.
+
+```bash
+vercel build --prod && vercel deploy --prebuilt --prod
+```
+
+## 하지 말 것
+
+- 공개물에 실명 성을 쓰지 않는다. 만든 사람은 Jiyu, 연락처는 brainchild.idea@gmail.com.
+
+## M2 규칙으로 검사 (/app/check)
+- 붙여 넣기, 검사, 고치기가 실제 상태를 따라가요. 브라우저 ds-lint(oxc wasm)로 .tsx, .html 을 검사하고 자동 수정해요.
+- 코드는 src/workbench/check/, 대조는 `pnpm check-lane`(화면 결과와 Node 결과 비교).
+- 화면 탭은 예시 세 파일만 그려요. 임의 코드는 코드 탭만 나와요.

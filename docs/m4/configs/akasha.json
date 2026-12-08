@@ -1,0 +1,59 @@
+{
+  "include": [
+    "src"
+  ],
+  "ignore": [
+    "**/node_modules/**",
+    "src/vendor/**",
+    "src/locales/en.js",
+    "**/*.test.js"
+  ],
+  "extensions": [
+    ".css",
+    ".js"
+  ],
+  "tokensCss": [
+    "src/style.css"
+  ],
+  "tokenTheme": "dark",
+  "channelSuffix": "-rgb",
+  "typeScale": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    34,
+    38,
+    44,
+    70
+  ],
+  "minTextPx": 9,
+  "spaceStep": 2,
+  "spaceAllow": [
+    1
+  ],
+  "maxColorDistance": 0.01,
+  "copyTone": "hapsyo",
+  "rules": {
+    "a11y/label": "off",
+    "number/tabular": "off",
+    "copy/button-noun": "off"
+  },
+  "ruleScopes": {
+    "copy/hapsyo": [
+      "src/**"
+    ]
+  }
+}
