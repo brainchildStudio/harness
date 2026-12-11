@@ -73,3 +73,8 @@ vercel build --prod && vercel deploy --prebuilt --prod
 - 붙여 넣기, 검사, 고치기가 실제 상태를 따라가요. 브라우저 ds-lint(oxc wasm)로 .tsx, .html 을 검사하고 자동 수정해요.
 - 코드는 src/workbench/check/, 대조는 `pnpm check-lane`(화면 결과와 Node 결과 비교).
 - 화면 탭은 예시 세 파일만 그려요. 임의 코드는 코드 탭만 나와요.
+
+## MCP npm 패키지 (12-11)
+- `@brainchildstudio/harness-mcp`, 소스 `packages/harness-mcp`, 빌드 `pnpm mcp:pack`. 컴포넌트·ds-lint 설정·llms.txt·DESIGN.md 를 굳혀 넣고, 문서의 레포 전용 표현은 MCP 도구 이름으로 바꿔 넣는다(대상이 사라지면 빌드가 멈춤).
+- 배포: 버전을 올리고 `pnpm mcp:pack` 뒤 `packages/harness-mcp` 에서 `npm publish --access public`. 2FA 가 패스키라 일반 터미널에서 실행하고, npm 웹 Staged Packages 에서 승인해야 공개된다.
+- 앱(app.harness) 배포는 이 폴더를 Vercel 프로젝트 `ai-design-harness` 에 링크해 위 `vercel build --prod && vercel deploy --prebuilt --prod`.
