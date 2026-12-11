@@ -32,6 +32,7 @@
     "motion-audit": "node scripts/motion-audit.mjs",
     "starter:build": "node scripts/build-starter.mjs",
     "registry:build": "node scripts/build-registry.mjs",
+    "mcp:pack": "node packages/harness-mcp/build.mjs",
     "figma": "node scripts/figma-sync.ts"
   },
   "dependencies": {

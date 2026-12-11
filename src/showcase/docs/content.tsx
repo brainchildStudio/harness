@@ -81,6 +81,8 @@ export const CHAPTERS: Chapter[] = [
     label: "하네스 받기",
     blocks: [
       { kind: "text", body: <>이 사이트의 규칙과 검사기를 내 React 프로젝트로 옮겨 오는 압축 파일이에요. 규칙 문서, AI가 읽는 안내, 고친 직후 검사하는 훅, 따로 설치할 것 없는 검사기가 들어 있어요. <a href="/harness-starter.zip" download className="dx-link">하네스 스타터 받기</a></> },
+      { kind: "text", body: "압축 파일 없이 AI에게 규칙, 컴포넌트, 토큰을 읽히고 코드를 검사하게 하려면 MCP 한 줄로 붙여요. Node 20 이상이 필요해요." },
+      { kind: "code", body: "claude mcp add harness -- npx -y @brainchildstudio/harness-mcp" },
       {
         kind: "steps",
         steps: [

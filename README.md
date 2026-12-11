@@ -21,6 +21,16 @@ pnpm build    # 타입 검사와 빌드
 
 규칙 검사는 `pnpm ds-lint <파일 또는 폴더>` 로 돌립니다.
 
+## MCP 한 줄 설치
+
+어느 프로젝트에서든 한 줄이면 AI 가 하네스의 규칙, 컴포넌트, 토큰을 읽고 코드를 검사할 수 있습니다. Node 20 이상이 필요합니다.
+
+```bash
+claude mcp add harness -- npx -y @brainchildstudio/harness-mcp
+```
+
+Codex 는 `codex mcp add harness -- npx -y @brainchildstudio/harness-mcp` 로 붙입니다. 패키지 소스는 `packages/harness-mcp` 이고, `pnpm mcp:pack` 으로 만듭니다.
+
 ## 문서
 
 - `PLAN.md`: 계획

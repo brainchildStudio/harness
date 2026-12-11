@@ -26,7 +26,9 @@ export const STEPS: InstallStep[] = [
       "이 사이트의 규칙과 검사기를 내 React 프로젝트로 옮겨 오는 압축 파일이에요.",
       "규칙 문서, AI가 읽는 안내, 고친 직후 검사하는 훅, 따로 설치할 것 없는 검사기가 들어 있어요.",
       "위쪽의 「스타터 받기」를 누르면 harness-starter.zip 이 내려와요. Node 18 이상이 필요해요.",
+      "압축 파일 없이 AI에게 규칙만 읽히고 싶다면 MCP 한 줄로 붙여요. Node 20 이상이 필요해요.",
     ],
+    code: [{ file: "터미널", text: "claude mcp add harness -- npx -y @brainchildstudio/harness-mcp" }],
   },
   {
     id: "unpack",
@@ -93,6 +95,7 @@ const STEPS_EN: Record<string, Pick<InstallStep, "title" | "short" | "body" | "n
       "An archive that moves this site's rules and checker into your React project.",
       "It holds the rules doc, the guide AI reads, a hook that checks right after each edit, and a checker with nothing else to install.",
       "Press Get starter above and harness-starter.zip downloads. Node 18 or later is required.",
+      "To let AI read the rules without the archive, add the MCP server with one line. Node 20 or later is required.",
     ],
   },
   unpack: {
