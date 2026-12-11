@@ -1,6 +1,6 @@
 {
   "name": "@brainchildstudio/harness-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Design system MCP server: rules, tokens, components and a linter for AI-built UI.",
   "keywords": ["mcp", "model-context-protocol", "design-system", "design-tokens", "lint", "claude", "ai"],
   "homepage": "https://harness.brainchild.studio",
